@@ -29,6 +29,16 @@
   --dataviz-seq-5: var(--color-brand-accent-700);  /* #1E6DC4 */
   --dataviz-seq-6: var(--color-brand-accent-900);  /* #0E3B70 */
 
+  /* Sequential for ordered stages (L-49) — 1 = lowest / earliest, 5 = highest / latest.
+     Unlike --dataviz-seq-*, every stop stays visible on the surface: no stop under
+     2.7:1 on white (light) or 3.2:1 on ink-raised (dark). Use instead of opacity over
+     one colour, e.g. a funnel painted by stage. Five stops; for more, bucket. */
+  --dataviz-sequential-1: var(--color-brand-accent-400);  /* #549EFF · 2.7:1 on white */
+  --dataviz-sequential-2: var(--color-brand-accent-600);  /* #2880DD · 4.0:1 */
+  --dataviz-sequential-3: var(--color-brand-accent-700);  /* #1E6DC4 · 5.2:1 */
+  --dataviz-sequential-4: var(--color-brand-accent-800);  /* #155198 · 7.9:1 */
+  --dataviz-sequential-5: var(--color-brand-accent-900);  /* #0E3B70 · 11.2:1 */
+
   /* Diverging — danger ← neutral mid → success (7 stops) */
   --dataviz-div-1: var(--color-danger-500);   /* most negative */
   --dataviz-div-2: var(--color-danger-300);

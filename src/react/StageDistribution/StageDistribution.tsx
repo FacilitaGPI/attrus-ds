@@ -2,7 +2,8 @@ import * as React from 'react';
 
 /** ATTRUS StageDistribution (L-40) — the compact funnel: one part per stage,
     width by count, "01 58" under each, shades of `color` from 100% to 32%
-    mixed with the surface (preview/components/charts.css .chart-stagedist). */
+    mixed with the surface (preview/components/charts.css .chart-stagedist).
+    A column is never narrower than its label; above that, width follows count (L-54). */
 export interface StageDistributionStage { key: string; count: number; }
 export interface StageDistributionProps { stages: StageDistributionStage[]; /** CSS colour, usually var(--color-track-*). */ color: string; label?: string; className?: string; }
 

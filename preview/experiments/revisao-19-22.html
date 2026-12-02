@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão · Prompts 19 a 22</title>
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+.rv{max-width:1040px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px}
+.rv h1{margin:0;font-size:28px;font-weight:var(--w-bold)}
+.rv h2{margin:0;font-size:20px;font-weight:var(--w-bold)}
+.rv p{margin:0;font-size:14px;line-height:1.55;color:var(--color-foreground-secondary);text-wrap:pretty}
+.rv code{font-family:var(--font-mono);font-size:12px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ov-col{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px;display:flex;flex-direction:column;gap:8px}
+.ov-col h3{margin:0 0 4px;font-size:13px;font-weight:var(--w-bold)}
+.ov-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45}
+.ov-row b{font-family:var(--font-mono);font-size:12px}
+.ov-row.is-now{background:var(--color-background-selected);margin:0 -8px;padding:4px 8px;border-radius:6px}
+.tag{display:inline-block;font-size:11px;font-weight:var(--w-bold);padding:1px 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.t-done{background:var(--color-feedback-success-background);color:var(--color-feedback-success-foreground)}
+.t-new{background:var(--color-feedback-info-background);color:var(--color-feedback-info-foreground)}
+.t-fig{background:var(--color-background-subtle);color:var(--color-foreground-muted)}
+.t-warn{background:var(--color-feedback-warning-background);color:var(--color-feedback-warning-foreground)}
+.item{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:24px;display:flex;flex-direction:column;gap:20px}
+.item-head{display:flex;flex-direction:column;gap:8px}
+.item-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ba-col{display:flex;flex-direction:column;gap:8px}
+.ba-lbl{font-size:12px;font-weight:var(--w-bold)}
+.ba-lbl.is-before{color:var(--color-feedback-danger-foreground)}
+.ba-lbl.is-after{color:var(--color-feedback-success-foreground)}
+.ba-stage{background:var(--color-background-subtle);border-radius:var(--shape-container);padding:20px}
+.ba-note{font-size:12px;color:var(--color-foreground-muted)}
+pre.diff{margin:0;padding:14px 16px;background:var(--color-background-subtle);border-radius:var(--shape-control);font-family:var(--font-mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+.diff .del{color:var(--color-feedback-danger-foreground)}
+.diff .add{color:var(--color-feedback-success-foreground)}
+.ask{border-top:1px solid var(--color-border-subtle);padding-top:16px;font-size:14px;font-weight:var(--w-bold)}
+a{color:var(--color-foreground-accent)}a:hover{color:var(--color-foreground-brand)}
+.rv-after .dt-responsive{}
+@container (max-width: 560px){
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"]:not(.dt-num){grid-row:auto}
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub{display:none}
+}
+.rv-sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:calc(var(--space-4) + var(--icon-sm) + var(--space-3));background-repeat:no-repeat;background-position:right var(--space-4) center;background-size:var(--icon-sm)}
+.rv-m .combobox{flex:none}
+.bnb{display:flex;align-items:center;gap:var(--space-4);min-height:48px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-subtle);background:var(--color-background-surface);min-width:0}
+.bnb-back{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-sm);padding:0 var(--space-3);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;font-size:var(--fs-sm);color:var(--color-foreground-default);cursor:pointer;flex-shrink:0}
+.bnb-back.is-icon{width:var(--control-h-sm);padding:0;justify-content:center}
+.bnb-crumbs{display:flex;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;min-width:0;font-size:var(--fs-sm)}
+.bnb-crumbs li{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap;min-width:0}
+.bnb-crumbs a{color:var(--color-foreground-secondary);text-decoration:none}
+.bnb-crumbs a:hover{color:var(--color-foreground-default);text-decoration:underline}
+.bnb-crumbs b{color:var(--color-foreground-default);font-weight:var(--w-bold);overflow:hidden;text-overflow:ellipsis}
+.rv-tb{display:flex;align-items:center;gap:var(--space-3);height:56px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-default);background:var(--color-background-surface);font-size:13px;color:var(--color-foreground-muted)}
+.rv-page{background:var(--color-background-canvas);border:1px solid var(--color-border-default);border-radius:var(--shape-container);overflow:hidden}
+.rv-body{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.rv-body h3{margin:0;font-size:22px;font-weight:var(--w-bold)}
+.rv-stat{display:flex;flex-direction:column;gap:var(--space-2);margin:calc(var(--space-3) * -1);padding:var(--space-3);border-radius:var(--shape-control);color:inherit;text-decoration:none;transition:background var(--transition-fast)}
+.rv-stat.is-hover{background:var(--color-background-hover)}
+.rv-stat.is-focus{box-shadow:var(--shadow-focus)}
+.rv-stat .stat-value{display:inline-flex;align-items:center;gap:var(--space-2)}
+.rv-stat .stat-icon{display:inline-flex;flex-shrink:0}
+.rv-stat .stat-icon svg{width:20px;height:20px}
+.rv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rv-cards .card{padding:var(--space-5)}
+.rv-sel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-row{display:flex;gap:8px;align-items:center;max-width:460px}
+.rv-row .group{flex:1}
+.rv-lbl{font-size:12px;color:var(--color-foreground-muted);margin:0 0 6px}
+.seg-icon img{width:12px;height:12px}
+.rv-flags{display:flex;flex-direction:column;gap:14px}
+.rv-flags-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-foreground-muted)}
+.rv-flags-row b{width:44px;font-family:var(--font-mono);font-weight:var(--w-regular)}
+.rv-flags-row img{border-radius:50%;display:inline-block}
+.rv-sum{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.rv-sum span{display:inline-flex;align-items:center;gap:8px}
+.rv-acc{font-size:var(--fs-xs);font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.rv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);color:var(--color-foreground-secondary)}
+.rv-list li{display:flex;gap:8px;align-items:flex-start}
+.rv-list svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;color:var(--color-feedback-success-foreground)}
+.rv-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-opt{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.rv-opt b{font-size:14px}
+.rv-cb-stage{display:flex;flex-direction:column;gap:6px;min-height:300px}
+.rv-cb-stage .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-stage .combobox{max-width:340px}
+.rv-cb-field{position:relative;max-width:340px}
+.rv-cb-field .affix .lead svg{width:16px;height:16px}
+.rv-cb-field .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-cap{font-size:12px;color:var(--color-foreground-muted)}
+.rv-tiles{display:flex;gap:8px;flex-wrap:wrap}
+.rv-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;height:72px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;color:var(--color-foreground-default);cursor:pointer;transition:background var(--transition-fast),border-color var(--transition-fast)}
+.rv-tile .wd{font-family:var(--font-mono);font-size-adjust:var(--font-mono-adjust);font-size:var(--fs-xxs);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--color-foreground-muted)}
+.rv-tile .d{font-size:var(--fs-xl);font-weight:var(--w-bold);line-height:1.1;font-variant-numeric:tabular-nums}
+.rv-tile .m{font-size:var(--fs-xs);color:var(--color-foreground-secondary)}
+.rv-tile.is-hover{background:var(--color-background-hover);border-color:var(--color-border-strong)}
+.rv-tile[aria-checked="true"]{background:var(--color-background-selected);border-color:var(--color-foreground-brand);box-shadow:inset 0 0 0 1px var(--color-foreground-brand)}
+.rv-tile[aria-checked="true"] .d,.rv-tile[aria-checked="true"] .wd{color:var(--color-foreground-brand)}
+.rv-tile:disabled{background:var(--color-background-subtle);color:var(--color-foreground-disabled);cursor:not-allowed}
+.rv-tile:disabled .wd,.rv-tile:disabled .m,.rv-tile:disabled .d{color:var(--color-foreground-disabled)}
+.rv-tile.is-focus{box-shadow:var(--shadow-focus)}
+.rv-sched{display:flex;flex-direction:column;gap:14px}
+.rv-sched-l{font-size:12px;font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.zx{position:relative;height:330px;border-radius:var(--shape-container);overflow:hidden;background:var(--color-background-canvas)}
+.zx .page{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:8px}
+.zx .page i{display:block;height:10px;border-radius:4px;background:var(--color-border-default);width:70%}
+.zx .scrim{position:absolute;inset:0;background:rgba(15,15,26,.42)}
+.zx .mdl{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(86%,360px);padding:18px;border-radius:var(--shape-container);background:var(--color-background-surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:12px}
+.zx .mdl h4{margin:0;font-size:16px}
+.zx .trg{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border:1px solid var(--color-border-focus);border-radius:var(--shape-control);font-size:14px;color:var(--color-foreground-muted);box-shadow:var(--shadow-focus)}
+.zx .pop{position:absolute;left:calc(50% - min(43%,180px) + 18px);top:124px;width:min(calc(86% - 36px),324px);padding:6px;border:1px solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-raised);box-shadow:var(--shadow-lg);font-size:14px}
+.zx .pop div{padding:8px 10px;border-radius:6px}.zx .pop div:first-child{background:var(--color-background-hover)}
+.zx .mdl .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:70px}
+.zt{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 14px;font-size:13px;align-items:center}
+.zt b{font-family:var(--font-mono);font-size:12px}
+.zt .bad{color:var(--color-feedback-danger-foreground)}.zt .ok{color:var(--color-feedback-success-foreground)}
+.rv-ic .btn-sm>svg{width:var(--rv-ic);height:var(--rv-ic)}
+.nv{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--shape-container);min-height:250px;color:#F4F6FA}
+.nv h4{margin:0;font-size:16px;color:inherit}
+.nv p{margin:0;font-size:13px;color:#A9B2C3}
+.nv .bub{align-self:flex-start;max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;background:rgba(255,255,255,.08);color:#F4F6FA}
+.nv .bub.me{align-self:flex-end;background:var(--color-brand-accent-600);color:#fff}
+.nv .gl{padding:14px;border-radius:12px;background:rgba(5,11,28,.45);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.nv .gl b{font-size:14px}
+.nv-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nv-sw div{height:56px;border-radius:8px;display:flex;align-items:flex-end;padding:8px;font-family:var(--font-mono);font-size:11px;color:#fff}
+.sp-st .seg-progress-item.is-done .seg-progress-bar{background:var(--color-feedback-success-foreground-muted)}
+.sp-st .seg-progress-item.is-current .seg-progress-bar{background:var(--color-feedback-warning-foreground-muted)}
+.surface-navy.sp-inv .seg-progress-item.is-todo .seg-progress-bar{background:var(--color-border-inverse-strong)}
+.surface-navy .seg-progress-lbl{color:var(--color-foreground-inverse-muted)}
+.surface-navy .seg-progress-item.is-current .seg-progress-lbl{color:var(--color-foreground-inverse-default)}
+.tl{display:flex;flex-direction:column;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);overflow:hidden}
+.tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:var(--border-hairline) solid var(--color-border-subtle)}
+.tr:first-child{border-top:0}
+.tr .ix{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted);align-self:start;padding-top:2px}
+.tr .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tr .tx b{font-size:14px}
+.tr .tx span{font-size:13px;color:var(--color-foreground-secondary)}
+.tr.hl-warn{background:color-mix(in srgb,var(--color-feedback-warning-background) 50%,var(--color-background-surface))}
+.tr.hl-info{background:color-mix(in srgb,var(--color-feedback-info-background) 50%,var(--color-background-surface))}
+.tr .mk{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;align-self:start;margin-top:1px}
+.tr .mk svg{width:12px;height:12px}
+.tr .mk.done{background:var(--color-feedback-success-foreground-muted);color:#fff}
+.tr .mk.current{box-shadow:inset 0 0 0 2px var(--color-feedback-warning-foreground-muted)}
+.tr .mk.current::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-feedback-warning-foreground-muted)}
+.tr .mk.todo{box-shadow:inset 0 0 0 1.5px var(--color-border-strong)}
+.tr .mt{font-size:12px;color:var(--color-foreground-muted)}
+.tr .chev{width:16px;height:16px;color:var(--color-foreground-muted)}
+.tr.nolead{grid-template-columns:minmax(0,1fr) auto}
+.tr .ext{width:16px;height:16px;color:var(--color-foreground-muted)}
+.surface-navy .tl{background:transparent;border-color:var(--color-border-inverse)}
+.surface-navy .tr{border-color:var(--color-border-inverse)}
+.surface-navy .tr .tx span{color:var(--color-foreground-inverse-muted)}
+.surface-navy .tr .ext{color:var(--color-foreground-inverse-muted)}
+.fl{display:flex;flex-direction:column;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);overflow:hidden}
+.fi{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px 10px 14px;border-top:var(--border-hairline) solid var(--color-border-subtle)}
+.fi:first-child{border-top:0}
+.fi .ty{display:inline-flex;align-items:center;justify-content:center;width:34px;height:22px;border-radius:4px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.04em}
+.fi .ty.pdf{background:color-mix(in srgb,var(--color-feedback-danger-background) 70%,var(--color-background-surface));color:var(--color-feedback-danger-foreground)}
+.fi .ty.xls{background:color-mix(in srgb,var(--color-feedback-success-background) 70%,var(--color-background-surface));color:var(--color-feedback-success-foreground)}
+.fi .ty.doc{background:color-mix(in srgb,var(--color-feedback-info-background) 70%,var(--color-background-surface));color:var(--color-feedback-info-foreground)}
+.fi .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fi .nm b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .nm span{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted)}
+.fi .nm .er{font-family:inherit;font-size:12px;color:var(--color-feedback-danger-foreground)}
+.fi .rm{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--color-foreground-muted);cursor:pointer}
+.fi .rm svg{width:15px;height:15px}
+.fi .bar{height:3px;border-radius:2px;background:var(--color-border-default);overflow:hidden;margin-top:4px}
+.fi .bar i{display:block;height:100%;width:62%;background:var(--color-accent-solid)}
+.fdc{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px dashed var(--color-border-default);border-radius:var(--radius-md);background:var(--color-background-canvas);font-size:13px;color:var(--color-foreground-secondary)}
+.fdc svg{width:18px;height:18px;color:var(--color-foreground-muted)}
+.fdc .a{color:var(--color-foreground-highlight)}
+.fdc .s{margin-left:auto;font-size:12px;color:var(--color-foreground-muted)}
+.fdfull{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 20px;border:1.5px dashed var(--color-border-default);border-radius:var(--radius-md);background:var(--color-background-canvas);text-align:center;font-size:13px;color:var(--color-foreground-muted)}
+.fdfull b{font-size:14px;font-weight:400;color:var(--color-foreground-default)}
+.fdfull svg{width:28px;height:28px}
+.fdfull .sub{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+.ph{width:390px;max-width:100%;padding:14px 16px;background:var(--color-background-surface);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);box-sizing:border-box}
+.crumbs.cmp ol{flex-wrap:wrap;row-gap:2px}
+.crumbs.cmp li:not(.is-current){font-size:var(--fs-xs)}
+.crumbs.cmp li.is-current{flex-basis:100%;overflow:visible;white-space:normal}
+.crumbs.cmp li.is-current b{font-size:var(--fs-md);overflow:visible;white-space:normal}
+.crumbs.cmp li:nth-last-child(2) .crumbs-sep{display:none}
+.cbx{width:340px;max-width:100%;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.cbx-l{font-size:13px;font-weight:700}
+.cbx-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:40px;padding:4px 8px 4px 10px;border:var(--border-hairline) solid var(--color-border-strong);border-radius:var(--shape-control);background:var(--color-background-surface);box-sizing:border-box}
+.cbx-t.is-open{border-color:var(--color-accent-solid);box-shadow:var(--shadow-focus)}
+.cbx-t .ph{flex:1;min-width:60px;color:var(--color-foreground-muted)}
+.cbx-t svg.cv{width:16px;height:16px;color:var(--color-foreground-muted);margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 8px;border-radius:var(--radius-sm);background:var(--color-background-subtle);font-size:12px}
+.chip svg{width:12px;height:12px;color:var(--color-foreground-muted)}
+.cbx-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cbx-pills .pill svg{width:12px;height:12px}
+.cbx-m{border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-raised);box-shadow:var(--shadow-lg);padding:4px}
+.cbx-o{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:center;padding:8px 10px;border-radius:var(--shape-control)}
+.cbx-o.is-hov{background:var(--color-background-hover)}
+.cbx-o .bx{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--color-border-strong);display:inline-flex;align-items:center;justify-content:center}
+.cbx-o.is-on .bx{background:var(--color-accent-solid);box-shadow:none;color:#fff}
+.cbx-o .bx svg{width:12px;height:12px}
+.cbx-o.is-on b{font-weight:700}
+.cbx-f{display:flex;justify-content:space-between;padding:8px 10px 4px;border-top:var(--border-hairline) solid var(--color-border-subtle);margin-top:4px;font-size:12px;color:var(--color-foreground-muted)}
+.cbx-f a{color:var(--color-foreground-accent)}
+</style>
+</head>
+<body>
+<main class="rv">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>Revisão dos prompts 19 a 22</h1>
+<p>Conferi cada item contra o código da 1.6.2. Os já resolvidos e os que são só do Figma ficam listados; os que mudam o código vêm um por vez, e só aplico depois da sua aprovação.</p>
+</div>
+<section class="ov">
+<div class="ov-col">
+<h3>O código já resolve</h3>
+<div class="ov-row"><b>L-104</b><span>FileDrop: a linha de ajuda já quebra no código (o problema é só no Figma). O estado "arquivo enviado" vai no item 8.</span></div>
+<div class="ov-row"><b>L-105</b><span>SelectableCard: a descrição já quebra (<code>min-width: 0</code> no corpo).</span></div>
+<div class="ov-row"><b>L-109</b><span>Breadcrumb: existe desde a 1.6.0 (com BackNavBar). Falta só a variante <code>compact</code> → item 9.</span></div>
+<div class="ov-row"><b>L-116</b><span>Pill <code>onInverse</code>: já existe para success, warning, danger e info no código. Falta no Figma.</span></div>
+<div class="ov-row"><b>L-118</b><span>Conector do Stepper: o CSS já estica (<code>left/right calc</code>); corrigido no Figma em 23/11.</span></div>
+</div>
+<div class="ov-col">
+<h3>Só Figma</h3>
+<div class="ov-row"><b>L-102</b><span>TopbarAccount compacto abraçar o conteúdo; <code>initials</code> como texto.</span></div>
+<div class="ov-row"><b>L-103</b><span>Flag na biblioteca (o React já tem).</span></div>
+<div class="ov-row"><b>L-106</b><span>Placeholder do Textarea quebrando linha.</span></div>
+<div class="ov-row"><b>L-108</b><span>DropdownMenu e SegmentedControl com N itens.</span></div>
+<div class="ov-row"><b>L-115</b><span>Seta do Button md como traço: no código o md já usa 14px. Conferir o vetor no Figma.</span></div>
+<div class="ov-row"><b>L-117</b><span>Ícones <code>panel-left/right-close/open</code> (o <code>Icon</code> do código já desenha).</span></div>
+</div>
+<div class="ov-col">
+<h3>Para aprovar, nesta ordem</h3>
+<div class="ov-row"><b>1</b><span><span class="tag t-done">aplicado</span>L-119 camadas (Combobox atrás do Modal)</span></div>
+<div class="ov-row"><b>2</b><span><span class="tag t-done">aplicado</span>L-101 seta do Button sm</span></div>
+<div class="ov-row"><b>3</b><span><span class="tag t-done">aplicado</span>L-110 superfície navy</span></div>
+<div class="ov-row"><b>4</b><span><span class="tag t-done">aplicado</span>L-111 vidro sobre o navy</span></div>
+<div class="ov-row"><b>5</b><span><span class="tag t-done">aplicado</span>L-112 progresso em partes</span></div>
+<div class="ov-row"><b>6</b><span><span class="tag t-done">aplicado</span>L-100 + L-113 TaskList e ChecklistItem</span></div>
+<div class="ov-row"><b>7</b><span><span class="tag t-done">aplicado</span>L-114 linha de atalho</span></div>
+<div class="ov-row"><b>8</b><span><span class="tag t-done">aplicado</span>L-104 + L-107 FileDrop preenchido e lista de arquivos</span></div>
+<div class="ov-row"><b>9</b><span><span class="tag t-new">20</span>L-109 Breadcrumb compact</span></div>
+<div class="ov-row"><b>10</b><span><span class="tag t-done">aplicado</span>L-120 Combobox com seleção múltipla</span></div>
+</div>
+</section>
+
+<section class="item" id="l119">
+<div class="item-head">
+<div class="item-eyebrow">1 de 10 · Prompt 22 · L-119 · bug</div>
+<h2>Combobox aberto dentro de um Modal fica atrás dele</h2>
+<p>Confirmado: o Combobox leva a lista para o <code>&lt;body&gt;</code> com <code>z-index: 7000</code> fixo no código, e o Modal está em 9100. Procurei o mesmo problema no resto do DS e achei a mesma família: o painel do <b>DateRangePicker</b> também está em 7000, o <b>Tooltip</b> em 8000 (some dentro de um Modal) e o <b>Toast</b> em 9000 (aparece atrás de um Modal aberto). Cada um escolheu um número solto.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · a lista abre atrás do modal e do scrim</span><div class="ba-stage"><div class="zx"><div class="page"><i></i><i style="width:50%"></i><i style="width:60%"></i></div><div class="pop" style="z-index:1"><div>Argentina</div><div>Chile</div><div>Colômbia</div><div>México</div></div><div class="scrim" style="z-index:2"></div><div class="mdl" style="z-index:3"><h4>Sugerir um país</h4><div class="trg">Buscar país ▾</div><div class="ft"><button type="button" class="btn btn-secondary btn-sm">Cancelar</button><button type="button" class="btn btn-primary btn-sm">Enviar</button></div></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · a lista fica por cima</span><div class="ba-stage"><div class="zx"><div class="page"><i></i><i style="width:50%"></i><i style="width:60%"></i></div><div class="scrim" style="z-index:2"></div><div class="mdl" style="z-index:3"><h4>Sugerir um país</h4><div class="trg">Buscar país ▾</div><div class="ft"><button type="button" class="btn btn-secondary btn-sm">Cancelar</button><button type="button" class="btn btn-primary btn-sm">Enviar</button></div></div><div class="pop" style="z-index:4"><div>Argentina</div><div>Chile</div><div>Colômbia</div><div>México</div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: uma escala de camadas em tokens, usada por todos</span>
+<div class="ba-stage" style="background:var(--color-background-surface)"><div class="zt"><span style="font-weight:700">Camada</span><span></span><span style="font-weight:700">Hoje</span><span style="font-weight:700">Token</span><span>Barra fixa (topbar, ActionBar)</span><span></span><b class="ok">800 · 900</b><code>--z-sticky 800</code><span>Scrim</span><span></span><b class="ok">9000</b><code>--z-scrim 9000</code><span>Modal, Drawer, sidebar no celular</span><span></span><b class="ok">9100</b><code>--z-modal 9100</code><span>Sheet</span><span></span><b class="ok">9200</b><code>--z-sheet 9200</code><span>Lista do Combobox (portal)</span><span></span><b class="bad">7000</b><code>--z-popover 9300</code><span>Painel do DateRangePicker</span><span></span><b class="bad">7000</b><code>--z-popover 9300</code><span>Tooltip, dica dos filtros</span><span></span><b class="bad">8000</b><code>--z-tooltip 9400</code><span>Toast</span><span></span><b class="bad">9000</b><code>--z-toast 9500</code></div></div>
+<p style="font-size:13px">Regra: o que abre a partir de um controle (lista, painel de datas) fica acima do Modal, porque o controle pode estar dentro dele; tooltip acima disso; toast acima de tudo. Os componentes passam a ler o token (o Combobox e o DateRangePicker trocam o número fixo por <code>var(--z-popover)</code>). O <code>style</code> do consumidor continua vencendo, então quem já contornou com 9200 não quebra.</p>
+<span class="ba-note">Arquivos: <code>colors_and_type.css</code> (8 tokens), <code>overlays.css</code>, <code>combobox.css</code>, <code>filters.css</code>, <code>tooltip.css</code>, <code>toast.css</code>, <code>topbar.css</code>, <code>action-bar.css</code>, <code>sidebar.css</code>, <code>components/Combobox/Combobox.tsx</code>, <code>components/DateRangePicker/*</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: 7 tokens <code>--z-*</code> em <code>colors_and_type.css</code>; 13 regras em 8 CSS e o Combobox passam a ler os tokens.</div>
+</section>
+
+<section class="item" id="l101">
+<div class="item-head">
+<div class="item-eyebrow">2 de 10 · Prompt 19 · L-101</div>
+<h2>Seta do Button sm parece um traço</h2>
+<p>Confirmado. Hoje o ícone do <code>Button sm</code> tem 12px (<code>--icon-xs</code>), o mesmo do xs. Com traço de 1,75 nesse tamanho, a ponta da seta quase some e ela lê como "−". O md já usa 14px (<code>--icon-sm</code>), não 16 como o prompt supõe.</p>
+</div>
+<div class="ba rv-ic">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · sm com 12px</span><div class="ba-stage"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-primary btn-sm" style="--rv-ic:12px">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button type="button" class="btn btn-secondary btn-sm" style="--rv-ic:12px">Ver tarefa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn btn-ghost btn-sm" style="--rv-ic:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Adicionar</button></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;color:var(--color-foreground-muted);font-family:var(--font-mono)">ref. md</span><button type="button" class="btn btn-secondary">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div></div></div><div class="ba-stage" data-theme="dark" style="background:var(--color-background-canvas)"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-primary btn-sm" style="--rv-ic:12px">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button type="button" class="btn btn-secondary btn-sm" style="--rv-ic:12px">Ver tarefa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn btn-ghost btn-sm" style="--rv-ic:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Adicionar</button></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;color:var(--color-foreground-muted);font-family:var(--font-mono)">ref. md</span><button type="button" class="btn btn-secondary">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · sm com 14px</span><div class="ba-stage"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-primary btn-sm" style="--rv-ic:14px">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button type="button" class="btn btn-secondary btn-sm" style="--rv-ic:14px">Ver tarefa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn btn-ghost btn-sm" style="--rv-ic:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Adicionar</button></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;color:var(--color-foreground-muted);font-family:var(--font-mono)">ref. md</span><button type="button" class="btn btn-secondary">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div></div></div><div class="ba-stage" data-theme="dark" style="background:var(--color-background-canvas)"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-primary btn-sm" style="--rv-ic:14px">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button type="button" class="btn btn-secondary btn-sm" style="--rv-ic:14px">Ver tarefa<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn btn-ghost btn-sm" style="--rv-ic:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Adicionar</button></div>
+<div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;color:var(--color-foreground-muted);font-family:var(--font-mono)">ref. md</span><button type="button" class="btn btn-secondary">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: 14px no sm, igual ao md</span>
+<pre class="diff"><span class="del">- .btn-sm > svg { width: var(--icon-xs); height: var(--icon-xs); }   /* 12px */</span>
+<span class="add">+ .btn-sm > svg { width: var(--icon-sm); height: var(--icon-sm); }   /* 14px */</span></pre>
+<p style="font-size:13px">Mudo o tamanho, não o traço: um traço mais grosso só no sm deixaria o ícone mais pesado que o texto ao lado. O xs (24px de altura) continua com 12px, porque 14 não cabe com folga. No Figma, a instância de ícone do <code>Button sm</code> passa a 14.</p>
+<span class="ba-note">Arquivo: <code>preview/components/buttons.css</code>. Vale para todo Button sm com ícone (esquerda, direita ou só ícone).</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>preview/components/buttons.css</code>.</div>
+</section>
+
+<section class="item" id="l110">
+<div class="item-head">
+<div class="item-eyebrow">3 de 10 · Prompt 21 · L-110</div>
+<h2>Superfície navy como token</h2>
+<p>O chat do pré-cadastro, o hero da Central e a coluna do assistente são navy, mas o DS não tem um token para isso. Hoje se usa um gradiente fixo (<code>#001020 → #001b36</code>) e, no modo <code>Enterprise · Dark</code>, a superfície é cinza quase preta, não navy. Os dois tons do gradiente fixo estão entre os passos da rampa Navy que o DS já tem: <code>#001b36</code> fica entre o 600 e o 700, e <code>#001020</code> entre o 800 e o 900.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Enterprise · Dark (superfície inversa de hoje)</span><div class="ba-stage"><div class="nv" style="background:var(--color-background-inverse)"><h4>Assistente</h4><p>cinza quase preto</p><div class="bub">Faltam os dados dos sócios. Quer continuar agora?</div><div class="bub me">Sim, vamos lá</div><div class="gl"><b>Sócios</b><span style="color:#A9B2C3">2 de 3 preenchidos · 4 min</span></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-before">Gradiente fixo do chat.module.css</span><div class="ba-stage"><div class="nv" style="background:linear-gradient(180deg,#001020,#001b36)"><h4>Assistente</h4><p>#001020 → #001b36, fora do DS</p><div class="bub">Faltam os dados dos sócios. Quer continuar agora?</div><div class="bub me">Sim, vamos lá</div><div class="gl"><b>Sócios</b><span style="color:#A9B2C3">2 de 3 preenchidos · 4 min</span></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · tokens navy</span><div class="ba-stage"><div class="nv" style="background:linear-gradient(180deg,#001226,#001D3A)"><h4>Assistente</h4><p>navy-strong → navy (rampa Navy 800 → 600)</p><div class="bub">Faltam os dados dos sócios. Quer continuar agora?</div><div class="bub me">Sim, vamos lá</div><div class="gl"><b>Sócios</b><span style="color:#A9B2C3">2 de 3 preenchidos · 4 min</span></div></div></div></div>
+</div>
+<div class="nv-sw"><div style="background:#001D3A">navy · primary-600</div><div style="background:#001226">navy-strong · primary-800</div><div style="background:linear-gradient(180deg,#001226,#001D3A)">--grad-navy</div></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: dois tokens, um gradiente e uma classe de superfície</span>
+<pre class="diff"><span class="add">+ --color-background-navy:        var(--color-brand-primary-600);   </span><span class="ba-note">#001D3A</span>
+<span class="add">+ --color-background-navy-strong: var(--color-brand-primary-800);   </span><span class="ba-note">#001226</span>
+<span class="add">+ --grad-navy: linear-gradient(180deg, navy-strong, navy);</span>
+<span class="add">+ .surface-navy { background: var(--grad-navy); … contexto inverso … }</span></pre>
+<p style="font-size:13px">O navy é a cor da marca, então fica igual nos temas claro e escuro, como as cores de trilha. A classe <code>.surface-navy</code> aplica o gradiente e o mesmo contexto inverso do <code>Card inverse</code>: textos, bordas e componentes dentro dela já leem em <code>onInverse</code> sem regra própria. No Figma: <code>color/background/navy</code> e <code>navy-strong</code>, sem criar um modo novo no Theme. O vidro sobre o navy (cartão e "Onde você está") é o próximo item.</p>
+<span class="ba-note">Arquivos: <code>colors_and_type.css</code> (2 tokens + gradiente), <code>preview/components/cards.css</code> (<code>.surface-navy</code> no contexto inverso), <code>preview/colors-semantic.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: tokens e <code>--grad-navy</code> em <code>colors_and_type.css</code>; <code>.surface-navy</code> em <code>cards.css</code>.</div>
+</section>
+
+<section class="item" id="l111">
+<div class="item-head">
+<div class="item-eyebrow">4 de 10 · Prompt 21 · L-111</div>
+<h2>Vidro sobre o navy</h2>
+<p>O cartão de ação do assistente e o "Onde você está" do hero usam um vidro com valores fixos: fundo <code>#050b1c</code> a 45% e linha branca a 16%. O <code>Card glass="hero"</code> não serve aqui: ele mistura a superfície inversa cinza (não o navy) e, no tema claro, não tem linha clara, então o cartão some no fundo.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Card glass="hero" sobre o navy</span><div class="ba-stage"><div class="nv" style="background:linear-gradient(180deg,#001226,#001D3A)"><h4>Onde você está</h4><p>Central de verificação</p><div style="padding:14px;border-radius:12px;background:color-mix(in srgb,#21232D 55%,transparent);border:1px solid rgba(255,255,255,.45);display:flex;flex-direction:column;gap:8px;font-size:13px;backdrop-filter:saturate(140%) blur(18px)"><b style="font-size:14px">Sócios</b><span style="color:#A9B2C3">2 de 3 preenchidos · você parou aqui</span><span style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn btn-sm" style="background:#fff;color:#001226;border:0">Continuar</button></span><span style="font-family:var(--font-mono);font-size:10px;color:#7F8AA0">glass-hero · cinza, borda clara forte</span></div><div class="bub">Posso ajudar com os documentos dos sócios.</div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-before">Hoje no ONE · valores fixos</span><div class="ba-stage"><div class="nv" style="background:linear-gradient(180deg,#001226,#001D3A)"><h4>Onde você está</h4><p>Central de verificação</p><div style="padding:14px;border-radius:12px;background:rgba(5,11,28,.45);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:8px;font-size:13px;backdrop-filter:saturate(140%) blur(18px)"><b style="font-size:14px">Sócios</b><span style="color:#A9B2C3">2 de 3 preenchidos · você parou aqui</span><span style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn btn-sm" style="background:#fff;color:#001226;border:0">Continuar</button></span><span style="font-family:var(--font-mono);font-size:10px;color:#7F8AA0">#050b1c 45% · branco 16%</span></div><div class="bub">Posso ajudar com os documentos dos sócios.</div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · Card glass="navy"</span><div class="ba-stage"><div class="nv" style="background:linear-gradient(180deg,#001226,#001D3A)"><h4>Onde você está</h4><p>Central de verificação</p><div style="padding:14px;border-radius:12px;background:color-mix(in srgb,#000C1A 45%,transparent);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:8px;font-size:13px;backdrop-filter:saturate(140%) blur(18px)"><b style="font-size:14px">Sócios</b><span style="color:#A9B2C3">2 de 3 preenchidos · você parou aqui</span><span style="display:flex;gap:8px;margin-top:4px"><button type="button" class="btn btn-sm" style="background:#fff;color:#001226;border:0">Continuar</button></span><span style="font-family:var(--font-mono);font-size:10px;color:#7F8AA0">Navy 900 45% · border-inverse-strong</span></div><div class="bub">Posso ajudar com os documentos dos sócios.</div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: um papel de vidro novo, feito com tokens que já existem</span>
+<pre class="diff"><span class="add">+ --glass-navy: color-mix(in srgb, var(--color-brand-primary-900) 45%, transparent);   </span><span class="ba-note">#000C1A ≈ #050b1c</span>
+<span class="add">+ .card.glass-navy { background: var(--glass-navy); border: 1px solid var(--color-border-inverse-strong); + contexto inverso }</span>
+<span class="add">+ Card glass: … | 'navy'</span></pre>
+<p style="font-size:13px">O fundo vem da rampa Navy (900, o passo mais escuro, quase idêntico ao <code>#050b1c</code>) e a linha usa <code>--color-border-inverse-strong</code>, que já existe (branco 18%, contra os 16% de hoje). Não crio um token de borda novo para 2 pontos de diferença. O cartão leva o mesmo contexto inverso da <code>.surface-navy</code>, então texto, Pill e botões dentro dele leem certo. Uso só sobre <code>.surface-navy</code>; igual nos dois temas. No Figma: <code>Card glass=navy</code>.</p>
+<span class="ba-note">Arquivos: <code>colors_and_type.css</code> (<code>--glass-navy</code>), <code>preview/components/cards.css</code>, <code>components/Card/*</code> (<code>glass</code> ganha <code>'navy'</code>).</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>--glass-navy</code>, <code>.card.glass-navy</code> e <code>Card glass="navy"</code>.</div>
+</section>
+
+<section class="item" id="l112">
+<div class="item-head">
+<div class="item-eyebrow">5 de 10 · Prompt 21 · L-112 · decisão</div>
+<h2>Progresso em partes</h2>
+<p>O prompt pede uma <code>ProgressBar variant="segmented"</code>. O DS já tem essa peça desde a 1.5.1: o <code>SegmentedProgress</code> (L-44), com <code>segments</code> e o estado de cada parte (<code>done | current | todo</code>). O que falta nele é o que a verificação usa: feitas em verde e a da vez em âmbar (hoje ele pinta a atual em azul e as feitas em cinza escuro), e a trilha visível sobre o navy.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">SegmentedProgress hoje</span><div class="ba-stage " style="background:var(--color-background-surface)"><ol class="seg-progress" aria-label="Verificação"><li class="seg-progress-item is-done"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Empresa</span></li><li class="seg-progress-item is-current" aria-current="step"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Sócios</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">O negócio</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Documentos</span></li></ol></div><div class="ba-stage" style="padding:0;background:none;border:0"><div class="surface-navy " style="padding:20px;border-radius:var(--shape-container)"><ol class="seg-progress" aria-label="Verificação"><li class="seg-progress-item is-done"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Empresa</span></li><li class="seg-progress-item is-current" aria-current="step"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Sócios</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">O negócio</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Documentos</span></li></ol></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · tone="status" + trilha no inverso</span><div class="ba-stage sp-st" style="background:var(--color-background-surface)"><ol class="seg-progress" aria-label="Verificação"><li class="seg-progress-item is-done"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Empresa</span></li><li class="seg-progress-item is-current" aria-current="step"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Sócios</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">O negócio</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Documentos</span></li></ol></div><div class="ba-stage" style="padding:0;background:none;border:0"><div class="surface-navy sp-st sp-inv" style="padding:20px;border-radius:var(--shape-container)"><ol class="seg-progress" aria-label="Verificação"><li class="seg-progress-item is-done"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Empresa</span></li><li class="seg-progress-item is-current" aria-current="step"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Sócios</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">O negócio</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Documentos</span></li></ol></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: ampliar o SegmentedProgress, não criar outra barra</span>
+<pre class="diff"><span class="add">+ tone?: 'neutral' | 'status'   </span><span class="ba-note">neutral (hoje): atual azul · status: feita verde, atual âmbar, pendente cinza</span>
+<span class="add">+ sobre .surface-navy / Card inverse: a trilha pendente usa --color-border-inverse-strong</span></pre>
+<p style="font-size:13px">Uma <code>ProgressBar variant="segmented"</code> repetiria o SegmentedProgress com outro nome. Fica uma peça só: <code>tone="status"</code> usa os tons médios de sucesso e alerta (passo 500, que aparecem bem tanto no branco quanto no navy), e a trilha das pendentes passa a ser a borda inversa forte quando está numa superfície escura, sem prop extra. A <code>ProgressBar</code> continua para progresso contínuo. No Figma: <code>SegmentedProgress tone=status</code>.</p>
+<span class="ba-note">Arquivos: <code>components/SegmentedProgress/*</code>, <code>preview/components/primitives.css</code>, <code>preview/segmented-menu.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>SegmentedProgress tone="status"</code> e trilha no inverso.</div>
+</section>
+
+<section class="item" id="l100">
+<div class="item-head">
+<div class="item-eyebrow">6 de 10 · Prompts 19 e 21 · L-100 + L-113 · decisão</div>
+<h2>Lista de tarefas e checklist</h2>
+<p>Dois prompts pedem a mesma linha com nomes diferentes. O 19 pede <code>TaskList</code> + <code>TaskRow</code> para o painel (número, título, descrição, à direita Pill, botão, texto ou chevron, e fundo âmbar ou azul na linha da vez). O 21 pede um <code>ChecklistItem</code> para a verificação (estado feita/da vez/pendente, rótulo, meta, divisória). A anatomia é a mesma; muda só o que fica na primeira coluna: o número ou a marca de estado.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Painel de tarefas (L-100) · TaskRow com index</span><div class="ba-stage"><div class="tl">
+<div class="tr"><span class="ix">01</span><span class="tx"><b>Dados da empresa</b><span>CNPJ, endereço e atividade</span></span><span class="pill success sm">Pronto</span></div>
+<div class="tr hl-warn"><span class="ix">02</span><span class="tx"><b>Sócios</b><span>Quem tem mais de 25%</span></span><button type="button" class="btn btn-primary btn-sm">Continuar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+<div class="tr hl-info"><span class="ix">03</span><span class="tx"><b>Análise</b><span>Com a ATTRUS</span></span><span class="mt">cerca de 2 dias</span></div>
+<div class="tr"><span class="ix">04</span><span class="tx"><b>Contrato</b><span>Assinatura digital</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div>
+</div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Verificação (L-113) · TaskRow com state</span><div class="ba-stage"><div class="tl">
+<div class="tr"><span class="mk done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="tx"><b>Empresa</b></span><span class="pill success sm">Pronto</span></div>
+<div class="tr hl-warn"><span class="mk current"></span><span class="tx"><b>Sócios</b></span><span class="mt">você parou aqui</span></div>
+<div class="tr"><span class="mk todo"></span><span class="tx"><b>O negócio</b></span><span class="mt">5 min</span></div>
+</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: um componente para os dois</span>
+<pre class="diff"><span class="add">+ &lt;TaskList&gt;                        </span><span class="ba-note">borda, cantos e divisórias</span>
+<span class="add">+   &lt;TaskRow</span>
+<span class="add">+     index?="01"                     </span><span class="ba-note">número em mono, ou…</span>
+<span class="add">+     state?: 'done'|'current'|'todo'  </span><span class="ba-note">…a marca de estado (vence index)</span>
+<span class="add">+     title, desc?</span>
+<span class="add">+     trailing?: ReactNode             </span><span class="ba-note">Pill, Button sm, texto curto</span>
+<span class="add">+     highlight?: 'warn' | 'info'      </span><span class="ba-note">fundo da linha da vez</span>
+<span class="add">+     onClick? / href?                 </span><span class="ba-note">linha inteira clicável, com chevron</span></pre>
+<p style="font-size:13px"><code>state="current"</code> liga o <code>highlight="warn"</code> sozinho (dá para trocar), e marca a linha com <code>aria-current="step"</code>. A marca de feita leva "concluída" para o leitor de tela. Se a linha tem <code>onClick</code> ou <code>href</code>, o <code>trailing</code> não pode ter botão (fica um clique dentro do outro); nesse caso aparece o chevron. Funciona dentro da <code>.surface-navy</code> pelo contexto inverso. No Figma, um <code>TaskRow</code> com as variantes de <code>leading</code> (index · state) e <code>trailing</code> (pill · button · text · chevron). O nome <code>ChecklistItem</code> não entra, para não haver dois componentes iguais.</p>
+<span class="ba-note">Arquivos: <code>components/TaskList/*</code> (novo), <code>preview/components/task-list.css</code> (novo, em <code>styles.css</code>), demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/TaskList/*</code>, <code>preview/components/task-list.css</code> (em <code>styles.css</code>), demo.</div>
+</section>
+
+<section class="item" id="l114">
+<div class="item-head">
+<div class="item-eyebrow">7 de 10 · Prompt 21 · L-114 · decisão</div>
+<h2>Linha de atalho com seta externa</h2>
+<p>A lista "Enquanto isso" (título, descrição, <code>arrow-up-right</code>, divisória) é um componente local. O prompt sugere um <code>LinkRow</code> ou um <code>MenuItem variant="link"</code>. O MenuItem não serve fora de um menu: ele leva papel de item de menu, e o leitor de tela anunciaria um menu que não existe. Com o <code>TaskRow</code> do item 6, a linha já existe: falta só não ter a primeira coluna e mostrar a seta externa.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · TaskRow href + external, sem index</span><div class="ba-stage"><div class="tl"><div class="tr nolead"><span class="tx"><b>Como funciona a análise</b><span>Prazos e o que a ATTRUS confere</span></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div><div class="tr nolead"><span class="tx"><b>Taxas e limites</b><span>Tabela da conta Business</span></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div><div class="tr nolead"><span class="tx"><b>Falar com um especialista</b><span>Seg a sex, 9h às 18h</span></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Na coluna do assistente (.surface-navy)</span><div class="ba-stage" style="padding:0;background:none;border:0"><div class="surface-navy" style="padding:20px;border-radius:var(--shape-container)"><div class="tl"><div class="tr nolead"><span class="tx"><b>Como funciona a análise</b><span>Prazos e o que a ATTRUS confere</span></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div><div class="tr nolead"><span class="tx"><b>Taxas e limites</b><span>Tabela da conta Business</span></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div><div class="tr nolead"><span class="tx"><b>Falar com um especialista</b><span>Seg a sex, 9h às 18h</span></span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: duas mudanças pequenas no TaskRow, sem componente novo</span>
+<pre class="diff"><span class="add">+ sem index e sem state → a primeira coluna some (o título encosta na borda)</span>
+<span class="add">+ external?: boolean    </span><span class="ba-note">troca o chevron por arrow-up-right, abre em nova aba (rel="noopener")</span>
+<span class="add">+                       </span><span class="ba-note">e avisa "abre em nova aba" ao leitor de tela</span></pre>
+<p style="font-size:13px">Uma peça só para listas de linhas (tarefas, checklist e atalhos) mantém borda, divisória, foco e o comportamento no navy iguais nos três usos. No Figma: a variante <code>leading=none</code> e o <code>trailing=external</code> do <code>TaskRow</code>.</p>
+<span class="ba-note">Arquivos: <code>components/TaskList/*</code>, <code>preview/components/task-list.css</code>, demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>TaskRow</code> sem coluna inicial e com <code>external</code>.</div>
+</section>
+
+<section class="item" id="l107">
+<div class="item-head">
+<div class="item-eyebrow">8 de 10 · Prompt 20 · L-104 + L-107</div>
+<h2>FileDrop preenchido e lista de arquivos</h2>
+<p>O <code>FileDrop</code> só tem o estado vazio. Depois de escolher um arquivo, o produto troca os textos do próprio quadro; com vários arquivos (grupo Documentos), a lista, o tamanho, o status por arquivo e o "Adicionar mais" são montados à mão. O <code>multiple</code> já existe no FileDrop; falta tudo o que vem depois dele. A quebra da linha de ajuda (a outra metade do L-104) já funciona no código.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · só o quadro vazio</span><div class="ba-stage"><div style="display:flex;flex-direction:column;gap:10px"><div class="fdfull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/></svg><b>Comprovante de endereço</b><span class="sub"><span>Arraste aqui ou <span style="color:var(--color-foreground-highlight)">escolha um arquivo</span></span><span>·</span><span>conta ou contrato de locação, dos últimos 90 dias</span></span></div><p style="font-size:12px;color:var(--color-foreground-muted)">Depois de escolher, hoje o produto troca os textos do próprio FileDrop para mostrar o arquivo. Lista e status por arquivo são montados à mão.</p></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · um arquivo (estado preenchido)</span><div class="ba-stage"><div class="fl"><div class="fi"><span class="ty pdf">PDF</span><span class="nm"><b>conta-de-luz-outubro.pdf</b><span>310 KB</span></span><button type="button" class="btn btn-secondary btn-sm">Trocar arquivo</button><button type="button" class="rm" aria-label="Remover conta-de-luz-outubro.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · vários arquivos, durante o envio</span><div class="ba-stage"><div style="display:flex;flex-direction:column;gap:10px"><div class="fl">
+<div class="fi"><span class="ty pdf">PDF</span><span class="nm"><b>contrato-social-2024.pdf</b><span>2,4 MB</span></span><span class="pill success sm">Enviado</span><button type="button" class="rm" aria-label="Remover contrato-social-2024.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="fi"><span class="ty xls">XLSX</span><span class="nm"><b>faturamento-ultimos-12-meses.xlsx</b><span>840 KB</span></span><span class="pill success sm">Enviado</span><button type="button" class="rm" aria-label="Remover faturamento-ultimos-12-meses.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="fi"><span class="ty doc">DOCX</span><span class="nm"><b>procuracao-socio.docx</b><span>1,1 MB · 62%</span><span class="bar" aria-hidden="true"><i></i></span></span><span></span><button type="button" class="rm" aria-label="Remover procuracao-socio.docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="fi"><span class="ty pdf">PDF</span><span class="nm"><b>extrato-bancario-completo.pdf</b><span>14,8 MB</span><span class="er">Passa de 10 MB. Envie um arquivo menor.</span></span><span></span><button type="button" class="rm" aria-label="Remover extrato-bancario-completo.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+</div><div class="fdc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="m8 17 4-4 4 4"/></svg><span>Adicionar mais arquivos · <span class="a">escolher</span></span><span class="s">até 10 MB cada · 40 MB no total</span></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · depois do envio, com status</span><div class="ba-stage"><div class="fl">
+<div class="fi"><span class="ty pdf">PDF</span><span class="nm"><b>contrato-social-2024.pdf</b><span>2,4 MB · enviado em 19/11</span></span><span class="pill success sm">Aprovado</span><button type="button" class="rm" aria-label="Remover contrato-social-2024.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="fi"><span class="ty xls">XLSX</span><span class="nm"><b>faturamento-ultimos-12-meses.xlsx</b><span>840 KB · enviado em 19/11</span></span><span class="pill info sm">Em análise</span><button type="button" class="rm" aria-label="Remover faturamento-ultimos-12-meses.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+<div class="fi"><span class="ty pdf">PDF</span><span class="nm"><b>comprovante-endereco.pdf</b><span>310 KB · enviado em 19/11</span></span><span class="pill warning sm">Correção pedida</span><button type="button" class="rm" aria-label="Remover comprovante-endereco.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: FileList + FileItem, e o FileDrop compacto</span>
+<pre class="diff"><span class="add">+ &lt;FileList&gt;                     </span><span class="ba-note">borda e divisórias, como a TaskList</span>
+<span class="add">+   &lt;FileItem name size           </span><span class="ba-note">tipo pela extensão (PDF · XLSX · DOCX · IMG · outro), tamanho em mono</span>
+<span class="add">+     meta?                        </span><span class="ba-note">"enviado em 19/11"</span>
+<span class="add">+     progress?: 0–100             </span><span class="ba-note">barra fina durante o envio</span>
+<span class="add">+     error?                       </span><span class="ba-note">mensagem em vermelho no lugar do status</span>
+<span class="add">+     status?: ReactNode           </span><span class="ba-note">Pill: Enviado · Em análise · Aprovado · Correção pedida</span>
+<span class="add">+     action?: ReactNode | onRemove </span><span class="ba-note">× Remover (padrão) ou Button "Trocar arquivo"</span>
+<span class="add">+ &lt;FileDrop compact&gt;               </span><span class="ba-note">uma linha: "Adicionar mais arquivos" + os limites à direita</span>
+<span class="add">+ FileDrop maxSize / maxTotal + onReject(files, reason)</span></pre>
+<p style="font-size:13px">O estado "preenchido" de um arquivo é um <code>FileItem</code> com o botão "Trocar arquivo" no lugar do quadro, sem um modo novo dentro do FileDrop. Os limites (10 MB por arquivo, 40 MB por envio) ficam no FileDrop: o arquivo grande demais não é enviado e o produto recebe o motivo em <code>onReject</code> para mostrar o erro no <code>FileItem</code>. O Callout da correção pedida e o "Enviar o arquivo corrigido" são composição com peças que já existem. O cartão do documento fica fora por enquanto.</p>
+<span class="ba-note">Arquivos: <code>components/FileList/*</code> (novo), <code>components/Input/*</code> (FileDrop <code>compact</code>, limites), <code>preview/components/inputs.css</code>, <code>preview/inputs.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado ampliando o que já existia: o DS já tinha <code>FileRow</code> + <code>FileListBox</code> (lista com tipo, nome, tamanho, progresso e remover). Em vez de criar FileList/FileItem, o <code>FileRow</code> ganhou <code>trailing</code> (Pill ou "Trocar arquivo"), <code>error</code>, tipo automático pela extensão e <code>removeLabel</code>; o <code>FileDrop</code> ganhou <code>compact</code>, <code>maxSize</code>, <code>maxTotal</code>, <code>usedBytes</code> e <code>onReject</code>. Helpers <code>fileKind</code> e <code>formatFileSize</code>.</div>
+</section>
+
+<section class="item" id="l109">
+<div class="item-head">
+<div class="item-eyebrow">9 de 10 · Prompt 20 · L-109</div>
+<h2>Breadcrumb compacto para 390px</h2>
+<p>O <code>Breadcrumb</code> existe desde a 1.6.0 (níveis em texto secundário, sublinhado no hover, chevron, atual em negrito com <code>aria-current</code>). Numa tela de 390px, com três níveis, tudo fica numa linha e o nível atual, que é o que mais importa, é cortado com reticências. Falta a variante <code>compact</code> que o prompt pede.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje a 390px · uma linha, o atual é cortado</span><div class="ba-stage"><div class="ph"><nav class="crumbs " aria-label="Breadcrumb"><ol><li><a href="#">Painel de tarefas</a><svg class="crumbs-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li><a href="#">Verificação da empresa</a><svg class="crumbs-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="is-current"><b aria-current="page">O negócio e a origem dos recursos</b></li></ol></nav></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · compact: caminho pequeno em cima, atual embaixo</span><div class="ba-stage"><div class="ph"><nav class="crumbs cmp" aria-label="Breadcrumb"><ol><li><a href="#">Painel de tarefas</a><svg class="crumbs-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li><a href="#">Verificação da empresa</a><svg class="crumbs-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="is-current"><b aria-current="page">O negócio e a origem dos recursos</b></li></ol></nav></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ &lt;Breadcrumb compact items={…} /&gt;</span>
+<span class="add">+   linha 1: os níveis anteriores em 12px, uma linha só (se não couber, o mais distante vira "…")</span>
+<span class="add">+   linha 2: o nível atual em 13px bold, quebra linha em vez de cortar</span></pre>
+<p style="font-size:13px">O atual continua com <code>aria-current="page"</code> e a ordem de leitura não muda. O <code>compact</code> é escolhido pela página (não muda sozinho com a largura), porque no desktop o <code>BackNavBar</code> já resolve o espaço com "…". No Figma: <code>Breadcrumb compact=true</code>.</p>
+<span class="ba-note">Arquivos: <code>components/BackNavBar/*</code>, <code>preview/components/back-nav.css</code>, exemplo na demo do BackNavBar.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>Breadcrumb compact</code>, exemplo a 390px na demo do BackNavBar.</div>
+</section>
+
+<section class="item" id="l120">
+<div class="item-head">
+<div class="item-eyebrow">10 de 10 · Prompt 22 · L-120</div>
+<h2>Combobox com seleção múltipla</h2>
+<p>O <code>Combobox</code> só escolhe um valor. No Portal, para vários países, o app deixa o campo vazio, transforma cada escolha numa Pill abaixo e tira o escolhido da lista. Cada escolha fecha a lista, e não dá para desmarcar pela lista.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · contorno no app</span><div class="ba-stage"><div class="cbx"><span class="cbx-l">Países</span><div class="cbx-t"><span class="ph">Buscar país</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><div class="cbx-pills"><span class="pill neutral sm">Argentina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pill neutral sm">Chile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pill neutral sm">México <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div><span style="font-size:12px;color:var(--color-foreground-muted)">Cada escolha fecha a lista e some das opções.</span></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · Combobox multiple</span><div class="ba-stage"><div class="cbx"><span class="cbx-l">Países</span><div class="cbx-t is-open"><span class="chip">Argentina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="chip">Chile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="chip">México <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="ph">Buscar</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><div class="cbx-m"><div class="cbx-o is-on"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b style="font-weight:700">Argentina</b></div><div class="cbx-o is-hov"><span class="bx"></span><b style="font-weight:400">Bolívia</b></div><div class="cbx-o is-on"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b style="font-weight:700">Chile</b></div><div class="cbx-o"><span class="bx"></span><b style="font-weight:400">Colômbia</b></div><div class="cbx-o is-on"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b style="font-weight:700">México</b></div><div class="cbx-f"><span>3 selecionados</span><a href="#">Limpar</a></div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ multiple?: boolean</span>
+<span class="add">+ value: string[] · onChange(values: string[])   </span><span class="ba-note">quando multiple</span>
+<span class="add">+ maxChips?: number                            </span><span class="ba-note">acima disso, "N selecionados" no gatilho</span>
+<span class="add">+ clearLabel? / selectedLabel?(n)              </span><span class="ba-note">textos do rodapé, traduzíveis</span></pre>
+<p style="font-size:13px">Escolher marca a caixa e a lista continua aberta, com a busca limpa. Os escolhidos continuam na lista e se desmarcam ali ou no × do chip. Backspace com a busca vazia remove o último chip. Com o rodapé, aparecem a contagem e "Limpar". Para o leitor de tela, a lista vira <code>aria-multiselectable</code>, cada opção tem <code>aria-selected</code>, e o × de cada chip diz "Remover Argentina". Sem <code>multiple</code>, nada muda. No Figma: <code>Combobox multiple=true</code> com os estados aberto e fechado.</p>
+<span class="ba-note">Arquivos: <code>components/Combobox/*</code>, <code>preview/components/inputs.css</code>, exemplo na demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>Combobox multiple</code> (+ <code>maxChips</code>, <code>selectedLabel</code>, <code>clearLabel</code>, <code>removeLabel</code>), CSS em <code>combobox.css</code>, exemplo 4 na demo.</div>
+</section>
+</main>
+</body>
+</html>

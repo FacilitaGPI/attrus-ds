@@ -521,6 +521,13 @@
 /* FilterChip sm (L-26) — for dense filter bars; on the control scale (32px). */
 .filter-chip.is-sm { height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--fs-sm); gap: var(--space-2); }
 .filter-chip.is-sm svg { width: 12px; height: 12px; }
+/* FilterChip xs (L-64) — 24px, the third step of the control scale shared with ToggleChip. */
+.filter-chip.is-xs { height: var(--control-h-xs); padding: 0 var(--space-3); font-size: var(--fs-xs); gap: var(--space-2); border-radius: var(--radius-sm); }
+.filter-chip.is-xs svg { width: 12px; height: 12px; }
+/* FilterChip count (L-64) — mono, like .toggle-chip-count; brand when the chip is on. */
+.filter-chip-count { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); font-variant-numeric: tabular-nums; color: var(--color-foreground-muted); }
+.filter-chip[aria-pressed="true"] .filter-chip-count { color: var(--color-foreground-brand); }
+.filter-chip:disabled .filter-chip-count { color: var(--color-foreground-disabled); }
 /* ProgressBar sm (L-38) — 4px. */
 .progress.is-sm { --progress-h: 4px; }
 
@@ -530,3 +537,35 @@
   .stage-progress > i.is-done { background: var(--color-feedback-success-foreground); }
   .stage-progress > i.is-current { background: var(--color-accent-solid); }
   .stage-progress > i.is-late { background: var(--color-feedback-warning-foreground); }
+/* Flag ISO fallback (L-60) — a country without brand artwork shows its ISO code in the
+   flag's box (same size and shape), with the hairline every flag carries. */
+.flag-iso { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; vertical-align: -0.18em; border-radius: 50%; background: var(--color-background-subtle); box-shadow: inset 0 0 0 var(--border-hairline) var(--color-border-default); color: var(--color-foreground-secondary); font-family: var(--font-mono); font-weight: var(--w-bold); line-height: 1; letter-spacing: 0; }
+.flag-iso.is-square { border-radius: var(--radius-2xs); }
+/* Generic flag (L-97): a globe in the same neutral circle — reads as "no flag", like the ISO fallback. */
+.flag-iso.is-globe { color: var(--color-foreground-muted); }
+.flag-iso.is-globe svg { width: 72%; height: 72%; }
+
+/* SegmentedProgress (L-44) — progress by module: a 3px line per segment, label in
+   overline-mono under it. Segments share the width. Current = accent; done one neutral
+   step darker than todo, so progress still reads without colour. */
+.seg-progress { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; min-width: 0; }
+  .seg-progress-item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .seg-progress-bar { display: block; height: 3px; border-radius: var(--radius-pill); background: var(--color-border-default); }
+  .seg-progress-lbl { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); line-height: var(--lh-normal); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .seg-progress-item.is-done .seg-progress-bar { background: var(--color-foreground-muted); }
+  .seg-progress-item.is-current .seg-progress-bar { background: var(--color-foreground-accent); }
+  .seg-progress-item.is-current .seg-progress-lbl { color: var(--color-foreground-default); }
+  .seg-progress.is-bare .seg-progress-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .seg-progress.is-bare .seg-progress-item { gap: 0; }
+  /* tone="status" (L-112): done green, current amber — the 500 steps read on white and on navy. */
+  .seg-progress.is-status .seg-progress-item.is-done .seg-progress-bar { background: var(--color-feedback-success-foreground-muted); }
+  .seg-progress.is-status .seg-progress-item.is-current .seg-progress-bar { background: var(--color-feedback-warning-foreground-muted); }
+  /* On a dark surface the todo track takes the strong inverse edge; border-default would vanish. */
+  :is(.surface-navy, .card.inverse, .card.hero, .card.glass-navy, .on-inverse) .seg-progress-item.is-todo .seg-progress-bar { background: var(--color-border-inverse-strong); }
+
+/* Brand marks (L-47) — Wordmark and Glyph paint with currentColor. */
+.brand-mark { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+  .brand-mark.is-dark { color: var(--brand-attrus-logo-ink); }
+  .brand-mark.is-light { color: var(--color-pure-white); }
+  .brand-mark.is-auto { color: var(--brand-attrus-logo-ink); }
+  [data-theme="dark"] .brand-mark.is-auto { color: var(--color-pure-white); }

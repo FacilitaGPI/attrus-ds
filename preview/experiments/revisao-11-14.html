@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão · Prompts 11 a 14</title>
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+.rv{max-width:1040px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px}
+.rv h1{margin:0;font-size:28px;font-weight:var(--w-bold)}
+.rv h2{margin:0;font-size:20px;font-weight:var(--w-bold)}
+.rv p{margin:0;font-size:14px;line-height:1.55;color:var(--color-foreground-secondary);text-wrap:pretty}
+.rv code{font-family:var(--font-mono);font-size:12px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ov-col{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px;display:flex;flex-direction:column;gap:8px}
+.ov-col h3{margin:0 0 4px;font-size:13px;font-weight:var(--w-bold)}
+.ov-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45}
+.ov-row b{font-family:var(--font-mono);font-size:12px}
+.ov-row.is-now{background:var(--color-background-selected);margin:0 -8px;padding:4px 8px;border-radius:6px}
+.tag{display:inline-block;font-size:11px;font-weight:var(--w-bold);padding:1px 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.t-done{background:var(--color-feedback-success-background);color:var(--color-feedback-success-foreground)}
+.t-new{background:var(--color-feedback-info-background);color:var(--color-feedback-info-foreground)}
+.t-fig{background:var(--color-background-subtle);color:var(--color-foreground-muted)}
+.t-warn{background:var(--color-feedback-warning-background);color:var(--color-feedback-warning-foreground)}
+.item{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:24px;display:flex;flex-direction:column;gap:20px}
+.item-head{display:flex;flex-direction:column;gap:8px}
+.item-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ba-col{display:flex;flex-direction:column;gap:8px}
+.ba-lbl{font-size:12px;font-weight:var(--w-bold)}
+.ba-lbl.is-before{color:var(--color-feedback-danger-foreground)}
+.ba-lbl.is-after{color:var(--color-feedback-success-foreground)}
+.ba-stage{background:var(--color-background-subtle);border-radius:var(--shape-container);padding:20px}
+.ba-note{font-size:12px;color:var(--color-foreground-muted)}
+pre.diff{margin:0;padding:14px 16px;background:var(--color-background-subtle);border-radius:var(--shape-control);font-family:var(--font-mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+.diff .del{color:var(--color-feedback-danger-foreground)}
+.diff .add{color:var(--color-feedback-success-foreground)}
+.ask{border-top:1px solid var(--color-border-subtle);padding-top:16px;font-size:14px;font-weight:var(--w-bold)}
+a{color:var(--color-foreground-accent)}a:hover{color:var(--color-foreground-brand)}
+.rv-after .dt-responsive{}
+@container (max-width: 560px){
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"]:not(.dt-num){grid-row:auto}
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub{display:none}
+}
+.rv-sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:calc(var(--space-4) + var(--icon-sm) + var(--space-3));background-repeat:no-repeat;background-position:right var(--space-4) center;background-size:var(--icon-sm)}
+.rv-m .combobox{flex:none}
+.bnb{display:flex;align-items:center;gap:var(--space-4);min-height:48px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-subtle);background:var(--color-background-surface);min-width:0}
+.bnb-back{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-sm);padding:0 var(--space-3);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;font-size:var(--fs-sm);color:var(--color-foreground-default);cursor:pointer;flex-shrink:0}
+.bnb-back.is-icon{width:var(--control-h-sm);padding:0;justify-content:center}
+.bnb-crumbs{display:flex;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;min-width:0;font-size:var(--fs-sm)}
+.bnb-crumbs li{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap;min-width:0}
+.bnb-crumbs a{color:var(--color-foreground-secondary);text-decoration:none}
+.bnb-crumbs a:hover{color:var(--color-foreground-default);text-decoration:underline}
+.bnb-crumbs b{color:var(--color-foreground-default);font-weight:var(--w-bold);overflow:hidden;text-overflow:ellipsis}
+.rv-tb{display:flex;align-items:center;gap:var(--space-3);height:56px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-default);background:var(--color-background-surface);font-size:13px;color:var(--color-foreground-muted)}
+.rv-page{background:var(--color-background-canvas);border:1px solid var(--color-border-default);border-radius:var(--shape-container);overflow:hidden}
+.rv-body{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.rv-body h3{margin:0;font-size:22px;font-weight:var(--w-bold)}
+.rv-stat{display:flex;flex-direction:column;gap:var(--space-2);margin:calc(var(--space-3) * -1);padding:var(--space-3);border-radius:var(--shape-control);color:inherit;text-decoration:none;transition:background var(--transition-fast)}
+.rv-stat.is-hover{background:var(--color-background-hover)}
+.rv-stat.is-focus{box-shadow:var(--shadow-focus)}
+.rv-stat .stat-value{display:inline-flex;align-items:center;gap:var(--space-2)}
+.rv-stat .stat-icon{display:inline-flex;flex-shrink:0}
+.rv-stat .stat-icon svg{width:20px;height:20px}
+.rv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rv-cards .card{padding:var(--space-5)}
+.rv-sel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-row{display:flex;gap:8px;align-items:center;max-width:460px}
+.rv-row .group{flex:1}
+.rv-lbl{font-size:12px;color:var(--color-foreground-muted);margin:0 0 6px}
+.seg-icon img{width:12px;height:12px}
+.rv-flags{display:flex;flex-direction:column;gap:14px}
+.rv-flags-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-foreground-muted)}
+.rv-flags-row b{width:44px;font-family:var(--font-mono);font-weight:var(--w-regular)}
+.rv-flags-row img{border-radius:50%;display:inline-block}
+.rv-sum{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.rv-sum span{display:inline-flex;align-items:center;gap:8px}
+.rv-acc{font-size:var(--fs-xs);font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.rv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);color:var(--color-foreground-secondary)}
+.rv-list li{display:flex;gap:8px;align-items:flex-start}
+.rv-list svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;color:var(--color-feedback-success-foreground)}
+.rv-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-opt{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.rv-opt b{font-size:14px}
+.rv-cb-stage{display:flex;flex-direction:column;gap:6px;min-height:300px}
+.rv-cb-stage .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-stage .combobox{max-width:340px}
+.rv-cb-field{position:relative;max-width:340px}
+.rv-cb-field .affix .lead svg{width:16px;height:16px}
+.rv-cb-field .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-cap{font-size:12px;color:var(--color-foreground-muted)}
+.rv-tiles{display:flex;gap:8px;flex-wrap:wrap}
+.rv-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;height:72px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;color:var(--color-foreground-default);cursor:pointer;transition:background var(--transition-fast),border-color var(--transition-fast)}
+.rv-tile .wd{font-family:var(--font-mono);font-size-adjust:var(--font-mono-adjust);font-size:var(--fs-xxs);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--color-foreground-muted)}
+.rv-tile .d{font-size:var(--fs-xl);font-weight:var(--w-bold);line-height:1.1;font-variant-numeric:tabular-nums}
+.rv-tile .m{font-size:var(--fs-xs);color:var(--color-foreground-secondary)}
+.rv-tile.is-hover{background:var(--color-background-hover);border-color:var(--color-border-strong)}
+.rv-tile[aria-checked="true"]{background:var(--color-background-selected);border-color:var(--color-foreground-brand);box-shadow:inset 0 0 0 1px var(--color-foreground-brand)}
+.rv-tile[aria-checked="true"] .d,.rv-tile[aria-checked="true"] .wd{color:var(--color-foreground-brand)}
+.rv-tile:disabled{background:var(--color-background-subtle);color:var(--color-foreground-disabled);cursor:not-allowed}
+.rv-tile:disabled .wd,.rv-tile:disabled .m,.rv-tile:disabled .d{color:var(--color-foreground-disabled)}
+.rv-tile.is-focus{box-shadow:var(--shadow-focus)}
+.rv-sched{display:flex;flex-direction:column;gap:14px}
+.rv-sched-l{font-size:12px;font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.rv-z{display:flex;flex-direction:column;gap:10px;max-width:360px}
+.rv-zcard{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);font-size:13px}
+.rv-zt{color:var(--color-foreground-muted)}
+.rv-zpop{position:absolute;right:12px;top:calc(100% - 6px);z-index:50;padding:8px 12px;background:var(--color-background-raised);border:1px solid var(--color-border-default);border-radius:var(--shape-control);box-shadow:var(--shadow-lg);font-size:13px;line-height:1.8}
+.rv-stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rv-stg-c{padding:18px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);font-size:13px}
+@keyframes rv-ep{from{opacity:0;transform:translate3d(0,10px,0)}}
+.rv-play > *{animation:rv-ep var(--duration-slow) var(--ease-standard) backwards}
+.rv-play > :nth-child(2){animation-delay:40ms}.rv-play > :nth-child(3){animation-delay:80ms}.rv-play > :nth-child(4){animation-delay:120ms}.rv-play > :nth-child(5){animation-delay:160ms}.rv-play > :nth-child(6){animation-delay:200ms}
+.rv-funnel{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);max-width:380px}
+.rv-fs{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.rv-fs b{font-size:14px;color:var(--color-foreground-default)}
+.rv-fs .lbl{color:var(--color-foreground-secondary)}
+.rv-ladder{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;font-size:13px}
+.rv-ladder code{font-size:11px}
+.rv-ladder .r{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted)}
+.rv-menu{display:flex;flex-direction:column;gap:2px;padding:6px;width:260px;background:var(--color-background-raised);border:1px solid var(--color-border-default);border-radius:var(--shape-container);box-shadow:var(--shadow-lg)}
+.rv-mi{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--shape-control);font-size:var(--fs-sm);align-items:start;position:relative}
+.rv-mi.new{min-height:var(--control-h-sm);align-items:center;box-sizing:border-box}
+.rv-mi.new.has-desc{align-items:start}
+.rv-mi .t{display:block;line-height:1.4}.rv-mi .d{display:block;font-size:var(--fs-xs);line-height:1.4;color:var(--color-foreground-muted)}
+.rv-mi.new .t{line-height:18px}.rv-mi.new .d{line-height:16px}
+.rv-mi .dot{width:7px;height:7px;border-radius:50%;margin-top:calc((var(--fs-sm) * 1.4 - 7px) / 2)}
+.rv-mi.new .dot{margin-top:0}.rv-mi.new.has-desc .dot{margin-top:5.5px}
+.rv-mi .m{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--color-foreground-muted)}
+.rv-mi .h{position:absolute;right:-64px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:11px;color:var(--color-feedback-danger-foreground)}
+.rv-mi.new .h{color:var(--color-feedback-success-foreground)}
+.rv-mwrap{padding-right:70px}
+.rv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv-fake{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font-size:var(--fs-md);color:var(--color-foreground-secondary);box-sizing:border-box}
+.seg.rv-md{height:var(--control-h-md)}
+.seg.rv-md .seg-item{padding:0 var(--space-5);font-size:var(--fs-md)}
+.seg.rv-md .seg-count{font-size:var(--fs-sm)}
+.lc-card{display:flex;flex-direction:column;gap:16px;padding:20px 20px 16px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);color:var(--color-foreground-default)}
+.lc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lc-k{display:flex;flex-direction:column;gap:6px}
+.lc-lbl{font-family:var(--font-mono);font-size-adjust:var(--font-mono-adjust);font-size:var(--fs-xxs);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--color-foreground-muted)}
+.lc-val{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-2xl);font-weight:var(--w-bold);letter-spacing:var(--ls-display);font-variant-numeric:tabular-nums;line-height:1}
+.lc-val small{font-size:var(--fs-sm);font-weight:var(--w-regular);color:var(--color-foreground-muted);letter-spacing:0}
+.lc-delta{font-size:var(--fs-xs);color:var(--color-foreground-muted)}
+.lc-delta b{color:var(--color-feedback-success-foreground);font-weight:var(--w-bold)}
+.lc{position:relative;--lc-tone:var(--color-accent-solid)}
+.lc.tone-success{--lc-tone:var(--color-feedback-success-foreground)}
+.lc svg{display:block;width:100%;overflow:visible}
+.lc .grid{stroke:var(--color-border-subtle);stroke-width:1;stroke-dasharray:2 4;shape-rendering:crispEdges}
+.lc .base{stroke:var(--color-border-default);stroke-width:1;shape-rendering:crispEdges}
+.lc .ylab{font-family:var(--font-mono);font-size:10px;fill:var(--color-foreground-muted)}
+.lc .line{fill:none;stroke:var(--lc-tone);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lc .end{fill:var(--lc-tone);stroke:var(--color-background-surface);stroke-width:2.5}
+.lc .halo{fill:var(--lc-tone);opacity:.18}
+.lc .cross{stroke:var(--color-foreground-muted);stroke-width:1;stroke-dasharray:2 3;opacity:0;shape-rendering:crispEdges}
+.lc .hot{fill:var(--color-background-surface);stroke:var(--lc-tone);stroke-width:2;opacity:0}
+.lc.is-hover .cross,.lc.is-hover .hot{opacity:1}
+.lc.is-hover .end,.lc.is-hover .halo{opacity:.25}
+.lc-tip{position:absolute;top:0;transform:translate(-50%,calc(-100% - 10px));padding:6px 10px;border-radius:var(--radius-sm);background:var(--color-background-inverse);color:var(--color-foreground-on-solid);font-size:var(--fs-xs);white-space:nowrap;pointer-events:none;opacity:0;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:1px}
+.lc-tip span{opacity:.7;font-family:var(--font-mono);font-size:10px}
+.lc.is-hover .lc-tip{opacity:1}
+.lc-ax{display:flex;justify-content:space-between;margin-top:8px;padding-right:var(--lc-padr,50px);font-family:var(--font-mono);font-size:10px;color:var(--color-foreground-muted)}
+</style>
+</head>
+<body>
+<main class="rv">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>Revisão dos prompts 11 a 14</h1>
+<p>Conferi cada item contra o código da 1.6.1. Os já resolvidos e os que são só do Figma ficam listados; os que mudam o código vêm um por vez, e só aplico depois da sua aprovação.</p>
+</div>
+<section class="ov">
+<div class="ov-col">
+<h3>Já resolvido no código</h3>
+<div class="ov-row"><b>L-77</b><span>ToggleChip na régua xs 24 · sm 32 · md 40: feito na 1.6.0 (L-64), com a nota de migração no changelog. Não há uso em <code>ui_kits</code> nem em <code>export/nextjs</code> para ajustar.</span></div>
+<div class="ov-row"><b>L-70</b><span>Pill com <code>icon</code>: o código já tem (10px no sm, 12px no md/lg). Falta só no Figma.</span></div>
+<h3 style="margin-top:8px">Só Figma</h3>
+<div class="ov-row"><b>L-72</b><span>Textarea: ligar <code>label</code>, <code>help</code>, <code>placeholder</code>, <code>hasLabel</code>, <code>hasHelp</code> às camadas.</span></div>
+<div class="ov-row"><b>L-75</b><span>SegmentedControl com N opções (slot ou SegmentedItem).</span></div>
+<div class="ov-row"><b>L-76</b><span>DTToolbar <code>selecting</code> e DTSelectionBar no Figma.</span></div>
+</div>
+<div class="ov-col">
+<h3>Numeração corrigida</h3>
+<p style="font-size:13px">Na 1.6.0 eu chamei dois itens do prompt 09 de L-70 e L-71, mas esses números são do prompt 11. Já troquei para "prompt 09 · L-65/L-66" no changelog, na tabela de status e no handoff. Nenhum nome público mudou.</p>
+</div>
+<div class="ov-col">
+<h3>Para aprovar, nesta ordem</h3>
+<div class="ov-row"><b>1</b><span><span class="tag t-done">aplicado</span>L-74 entrada animada (camada presa) + cascata</span></div>
+<div class="ov-row"><b>2</b><span><span class="tag t-done">aplicado</span>L-71 token de texto <code>subtle</code></span></div>
+<div class="ov-row"><b>3</b><span><span class="tag t-done">aplicado</span>L-79 altura do MenuItem</span></div>
+<div class="ov-row"><b>4</b><span><span class="tag t-done">aplicado</span>L-78 SegmentedControl <code>size="md"</code></span></div>
+<div class="ov-row"><b>5</b><span><span class="tag t-done">aplicado</span>L-73 gráfico de linha</span></div>
+</div>
+</section>
+
+<section class="item" id="l74">
+<div class="item-head">
+<div class="item-eyebrow">1 de 5 · Prompt 12 · L-74</div>
+<h2>Entrada animada: bug de camadas e cascata automática</h2>
+<p><b>O bug existe no código:</b> <code>.enter</code> e <code>.enter-1…5</code> usam <code>animation-fill-mode: both</code>. Terminada a animação, o último quadro (<code>transform</code>) fica aplicado para sempre e o card vira uma camada própria. Um popover aberto dentro dele passa por baixo do card seguinte, e nenhum <code>z-index</code> resolve.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · o menu do 1º card some atrás do 2º</span><div class="ba-stage"><div class="rv-z"><div class="rv-zcard" style="transform:matrix(1,0,0,1,0,0)"><b>Cliente</b><button type="button" class="btn btn-secondary btn-sm">Ações ▾</button><div class="rv-zpop">Editar<br>Duplicar<br>Arquivar</div></div><div class="rv-zcard" style="transform:matrix(1,0,0,1,0,0)"><b>Contato</b><span class="rv-zt">ana@empresa.com</span></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Com <code>backwards</code> · o menu fica por cima</span><div class="ba-stage"><div class="rv-z"><div class="rv-zcard"><b>Cliente</b><button type="button" class="btn btn-secondary btn-sm">Ações ▾</button><div class="rv-zpop">Editar<br>Duplicar<br>Arquivar</div></div><div class="rv-zcard"><b>Contato</b><span class="rv-zt">ana@empresa.com</span></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · <code>.enter-stagger</code> no contêiner: cada filho entra 40ms depois do anterior (10px, 320ms)</span><div class="ba-stage"><button type="button" class="btn btn-secondary btn-sm" onclick="var g=document.getElementById('rv-stg');g.classList.remove('rv-play');void g.offsetWidth;g.classList.add('rv-play')">Reproduzir</button><div id="rv-stg" class="rv-stg rv-play" style="margin-top:12px"><div class="rv-stg-c">Card 1</div><div class="rv-stg-c">Card 2</div><div class="rv-stg-c">Card 3</div><div class="rv-stg-c">Card 4</div><div class="rv-stg-c">Card 5</div><div class="rv-stg-c">Card 6</div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="del">- .enter { animation: ds-enter … both; }   </span><span class="ba-note">e .enter-1…5</span>
+<span class="add">+ .enter { animation: ds-enter … backwards; }</span>
+<span class="add">+ @keyframes ds-enter-page { from { opacity: 0; transform: translate3d(0, 10px, 0); } }</span>
+<span class="add">+ .enter-stagger &gt; * { animation: ds-enter-page var(--duration-slow) var(--ease-standard) backwards; }</span>
+<span class="add">+ .enter-stagger &gt; :nth-child(2) { animation-delay: calc(var(--stagger-tight) * 1); }  </span><span class="ba-note">… até o 8º; os demais com o atraso do 8º</span></pre>
+<p style="font-size:13px"><code>backwards</code> segura o primeiro quadro durante o atraso (o conteúdo não pisca) e solta tudo no fim: visualmente igual, sem a camada presa. O <code>.enter</code> atual (14px, 720ms) continua para hero e passos de wizard; o <code>.enter-stagger</code> é a entrada de página, com os valores do Portal V3. Com <code>prefers-reduced-motion</code>, nada anima.</p>
+<span class="ba-note">Arquivos: <code>colors_and_type.css</code> (bloco de motion), <code>preview/motion.html</code> (exemplo).</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>colors_and_type.css</code>: <code>.enter*</code> com <code>backwards</code>, <code>@keyframes ds-enter-page</code> e <code>.enter-stagger</code> (com reduced-motion).</div>
+</section>
+
+<section class="item" id="l71">
+<div class="item-head">
+<div class="item-eyebrow">2 de 5 · Prompt 11 · L-71</div>
+<h2>Token de texto <code>subtle</code>, abaixo de <code>muted</code></h2>
+<p>O DS tem <code>foreground-default</code>, <code>-secondary</code> e <code>-muted</code>, mas não um texto mais apagado para notas de terceira ordem. O ATTRUS ONE usa <code>--color-foreground-icon-subtle</code> como texto, o que mistura papel de ícone com texto. Conferi: no escuro, o <code>icon-subtle</code> não é redefinido e acaba igual ao <code>muted</code> (neutral-400), então hoje ele nem fica mais apagado no tema escuro.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Nota em <code>muted</code> (o que o DS oferece hoje)</span><div class="ba-stage"><div class="rv-funnel"><div class="rv-fs"><b>01 Kickoff</b><span class="pill success sm"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>74%</span><span style="color:var(--color-foreground-muted)">passam para 02 · +4 p.p.</span></div><div class="rv-fs"><b>02 KYC</b><span class="pill danger sm"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>58%</span><span style="color:var(--color-foreground-muted)">passam para 03 · −3 p.p.</span></div><div class="rv-fs"><b>03 Setup</b><span class="pill neutral sm"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>81%</span><span style="color:var(--color-foreground-muted)">passam para 04 · igual</span></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Nota em <code>subtle</code> (proposta)</span><div class="ba-stage"><div class="rv-funnel"><div class="rv-fs"><b>01 Kickoff</b><span class="pill success sm"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>74%</span><span style="color:#8A94A8">passam para 02 · +4 p.p.</span></div><div class="rv-fs"><b>02 KYC</b><span class="pill danger sm"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>58%</span><span style="color:#8A94A8">passam para 03 · −3 p.p.</span></div><div class="rv-fs"><b>03 Setup</b><span class="pill neutral sm"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>81%</span><span style="color:#8A94A8">passam para 04 · igual</span></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Escala completa · claro</span><div class="ba-stage" style="background:var(--color-background-surface)"><div class="rv-ladder"><span style="color:var(--color-foreground-default);font-weight:var(--w-bold)">Aa</span><span style="color:var(--color-foreground-default)">passam para 03 · −3 p.p.</span><code>default</code><span style="color:var(--color-foreground-secondary);font-weight:var(--w-bold)">Aa</span><span style="color:var(--color-foreground-secondary)">passam para 03 · −3 p.p.</span><code>secondary</code><span style="color:var(--color-foreground-muted);font-weight:var(--w-bold)">Aa</span><span style="color:var(--color-foreground-muted)">passam para 03 · −3 p.p.</span><code>muted</code><span style="color:#8A94A8;font-weight:var(--w-bold)">Aa</span><span style="color:#8A94A8">passam para 03 · −3 p.p.</span><code>subtle (novo)</code></div><p class="r" style="margin-top:10px">subtle no claro = neutral-400 · 3,1:1 sobre branco</p></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Escala completa · escuro</span><div class="ba-stage" data-theme="dark" style="background:var(--color-background-surface);color:var(--color-foreground-default)"><div class="rv-ladder"><span style="color:var(--color-foreground-default);font-weight:var(--w-bold)">Aa</span><span style="color:var(--color-foreground-default)">passam para 03 · −3 p.p.</span><code>default</code><span style="color:var(--color-foreground-secondary);font-weight:var(--w-bold)">Aa</span><span style="color:var(--color-foreground-secondary)">passam para 03 · −3 p.p.</span><code>secondary</code><span style="color:var(--color-foreground-muted);font-weight:var(--w-bold)">Aa</span><span style="color:var(--color-foreground-muted)">passam para 03 · −3 p.p.</span><code>muted</code><span style="color:#5E6A82;font-weight:var(--w-bold)">Aa</span><span style="color:#5E6A82">passam para 03 · −3 p.p.</span><code>subtle (novo)</code></div><p class="r" style="margin-top:10px">subtle no escuro = neutral-500 · 2,9:1 sobre a superfície</p></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ --color-foreground-subtle: var(--color-neutral-400);   </span><span class="ba-note">claro · 3,1:1 sobre branco</span>
+<span class="add">+ [data-theme="dark"] --color-foreground-subtle: var(--color-neutral-500);   </span><span class="ba-note">escuro · 2,9:1 sobre ink-raised</span></pre>
+<p style="font-size:13px">No escuro uso um passo abaixo do <code>muted</code> escuro (que é o neutral-400), para manter a mesma distância entre os dois nos dois temas. O contraste fica perto de 3:1: abaixo dos 4,5:1 de texto comum, por isso a regra de uso vai na documentação: <b>só</b> para notas de rodapé, separadores "·" e metadados de terceira ordem, nunca para informação que a pessoa precisa ler para agir. No Figma: <code>color/foreground/subtle</code> com escopo de texto. O <code>icon-subtle</code> continua existindo para ícones.</p>
+<span class="ba-note">Arquivos: <code>colors_and_type.css</code>, <code>preview/colors-semantic.html</code> (linha nova com a regra de uso), export de tokens.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>colors_and_type.css</code> (claro e escuro), <code>preview/colors-semantic.html</code>, export de tokens.</div>
+</section>
+
+<section class="item" id="l79">
+<div class="item-head">
+<div class="item-eyebrow">3 de 5 · Prompt 14 · L-79</div>
+<h2>Altura do MenuItem</h2>
+<p>Confirmado no código: o item do menu não tem altura mínima. Ela sai do padding (4px) e do <code>line-height: 1.4</code> sobre 12px, o que dá <b>24,8px</b> com só o título e <b>40,2px</b> com descrição. Resultado: meio-pixel no menu, alvo de clique de 25px e itens mais baixos que as opções do Combobox na mesma tela. As opções do Combobox também não têm altura mínima hoje (padding 8px + 12px de texto, ~33px).</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · 24,8px e 40,2px</span><div class="ba-stage rv-mwrap"><div class="rv-menu" id="rv-m-old"><div class="rv-mi"><span class="dot" style="background:var(--color-team-implementation)"></span><span><span class="t">Live</span></span><span class="m">1.204</span><span class="h"></span></div><div class="rv-mi"><span class="dot" style="background:var(--color-team-compliance)"></span><span><span class="t">Em atenção</span><span class="d">Compliance pendente</span></span><span class="m">38</span><span class="h"></span></div><div class="rv-mi"><span class="dot" style="background:var(--color-team-product)"></span><span><span class="t">Inativo</span></span><span class="m">97</span><span class="h"></span></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · 32px e 42px</span><div class="ba-stage rv-mwrap"><div class="rv-menu" id="rv-m-new"><div class="rv-mi new"><span class="dot" style="background:var(--color-team-implementation)"></span><span><span class="t">Live</span></span><span class="m">1.204</span><span class="h"></span></div><div class="rv-mi new has-desc"><span class="dot" style="background:var(--color-team-compliance)"></span><span><span class="t">Em atenção</span><span class="d">Compliance pendente</span></span><span class="m">38</span><span class="h"></span></div><div class="rv-mi new"><span class="dot" style="background:var(--color-team-product)"></span><span><span class="t">Inativo</span></span><span class="m">97</span><span class="h"></span></div></div></div></div>
+</div>
+<script>window.addEventListener('load',function(){document.querySelectorAll('.rv-mi').forEach(function(el){var h=el.getBoundingClientRect().height;el.querySelector('.h').textContent=(Math.round(h*10)/10)+'px';});});</script>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ .menu-item { min-height: var(--control-h-sm); align-items: center; }      </span><span class="ba-note">1 linha = 32px</span>
+<span class="add">+ .menu-item.has-desc { align-items: start; }                               </span><span class="ba-note">o MenuItem põe a classe quando há descrição</span>
+<span class="add">+ .menu-item-title { line-height: 18px; }  .menu-item-desc { line-height: 16px; }   </span><span class="ba-note">4 + 18 + 16 + 4 = 42px</span>
+<span class="del">- calc(var(--fs-sm) * 1.4)   </span><span class="ba-note">em ícone, ponto e meta</span>
+<span class="add">+ 18px (a linha do título)   </span><span class="ba-note">continuam alinhados à 1ª linha</span>
+<span class="add">+ .combobox-option { min-height: var(--control-h-sm); }   </span><span class="ba-note">mesma régua nas duas listas</span></pre>
+<p style="font-size:13px">O menu da conta na topbar usa as mesmas classes, então também ganha os 32px. A medida ao lado de cada item é lida do navegador.</p>
+<span class="ba-note">Arquivos: <code>preview/components/menu.css</code>, <code>combobox.css</code>, <code>components/DropdownMenu/DropdownMenu.tsx</code> (classe <code>has-desc</code>).</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>menu.css</code>, <code>combobox.css</code>, <code>DropdownMenu.tsx</code> (<code>has-desc</code>), demo em <code>segmented-menu.html</code>.</div>
+</section>
+
+<section class="item" id="l78">
+<div class="item-head">
+<div class="item-eyebrow">4 de 5 · Prompt 14 · L-78</div>
+<h2>SegmentedControl <code>size="md"</code></h2>
+<p>Confirmado: <code>.seg</code> tem 32px fixos e o componente não tem <code>size</code>. Numa barra com Select e DateRangePicker no tamanho padrão (40px), ele fica 8px mais baixo.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · 32px ao lado de controles de 40px</span><div class="ba-stage"><div class="rv-bar"><div class="seg" role="radiogroup" aria-label="Fase"><button type="button" class="seg-item" role="radio" aria-checked="true"><span class="seg-text">Em onboarding<span class="seg-count">323</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false"><span class="seg-text">Base<span class="seg-count">1.204</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false"><span class="seg-text">Lost</span></button></div><span class="rv-fake" style="height:var(--control-h-md)">Todas as trilhas ▾</span><span class="rv-fake" style="height:var(--control-h-md)">01 nov – 30 nov</span></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · <code>size="md"</code>, 40px</span><div class="ba-stage"><div class="rv-bar"><div class="seg rv-md" role="radiogroup" aria-label="Fase"><button type="button" class="seg-item" role="radio" aria-checked="true"><span class="seg-text">Em onboarding<span class="seg-count">323</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false"><span class="seg-text">Base<span class="seg-count">1.204</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false"><span class="seg-text">Lost</span></button></div><span class="rv-fake" style="height:var(--control-h-md)">Todas as trilhas ▾</span><span class="rv-fake" style="height:var(--control-h-md)">01 nov – 30 nov</span></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ size?: 'sm' | 'md'   </span><span class="ba-note">padrão 'sm': quem já usa não muda nada</span>
+<span class="add">+ .seg.seg-md { height: var(--control-h-md); }</span>
+<span class="add">+ .seg.seg-md .seg-item { padding: 0 var(--space-5); font-size: var(--fs-md); }</span>
+<span class="add">+ .seg.seg-md .seg-count { font-size: var(--fs-sm); }</span></pre>
+<span class="ba-note">Arquivos: <code>components/SegmentedControl/*</code>, <code>preview/components/segmented.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/SegmentedControl/*</code> (<code>size</code>), <code>preview/components/segmented.css</code> (<code>.seg-md</code>).</div>
+</section>
+
+<section class="item" id="l73">
+<div class="item-head">
+<div class="item-eyebrow">5 de 5 · Prompt 11 · L-73 · revisado</div>
+<h2>Gráfico de linha (série diária)</h2>
+<p>Refeito com mais cuidado: curva suave (passa por todos os pontos, sem ultrapassar), área com degradê da cor do tom até transparente, ponto final com anel na cor da superfície, grade pontilhada discreta com escala à direita, eixo com cinco datas e, ao passar o mouse, linha-guia, ponto e balão com data e valor. Passe o mouse nos gráficos.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Claro · padrão</span><div class="ba-stage"><div class="lc-card"><div class="lc-head"><div class="lc-k"><span class="lc-lbl">Volume por dia · 30 d</span><span class="lc-val">R$ 48,2 mil <small>hoje</small></span></div><span class="lc-delta"><b>+18%</b> vs 30 d anteriores</span></div><div class="lc" id="lc1" data-h="104" data-axis="1" data-grid="1" role="img" aria-label="Volume diário, 30 dias: de R$ 12 mil a R$ 48,2 mil"></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Escuro</span><div class="ba-stage" data-theme="dark" style="background:var(--color-background-canvas)"><div class="lc-card"><div class="lc-head"><div class="lc-k"><span class="lc-lbl">Volume por dia · 30 d</span><span class="lc-val">R$ 48,2 mil <small>hoje</small></span></div><span class="lc-delta"><b>+18%</b> vs 30 d anteriores</span></div><div class="lc" id="lc2" data-h="104" data-axis="1" data-grid="1" role="img" aria-label="Volume diário, 30 dias: de R$ 12 mil a R$ 48,2 mil"></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">tone="success"</span><div class="ba-stage"><div class="lc-card"><div class="lc-head"><div class="lc-k"><span class="lc-lbl">Volume por dia · 30 d</span><span class="lc-val">R$ 48,2 mil <small>hoje</small></span></div><span class="lc-delta"><b>+18%</b> vs 30 d anteriores</span></div><div class="lc tone-success" id="lc3" data-h="104" data-axis="1" data-grid="1" role="img" aria-label="Volume diário, 30 dias: de R$ 12 mil a R$ 48,2 mil"></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Compacto · 72px, sem eixo nem escala (dentro de um KPI)</span><div class="ba-stage"><div class="lc-card"><div class="lc-head"><div class="lc-k"><span class="lc-lbl">Volume por dia · 30 d</span><span class="lc-val">R$ 48,2 mil <small>hoje</small></span></div><span class="lc-delta"><b>+18%</b> vs 30 d anteriores</span></div><div class="lc" id="lc4" data-h="72" data-axis="0" data-grid="0" role="img" aria-label="Volume diário, 30 dias: de R$ 12 mil a R$ 48,2 mil"></div></div></div></div>
+</div>
+<script>
+(function(){
+  var vals=[14.2,16.1,13.8,15.4,19.2,18.1,21.5,20.3,17.6,19.9,23.4,22.1,25.8,24.2,21.7,24.9,28.6,27.1,24.5,27.9,31.8,30.2,28.1,31.4,35.2,33.9,32.1,37.6,41.3,48.2];
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function curve(pts){ // monotone cubic (Fritsch–Carlson)
+    var n=pts.length,dx=[],dy=[],m=[],t=[];for(var i=0;i<n-1;i++){dx[i]=pts[i+1][0]-pts[i][0];dy[i]=pts[i+1][1]-pts[i][1];m[i]=dy[i]/dx[i];}
+    t[0]=m[0];t[n-1]=m[n-2];for(i=1;i<n-1;i++){t[i]=m[i-1]*m[i]<=0?0:3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/m[i-1]+(dx[i]+2*dx[i-1])/m[i]);}
+    var d='M'+pts[0][0]+','+pts[0][1];for(i=0;i<n-1;i++){var h=dx[i]/3;d+='C'+(pts[i][0]+h)+','+(pts[i][1]+t[i]*h)+' '+(pts[i+1][0]-h)+','+(pts[i+1][1]-t[i+1]*h)+' '+pts[i+1][0]+','+pts[i+1][1];}return d;}
+  function fmt(v){return 'R$ '+v.toFixed(1).replace('.',',')+' mil';}
+  function draw(box){
+    box.innerHTML='';var H=+box.dataset.h,axis=box.dataset.axis==='1',grid=box.dataset.grid==='1';
+    var cx=document.createElement('canvas').getContext('2d');cx.font='10px '+(getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim()||'monospace');var W=box.clientWidth,padR=grid?Math.ceil(cx.measureText('60 mil').width)+14:6,padT=8,padB=2,iw=W-padR,ih=H-padT-padB;
+    var max=Math.ceil(Math.max.apply(null,vals)*1.1/10)*10;
+    var X=function(i){return i/(vals.length-1)*(iw-6)+3},Y=function(v){return padT+ih-v/max*ih};
+    var pts=vals.map(function(v,i){return [X(i),Y(v)]});
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,height:H,'aria-hidden':'true'});
+    var gid='g'+box.id,defs=el('defs',{}),lg=el('linearGradient',{id:gid,x1:0,x2:0,y1:0,y2:1});
+    lg.appendChild(el('stop',{offset:'0%','stop-color':'var(--lc-tone)','stop-opacity':.22}));lg.appendChild(el('stop',{offset:'100%','stop-color':'var(--lc-tone)','stop-opacity':0}));defs.appendChild(lg);svg.appendChild(defs);
+    if(grid){[max,max/2].forEach(function(v){var y=Math.round(Y(v))+.5;svg.appendChild(el('line',{class:'grid',x1:0,x2:iw,y1:y,y2:y}));var t=el('text',{class:'ylab',x:W,y:y+3,'text-anchor':'end'});t.textContent=v+' mil';svg.appendChild(t);});}
+    var by=Math.round(Y(0))-.5;svg.appendChild(el('line',{class:'base',x1:0,x2:iw,y1:by,y2:by}));
+    var line=curve(pts);
+    svg.appendChild(el('path',{d:line+'L'+pts[pts.length-1][0]+','+(padT+ih)+'L'+pts[0][0]+','+(padT+ih)+'Z',fill:'url(#'+gid+')'}));
+    svg.appendChild(el('path',{class:'line',d:line}));
+    var L=pts[pts.length-1];svg.appendChild(el('circle',{class:'halo',cx:L[0],cy:L[1],r:9}));svg.appendChild(el('circle',{class:'end',cx:L[0],cy:L[1],r:4.5}));
+    var cross=el('line',{class:'cross',x1:0,x2:0,y1:padT,y2:padT+ih});svg.appendChild(cross);var hot=el('circle',{class:'hot',r:4.5,cx:0,cy:0});svg.appendChild(hot);
+    box.appendChild(svg);
+    var tip=document.createElement('div');tip.className='lc-tip';box.appendChild(tip);
+    if(axis){var ax=document.createElement('div');ax.className='lc-ax';ax.style.setProperty('--lc-padr',padR+'px');['01 nov','08','15','22','30 nov'].forEach(function(s){var sp=document.createElement('span');sp.textContent=s;ax.appendChild(sp)});box.appendChild(ax);}
+    svg.addEventListener('mousemove',function(e){var r=svg.getBoundingClientRect(),x=e.clientX-r.left,i=Math.max(0,Math.min(vals.length-1,Math.round((x-3)/(iw-6)*(vals.length-1)))),q=pts[i];
+      cross.setAttribute('x1',q[0]);cross.setAttribute('x2',q[0]);hot.setAttribute('cx',q[0]);hot.setAttribute('cy',q[1]);
+      tip.innerHTML='<span>'+String(i+1).padStart(2,'0')+' nov</span><b>'+fmt(vals[i])+'</b>';tip.style.left=q[0]+'px';tip.style.top=q[1]+'px';box.classList.add('is-hover');});
+    svg.addEventListener('mouseleave',function(){box.classList.remove('is-hover')});
+  }
+  function all(){document.querySelectorAll('.lc[data-h]').forEach(draw)}
+  window.addEventListener('load',all);window.addEventListener('resize',all);if(document.readyState==='complete')all();
+})();
+</script>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: componente próprio <code>LineChart</code></span>
+<pre class="diff"><span class="add">+ &lt;LineChart
++   values={number[]}  labels={string[]}     </span><span class="ba-note">labels = datas, usadas no balão e no eixo</span>
+<span class="add">+   label="Volume diário, 30 dias"           </span><span class="ba-note">nome acessível</span>
+<span class="add">+   tone="brand"  height={104}               </span><span class="ba-note">brand | success | warning | danger</span>
+<span class="add">+   format={(v) =&gt; …}                         </span><span class="ba-note">valor no balão e na escala</span>
+<span class="add">+   axis  scale                               </span><span class="ba-note">eixo de datas e escala à direita (ligados por padrão)</span>
+<span class="add">+ /&gt;</span></pre>
+<p style="font-size:13px"><code>tone="brand"</code> usa a cor de destaque (<code>--color-accent-solid</code>), a mesma do Sparkline, porque o navy da marca some no tema escuro. O desenho é medido na largura real do card (sem esticar), então o traço e os pontos não deformam. Escala arredondada para cima (máximo + 10%). Com <code>prefers-reduced-motion</code> não há animação; sem mouse (toque), o balão aparece no toque. O leitor de tela lê o <code>label</code> e uma tabela escondida com data e valor, como no BarChart.</p>
+<span class="ba-note">Arquivos: <code>components/LineChart/*</code>, <code>preview/components/charts.css</code>, seção em <code>preview/charts.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/LineChart/*</code>, <code>preview/components/charts.css</code>, seção em <code>preview/charts.html</code>.</div>
+</section>--dataviz-grid)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><line x1="0" x2="300" y1="89.5" y2="89.5" stroke="var(--dataviz-grid)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><polyline points="0.0,69.5 10.3,64.4 20.7,71.3 31.0,59.3 41.4,52.5 51.7,57.6 62.1,47.4 72.4,54.2 82.8,61.0 93.1,49.1 103.4,42.3 113.8,45.7 124.1,37.2 134.5,44.0 144.8,50.8 155.2,40.6 165.5,32.0 175.9,38.9 186.2,45.7 196.6,33.8 206.9,25.2 217.2,30.3 227.6,37.2 237.9,26.9 248.3,18.4 258.6,23.5 269.0,28.6 279.3,15.0 289.7,8.2 300.0,13.3" fill="none" stroke="var(--color-feedback-success-foreground)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: componente próprio <code>LineChart</code></span>
+<pre class="diff"><span class="add">+ &lt;LineChart
++   values={number[]}
++   label="Volume diário, 30 dias"        </span><span class="ba-note">nome acessível (obrigatório)</span>
+<span class="add">+   tone="brand"                          </span><span class="ba-note">brand | success | warning | danger</span>
+<span class="add">+   height={90}
++   axis={['01 nov', '30 nov']}           </span><span class="ba-note">opcional: 1ª e última data</span>
+<span class="add">+ /&gt;</span></pre>
+<p style="font-size:13px">Preferi um componente novo a um <code>Sparkline size="full"</code>: o Sparkline é decorativo e tem tamanho fixo; este tem nome acessível, grade e eixo. Largura 100%, <code>preserveAspectRatio="none"</code>, traço de 2px que não engrossa ao esticar (<code>vector-effect</code>), grade <code>dataviz-grid</code> tracejada no meio e na base. Escala de 0 até o máximo + 10%. O leitor de tela lê o <code>label</code>; se quiser, acrescento uma tabela escondida com os valores, como no BarChart.</p>
+<span class="ba-note">Arquivos: <code>components/LineChart/*</code>, <code>preview/components/charts.css</code>, seção em <code>preview/charts.html</code>.</span>
+</div>
+<div class="ask">Aprova o item 5? E quer a tabela escondida com os valores?</div>
+</section>
+</main>
+</body>
+</html>

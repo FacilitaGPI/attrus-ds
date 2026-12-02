@@ -17,6 +17,14 @@ export interface SelectableCardProps {
   desc?: React.ReactNode;
   /** Leading index chip — "01", "02"… */
   index?: React.ReactNode;
+  /** Leading icon in a 36px tile (32px at size="sm"), accent-subtle ground, accent glyph (L-88).
+      Decorative: the card's name stays its title. Without it the card is unchanged. */
+  icon?: React.ReactNode;
+  /** Above the title (L-96): e.g. <Pill tone="brand" size="sm">Recommended</Pill>. */
+  badge?: React.ReactNode;
+  /** Rich content under the description, after a divider (L-96): a feature list, terms.
+      The whole card is a <label>: no links or buttons inside — keep "Learn more" outside. */
+  children?: React.ReactNode;
   selected?: boolean;
   onSelect?: (next: boolean) => void;
   /** Radio group name (single-select). */
@@ -37,6 +45,9 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
   title,
   desc,
   index,
+  icon,
+  badge,
+  children,
   selected = false,
   onSelect,
   name,
@@ -52,6 +63,7 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
     'sel-card',
     size === 'sm' ? 'sel-card-sm' : '',
     multi ? 'sel-card-multi' : '',
+    icon != null ? 'has-icon' : '',
     selected ? 'is-selected' : '',
     onInverse ? 'on-inverse' : '',
     className || '',
@@ -68,9 +80,12 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
         onChange={(e) => onSelect?.(e.target.checked)}
       />
       {index != null ? <span className="sel-card-index">{index}</span> : null}
+      {icon != null ? <span className="sel-card-icon" aria-hidden="true">{icon}</span> : null}
       <span className="sel-card-body">
+        {badge != null ? <span className="sel-card-badge">{badge}</span> : null}
         <span className="sel-card-title">{title}</span>
         {desc != null ? <span className="sel-card-desc">{desc}</span> : null}
+        {children != null ? <span className="sel-card-extra">{children}</span> : null}
       </span>
       {/* The form's own controls (L-20): the hidden input above drives them
           through the same rules as Radio and Checkbox, so the mark is

@@ -38,6 +38,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   /** On dark/brand panels: remaps ghost/secondary to the inverse foreground
    *  scale (`.on-inverse`). Only meaningful with variant 'ghost' | 'secondary'. */
   onInverse?: boolean;
+  /** Why the button is unavailable (L-146). It looks disabled but uses aria-disabled (not
+      disabled): it stays in the Tab order, click and Enter do nothing, and hover / focus show
+      this text in a Tooltip, tied to the button (aria-describedby). Use it when a disabled
+      button blocks a flow. */
+  disabledReason?: React.ReactNode;
+  /** Side of the disabledReason tooltip. Default 'top'. */
+  reasonPlacement?: 'top' | 'bottom';
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -48,12 +55,15 @@ export const Button: React.FC<ButtonProps> = ({
   icon,
   iconRight,
   onInverse = false,
+  disabledReason,
+  reasonPlacement = 'top',
   className,
   children,
   disabled,
   type = 'button',
   ...rest
 }) => {
+  const reasonId = React.useId();
   const cls = [
     'btn',
     `btn-${variant}`,
@@ -61,10 +71,33 @@ export const Button: React.FC<ButtonProps> = ({
     iconOnly ? 'btn-icon' : '',
     loading ? 'is-loading' : '',
     onInverse ? 'on-inverse' : '',
+    disabledReason != null ? 'is-disabled' : '',
     className || '',
   ]
     .filter(Boolean)
     .join(' ');
+
+  if (disabledReason != null) {
+    const { onClick, ...other } = rest as any;
+    return (
+      <span className="tooltip-target btn-reason">
+        <button
+          type={type}
+          className={cls}
+          aria-disabled="true"
+          aria-describedby={reasonId}
+          onClick={(e) => e.preventDefault()}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault(); }}
+          {...other}
+        >
+          {icon}
+          {children}
+          {iconRight}
+        </button>
+        <span id={reasonId} role="tooltip" className={'tooltip tooltip-' + reasonPlacement}>{disabledReason}</span>
+      </span>
+    );
+  }
 
   return (
     <button type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>

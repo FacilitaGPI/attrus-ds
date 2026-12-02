@@ -145,6 +145,16 @@ export interface FileDropProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   sub?: React.ReactNode;
   icon?: React.ReactNode;
   disabled?: boolean;
+  /** One-line dropzone (L-107) for "Add more files" under a file list. `sub` goes to the right. */
+  compact?: boolean;
+  /** Per-file limit in bytes. Larger files are not passed to onFiles; they go to onReject. */
+  maxSize?: number;
+  /** Limit for the whole batch in bytes, counting `usedBytes`. Files past it go to onReject. */
+  maxTotal?: number;
+  /** Bytes already in the list (counted against maxTotal). */
+  usedBytes?: number;
+  /** Files refused by maxSize ('size') or maxTotal ('total'), so the product can show the error. */
+  onReject?: (rejected: { file: File; reason: 'size' | 'total' }[]) => void;
 }
 export declare const FileDrop: React.FC<FileDropProps>;
 
@@ -164,8 +174,19 @@ export interface FileRowProps extends React.HTMLAttributes<HTMLLIElement> {
   /** 0–100 — uploading hairline. */
   progress?: number;
   onRemove?: () => void;
+  /** Accessible name of the remove button. Default "Remove file". */
+  removeLabel?: string;
+  /** Right side instead of the built-in status chip (L-107): a Pill (Sent · In review · Approved · Fix requested) or a Button ("Replace file" — the filled single-file state). */
+  trailing?: React.ReactNode;
+  /** Error line under the sub line, in danger ink (e.g. "Over 10 MB"). */
+  error?: React.ReactNode;
 }
+/** Uploaded-file row. Without kind/tag, both come from the name's extension (PDF · XLSX · DOCX · images); without icon, a file glyph. */
 export declare const FileRow: React.FC<FileRowProps>;
+/** kind + tag from a file name's extension. */
+export declare function fileKind(name: string): { kind?: string; tag?: string };
+/** 2400000 → "2,4 MB" (locale-aware). */
+export declare function formatFileSize(bytes: number, locale?: string): string;
 
 export interface FileListBoxProps extends React.HTMLAttributes<HTMLDivElement> {
   head?: React.ReactNode;

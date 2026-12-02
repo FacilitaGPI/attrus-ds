@@ -29,8 +29,22 @@ export type ComboboxStatus = 'default' | 'error';
 
 export interface ComboboxProps {
   options: ComboOption[];
-  value?: string | null;
-  onChange?: (value: string) => void;
+  /** Selected value. With `multiple`, an array of values. */
+  value?: string | string[] | null;
+  /** Single: the chosen value. With `multiple`: the whole new array of values. */
+  onChange?(value: string | string[]): void;
+  /** Several values (L-120): checkbox per option, the list stays open after a pick, the
+      picks show as removable chips in the trigger. Backspace with an empty search removes
+      the last one. `value` and `onChange` work with string[]. */
+  multiple?: boolean;
+  /** multiple: above this many picks the trigger shows selectedLabel(n) instead of chips. */
+  maxChips?: number;
+  /** multiple: "N selected" text (trigger summary and list footer). Default n + " selected". */
+  selectedLabel?: (n: number) => React.ReactNode;
+  /** multiple: text of the clear-all action in the list footer. Default "Clear". */
+  clearLabel?: string;
+  /** multiple: accessible name of a chip's × button. Default "Remove " + the option text. */
+  removeLabel?: (optionText: string) => string;
   placeholder?: string;
   /** Shows the search header inside the popover. */
   searchable?: boolean;
@@ -72,6 +86,14 @@ export interface ComboboxProps {
   iconOnly?: boolean;
   className?: string;
   style?: React.CSSProperties;
+  /** Field label (L-130): wraps the control in .field; the trigger is named by label + value. */
+  label?: React.ReactNode;
+  /** Helper line under the control; error tone with status="error", tied to the trigger (aria-describedby). */
+  help?: React.ReactNode;
+  /** Required mark (*) after the label, as in Input. */
+  required?: boolean;
+  /** The trigger shows the chosen option's icon (e.g. the country's Flag) before the value. */
+  valueIcon?: boolean;
   'aria-label'?: string;
 }
 
@@ -125,11 +147,22 @@ export const Combobox: React.FC<ComboboxProps> = ({
   disabled = false,
   static: isStatic = false,
   align = 'start',
+  label,
+  help,
+  required = false,
+  valueIcon = false,
+  multiple = false,
+  maxChips,
+  selectedLabel = (n: number) => n + ' selected',
+  clearLabel = 'Clear',
+  removeLabel = (s: string) => 'Remove ' + s,
   className,
   style,
   ...rest
 }) => {
   const [open, setOpen] = React.useState(defaultOpen);
+  const uid = React.useId();
+  const labelId = uid + '-l', valueId = uid + '-v', helpId = uid + '-h';
   const [q, setQ] = React.useState('');
   const [active, setActive] = React.useState<string | null>(null);
   const wrapRef = React.useRef<HTMLDivElement>(null);
@@ -178,7 +211,22 @@ export const Combobox: React.FC<ComboboxProps> = ({
     };
   }, [open]);
 
-  const selected = options.find((o) => o.value === value) || null;
+  const vals: string[] = multiple ? (Array.isArray(value) ? value : value != null ? [value as string] : []) : [];
+  const selected = multiple ? null : options.find((o) => o.value === value) || null;
+  const isOn = (v: string) => (multiple ? vals.indexOf(v) !== -1 : v === value);
+  // Single: pick and close. Multiple: toggle, keep the list open, clear the search.
+  const pick = (v: string) => {
+    if (multiple) {
+      const next = vals.indexOf(v) !== -1 ? vals.filter((x) => x !== v) : [...vals, v];
+      if (onChange) onChange(next);
+      setQ('');
+      if (onSearchChange) onSearchChange('');
+      return;
+    }
+    if (onChange) onChange(v);
+    closePopover();
+  };
+  const removeVal = (v: string) => { if (onChange) onChange(vals.filter((x) => x !== v)); };
   const normalizedQ = normalizeSearchText(q);
   const filtered = q
     ? normalizedQ
@@ -190,6 +238,10 @@ export const Combobox: React.FC<ComboboxProps> = ({
   // Keyboard nav — wrapper-level so it works from the trigger AND the search
   // input. Arrow keys move `.is-active`; Enter commits the active option.
   const onWrapKeyDown = (e: React.KeyboardEvent) => {
+    if (multiple && e.key === 'Backspace' && q === '' && vals.length && !disabled) {
+      const tg = e.target as HTMLElement;
+      if (tg.tagName === 'INPUT' || tg.classList.contains('combobox-multi-toggle')) { e.preventDefault(); removeVal(vals[vals.length - 1]); return; }
+    }
     if (!open || !selectable.length) return;
     const idx = selectable.findIndex((o) => o.value === active);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -210,8 +262,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
       const hit = selectable.find((o) => o.value === active);
       if (hit) {
         e.preventDefault();
-        if (onChange) onChange(hit.value);
-        closePopover();
+        pick(hit.value);
       }
     }
   };
@@ -228,7 +279,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
       );
       lastGroup = o.group;
     }
-    const isSel = o.value === value;
+    const isSel = isOn(o.value);
     rendered.push(
       <li
         key={o.value}
@@ -240,10 +291,10 @@ export const Combobox: React.FC<ComboboxProps> = ({
         onMouseEnter={() => { if (!o.disabled) setActive(o.value); }}
         onClick={() => {
           if (o.disabled) return;
-          if (onChange) onChange(o.value);
-          closePopover();
+          pick(o.value);
         }}
       >
+        {multiple ? <span className="combobox-option-box" aria-hidden="true">{isSel ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg> : null}</span> : null}
         {o.icon != null ? <span className="combobox-option-icon" aria-hidden="true">{o.icon}</span> : null}
         <span className="combobox-option-content">
           <span className="combobox-option-label">{o.label}</span>
@@ -273,10 +324,16 @@ export const Combobox: React.FC<ComboboxProps> = ({
           {emptySub}
         </div>
       ) : (
-        <ul className="combobox-list" role="listbox">
+        <ul className="combobox-list" role="listbox" aria-multiselectable={multiple || undefined}>
           {rendered}
         </ul>
       )}
+      {multiple && vals.length ? (
+        <div className="combobox-multi-foot">
+          <span>{selectedLabel(vals.length)}</span>
+          <button type="button" className="combobox-multi-clear" onClick={() => { if (onChange) onChange([]); }}>{clearLabel}</button>
+        </div>
+      ) : null}
       {footMeta != null ? <div className="combobox-foot-meta">{footMeta}</div> : null}
       {footer ? (
         <div className="combobox-footer">
@@ -295,24 +352,66 @@ export const Combobox: React.FC<ComboboxProps> = ({
       style={style}
       onKeyDown={onWrapKeyDown}
     >
-      <button
-        type="button"
-        className="combobox-trigger"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        disabled={disabled}
-        aria-disabled={disabled || undefined}
-        onClick={() => { setOpen((o) => !o); setActive(value); }}
-        {...rest}
-      >
-        {iconOnly
-          ? <span className="combobox-trigger-icon">{(selected && selected.icon) != null ? selected!.icon : icon}</span>
-          : icon != null ? <span className="combobox-trigger-icon">{icon}</span> : null}
-        <span className={iconOnly ? 'combobox-value sr-only' : 'combobox-value'}>
-          {selected ? selected.label : <span className="combobox-placeholder">{placeholder}</span>}
-        </span>
-        <Chevron />
-      </button>
+      {multiple ? (
+        <div
+          className={['combobox-trigger', 'is-multi', vals.length ? 'has-values' : ''].filter(Boolean).join(' ')}
+          onMouseDown={(e) => { if (e.target === e.currentTarget && !disabled) { e.preventDefault(); setOpen((o) => !o); setActive(vals[0] || null); } }}
+        >
+          {icon != null ? <span className="combobox-trigger-icon">{icon}</span> : null}
+          {maxChips != null && vals.length > maxChips ? (
+            <span className="combobox-chip is-summary">{selectedLabel(vals.length)}</span>
+          ) : vals.map((v) => {
+            const o = options.find((x) => x.value === v);
+            const txt = o ? optionText(o) : v;
+            return (
+              <span key={v} className="combobox-chip">
+                <span className="combobox-chip-label">{o ? o.label : v}</span>
+                <button type="button" className="combobox-chip-remove" aria-label={removeLabel(txt)} disabled={disabled} onClick={(e) => { e.stopPropagation(); removeVal(v); }}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                </button>
+              </span>
+            );
+          })}
+          <button
+            type="button"
+            className="combobox-multi-toggle"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            disabled={disabled}
+            aria-disabled={disabled || undefined}
+            onClick={() => { setOpen((o) => !o); setActive(vals[0] || null); }}
+            aria-labelledby={label != null ? labelId : undefined}
+            aria-describedby={help != null ? helpId : undefined}
+            aria-invalid={status === 'error' || undefined}
+            {...rest}
+          >
+            <span className="combobox-value">{vals.length ? <span className="sr-only">{selectedLabel(vals.length)}</span> : <span className="combobox-placeholder">{placeholder}</span>}</span>
+            <Chevron />
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="combobox-trigger"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          disabled={disabled}
+          aria-disabled={disabled || undefined}
+          aria-labelledby={label != null ? labelId + ' ' + valueId : undefined}
+          aria-describedby={help != null ? helpId : undefined}
+          aria-invalid={status === 'error' || undefined}
+          onClick={() => { setOpen((o) => !o); setActive(vals[0] || null); }}
+          {...rest}
+        >
+          {iconOnly || (valueIcon && selected && selected.icon != null)
+            ? <span className="combobox-trigger-icon">{(selected && selected.icon) != null ? selected!.icon : icon}</span>
+            : icon != null ? <span className="combobox-trigger-icon">{icon}</span> : null}
+          <span id={valueId} className={iconOnly ? 'combobox-value sr-only' : 'combobox-value'}>
+            {selected ? selected.label : <span className="combobox-placeholder">{placeholder}</span>}
+          </span>
+          <Chevron />
+        </button>
+      )}
       {open && isStatic ? (
         <div className="combobox-popover" ref={popRef}>{popoverInner}</div>
       ) : null}
@@ -321,10 +420,17 @@ export const Combobox: React.FC<ComboboxProps> = ({
 
   // Portal the popover to <body> (fixed coords) so it escapes any overflow /
   // stacking ancestor. Static (gallery/doc) keeps it inline under the trigger.
-  if (isStatic || typeof document === 'undefined') return tree;
+  const field = label != null || help != null ? (
+    <div className="field combobox-field">
+      {label != null ? <label id={labelId} onClick={() => { const b = wrapRef.current && wrapRef.current.querySelector<HTMLButtonElement>('button'); b && b.focus(); }}>{label}{required ? <span className="req" aria-hidden="true">*</span> : null}</label> : null}
+      {tree}
+      {help != null ? <div id={helpId} className={['help', status === 'error' ? 'is-error' : ''].filter(Boolean).join(' ')}>{help}</div> : null}
+    </div>
+  ) : tree;
+  if (isStatic || typeof document === 'undefined') return field;
   return (
     <React.Fragment>
-      {tree}
+      {field}
       {open && pos
         ? createPortal(
             <div
@@ -339,7 +445,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
                 ...(align === 'end' ? { right: pos.right } : { left: pos.left }),
                 minWidth: pos.width,
                 margin: 0,
-                zIndex: 7000,
+                zIndex: 'var(--z-popover)' as any,
                 /* The consumer's own style comes last so it can override the
                    floor when the content still needs more room. */
                 ...style,

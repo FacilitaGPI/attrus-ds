@@ -71,6 +71,9 @@
       <div class="chip"><div class="swatch-mini" style="background: var(--color-background-inverse-press);"></div><div class="meta"><span class="key">--color-background-inverse-press</span><span class="desc">Press / active on dark</span></div></div>
       <div class="chip"><div class="swatch-mini" style="background: var(--color-background-inverse-selected);"></div><div class="meta"><span class="key">--color-background-inverse-selected</span><span class="desc">Selected row on dark</span></div></div>
       <div class="chip"><div class="swatch-mini" style="background: var(--color-background-inverse-brand);"></div><div class="meta"><span class="key">--color-background-inverse-brand</span><span class="desc">Brand-weight CTA / hero</span></div></div>
+      <div class="chip"><div class="swatch-mini" style="background: var(--color-background-navy);"></div><div class="meta"><span class="key">--color-background-navy</span><span class="desc">Navy surface (Navy 600) — same in light and dark</span></div></div>
+      <div class="chip"><div class="swatch-mini" style="background: var(--color-background-navy-strong);"></div><div class="meta"><span class="key">--color-background-navy-strong</span><span class="desc">Deep end of the navy gradient (Navy 800)</span></div></div>
+      <div class="chip"><div class="swatch-mini" style="background: var(--grad-navy);"></div><div class="meta"><span class="key">.surface-navy</span><span class="desc">--grad-navy + inverse content. Chat, Central hero, assistant column</span></div></div>
     </div>
 
     <h3 class="sub">Foregrounds · light</h3>
@@ -78,6 +81,7 @@
       <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-default);">Aa primary</div><div class="meta"><span class="key">--color-foreground-default</span><span class="desc">Body, headings</span></div></div>
       <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-secondary);">Aa secondary</div><div class="meta"><span class="key">--color-foreground-secondary</span><span class="desc">Hierarchy step 2</span></div></div>
       <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-muted);">Aa muted</div><div class="meta"><span class="key">--color-foreground-muted</span><span class="desc">Captions, helper</span></div></div>
+      <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-subtle);">Aa subtle</div><div class="meta"><span class="key">--color-foreground-subtle</span><span class="desc">Footnotes, "·" separators, tertiary meta only (~3:1, L-71)</span></div></div>
       <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-placeholder);">Aa placeholder</div><div class="meta"><span class="key">--color-foreground-placeholder</span><span class="desc">Disabled, placeholder</span></div></div>
       <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-accent);">Aa accent</div><div class="meta"><span class="key">--color-foreground-accent</span><span class="desc">Brand emphasis</span></div></div>
       <div class="chip foreground-demo"><div class="demo" style="color: var(--color-foreground-highlight);">Aa highlight</div><div class="meta"><span class="key">--color-foreground-highlight</span><span class="desc">Links, selected</span></div></div>
@@ -183,10 +187,12 @@
       </div>
     </div>
     <div class="demo-card">
-      <header class="demo-card-head"><div><h3>Tracks <code>--color-track-*</code> · <code>&lt;TrackBadge&gt;</code></h3><p>White caps at 10px on the track colour. The fills keep their light tone in the dark theme, since they carry white text; Enterprise gets a hairline edge there.</p></div><span class="demo-card-tag">Identity</span></header>
+      <header class="demo-card-head"><div><h3>Tracks <code>--color-track-*</code> · <code>&lt;TrackBadge&gt;</code></h3><p>White caps at 10px on the track colour. The fills keep their light tone in the dark theme, since they carry white text. On dark, Enterprise is slate (brand-primary-300). For a track name written in its colour, use <code>--color-track-*-text</code> (lifted on dark).</p></div><span class="demo-card-tag">Identity</span></header>
       <div class="demo-card-canvas" style="display:flex;gap:var(--space-4);align-items:center">
         <span class="track-badge track-corporate" aria-label="Corporate">Corp</span><span class="track-badge track-enterprise" aria-label="Enterprise">Ent</span><span class="track-badge track-business" aria-label="Business">Biz</span>
+        <span style="display:inline-flex;align-items:center;gap:var(--space-2);padding:6px 10px;border-radius:var(--radius-sm);background:var(--color-track-corporate);color:var(--color-foreground-on-solid);font-size:var(--fs-sm);font-weight:var(--w-bold)"><span class="track-badge track-corporate is-outline" aria-label="Corporate">Corp</span>outline</span>
         <span class="pill outline team-compliance"><span class="dot"></span><span class="pill-label">Em atenção</span></span>
+        <span style="display:inline-flex;gap:var(--space-4);font-size:var(--fs-md);font-weight:var(--w-bold)"><span style="color:var(--color-track-corporate-text)">Corporate</span><span style="color:var(--color-track-enterprise-text)">Enterprise</span><span style="color:var(--color-track-business-text)">Business</span></span>
       </div>
     </div>
   </section>

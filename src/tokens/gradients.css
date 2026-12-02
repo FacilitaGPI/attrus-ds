@@ -17,6 +17,12 @@
   --grad-brand-soft:  linear-gradient(135deg,
                         var(--color-brand-solid) 0%,
                         color-mix(in srgb, var(--color-pure-black) 20%, var(--color-brand-solid)) 100%);  /* @kind color */
+  /* Navy surface (L-110) — the brand's own dark: chat, Central hero, assistant column.
+     Same in light and dark (identity, like the track colours). Use through .surface-navy,
+     which also switches the content to the inverse pair. */
+  --color-background-navy:        var(--color-brand-primary-600);  /* #001D3A */
+  --color-background-navy-strong: var(--color-brand-primary-800);  /* #001226 */
+  --grad-navy:        linear-gradient(180deg, var(--color-background-navy-strong) 0%, var(--color-background-navy) 100%);  /* @kind color */
   --grad-ink:         linear-gradient(160deg,
                         color-mix(in srgb, var(--color-pure-black) 68%, var(--color-brand-solid)) 0%,
                         color-mix(in srgb, var(--color-pure-black) 45%, var(--color-brand-solid)) 55%,

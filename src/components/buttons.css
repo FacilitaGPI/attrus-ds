@@ -105,7 +105,8 @@
   padding: 0 var(--space-4);
   font-size: var(--fs-md);
 }
-.btn-sm > i, .btn-sm > svg, .btn-sm > svg { width: var(--icon-xs); height: var(--icon-xs); }
+/* L-101: 14px like md — at 12px the arrow head vanished and read as "−". xs keeps 12. */
+.btn-sm > i, .btn-sm > svg { width: var(--icon-sm); height: var(--icon-sm); }
 
 /* default = md — .btn reads var(--control-h-md) */
 
@@ -453,3 +454,13 @@
 .btn-primary[disabled], .btn-danger[disabled], .btn-success[disabled],
 .btn-primary.is-disabled, .btn-danger.is-disabled, .btn-success.is-disabled,
 .btn-group .btn-primary, .btn-group .btn-danger, .btn-group .btn-success { box-shadow: none; }
+
+/* DISABLED WITH A REASON (L-146) — .is-disabled look, but focusable (aria-disabled), so the
+   reason tooltip shows on hover and on keyboard focus. Hover/active do not change the fill. */
+.btn-reason { display: inline-flex; }
+.btn.is-disabled[aria-disabled="true"]:hover,
+.btn.is-disabled[aria-disabled="true"]:active { filter: none; transform: none; }
+.btn-reason > .btn.is-disabled:focus-visible { opacity: 0.5; box-shadow: var(--shadow-focus); }
+
+/* A link styled as a button (<a class="btn">) never shows the browser's link underline. */
+.btn, .btn:hover, .btn:focus-visible, .btn:active { text-decoration: none; }

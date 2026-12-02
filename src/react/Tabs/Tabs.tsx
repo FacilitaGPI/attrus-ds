@@ -24,6 +24,9 @@ export interface TabItem {
   count?: number | string;
   /** Icon-only segment (`.tab.is-icon`, pill variant) — label becomes aria-label; pass the glyph here. */
   icon?: React.ReactNode;
+  /** Before the label (L-126): an icon, a progress ring, a Flag — 16px, centred, decorative
+      (aria-hidden). Unlike `icon`, the label stays. Put any state it shows in the label or count. */
+  lead?: React.ReactNode;
   disabled?: boolean;
 }
 
@@ -110,7 +113,7 @@ export const Tabs: React.FC<TabsProps> = ({
           key={it.key}
           type="button"
           role="tab"
-          className={it.icon != null ? 'tab is-icon' : 'tab'}
+          className={it.icon != null ? 'tab is-icon' : it.lead != null ? 'tab has-lead' : 'tab'}
           aria-selected={value === it.key}
           aria-label={it.icon != null && typeof it.label === 'string' ? it.label : undefined}
           tabIndex={value === it.key ? 0 : -1}
@@ -134,6 +137,7 @@ export const Tabs: React.FC<TabsProps> = ({
             btns?.[next]?.focus();
           }}
         >
+          {it.icon == null && it.lead != null ? <span className="tab-lead" aria-hidden="true">{it.lead}</span> : null}
           {it.icon != null ? (
             it.icon
           ) : (

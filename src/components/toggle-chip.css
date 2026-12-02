@@ -8,15 +8,17 @@
 
    Structure: .toggle-chip  >  [icon]  label  [.toggle-chip-count]
    States:    :hover · [aria-pressed="true"] / .is-on · :disabled · :focus-visible
-   Variants:  .toggle-chip-sm · .on-inverse
+   Sizes (L-64, 1.6.0): md 40 (default) · .toggle-chip-sm 32 · .toggle-chip-xs 24 — the
+              control scale shared with Button, Input, Select and FilterChip.
+   Variants:  .on-inverse
    ============================================================ */
 
 .toggle-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: var(--control-h-sm);
-  padding: 0 var(--space-4);
+  height: var(--control-h-md);
+  padding: 0 var(--space-5);
   background: var(--color-background-surface);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-pill);
@@ -92,14 +94,20 @@
 .toggle-chip[aria-disabled="true"] .toggle-chip-count,
 .toggle-chip:has(input:disabled) .toggle-chip-count { color: var(--color-foreground-disabled); }
 
-/* ---------- Dense ---------- */
+/* ---------- Sizes (L-64) ----------
+   1.6.0 moved the scale up one step: sm is now 32 (was 24) and the default 40 (was 32).
+   To keep a 1.5 chip as it was: size="sm" → "xs", default → "sm". */
 .toggle-chip-sm {
+  height: var(--control-h-sm);
+  padding: 0 var(--space-4);
+}
+.toggle-chip-xs {
   height: var(--control-h-xs);
   padding: 0 var(--space-3);
   font-size: var(--fs-xs);
 }
-.toggle-chip-sm svg,
-.toggle-chip-sm i { width: 12px; height: 12px; }
+.toggle-chip-xs svg,
+.toggle-chip-xs i { width: 12px; height: 12px; }
 
 /* ---------- On inverse ---------- */
 .toggle-chip.on-inverse {
@@ -142,8 +150,8 @@
 /* Same optical nudge as .dt-outline: 11px Lato in a 24px box snaps its caps
    0.6px low. Lift the row half a pixel and hand it back to the glyphs, so only
    the bare label moves. */
-.toggle-chip-sm { padding-bottom: 1px; }
-.toggle-chip-sm > svg, .toggle-chip-sm > i, .toggle-chip-sm > .toggle-chip-count { margin-top: 1px; }
+.toggle-chip-xs { padding-bottom: 1px; }
+.toggle-chip-xs > svg, .toggle-chip-xs > i, .toggle-chip-xs > .toggle-chip-count { margin-top: 1px; }
 
 /* LABEL AND COUNT ON ONE BASELINE (L-18) — a fixed-height flex chip cannot use
    align-items: baseline (it shoves the line to the top), so the chip is a
@@ -153,3 +161,21 @@
 .toggle-chip { display: inline-grid; grid-auto-flow: column; justify-content: center; align-items: baseline; align-content: center; }
 .toggle-chip > svg, .toggle-chip > i { align-self: center; position: relative; top: -1px; }
 .toggle-chip:has(> svg, > i) { padding-top: 2px; }
+
+/* ICON CENTRED ON THE CHIP (L-131) — with an icon (or the remove X) the row is a centred
+   flex, and only label + count keep the shared baseline (L-18) inside .toggle-chip-text.
+   Measured: icon centre = chip centre, 0.4px from the label's cap centre (was 3.7px with
+   a Flag riding the text line). Plain-markup chips without the parts keep the grid above. */
+.toggle-chip.has-parts { display: inline-flex; align-items: center; justify-content: center; padding-top: 0; }
+.toggle-chip-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.toggle-chip-icon > svg, .toggle-chip-icon > i { width: 16px; height: 16px; stroke-width: var(--icon-stroke); }
+.toggle-chip-icon > img { display: block; }
+.toggle-chip-text { display: inline-grid; grid-auto-flow: column; align-items: baseline; gap: inherit; line-height: 1; }
+.toggle-chip.has-parts .toggle-chip-count { margin-top: 0; }
+.toggle-chip-xs.has-parts { padding-bottom: 0; }
+.toggle-chip-xs .toggle-chip-icon > svg, .toggle-chip-xs .toggle-chip-icon > i { width: 12px; height: 12px; stroke-width: var(--icon-stroke-thin); }
+/* Removable (L-131): selected tone, X after the label */
+.toggle-chip-x { display: inline-flex; align-items: center; flex-shrink: 0; margin-right: calc(var(--space-1) * -1); color: currentColor; opacity: .7; }
+.toggle-chip-x svg { width: 14px; height: 14px; }
+.toggle-chip.is-removable:hover .toggle-chip-x { opacity: 1; }
+.toggle-chip-xs .toggle-chip-x svg { width: 12px; height: 12px; }

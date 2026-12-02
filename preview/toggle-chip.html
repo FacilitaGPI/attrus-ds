@@ -95,13 +95,19 @@
   </section>
   <section class="doc-section">
     <h2><span class="num">02</span>Tamanho</h2>
-    <p class="lead">A variante densa cabe em barras de filtro e cabeçalhos de tabela.</p>
+    <p class="lead">A mesma escala dos outros controles do DS: md 40, sm 32, xs 24. <code>size="sm"</code> tem 32px aqui, no FilterChip, no Button, no Input e no Select.</p>
   <div class="spec">
     <div class="spec-head">
-      <div><h3>Dense <code>.toggle-chip-sm</code></h3><p>26px de altura, tipo <code>--fs-xs</code>.</p></div>
+      <div><h3>Escala <code>md</code> · <code>.toggle-chip-sm</code> · <code>.toggle-chip-xs</code></h3><p>40 · 32 · 24px. Na 1.5, o padrão tinha 32 e o <code>sm</code> 24: para manter um chip como era, troque <code>sm</code> por <code>xs</code> e o padrão por <code>sm</code>.</p></div>
       <span class="spec-tag">size</span>
     </div>
-    <div class="spec-canvas"><div class="toggle-chip-group"><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true">7 dias</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">30 dias</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">90 dias</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">Personalizado<span class="toggle-chip-count">3</span></button></div></div>
+    <div class="spec-canvas" style="flex-direction:column;align-items:flex-start;gap:var(--space-4)"><div class="toggle-chip-group"><button type="button" class="toggle-chip" aria-pressed="true">7 dias</button><button type="button" class="toggle-chip" aria-pressed="false">30 dias</button><button type="button" class="toggle-chip" aria-pressed="false">Personalizado<span class="toggle-chip-count">3</span></button></div><div class="toggle-chip-group"><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true">7 dias</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">30 dias</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">Personalizado<span class="toggle-chip-count">3</span></button></div><div class="toggle-chip-group"><button type="button" class="toggle-chip toggle-chip-xs" aria-pressed="true">7 dias</button><button type="button" class="toggle-chip toggle-chip-xs" aria-pressed="false">30 dias</button><button type="button" class="toggle-chip toggle-chip-xs" aria-pressed="false">Personalizado<span class="toggle-chip-count">3</span></button></div></div>
+  </div>
+  <div class="spec">
+    <div class="spec-head">
+      <div><h3>ToggleChip ou FilterChip</h3><p><b>Barra de filtros de uma tabela ou lista</b> (ao lado de busca, select e botões <code>sm</code>): <code>FilterChip</code>, com <code>chevron</code> quando abre opções e <code>count</code> quando liga e desliga. <b>Grupo de filtros rápidos fora da barra</b> (acima de um gráfico, num painel, numa folha de filtros): <code>ToggleChip</code>. Não misture os dois na mesma linha; se misturar, use o mesmo <code>size</code> nos dois.</p></div>
+      <span class="spec-tag">usage</span>
+    </div>
   </div>
   </section>
   <section class="doc-section">

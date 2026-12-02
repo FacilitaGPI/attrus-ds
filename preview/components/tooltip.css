@@ -13,7 +13,7 @@
 
 .tooltip {
   position: absolute;
-  z-index: 8000;
+  z-index: var(--z-tooltip);
   padding: var(--space-2) var(--space-3);
   background: var(--color-background-inverse);
   color: var(--color-foreground-inverse-default);

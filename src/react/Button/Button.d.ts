@@ -19,6 +19,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   iconRight?: React.ReactNode;
   /** On dark/brand panels: remaps ghost/secondary to the inverse foreground scale (`.on-inverse`). */
   onInverse?: boolean;
+  /** Why the button is unavailable (L-146). It looks disabled but uses aria-disabled (not
+      disabled): it stays in the Tab order, click and Enter do nothing, and hover / focus show
+      this text in a Tooltip, tied to the button (aria-describedby). Use it when a disabled
+      button blocks a flow. */
+  disabledReason?: React.ReactNode;
+  /** Side of the disabledReason tooltip. Default 'top'. */
+  reasonPlacement?: 'top' | 'bottom';
 }
 
 export declare const Button: React.FC<ButtonProps>;

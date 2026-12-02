@@ -12,7 +12,7 @@ import * as React from 'react';
  *
  * Note: prefix/suffix (.group) and leadIcon/trailIcon (.affix) are
  * mutually exclusive — group wins if both are passed. Sizes apply to
- * the plain/affix input; the group row is md-only by design.
+ * the plain/affix input and the group row (.group-sm / .group-lg, L-90).
  */
 
 export type InputSize = 'sm' | 'md' | 'lg';
@@ -182,7 +182,7 @@ export const Input: React.FC<InputProps> = ({
     // wins over static text on the same side: a cell is either a label or a
     // control, never both.
     control = (
-      <div className={['group', size === 'sm' ? 'group-sm' : '', groupShape === 'pill' ? 'is-pill' : '', groupShape === 'underline' ? 'underline' : '', status === 'error' ? 'is-error' : '', status === 'success' ? 'is-success' : '', status === 'warning' ? 'is-warning' : '', onInverse ? 'on-inverse' : ''].filter(Boolean).join(' ')}>
+      <div className={['group', size === 'sm' ? 'group-sm' : size === 'lg' ? 'group-lg' : '', groupShape === 'pill' ? 'is-pill' : '', groupShape === 'underline' ? 'underline' : '', status === 'error' ? 'is-error' : '', status === 'success' ? 'is-success' : '', status === 'warning' ? 'is-warning' : '', onInverse ? 'on-inverse' : ''].filter(Boolean).join(' ')}>
         {before != null ? renderAddon(before, 'l') : prefix != null ? <span className="fix l">{prefix}</span> : null}
         <input id={inputId} readOnly={readOnlyQuiet || rest.readOnly} {...rest} {...a11y} />
         {after != null ? renderAddon(after, 'r') : suffix != null ? <span className="fix r">{suffix}</span> : null}
@@ -487,15 +487,36 @@ export interface FileDropProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   /** Leading glyph (e.g. upload-cloud icon). */
   icon?: React.ReactNode;
   disabled?: boolean;
+  /** One-line dropzone (L-107) for "Add more files" under a file list. `sub` goes to the right. */
+  compact?: boolean;
+  /** Per-file limit in bytes. Larger files are not passed to onFiles; they go to onReject. */
+  maxSize?: number;
+  /** Limit for the whole batch in bytes, counting `usedBytes`. Files past it go to onReject. */
+  maxTotal?: number;
+  /** Bytes already in the list (counted against maxTotal). */
+  usedBytes?: number;
+  /** Files refused by maxSize ('size') or maxTotal ('total'), so the product can show the error. */
+  onReject?: (rejected: { file: File; reason: 'size' | 'total' }[]) => void;
 }
 /** Dashed dropzone — `.file-drop` with drag (`.is-dragging`) + click-to-browse. */
-export const FileDrop: React.FC<FileDropProps> = ({ onFiles, multiple = true, accept, title = 'Drop files here', sub, icon, disabled = false, className, ...rest }) => {
+export const FileDrop: React.FC<FileDropProps> = ({ onFiles, multiple = true, accept, title = 'Drop files here', sub, icon, disabled = false, compact = false, maxSize, maxTotal, usedBytes = 0, onReject, className, ...rest }) => {
   const [dragging, setDragging] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const emit = (list: FileList | null) => { if (list && list.length && onFiles) onFiles(Array.from(list)); };
+  const emit = (list: FileList | null) => {
+    if (!list || !list.length) return;
+    const ok: File[] = [], bad: { file: File; reason: 'size' | 'total' }[] = [];
+    let total = usedBytes;
+    Array.from(list).forEach((f) => {
+      if (maxSize != null && f.size > maxSize) bad.push({ file: f, reason: 'size' });
+      else if (maxTotal != null && total + f.size > maxTotal) bad.push({ file: f, reason: 'total' });
+      else { ok.push(f); total += f.size; }
+    });
+    if (ok.length && onFiles) onFiles(ok);
+    if (bad.length && onReject) onReject(bad);
+  };
   return (
     <div
-      className={['file-drop', dragging ? 'is-dragging' : '', className || ''].filter(Boolean).join(' ')}
+      className={['file-drop', compact ? 'is-compact' : '', dragging ? 'is-dragging' : '', className || ''].filter(Boolean).join(' ')}
       role="button"
       tabIndex={disabled ? undefined : 0}
       aria-disabled={disabled || undefined}
@@ -531,31 +552,57 @@ export interface FileRowProps extends React.HTMLAttributes<HTMLLIElement> {
   /** 0–100 — renders the `.file-progress` hairline while uploading. */
   progress?: number;
   onRemove?: () => void;
+  /** Accessible name of the remove button. Default "Remove file". */
+  removeLabel?: string;
+  /** Right side instead of the built-in status chip (L-107): a Pill (Sent · In review ·
+      Approved · Fix requested) or a Button ("Replace file" — the filled single-file state). */
+  trailing?: React.ReactNode;
+  /** Error line under the sub line, in danger ink (e.g. "Over 10 MB"). */
+  error?: React.ReactNode;
 }
+const FILE_KINDS: Record<string, [string, string]> = { pdf: ['pdf', 'PDF'], xls: ['csv', 'XLS'], xlsx: ['csv', 'XLSX'], csv: ['csv', 'CSV'], doc: ['doc', 'DOC'], docx: ['doc', 'DOCX'], png: ['img', 'PNG'], jpg: ['img', 'JPG'], jpeg: ['img', 'JPG'], webp: ['img', 'IMG'], heic: ['img', 'IMG'] };
+/** kind + tag from a file name's extension; used by FileRow when kind/tag are not given. */
+export function fileKind(name: string): { kind?: string; tag?: string } {
+  const ext = (String(name).split('.').pop() || '').toLowerCase();
+  const k = FILE_KINDS[ext];
+  return k ? { kind: k[0], tag: k[1] } : {};
+}
+/** 2400000 → "2,4 MB" (locale-aware, 1 decimal for MB, none for KB). */
+export function formatFileSize(bytes: number, locale = 'pt-BR'): string {
+  if (bytes >= 1e6) return (bytes / 1e6).toLocaleString(locale, { maximumFractionDigits: 1 }) + ' MB';
+  return Math.max(1, Math.round(bytes / 1e3)).toLocaleString(locale) + ' KB';
+}
+const FILE_GLYPH = <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg>;
 /** Uploaded-file row — `.file-row` (icon tile · meta · status · remove). Wrap rows in <FileListBox>. */
-export const FileRow: React.FC<FileRowProps> = ({ kind, icon, tag, name, sub, status, statusLabel, progress, onRemove, className, ...rest }) => (
+export const FileRow: React.FC<FileRowProps> = ({ kind, icon, tag, name, sub, status, statusLabel, progress, onRemove, removeLabel = 'Remove file', trailing, error, className, ...rest }) => {
+  const auto = typeof name === 'string' ? fileKind(name) : {};
+  const k = kind ?? auto.kind, tg = tag ?? auto.tag;
+  return (
   <li className={['file-row', className || ''].filter(Boolean).join(' ')} {...rest}>
-    <span className="file-icon" data-kind={kind}>
-      {icon}
-      {tag != null ? <span className="file-icon-tag">{tag}</span> : null}
+    <span className="file-icon" data-kind={k}>
+      {icon ?? FILE_GLYPH}
+      {tg != null ? <span className="file-icon-tag">{tg}</span> : null}
     </span>
     <span className="file-meta">
       <span className="file-name">{name}</span>
       {sub != null ? <span className={['file-sub', status === 'err' ? 'err' : ''].filter(Boolean).join(' ')}>{sub}</span> : null}
+      {error != null ? <span className="file-error" role="alert">{error}</span> : null}
       {progress != null ? (
         <span className="file-progress"><span style={{ width: `${Math.max(0, Math.min(100, progress))}%` }} /></span>
       ) : null}
     </span>
-    {status != null ? <span className={`file-status ${status}`}>{statusLabel != null ? statusLabel : status === 'ok' ? 'Uploaded' : status === 'pending' ? 'Uploading…' : 'Retry'}</span> : null}
+    {trailing != null ? <span className="file-trailing">{trailing}</span>
+      : status != null ? <span className={`file-status ${status}`}>{statusLabel != null ? statusLabel : status === 'ok' ? 'Uploaded' : status === 'pending' ? 'Uploading…' : 'Retry'}</span> : <span />}
     {onRemove ? (
-      <button type="button" className="file-remove" aria-label="Remove file" onClick={onRemove}>
+      <button type="button" className="file-remove" aria-label={removeLabel} onClick={onRemove}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
     ) : null}
   </li>
-);
+  );
+};
 
 export interface FileListBoxProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Uppercase head label (e.g. "3 files · 4.2 MB"). */

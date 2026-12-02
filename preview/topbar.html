@@ -348,6 +348,64 @@
     </div>
   </section>
 
+  <!-- 04b BREADCRUMB -->
+  <section class="doc-section" id="breadcrumb">
+    <h2><span class="num">04b</span>Breadcrumb lead</h2>
+    <p class="lead"><b>Prefer <a href="../components/BackNavBar/BackNavBar.html">BackNavBar</a></b> (1.6.0): the trail in a 48px bar under the top bar, with a Back button, as in the Portal V3 and ATTRUS ONE. Keep the top bar for product-level controls. The start of the bar can still carry where you are. One level is <code>&lt;TopbarLead icon&gt;Page&lt;/TopbarLead&gt;</code>. Several levels pass <code>items</code>: parents are links, "/" separates them, the last level is the current page (<code>aria-current="page"</code>, no link).</p>
+    <div class="spec">
+      <div class="spec-head">
+        <div><h3>Trail <code>.tb-lead.tb-crumbs</code></h3><p>Below 720px only the current page shows, after a back link to its parent, so the trail never pushes the bar's controls out.</p></div>
+        <span class="spec-tag">New in 1.5.1</span>
+      </div>
+      <div class="spec-canvas center">
+        <nav class="tb-lead tb-crumbs" aria-label="Breadcrumb"><a class="tb-crumbs-back" href="#" aria-label="Back to Funis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></a><ol><li><a href="#">Onboarding</a><span class="tb-crumbs-sep" aria-hidden="true">/</span></li><li><a href="#">Funis</a><span class="tb-crumbs-sep" aria-hidden="true">/</span></li><li class="is-current"><b aria-current="page">Corporate</b></li></ol></nav>
+      </div>
+<pre style="margin:0;padding:var(--space-4) var(--space-6)">&lt;TopbarLead items={[
+  { label: 'Onboarding', href: '/onboarding' },
+  { label: 'Funis', href: '/onboarding/funis' },
+  { label: 'Corporate' },
+]} /&gt;</pre>
+    </div>
+  </section>
+
+  <!-- 04c PHONE -->
+  <section class="doc-section" id="phone">
+    <h2><span class="num">04c</span>Phone bar</h2>
+    <p class="lead">Below 720px, or with <code>&lt;AppTopbar compact&gt;</code> at any width, the bar keeps the page title, the bell and the avatar. The sides are 20px. The language leaves the bar and becomes the first item of the account menu (<code>TopbarAccount language</code>), so it can still be changed on a phone.</p>
+    <div class="spec">
+      <div class="spec-head">
+        <div><h3>Compact <code>.topbar.is-compact</code></h3><p>The account trigger is the avatar alone and still announces "Account menu — name". Name and company stay in the menu head.</p></div>
+        <span class="spec-tag">New in 1.6.3</span>
+      </div>
+      <div class="spec-canvas center" style="padding-bottom:230px">
+        <div style="width:390px;max-width:100%;position:relative">
+          <div class="topbar is-compact" style="position:relative">
+            <span class="tb-lead"><b>Central de ativação</b></span>
+            <div class="tb-spacer">
+              <span class="tb-bell"><button type="button" class="tb-control icon" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button></span>
+              <div class="tb-account-wrap">
+                <button type="button" class="tb-account is-open" aria-haspopup="menu" aria-expanded="true" aria-label="Account menu — Julia Duarte"><span class="tb-avatar">JD</span></button>
+                <div class="menu tb-account-menu" role="menu">
+                  <div class="tb-account-menu-head"><span class="tb-avatar lg">JD</span><div class="tb-account-menu-id"><span class="nm">Julia Duarte</span><span class="co">Acme Ltda</span></div></div>
+                  <div class="menu-sep"></div>
+                  <button type="button" class="menu-item tb-account-lang" role="menuitem"><span class="menu-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="menu-item-title">Idioma</span><span class="menu-item-meta">PT-BR</span></button>
+                  <div class="menu-sep tb-account-lang-sep" role="separator"></div>
+                  <button type="button" class="menu-item" role="menuitem"><span></span><span class="menu-item-title">Meu perfil</span><span></span></button>
+                  <button type="button" class="menu-item is-danger" role="menuitem"><span></span><span class="menu-item-title">Sair</span><span></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<pre style="margin:0;padding:var(--space-4) var(--space-6)">&lt;AppTopbar compact lead={&lt;TopbarLead&gt;Central de ativação&lt;/TopbarLead&gt;}&gt;
+  &lt;TopbarBell /&gt;
+  &lt;TopbarAccount initials="JD" name="Julia Duarte" company="Acme Ltda"
+    language={{ code: 'PT-BR', label: 'Idioma', onClick: openLanguage }} items={…} /&gt;
+&lt;/AppTopbar&gt;</pre>
+    </div>
+  </section>
+
   <!-- 05 ACCOUNT -->
   <section class="doc-section" id="account">
     <h2><span class="num">05</span>Account menu</h2>

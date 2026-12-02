@@ -266,6 +266,12 @@ textarea.input.input-lg { height: auto; min-height: 120px; padding: var(--space-
 /* Small field — the toolbar size (32px), for a search with its own action */
 .group.group-sm { height: var(--control-h-sm); box-sizing: border-box; }
 .group.group-sm > input { font-size: var(--fs-sm); padding: 0 var(--space-3); }
+/* L-90 · lg group: the same height, type and inset as a plain .input-lg, so a
+   prefixed field lines up with lg fields and the 48px icon button beside it. */
+.group.group-lg { height: var(--control-h-lg); box-sizing: border-box; border-radius: var(--radius-md); }
+.group.group-lg > input { font-size: var(--fs-lg); padding: 0 var(--space-5); }
+.group.group-lg .fix { padding: 0 var(--space-5); }
+.group.group-lg > .fix-select > select { font-size: var(--fs-md); }
 /* The inset button is tuned for the 40px field; at 32px it keeps a 24px box of
    its own (4px clear of each edge) and centres its label with line-height 1,
    instead of inheriting a height that left the text low. */
@@ -715,6 +721,30 @@ textarea.input.input-lg { height: auto; min-height: 120px; padding: var(--space-
    under :has, which the token compiler cannot scope). */
 .select:has(> .input-lg) > .chev { right: var(--space-5); }
 .select > select.input.input-lg { padding-right: calc(var(--space-5) + var(--icon-sm) + var(--space-3)); }
+/* L-70 (prompt 09 · L-65) — a bare <select class="input"> (no .select wrapper) stands on its
+   own: no native arrow, the same right inset, and the DS chevron painted as a background at
+   the .chev position. A background image cannot read a CSS variable, so the stroke colour is
+   written into the SVG and MIRRORS the tokens (keep in sync):
+     light  foreground/muted          #5E6A82 · disabled #B8C1D1
+     dark   foreground/muted          #8A94A8 · disabled #3F4A61
+     inverse foreground/inverse-muted #8A94A8
+   Recommended path is still the .select wrapper or the React <Select>; inside the wrapper the
+   background is switched off so there is one chevron. */
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: calc(var(--input-pad-x, var(--space-4)) + var(--icon-sm) + var(--space-3));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E6A82' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--input-pad-x, var(--space-4)) center;
+  background-size: var(--icon-sm);
+}
+select.input.input-lg { background-position: right var(--space-5) center; }
+select.input:disabled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8C1D1' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+[data-theme="dark"] select.input:not(.on-inverse) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A94A8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+[data-theme="dark"] select.input:disabled { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233F4A61' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+select.input.on-inverse { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A94A8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 .select > select.input {
   appearance: none;
   -webkit-appearance: none;
@@ -1208,6 +1238,15 @@ textarea.input.input-lg { height: auto; min-height: 120px; padding: var(--space-
   transition: background var(--transition-fast), color var(--transition-fast);
 }
 .file-remove:hover { background: var(--color-background-subtle); color: var(--color-foreground-default); }
+/* L-107 — error line, trailing slot (Pill / Button) and the compact dropzone */
+.file-error { font-size: var(--fs-sm); color: var(--color-feedback-danger-foreground); }
+.file-trailing { display: inline-flex; align-items: center; gap: var(--space-2); }
+.file-remove:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.file-drop.is-compact { flex-direction: row; justify-content: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); text-align: left; }
+.file-drop.is-compact > svg, .file-drop.is-compact > i { width: var(--icon-lg); height: var(--icon-lg); }
+.file-drop.is-compact .ttl { font-size: var(--fs-sm); }
+.file-drop.is-compact .sub { margin-left: auto; }
+@media (max-width: 480px) { .file-drop.is-compact { flex-wrap: wrap; } .file-drop.is-compact .sub { margin-left: 0; flex-basis: 100%; } }
 .file-remove > svg, .file-remove > i { width: var(--icon-xs); height: var(--icon-xs); }
 
 

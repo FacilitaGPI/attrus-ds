@@ -52,10 +52,10 @@
 .sb-head .toggle:hover { background: var(--color-background-hover); color: var(--color-foreground-secondary); }
 .sb-head .toggle svg, .sb-head .toggle i { width: 14px; height: 14px; stroke-width: var(--icon-stroke); }
 
-.sb-body { flex: 1; padding: var(--space-3) 0; overflow-y: auto; overflow-x: hidden; }
+.sb-body { flex: 1; padding: var(--space-2) 0; overflow-y: auto; overflow-x: hidden; }
 
 .sb-section {
-  padding: var(--space-6) var(--space-5) var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-2);
   font-family: var(--font-sans);
   font-size: var(--fs-xxs); font-weight: var(--w-regular);
   color: var(--color-foreground-muted);
@@ -65,8 +65,7 @@
 
 .sb-item {
   display: flex; align-items: center; gap: 11px;
-  padding: 8px 10px; margin: 3px 10px;
-  height: 36px; box-sizing: border-box;
+  padding: 6px 10px; margin: 1px 10px; height: 32px; box-sizing: border-box;
   border-radius: var(--radius-sm);
   color: var(--color-foreground-default);
   font-size: var(--fs-md); font-weight: var(--w-regular);
@@ -164,11 +163,10 @@
 }
 .sb-children > .sb-children-inner { min-height: 0; }
 .sb-group[aria-expanded="true"] .sb-children { grid-template-rows: 1fr; }
-.sb-children-inner { padding: var(--space-1) 0; }
+.sb-children-inner { padding: 0; }
 .sb-children .sb-subitem {
   display: flex; align-items: center; gap: 10px;
-  padding: 8px 12px 8px 38px; margin: 2px 10px;
-  height: 38px; box-sizing: border-box;
+  padding: 4px 12px 4px 38px; margin: 1px 10px; height: 30px; box-sizing: border-box;
   border-radius: var(--radius-sm);
   color: var(--color-foreground-secondary);
   font-size: var(--fs-sm); font-weight: var(--w-regular);
@@ -244,7 +242,7 @@
    from assistive tech (visibility), not just moved off screen.
    ================================================================ */
 .sb.is-drawer {
-  position: fixed; top: 0; left: 0; bottom: 0; z-index: 9100;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: var(--z-modal);
   width: 280px; max-width: 85vw; height: auto; border-radius: 0;
   box-shadow: var(--shadow-xl);
   transform: translateX(-100%); visibility: hidden;
@@ -255,7 +253,7 @@
   transition: transform var(--duration-deliberate) var(--ease-emphasis), visibility 0s;
 }
 .sb-scrim {
-  position: fixed; inset: 0; z-index: 9000;
+  position: fixed; inset: 0; z-index: var(--z-scrim);
   background: var(--color-scrim);
   opacity: 0; pointer-events: none;
   transition: opacity var(--duration-base) var(--ease-standard);
@@ -266,6 +264,74 @@
 }
 
 /* Product name beside the brand and a context slot (L-30) */
-.sb-head .sb-product { margin-left: var(--space-2); font-weight: var(--w-regular); color: var(--color-foreground-muted); }
-.sb-context { padding: 0 var(--space-4) var(--space-3); }
+.sb-head .sb-product { margin-left: var(--space-2); margin-right: auto; font-weight: var(--w-regular); color: var(--color-foreground-muted); }
+/* L-69: 12px above the selector, same as the sides, so it clears the header rule. */
+.sb-context { padding: var(--space-4) var(--space-4) var(--space-3); }
 .sb.collapsed .sb-product, .sb.collapsed .sb-context { display: none; }
+
+/* ===== Pieces (L-50…L-53) ===== */
+/* Level-2 sub-item (L-51): deeper indent, the dot becomes a 1px vertical guide */
+.sb-children .sb-subitem.is-l2 { padding-left: 50px; height: 28px; }
+.sb-children .sb-subitem.is-l2::before { left: 38px; top: 0; bottom: 0; width: var(--border-hairline); height: auto; transform: none; border-radius: 0; background: var(--color-border-default); opacity: 1; }
+.sb-children .sb-subitem.is-l2:hover::before { background: var(--color-border-strong); }
+.sb-children .sb-subitem.is-l2.active::before { background: var(--color-brand-solid); width: 2px; }
+
+/* Section with an action (L-53): label left, ⋯ or link right */
+.sb-section.has-action { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); opacity: 1; padding-right: var(--space-3); }
+.sb-section.has-action .sb-section-label { opacity: 0.7; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-section.has-action > :not(.sb-section-label) { flex-shrink: 0; }
+/* The menu spans the section inside the rail: the rail clips overflow, so a menu anchored
+   to the ⋯ would run off its left edge. */
+.sb-section.has-action { position: relative; }
+.sb-section-action { position: static; display: inline-flex; }
+.sb-section-action .menu { top: calc(100% - var(--space-1)); left: var(--space-3); right: var(--space-3); min-width: 0; width: auto; letter-spacing: 0; text-transform: none; }
+.sb-section-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-foreground-muted); cursor: pointer; }
+.sb-section-btn svg { width: 14px; height: 14px; }
+.sb-section-btn:hover, .sb-section-btn[aria-expanded="true"] { background: var(--color-background-hover); color: var(--color-foreground-default); }
+.sb-section-link { padding: 0 var(--space-1); border: 0; background: transparent; font: inherit; font-size: var(--fs-xxs); letter-spacing: 0; text-transform: none; color: var(--color-foreground-accent); cursor: pointer; border-radius: var(--radius-2xs); }
+.sb-section-link:hover { text-decoration: underline; }
+.sb-section-btn:focus-visible, .sb-section-link:focus-visible, .sb-pin:focus-visible, .sb-grip:focus-visible, .sb-unpin:focus-visible, .sb-ctx-trigger:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.sb.collapsed .sb-section-action, .sb.collapsed .sb-section-link { display: none; }
+
+/* Pin on hover (L-53) */
+.sb-pin, .sb-unpin, .sb-grip { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-foreground-muted); cursor: pointer; }
+.sb-pin svg, .sb-unpin svg, .sb-grip svg { width: 13px; height: 13px; }
+.sb-pin { opacity: 0; margin-left: calc(var(--space-1) * -1); }
+.sb-item:hover .sb-pin, .sb-item:focus-within .sb-pin, .sb-item.is-pinned .sb-pin { opacity: 1; }
+.sb-item.is-pinned .sb-pin { color: var(--color-foreground-brand); }
+.sb-pin:hover, .sb-unpin:hover { background: var(--color-background-hover); color: var(--color-foreground-default); }
+.sb.collapsed .sb-pin { display: none; }
+
+/* Pinned block in edit mode: handle · icon · label · × */
+.sb-item.is-edit-row { cursor: default; gap: var(--space-2); padding-left: var(--space-1); }
+.sb-item.is-edit-row:hover { background: transparent; }
+.sb-grip { cursor: grab; }
+.sb-grip:active { cursor: grabbing; }
+.sb-item.is-drop { box-shadow: inset 0 2px 0 var(--color-accent-solid); }
+
+/* Context selector (L-52) */
+.sb-ctx { position: relative; }
+.sb-ctx-trigger { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--control-h-md); padding: var(--space-2) var(--space-3); border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--shape-control); background: var(--color-background-surface); font: inherit; text-align: left; color: var(--color-foreground-default); cursor: pointer; }
+.sb-ctx-trigger:hover { border-color: var(--color-border-strong); }
+.sb-ctx-trigger > svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--color-foreground-muted); transition: transform var(--duration-base) var(--ease-standard); }
+.sb-ctx.is-open .sb-ctx-trigger > svg { transform: rotate(180deg); }
+.sb-ctx-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.sb-ctx-caption { font-size: var(--fs-xxs); color: var(--color-foreground-muted); }
+.sb-ctx-value { font-size: var(--fs-sm); font-weight: var(--w-bold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-ctx-chips { display: inline-flex; gap: var(--space-1); flex-shrink: 0; }
+.sb-ctx-panel { position: absolute; top: calc(100% + var(--space-1)); left: 0; right: 0; z-index: 300; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3); border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-raised); box-shadow: var(--shadow-lg); }
+
+/* Footer logout as a real button */
+.sb-foot button.logout { padding: 0; border: 0; background: transparent; }
+
+/* DENSITY (L-149, 1.6.3) — compact is the default: item 32 · sub-item 30 · level 2 28, section
+   titles space-5 / space-2, no extra space around an open group. The first section title only
+   keeps space-2 on top. .sb.is-comfortable brings back the 1.6.2 rhythm (36 / 38 / 34). */
+.sb-body > .sb-section:first-child { padding-top: var(--space-2); }
+.sb.is-comfortable .sb-body { padding: var(--space-3) 0; }
+.sb.is-comfortable .sb-section { padding: var(--space-6) var(--space-5) var(--space-2); }
+.sb.is-comfortable .sb-body > .sb-section:first-child { padding-top: var(--space-6); }
+.sb.is-comfortable .sb-item { padding: 8px 10px; margin: 3px 10px; height: 36px; }
+.sb.is-comfortable .sb-children-inner { padding: var(--space-1) 0; }
+.sb.is-comfortable .sb-children .sb-subitem { padding: 8px 12px 8px 38px; margin: 2px 10px; height: 38px; }
+.sb.is-comfortable .sb-children .sb-subitem.is-l2 { height: 34px; }

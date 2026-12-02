@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mono · alternativas ao JetBrains Mono · ATTRUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;700&family=Source+Code+Pro:wght@400;700&family=Red+Hat+Mono:wght@400;700&family=DM+Mono:wght@400;700&family=Geist+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+main{max-width:1180px;margin:0 auto;padding:40px 32px 80px;display:flex;flex-direction:column;gap:24px}
+h1{margin:0;font-size:28px}
+.lead{margin:0;max-width:820px;font-size:14px;line-height:1.6;color:var(--color-foreground-secondary)}
+.ctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px}
+.ctl label{display:inline-flex;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.fc{display:flex;flex-direction:column;gap:14px;padding:20px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface)}
+.fc[data-font="JetBrains Mono"]{box-shadow:inset 0 0 0 2px var(--color-border-strong)}
+.fc-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.fc-n{display:block;font-size:18px;font-weight:700}
+.fc-why{display:block;font-size:12px;color:var(--color-foreground-muted);margin-top:2px}
+.fc-m{font-family:var(--font-sans);font-size:11px;color:var(--color-foreground-secondary);text-align:right;line-height:1.5;white-space:nowrap}
+.fc-m b{color:var(--color-foreground-default)}
+.fc-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.fc-k{font-size:11px;color:var(--color-foreground-muted);padding-top:3px}
+.fc-s{margin:0;font-size:14px;line-height:1.6}
+.fc-t{width:100%;border-collapse:collapse;font-size:13px}
+.fc-t td{padding:8px 0;border-top:var(--border-hairline) solid var(--color-border-subtle);vertical-align:middle}
+.fc-t td+td{padding-left:16px}
+.fc-t .pri{display:block}
+.fc-t .sub{display:block;font-size:11px;color:var(--color-foreground-muted)}
+.fc-t .r{text-align:right;font-variant-numeric:tabular-nums}
+.fc-lbls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ov{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)}
+.fc-badge{display:inline-flex;align-items:baseline;gap:8px;height:32px;align-items:center;padding:0 14px;border-radius:999px;border:var(--border-hairline) solid var(--color-border-default);font-size:12px}
+.fc-badge .cnt{font-size:11px;color:var(--color-foreground-muted)}
+.kb{font-size:11px;padding:2px 6px;border:var(--border-hairline) solid var(--color-border-strong);border-radius:4px;background:var(--color-background-subtle)}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;background:var(--color-background-surface);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);overflow:hidden}
+.cmp th,.cmp td{padding:10px 14px;text-align:left;border-bottom:var(--border-hairline) solid var(--color-border-subtle)}
+.cmp th{font-size:11px;color:var(--color-foreground-muted);font-weight:700}
+.cmp td.n{font-variant-numeric:tabular-nums}
+.ok{color:var(--color-feedback-success-foreground);font-weight:700}
+.warn{color:var(--color-feedback-warning-foreground);font-weight:700}
+</style></head>
+<body><main>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>Mono: alternativas ao JetBrains Mono</h1>
+<p class="lead">Cada card mostra a fonte nos lugares onde o DS usa mono, ao lado do Lato: no meio de uma frase, em IDs e valores de tabela, e em rótulos curtos. As medidas são calculadas aqui no navegador, com a fonte carregada. O que pesa na harmonia com o Lato: a altura do x (olho), a altura das maiúsculas e a largura de cada caractere. Por padrão os cards aplicam a correção que o DS usa hoje (<code>font-size-adjust</code>, que iguala a altura do x à do Lato); desligue para ver cada fonte crua.</p>
+</div>
+<div class="ctl"><label><input type="checkbox" id="adj" checked> Aplicar a correção de altura do x (como o DS faz hoje)</label><label><input type="checkbox" id="dark"> Tema escuro</label></div>
+<table class="cmp" id="cmp"><thead><tr><th>Fonte</th><th>Altura do x</th><th>Maiúsculas</th><th>Maiúscula ÷ x</th><th>Largura por caractere</th><th>Correção necessária</th></tr></thead><tbody></tbody></table>
+<div class="grid"><article class="fc" data-font="JetBrains Mono" id="f0">
+<header class="fc-h"><div><span class="fc-n" style="font-family:'JetBrains Mono',monospace">JetBrains Mono</span><span class="fc-why">hoje</span></div><div class="fc-m" data-metrics></div></header>
+<div class="fc-row"><span class="fc-k">Frase</span><p class="fc-s">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> enviada às <span class="m">14:02</span> para <span class="m">CP-847123</span>.</p></div>
+<div class="fc-row"><span class="fc-k">Tabela</span><table class="fc-t"><tbody>
+<tr><td><span class="pri">Açai Brasil S.A.</span><span class="sub m">cli_8f2a91 · 05/11 14:02</span></td><td class="m r">184.200,00</td><td class="m">N-741469</td></tr>
+<tr><td><span class="pri">Granjas do Vale Ltda.</span><span class="sub m">cli_77b0c4 · 04/11 09:18</span></td><td class="m r">42.800,00</td><td class="m">N-741470</td></tr>
+</tbody></table></div>
+<div class="fc-row"><span class="fc-k">Rótulos</span><div class="fc-lbls"><span class="ov m">Etapa 03 · KYC</span><span class="fc-badge"><span>Em onboarding</span><span class="m cnt">323</span></span><kbd class="kb m">⌘K</kbd></div></div>
+</article><article class="fc" data-font="IBM Plex Mono" id="f1">
+<header class="fc-h"><div><span class="fc-n" style="font-family:'IBM Plex Mono',monospace">IBM Plex Mono</span><span class="fc-why">humanista, desenhada para interface; par clássico com sans de traço suave</span></div><div class="fc-m" data-metrics></div></header>
+<div class="fc-row"><span class="fc-k">Frase</span><p class="fc-s">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> enviada às <span class="m">14:02</span> para <span class="m">CP-847123</span>.</p></div>
+<div class="fc-row"><span class="fc-k">Tabela</span><table class="fc-t"><tbody>
+<tr><td><span class="pri">Açai Brasil S.A.</span><span class="sub m">cli_8f2a91 · 05/11 14:02</span></td><td class="m r">184.200,00</td><td class="m">N-741469</td></tr>
+<tr><td><span class="pri">Granjas do Vale Ltda.</span><span class="sub m">cli_77b0c4 · 04/11 09:18</span></td><td class="m r">42.800,00</td><td class="m">N-741470</td></tr>
+</tbody></table></div>
+<div class="fc-row"><span class="fc-k">Rótulos</span><div class="fc-lbls"><span class="ov m">Etapa 03 · KYC</span><span class="fc-badge"><span>Em onboarding</span><span class="m cnt">323</span></span><kbd class="kb m">⌘K</kbd></div></div>
+</article><article class="fc" data-font="Source Code Pro" id="f2">
+<header class="fc-h"><div><span class="fc-n" style="font-family:'Source Code Pro',monospace">Source Code Pro</span><span class="fc-why">humanista e leve, olho baixo; a mais discreta ao lado de Lato</span></div><div class="fc-m" data-metrics></div></header>
+<div class="fc-row"><span class="fc-k">Frase</span><p class="fc-s">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> enviada às <span class="m">14:02</span> para <span class="m">CP-847123</span>.</p></div>
+<div class="fc-row"><span class="fc-k">Tabela</span><table class="fc-t"><tbody>
+<tr><td><span class="pri">Açai Brasil S.A.</span><span class="sub m">cli_8f2a91 · 05/11 14:02</span></td><td class="m r">184.200,00</td><td class="m">N-741469</td></tr>
+<tr><td><span class="pri">Granjas do Vale Ltda.</span><span class="sub m">cli_77b0c4 · 04/11 09:18</span></td><td class="m r">42.800,00</td><td class="m">N-741470</td></tr>
+</tbody></table></div>
+<div class="fc-row"><span class="fc-k">Rótulos</span><div class="fc-lbls"><span class="ov m">Etapa 03 · KYC</span><span class="fc-badge"><span>Em onboarding</span><span class="m cnt">323</span></span><kbd class="kb m">⌘K</kbd></div></div>
+</article><article class="fc" data-font="Red Hat Mono" id="f3">
+<header class="fc-h"><div><span class="fc-n" style="font-family:'Red Hat Mono',monospace">Red Hat Mono</span><span class="fc-why">geométrica suave, proporções próximas de Lato</span></div><div class="fc-m" data-metrics></div></header>
+<div class="fc-row"><span class="fc-k">Frase</span><p class="fc-s">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> enviada às <span class="m">14:02</span> para <span class="m">CP-847123</span>.</p></div>
+<div class="fc-row"><span class="fc-k">Tabela</span><table class="fc-t"><tbody>
+<tr><td><span class="pri">Açai Brasil S.A.</span><span class="sub m">cli_8f2a91 · 05/11 14:02</span></td><td class="m r">184.200,00</td><td class="m">N-741469</td></tr>
+<tr><td><span class="pri">Granjas do Vale Ltda.</span><span class="sub m">cli_77b0c4 · 04/11 09:18</span></td><td class="m r">42.800,00</td><td class="m">N-741470</td></tr>
+</tbody></table></div>
+<div class="fc-row"><span class="fc-k">Rótulos</span><div class="fc-lbls"><span class="ov m">Etapa 03 · KYC</span><span class="fc-badge"><span>Em onboarding</span><span class="m cnt">323</span></span><kbd class="kb m">⌘K</kbd></div></div>
+</article><article class="fc" data-font="DM Mono" id="f4">
+<header class="fc-h"><div><span class="fc-n" style="font-family:'DM Mono',monospace">DM Mono</span><span class="fc-why">baixa e compacta, estilo editorial</span></div><div class="fc-m" data-metrics></div></header>
+<div class="fc-row"><span class="fc-k">Frase</span><p class="fc-s">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> enviada às <span class="m">14:02</span> para <span class="m">CP-847123</span>.</p></div>
+<div class="fc-row"><span class="fc-k">Tabela</span><table class="fc-t"><tbody>
+<tr><td><span class="pri">Açai Brasil S.A.</span><span class="sub m">cli_8f2a91 · 05/11 14:02</span></td><td class="m r">184.200,00</td><td class="m">N-741469</td></tr>
+<tr><td><span class="pri">Granjas do Vale Ltda.</span><span class="sub m">cli_77b0c4 · 04/11 09:18</span></td><td class="m r">42.800,00</td><td class="m">N-741470</td></tr>
+</tbody></table></div>
+<div class="fc-row"><span class="fc-k">Rótulos</span><div class="fc-lbls"><span class="ov m">Etapa 03 · KYC</span><span class="fc-badge"><span>Em onboarding</span><span class="m cnt">323</span></span><kbd class="kb m">⌘K</kbd></div></div>
+</article><article class="fc" data-font="Geist Mono" id="f5">
+<header class="fc-h"><div><span class="fc-n" style="font-family:'Geist Mono',monospace">Geist Mono</span><span class="fc-why">neo-grotesca, muito usada em produtos SaaS</span></div><div class="fc-m" data-metrics></div></header>
+<div class="fc-row"><span class="fc-k">Frase</span><p class="fc-s">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> enviada às <span class="m">14:02</span> para <span class="m">CP-847123</span>.</p></div>
+<div class="fc-row"><span class="fc-k">Tabela</span><table class="fc-t"><tbody>
+<tr><td><span class="pri">Açai Brasil S.A.</span><span class="sub m">cli_8f2a91 · 05/11 14:02</span></td><td class="m r">184.200,00</td><td class="m">N-741469</td></tr>
+<tr><td><span class="pri">Granjas do Vale Ltda.</span><span class="sub m">cli_77b0c4 · 04/11 09:18</span></td><td class="m r">42.800,00</td><td class="m">N-741470</td></tr>
+</tbody></table></div>
+<div class="fc-row"><span class="fc-k">Rótulos</span><div class="fc-lbls"><span class="ov m">Etapa 03 · KYC</span><span class="fc-badge"><span>Em onboarding</span><span class="m cnt">323</span></span><kbd class="kb m">⌘K</kbd></div></div>
+</article></div>
+</main>
+<script>
+(function(){
+var fonts=["JetBrains Mono","IBM Plex Mono","Source Code Pro","Red Hat Mono","DM Mono","Geist Mono"];
+function met(fam){var c=document.createElement('canvas').getContext('2d');c.font='100px '+fam;var x=c.measureText('x').actualBoundingBoxAscent/100,H=c.measureText('H').actualBoundingBoxAscent/100,w=c.measureText('0123456789').width/1000;return {x:x,H:H,w:w};}
+function f2(n){return n.toFixed(3).replace('.',',')}
+function pct(a,b){var p=Math.round((a/b-1)*100);return (p>0?'+':'')+p+'%';}
+function run(){
+ var lato=met("'Lato'"),adj=document.getElementById('adj').checked,tb=document.querySelector('#cmp tbody'),rows=[];
+ rows.push('<tr><td><b>Lato (sans do DS)</b></td><td class="n">'+f2(lato.x)+'</td><td class="n">'+f2(lato.H)+'</td><td class="n">'+f2(lato.H/lato.x)+'</td><td class="n">—</td><td>—</td></tr>');
+ fonts.forEach(function(f,i){var m=met("'"+f+"'"),fix=lato.x/m.x,ratio=m.H/m.x,lr=lato.H/lato.x,d=Math.abs(ratio/lr-1);
+  var card=document.getElementById('f'+i);card.querySelectorAll('.m, .fc-n').forEach(function(el){el.style.fontFamily="'"+f+"', monospace";el.style.fontSizeAdjust=adj&&el.classList.contains('m')?String(lato.x):'none';});
+  card.querySelector('[data-metrics]').innerHTML='x <b>'+f2(m.x)+'</b> ('+pct(m.x,lato.x)+' vs Lato)<br>maiúscula ÷ x <b>'+f2(ratio)+'</b> (Lato '+f2(lr)+')<br>largura <b>'+f2(m.w)+'</b> em';
+  rows.push('<tr><td><b style="font-family:\''+f+'\',monospace">'+f+'</b></td><td class="n">'+f2(m.x)+' <span style="color:var(--color-foreground-muted)">('+pct(m.x,lato.x)+')</span></td><td class="n">'+f2(m.H)+'</td><td class="n '+(d<.06?'ok':'warn')+'">'+f2(ratio)+'</td><td class="n">'+f2(m.w)+' em</td><td class="n">'+(Math.abs(fix-1)<.02?'<span class="ok">nenhuma</span>':'×'+fix.toFixed(2).replace('.',','))+'</td></tr>');
+ });
+ tb.innerHTML=rows.join('');
+}
+document.getElementById('adj').addEventListener('change',run);
+document.getElementById('dark').addEventListener('change',function(e){document.documentElement.setAttribute('data-theme',e.target.checked?'dark':'light')});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){Promise.all(fonts.concat(['Lato']).map(function(f){return document.fonts.load("400 16px '"+f+"'")})).then(run,run)});
+})();
+</script>
+</body></html>

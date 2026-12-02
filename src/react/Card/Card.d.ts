@@ -2,7 +2,7 @@ import * as React from 'react';
 
 export type CardVariant = 'default' | 'flat' | 'subtle' | 'sunken' | 'raised' | 'floating' | 'hero' | 'inverse';
 /** Frosted surface by role: surface (over imagery, in content) · chrome (fixed bar/panel) · overlay (popover, menu) · hero (over a dark hero or photo; dark in both themes). */
-export type CardGlass = 'surface' | 'chrome' | 'overlay' | 'hero';
+export type CardGlass = 'surface' | 'chrome' | 'overlay' | 'hero' | 'navy';
 export type CardAccent = 'success' | 'warning' | 'danger' | 'info';
 export type CardDensity = 'compact' | 'default' | 'spacious';
 
@@ -15,7 +15,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   density?: CardDensity;
   /** Clip children to the rounded corners (tables, images). */
   clip?: boolean;
-  /** Frosted surface by role (.card.glass-<role>). Put the card over an image or gradient — on a flat surface glass has nothing to blur. */
+  /** Frosted surface by role (.card.glass-<role>). Put the card over an image or gradient — on a flat surface glass has nothing to blur.  navy = over .surface-navy (L-111). */
   glass?: CardGlass;
   /** Hover/press affordance (`.card.interactive`). */
   interactive?: boolean;
@@ -34,6 +34,12 @@ export interface CardStatProps extends React.HTMLAttributes<HTMLDivElement> {
   foot?: React.ReactNode;
   /** Tone of the foot line. */
   footTone?: 'default' | 'success' | 'warning' | 'danger';
+  /** Icon beside the number, 20px, in the number's tone (L-81). */
+  icon?: React.ReactNode;
+  /** The whole stat becomes a link (L-81). Hover background and focus ring; the accessible name is its content. */
+  href?: string;
+  /** The whole stat becomes a button (L-81). Kept apart from onClick, which stays on the plain div. */
+  onPress?: () => void;
 }
 
 export interface CardSlotProps extends React.HTMLAttributes<HTMLDivElement> {}

@@ -307,10 +307,12 @@
    ---------------------------------------------------------------- */
 .dt tbody td {
   padding: var(--space-4) var(--space-5);
-  font-size: var(--fs-md);
   color: var(--color-foreground-default);
   vertical-align: middle;
 }
+/* L-142: cell and .pri/.sub sizes sit in :where() (specificity 0), so a DS text class on the
+   cell (.body, .body-sm, .caption, .mono…) sets the size. Without a class nothing changes. */
+:where(.dt tbody td) { font-size: var(--fs-md); }
 .dt tbody td.right  { text-align: right; }
 .dt tbody td.center { text-align: center; }
 
@@ -323,18 +325,18 @@
   min-width: 0;
 }
 .dt-cell-stack > .pri {
-  font-size: var(--fs-md);
   font-weight: var(--w-regular);
   color: var(--color-foreground-default);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+:where(.dt-cell-stack > .pri) { font-size: var(--fs-md); }
 .dt-cell-stack > .sub {
-  font-size: var(--fs-xs);
   color: var(--color-foreground-muted);
   white-space: nowrap;
 }
+:where(.dt-cell-stack > .sub) { font-size: var(--fs-xs); }
 .dt-cell-stack > .sub.mono {
   font-family: var(--font-mono);
   font-size-adjust: var(--font-mono-adjust);
@@ -474,16 +476,24 @@
    6. SIZES
    ---------------------------------------------------------------- */
 .dt-sm thead th        { padding: var(--space-2) var(--space-4); }
-.dt-sm tbody td        { padding: var(--space-3) var(--space-4); font-size: var(--fs-sm); }
-.dt-sm .dt-cell-stack > .pri { font-size: var(--fs-sm); }
-.dt-sm .dt-cell-stack > .sub { font-size: var(--fs-xxs); }
+.dt-sm tbody td        { padding: var(--space-3) var(--space-4); }
+:where(.dt-sm tbody td) { font-size: var(--fs-sm); }
+.dt-sm .dt-cell-stack > .pri { }
+:where(.dt-sm .dt-cell-stack > .pri) { font-size: var(--fs-sm); }
+.dt-sm .dt-cell-stack > .sub { }
+:where(.dt-sm .dt-cell-stack > .sub) { font-size: var(--fs-xxs); }
+/* L-56: a sm row with a lead cell (avatar/icon + two lines) is 52px, the ATTRUS ONE list row.
+   Rows without a lead keep the compact padding. Scale with a lead: sm 52 · md 58 · lg 67. */
+.dt.dt-sm tbody tr:has(.dt-cell-lead) { height: 52px; }
 .dt-sm .dt-cell-lead > .ic-tile { width: 28px; height: var(--control-h-xs); border-radius: var(--radius-sm); }
 .dt-sm .dt-cell-lead > .ic-tile > i, .dt-sm .dt-cell-lead > .ic-tile > svg,
 .dt-sm .dt-cell-lead > .ic-tile > svg { width: var(--icon-sm); height: var(--icon-sm); }
 
 .dt-lg thead th        { padding: var(--space-4) var(--space-6); font-size: var(--fs-xs); }
-.dt-lg tbody td        { padding: var(--space-5) var(--space-6); font-size: var(--fs-base); }
-.dt-lg .dt-cell-stack > .pri { font-size: var(--fs-base); }
+.dt-lg tbody td        { padding: var(--space-5) var(--space-6); }
+:where(.dt-lg tbody td) { font-size: var(--fs-base); }
+.dt-lg .dt-cell-stack > .pri { }
+:where(.dt-lg .dt-cell-stack > .pri) { font-size: var(--fs-base); }
 .dt-lg .dt-cell-lead > .ic-tile { width: 40px; height: 40px; }
 
 
@@ -1941,7 +1951,11 @@ a.dt-detail-card:focus-visible { outline: none; box-shadow: var(--shadow-focus);
 /* LIST · EXAMPLE CELL — in a reference list the right slot holds a rendered
    example, not a figure; it keeps its own layout and never truncates. */
 @container (max-width: 560px) {
-  .dt-responsive.dt-m-list .dt tbody td[data-m="amount"]:not(.dt-num) { display: flex; align-items: center; justify-content: flex-end; grid-row: 1 / span 2; }
+  .dt-responsive.dt-m-list .dt tbody td[data-m="amount"]:not(.dt-num) { display: flex; align-items: center; justify-content: flex-end; }
+  /* L-67: it spans both lines only when the row has no meta; with a meta it keeps the top
+     line and drops its second line (.sub), which belongs to the meta. */
+  .dt-responsive.dt-m-list .dt tbody tr:not(:has(> td[data-m="meta"])) > td[data-m="amount"]:not(.dt-num) { grid-row: 1 / span 2; }
+  .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub { display: none; }
 }
 
 /* LIST · CODE TITLE — in a reference table the title IS a class name, so it

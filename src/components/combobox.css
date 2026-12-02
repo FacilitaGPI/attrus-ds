@@ -18,7 +18,8 @@
   gap: var(--space-3);
   width: 100%;
   height: var(--control-h-md);
-  padding: 0 var(--space-3) 0 var(--space-4);
+  /* L-71: same inset both sides as the Select (12px), so the chevron lines up. */
+  padding: 0 var(--space-4);
   background: var(--color-background-surface);
   border: var(--border-hairline) solid var(--color-border-default);
   border-radius: var(--shape-control);
@@ -106,7 +107,7 @@
      its veil; at 7000 the popover was trapped under the scrim in exactly the
      case where a picker is most needed. Tooltip 8000 sits below for the same
      reason it sits below a modal: it annotates, it does not collect input. */
-  z-index: 9200;
+  z-index: var(--z-popover);
   background: var(--color-background-surface);
   border: var(--border-hairline) solid var(--color-border-default);
   border-radius: var(--radius-md);
@@ -180,6 +181,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-height: var(--control-h-sm); /* L-79 · same floor as .menu-item */
+  box-sizing: border-box;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-xs);
   cursor: pointer;
@@ -349,11 +352,11 @@
    SIZE + ICON-ONLY
    ---------------------------------------------------------------- */
 /* sm — the 32px trigger that sits beside sm buttons in a table toolbar. */
-.combobox-sm .combobox-trigger { height: var(--control-h-sm); padding: 0 var(--space-2) 0 var(--space-3); gap: var(--space-2); font-size: var(--fs-sm); }
+.combobox-sm .combobox-trigger { height: var(--control-h-sm); padding: 0 var(--space-4); gap: var(--space-2); font-size: var(--fs-sm); }
 /* icon-only — the glyph IS the value (a sort order, a view mode). The label is
    kept as sr-only so the trigger still announces what is selected. */
 .combobox.is-icon-only { display: inline-block; width: auto; align-self: flex-start; }
-.combobox.is-icon-only .combobox-trigger { width: auto; padding: 0 var(--space-2) 0 var(--space-2-5); gap: var(--space-1); }
+.combobox.is-icon-only .combobox-trigger { width: auto; padding: 0 var(--space-3); gap: var(--space-1); }
 .combobox.is-icon-only .combobox-trigger-icon { color: var(--color-foreground-default); }
 /* Option glyph in the list (always shown when the option carries one) */
 .combobox-option-icon { flex-shrink: 0; display: inline-flex; color: var(--color-foreground-secondary); }
@@ -362,3 +365,41 @@
    24px and spilled out. Size the glyph itself, like .combobox-option-icon. */
 .combobox-trigger-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .combobox-trigger-icon > svg, .combobox-trigger-icon > i { width: var(--icon-sm); height: var(--icon-sm); stroke-width: var(--icon-stroke); }
+
+/* ----------------------------------------------------------------
+   MULTIPLE (L-120) — chips in the trigger, checkbox per option,
+   footer with the count and "Clear". The trigger grows in height.
+   ---------------------------------------------------------------- */
+.combobox-trigger.is-multi { height: auto; min-height: var(--control-h-md); flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2); cursor: text; }
+.combobox-trigger.is-multi:not(.has-values) { padding-left: var(--space-4); }
+.combobox-sm .combobox-trigger.is-multi { min-height: var(--control-h-sm); }
+.combobox-multi-toggle { flex: 1 1 48px; display: flex; align-items: center; gap: var(--space-2); min-width: 48px; height: calc(var(--control-h-md) - var(--space-2) - 2px); padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.combobox-multi-toggle .combobox-value { flex: 1; min-width: 0; }
+.combobox-multi-toggle .combobox-chevron { margin-left: auto; }
+.combobox-multi-toggle:focus-visible { outline: none; }
+.combobox-trigger.is-multi:focus-within { border-color: var(--color-accent-solid); box-shadow: var(--shadow-focus); }
+.combobox-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; height: 24px; padding: 0 2px 0 var(--space-2); border-radius: var(--radius-sm); background: var(--color-background-subtle); box-shadow: inset 0 0 0 var(--border-hairline) var(--color-border-default); font-size: var(--fs-sm); color: var(--color-foreground-default); }
+.combobox-chip.is-summary { padding-right: var(--space-2); font-weight: var(--w-bold); }
+.combobox-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combobox-chip-remove { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-foreground-muted); cursor: pointer; }
+.combobox-chip-remove svg { width: 12px; height: 12px; }
+.combobox-chip-remove:hover { background: var(--color-background-hover); color: var(--color-foreground-default); }
+.combobox-chip-remove:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+/* Option checkbox — the trailing check is replaced by the box */
+.combobox-option-box { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1.5px var(--color-border-strong); color: var(--color-foreground-on-solid); }
+.combobox-option-box svg { width: 12px; height: 12px; }
+.combobox-option.is-selected .combobox-option-box { background: var(--color-accent-solid); box-shadow: none; }
+.combobox-list[aria-multiselectable="true"] .combobox-option-check { display: none; }
+.combobox-list[aria-multiselectable="true"] .combobox-option.is-selected { background: transparent; color: var(--color-foreground-default); }
+.combobox-list[aria-multiselectable="true"] .combobox-option.is-selected .combobox-option-label { font-weight: var(--w-bold); }
+.combobox-list[aria-multiselectable="true"] .combobox-option.is-active { background: var(--color-background-hover); }
+.combobox-multi-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-top: var(--border-hairline) solid var(--color-border-subtle); font-size: var(--fs-xs); color: var(--color-foreground-muted); }
+.combobox-multi-clear { padding: 0; border: 0; background: none; font: inherit; color: var(--color-foreground-accent); cursor: pointer; border-radius: var(--radius-2xs); }
+.combobox-multi-clear:hover { text-decoration: underline; }
+.combobox-multi-clear:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* FIELD + VALUE ICON (L-130) — label / help come from .field (inputs.css). The leading slot
+   takes a 16px Flag without shrinking it (Lucide icons stay at --icon-sm). */
+.combobox-field > .combobox { width: 100%; }
+.combobox-trigger-icon > img { display: block; width: 16px; height: 16px; }
+.combobox-trigger-icon:has(> img) { width: 16px; height: 16px; }

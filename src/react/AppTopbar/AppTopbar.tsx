@@ -18,10 +18,14 @@ export interface AppTopbarProps extends React.HTMLAttributes<HTMLDivElement> {
   search?: React.ReactNode;
   /** Right-aligned cluster (.tb-spacer): TopbarControl/Live/Bell/Account. */
   children?: React.ReactNode;
+  /** Phone layout at any width (L-121): 20px sides, search as an icon, live and language out of
+      the bar (language moves into the TopbarAccount menu), account as the avatar only. Applied
+      automatically below 720px. */
+  compact?: boolean;
 }
 
-export const AppTopbar: React.FC<AppTopbarProps> = ({ lead, primary, search, children, className, ...rest }) => (
-  <div className={['topbar', className || ''].filter(Boolean).join(' ')} {...rest}>
+export const AppTopbar: React.FC<AppTopbarProps> = ({ lead, primary, search, compact = false, children, className, ...rest }) => (
+  <div className={['topbar', compact ? 'is-compact' : '', className || ''].filter(Boolean).join(' ')} {...rest}>
     {lead}
     {primary}
     {search}
@@ -31,10 +35,43 @@ export const AppTopbar: React.FC<AppTopbarProps> = ({ lead, primary, search, chi
 
 
 /** Breadcrumb at the start of the bar (L-31): icon + page, or a trail. */
-export interface TopbarLeadProps extends React.HTMLAttributes<HTMLSpanElement> { icon?: React.ReactNode; }
-export const TopbarLead: React.FC<TopbarLeadProps> = ({ icon, className, children, ...rest }) => (
-  <span className={['tb-lead', className || ''].filter(Boolean).join(' ')} {...rest}>{icon}<b>{children}</b></span>
-);
+export interface TopbarCrumb {
+  label: React.ReactNode;
+  /** Link of a parent level. The last item is the current page: never a link. */
+  href?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+}
+export interface TopbarLeadProps extends React.HTMLAttributes<HTMLElement> {
+  icon?: React.ReactNode;
+  /** Multi-level trail (L-57), e.g. Onboarding / Funis / Corporate. The last item is the
+      current page (aria-current="page", no link); "/" separates levels. Under 720px only the
+      last level shows, with a back link to the previous one. Without items, children is the page.
+      For a page trail prefer <BackNavBar> under the top bar (1.6.0). */
+  items?: TopbarCrumb[];
+  /** Accessible name of the trail. Default "Breadcrumb". */
+  label?: string;
+  /** Accessible name of the phone back link. Default "Back to " + the previous label (when it is a string). */
+  backLabel?: string;
+}
+const CHEV_LEFT = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>;
+export const TopbarLead: React.FC<TopbarLeadProps> = ({ icon, items, label = 'Breadcrumb', backLabel, className, children, ...rest }) => {
+  if (!items || !items.length) return <span className={['tb-lead', className || ''].filter(Boolean).join(' ')} {...rest}>{icon}<b>{children}</b></span>;
+  const last = items.length - 1, prev = last > 0 ? items[last - 1] : null;
+  return (
+    <nav className={['tb-lead', 'tb-crumbs', className || ''].filter(Boolean).join(' ')} aria-label={label} {...rest}>
+      {icon}
+      {prev && prev.href ? <a className="tb-crumbs-back" href={prev.href} onClick={prev.onClick} aria-label={backLabel || (typeof prev.label === 'string' ? 'Back to ' + prev.label : 'Back')}>{CHEV_LEFT}</a> : null}
+      <ol>
+        {items.map((it, i) => (
+          <li key={i} className={i === last ? 'is-current' : undefined}>
+            {i === last ? <b aria-current="page">{it.label}</b> : it.href ? <a href={it.href} onClick={it.onClick}>{it.label}</a> : <span>{it.label}</span>}
+            {i < last ? <span className="tb-crumbs-sep" aria-hidden="true">/</span> : null}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+};
 /** Language control (L-31): globe + language code. `label` is the accessible name, e.g. "Language: Português". */
 export interface TopbarLanguageProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { code: string; label: string; }
 export const TopbarLanguage: React.FC<TopbarLanguageProps> = ({ code, label, className, ...rest }) => (
@@ -153,6 +190,10 @@ export interface TopbarAccountProps {
       (.tb-account.is-compact). Applied automatically below 760px; pass it to
       force the compact form at any width. The name stays as aria-label. */
   compact?: boolean;
+  /** Language switch for phones (L-121): below 720px (or inside AppTopbar compact) it is the
+      first item of this menu, with the code on the right, because TopbarLanguage leaves the bar
+      there. Hidden on wider bars, where TopbarLanguage is visible. */
+  language?: { code: React.ReactNode; label?: React.ReactNode; onClick?: () => void };
 }
 
 export const TopbarAccount: React.FC<TopbarAccountProps> = ({
@@ -163,6 +204,7 @@ export const TopbarAccount: React.FC<TopbarAccountProps> = ({
   items = [],
   onSelect,
   compact = false,
+  language,
 }) => {
   const [open, setOpen] = React.useState(false);
   const wrapRef = React.useRef<HTMLDivElement>(null);
@@ -210,6 +252,16 @@ export const TopbarAccount: React.FC<TopbarAccountProps> = ({
             </div>
           </div>
           <div className="menu-sep" />
+          {language ? (
+            <React.Fragment>
+              <button type="button" className="menu-item tb-account-lang" role="menuitem" onClick={() => { setOpen(false); if (language.onClick) language.onClick(); }}>
+                <span className="menu-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span>
+                <span className="menu-item-title">{language.label != null ? language.label : 'Language'}</span>
+                <span className="menu-item-meta">{language.code}</span>
+              </button>
+              <div className="menu-sep tb-account-lang-sep" role="separator" />
+            </React.Fragment>
+          ) : null}
           {items.map((it) => (
             <React.Fragment key={it.key}>
               {it.sep ? <div className="menu-sep" role="separator" /> : null}

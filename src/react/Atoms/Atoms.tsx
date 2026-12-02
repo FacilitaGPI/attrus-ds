@@ -160,7 +160,12 @@ const FLAG_FILE: Record<FlagCountry, string> = {
 };
 
 export interface FlagProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
-  country: FlagCountry;
+  /** ISO 3166-1 alpha-2 code. BR · MX · CO · CL · US · EU · ES have brand artwork; any
+      other code (AR, PE…) renders the ISO fallback: the code in mono, in the same size
+      and shape, until its SVG is added to assets/flags (L-60). "globe" renders the
+      generic mark — other country / not chosen yet (L-97); its default name is
+      "Other country", pass `alt` to translate. */
+  country: FlagCountry | (string & {});
   /** Pixel size (width = height). Default 16. */
   size?: number;
   /** rounded (circular) | square. Default rounded. */
@@ -170,16 +175,29 @@ export interface FlagProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement
   assetsBase?: string;
 }
 
-export const Flag: React.FC<FlagProps> = ({ country, size = 16, shape = 'rounded', assetsBase = '../../assets/flags', style, ...rest }) => (
+const GLOBE_SVG = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>;
+export const Flag: React.FC<FlagProps> = ({ country, size = 16, shape = 'rounded', assetsBase = '../../assets/flags', style, className, alt, title, ...rest }) => {
+  const code = String(country).toUpperCase();
+  const file = (FLAG_FILE as Record<string, string>)[code];
+  if (code === 'GLOBE') return (
+    <span className={['flag-iso', 'is-globe', shape === 'square' ? 'is-square' : '', className || ''].filter(Boolean).join(' ')} role="img" aria-label={alt || 'Other country'} title={title} style={{ width: size, height: size, ...style }}>{GLOBE_SVG}</span>
+  );
+  if (!file) return (
+    <span className={['flag-iso', shape === 'square' ? 'is-square' : '', className || ''].filter(Boolean).join(' ')} role="img" aria-label={alt || code} title={title} style={{ width: size, height: size, fontSize: Math.max(6, Math.round(size * 0.4)), ...style }}>{code.slice(0, 2)}</span>
+  );
+  return (
   <img
-    src={`${assetsBase}/${FLAG_FILE[country]}-${shape}.svg`}
-    alt={country}
+    className={className}
+    title={title}
+    src={`${assetsBase}/${file}-${shape}.svg`}
+    alt={alt || code}
     width={size}
     height={size}
     style={{ borderRadius: shape === 'rounded' ? '50%' : 'var(--radius-2xs)', display: 'inline-block', verticalAlign: '-0.18em', ...style }}
     {...rest}
   />
-);
+  );
+};
 
 /* ---------- Icon — canonical Lucide glyphs ---------- */
 
@@ -274,19 +292,22 @@ export const Divider: React.FC<DividerProps> = ({ weight = 'default', dashed = f
 /** Toggle with optional chevron. Not for applied filters — use `Pill` with
     `onRemove` (default size), one per filter, and a "Clear" link to drop all. */
 export interface FilterChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** sm = 32px, text 12 (dense bars) · md = 40px (default). */
-  size?: 'sm' | 'md';
+  /** Control scale: md 40 (default) · sm 32 (dense bars) · xs 24 (L-64). Same heights as ToggleChip. */
+  size?: 'xs' | 'sm' | 'md';
   /** Selected state (aria-pressed + active styling from CSS). */
   selected?: boolean;
   icon?: React.ReactNode;
   /** Trailing dropdown indicator (`.chip-chevron`). */
   chevron?: boolean;
+  /** Trailing count, mono (same style as ToggleChip's). For on/off filters in a bar (L-64). */
+  count?: React.ReactNode;
 }
 
-export const FilterChip: React.FC<FilterChipProps> = ({ selected = false, icon, chevron = false, size = 'md', className, children, ...rest }) => (
-  <button type="button" className={['filter-chip', size === 'sm' ? 'is-sm' : '', className || ''].filter(Boolean).join(' ')} aria-pressed={selected} {...rest}>
+export const FilterChip: React.FC<FilterChipProps> = ({ selected = false, icon, chevron = false, count, size = 'md', className, children, ...rest }) => (
+  <button type="button" className={['filter-chip', size === 'sm' ? 'is-sm' : size === 'xs' ? 'is-xs' : '', className || ''].filter(Boolean).join(' ')} aria-pressed={selected} {...rest}>
     {icon}
     {children}
+    {count != null ? <span className="filter-chip-count">{count}</span> : null}
     {chevron ? (
       <svg className="chip-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <polyline points="6 9 12 15 18 9" />

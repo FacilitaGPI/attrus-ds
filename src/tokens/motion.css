@@ -13,6 +13,18 @@
      elements arriving on screen (hero, wizard steps, staggered lists). */
   --ease-entrance: cubic-bezier(.16, 1, .3, 1);  /* @kind other */
 
+  /* Layers (L-119) — one scale for everything that stacks over the page. What opens
+     from a control (list, date panel) sits above Modal and Sheet, since the control
+     can live inside them; tooltips above that; toasts above everything.
+     Components read these tokens; a consumer's inline z-index still wins. */
+  --z-sticky: 800;   /* @kind other */   /* sticky topbar, fixed ActionBar (+100) */
+  --z-scrim: 9000;   /* @kind other */
+  --z-modal: 9100;   /* @kind other */   /* Modal, Drawer, phone sidebar */
+  --z-sheet: 9200;   /* @kind other */
+  --z-popover: 9300; /* @kind other */   /* Combobox list, DateRangePicker panel */
+  --z-tooltip: 9400; /* @kind other */   /* Tooltip, filter hints */
+  --z-toast: 9500;   /* @kind other */
+
   /* Durations — paired with --ease-standard unless noted */
   --duration-instant: 80ms;  /* @kind other */     /* micro feedback (tap echo) */
   --duration-fast:    140ms;  /* @kind other */    /* hover, focus, color shifts */

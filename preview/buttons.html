@@ -428,11 +428,11 @@
     <div class="api-grid">
       <div class="api-col"><div class="api-k">Import</div><code class="api-v">const { Button } = ATTRUS</code><code class="api-v">.btn</code></div>
       <div class="api-col"><div class="api-k">Variants</div><div class="api-tags"><code>primary</code><code>secondary</code><code>tertiary</code><code>ghost</code><code>danger</code><code>danger-outline</code><code>danger-ghost</code><code>success</code><code>link</code><code>inverse</code><code>xs</code><code>sm</code><code>md</code><code>lg</code><code>iconOnly</code><code>loading</code><code>onInverse</code></div></div>
-      <div class="api-col"><div class="api-k">Props</div><div class="api-tags"><code>variant?</code><code>size?</code><code>iconOnly?</code><code>loading?</code><code>icon?</code><code>iconRight?</code><code>onInverse?</code></div></div>
+      <div class="api-col"><div class="api-k">Props</div><div class="api-tags"><code>variant?</code><code>size?</code><code>iconOnly?</code><code>loading?</code><code>icon?</code><code>iconRight?</code><code>onInverse?</code><code>disabledReason?</code><code>reasonPlacement?</code></div></div>
     </div>
     <a class="api-ai-link" href="for-ai.html"><i data-lucide="bot"></i>Guia de precedência para IA</a>
   </section>
-  <script type="application/json" id="ds-api">{"component":"Button","import":"const { Button } = ATTRUS","class":".btn","status":"ready","prefer":"Toda ação clicável é um Button; primary para a ação principal da tela. Não estilize <a>/<div> como botão.","variants":["primary","secondary","tertiary","ghost","danger","danger-outline","danger-ghost","success","link","inverse","xs","sm","md","lg","iconOnly","loading","onInverse"],"props":[{"name":"variant","type":"ButtonVariant","required":false},{"name":"size","type":"ButtonSize","required":false},{"name":"iconOnly","type":"boolean","required":false},{"name":"loading","type":"boolean","required":false},{"name":"icon","type":"React.ReactNode","required":false},{"name":"iconRight","type":"React.ReactNode","required":false},{"name":"onInverse","type":"boolean","required":false}]}</script>
+  <script type="application/json" id="ds-api">{"component":"Button","import":"const { Button } = ATTRUS","class":".btn","status":"ready","prefer":"Toda ação clicável é um Button; primary para a ação principal da tela. Não estilize <a>/<div> como botão.","variants":["primary","secondary","tertiary","ghost","danger","danger-outline","danger-ghost","success","link","inverse","xs","sm","md","lg","iconOnly","loading","onInverse"],"props":[{"name":"variant","type":"ButtonVariant","required":false},{"name":"size","type":"ButtonSize","required":false},{"name":"iconOnly","type":"boolean","required":false},{"name":"loading","type":"boolean","required":false},{"name":"icon","type":"React.ReactNode","required":false},{"name":"iconRight","type":"React.ReactNode","required":false},{"name":"onInverse","type":"boolean","required":false},{"name":"disabledReason","type":"React.ReactNode","required":false},{"name":"reasonPlacement","type":"'top' | 'bottom'","required":false}]}</script>
   <!-- @api-panel:END -->
 
   <!-- ========== NAV ========== -->
@@ -1530,6 +1530,15 @@
     <span>ATTRUS Design System · Button · <span data-ds-version></span></span>
     <a href="index.html">← Back to catalog</a>
   </footer>
+
+  <section class="doc-section" id="disabled-reason">
+    <h2>Disabled with a reason</h2>
+    <p class="lead">A disabled button that blocks a flow says why. <code>&lt;Button disabledReason="…"&gt;</code> keeps the disabled look but stays focusable (<code>aria-disabled</code>), so hover and keyboard focus show the reason in a tooltip, and a screen reader reads it with the button. Click and Enter do nothing. A plain <code>disabled</code> stays for buttons that need no explanation.</p>
+    <div style="padding:64px 24px 24px;display:flex;gap:16px">
+      <span class="tooltip-target btn-reason"><button type="button" class="btn btn-primary is-disabled" aria-disabled="true" aria-describedby="dr-1">Aprovar e prosseguir</button><span id="dr-1" role="tooltip" class="tooltip tooltip-top">Envie os documentos dos sócios para aprovar.</span></span>
+    </div>
+<pre>&lt;Button disabledReason="Envie os documentos dos sócios para aprovar."&gt;Aprovar e prosseguir&lt;/Button&gt;</pre>
+  </section>
 </main>
 
 <script>lucide.createIcons();</script>

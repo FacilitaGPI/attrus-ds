@@ -388,3 +388,17 @@ a.step-marker:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .step-marker { transition: none; }
 }
+
+/* ============================================================
+   CLICKABLE STEPS (L-122) — the whole step (marker + label + help) is one
+   button. It overhangs the step by 8px on every side, so marker, label and
+   connector keep their place; the background shows only on hover / focus /
+   selected. .is-selected = the step whose detail is open (not the current one).
+   ============================================================ */
+.step-hit { display: contents; font: inherit; color: inherit; text-align: inherit; }
+.stepper.is-clickable .step-hit { display: flex; flex-direction: inherit; align-items: inherit; gap: inherit; flex: 1; min-width: 0; margin: calc(var(--space-2) * -1); padding: var(--space-2); border: 0; border-radius: var(--shape-control); background: transparent; cursor: pointer; position: relative; z-index: 1; transition: var(--transition-fast); }
+.stepper.is-clickable .step-hit:hover { background: var(--color-background-hover); }
+.stepper.is-clickable .step-hit:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.stepper.is-clickable .step.is-selected .step-hit { background: var(--color-background-subtle); }
+.step.is-selected .step-label { color: var(--color-foreground-default); font-weight: var(--w-bold); }
+.stepper.is-vertical.is-clickable .step-hit { flex-direction: row; align-items: flex-start; gap: var(--space-4); text-align: left; }

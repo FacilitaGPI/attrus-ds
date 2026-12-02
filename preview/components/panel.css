@@ -1,0 +1,29 @@
+/* PANEL (L-147) — side panel for queue screens. Not modal: no scrim, the page stays
+   usable. Fixed at the right from the end of the top bar (--panel-top) to the bottom;
+   left hairline, surface fill, no shadow. Reuses the Drawer's header / body / footer.
+   Push: body[data-panel="open"] + --app-panel-w; mark the page container with
+   [data-panel-push] and it recedes by the panel width (margin-right; its own padding stays).
+   Below 720px the panel covers the screen. Layer: under Drawer and Modal. */
+.panel { position: fixed; top: var(--panel-top, 60px); right: 0; bottom: 0; z-index: calc(var(--z-scrim) - 10); display: flex; flex-direction: column; width: 440px; max-width: 100%; background: var(--color-background-surface); border-left: var(--border-hairline) solid var(--color-border-default); transform: translateX(100%); transition: transform var(--duration-base) cubic-bezier(.4, 0, 1, 1); outline: none; box-sizing: border-box; }
+.panel.is-open { transform: none; transition-timing-function: var(--ease-standard); }
+.panel-sm { width: 360px; } .panel-md { width: 440px; } .panel-lg { width: 560px; }
+.panel.is-float { box-shadow: var(--shadow-lg); }
+.panel:focus-visible { box-shadow: inset var(--shadow-focus); }
+.panel-header { flex-direction: column; align-items: stretch; gap: var(--space-2); padding: var(--space-4) var(--space-6); }
+.panel-header-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.panel-eyebrow { flex: 1; min-width: 0; font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel-title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--fs-2xl); }
+.panel-subtitle { font-size: var(--fs-sm); color: var(--color-foreground-muted); }
+.panel-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.panel-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5) var(--space-6); background: var(--color-background-canvas); }
+.panel-footer { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-4) var(--space-6); border-top: var(--border-hairline) solid var(--color-border-subtle); }
+.panel-footer-spacer { flex: 1; }
+/* Push: the page recedes together with the slide. Applied as margin-right, so the container's
+   own padding (inline or not) stays and keeps its side space next to the panel. */
+[data-panel-push] { transition: margin-right var(--duration-base) var(--ease-standard); }
+body[data-panel="open"] [data-panel-push] { margin-right: var(--app-panel-w, 440px); }
+@media (prefers-reduced-motion: reduce) { .panel, [data-panel-push] { transition: none; } }
+@media (max-width: 720px) {
+  .panel { top: 0; width: 100%; z-index: var(--z-modal); border-left: 0; }
+  body[data-panel="open"] [data-panel-push] { margin-right: 0; }
+}
