@@ -8,4 +8,24 @@
   .seg-text { display: inline-flex; align-items: baseline; gap: var(--space-2); }
   .seg-count { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-muted); font-variant-numeric: tabular-nums; }
   .seg-item[aria-checked="true"] .seg-count { color: inherit; }
-  .seg-item svg { width: 14px; height: 14px; }
+  .seg-item svg { width: 14px; height: 14px; }  /* L-91 · icon before the label: a 12px flag or a 14px glyph, 6px from the text */
+  .seg-item:has(> .seg-icon) { gap: 6px; }
+  .seg-icon { display: inline-flex; flex-shrink: 0; }
+  .seg-icon svg, .seg-icon i { width: 14px; height: 14px; stroke-width: var(--icon-stroke); }
+  .seg-icon img { display: block; }
+  /* L-78 · md: 40px, to sit beside md selects. The 2px inset and gap stay, so the item is 34px. */
+  .seg.seg-md { height: var(--control-h-md); }
+  .seg.seg-md .seg-item { padding: 0 var(--space-5); font-size: var(--fs-md); }
+  .seg.seg-md .seg-count { font-size: var(--fs-sm); }
+  .seg.seg-md .seg-icon svg, .seg.seg-md .seg-icon i { width: var(--icon-sm); height: var(--icon-sm); }
+
+/* SLIDING BACKGROUND (L-136) — the React control draws one .seg-indicator under the
+   segments and moves it to the checked one (transform + width). The checked segment
+   keeps its brand ink instantly; only the background travels. Plain .seg markup without
+   .has-indicator keeps the per-segment background above. */
+.seg.has-indicator { position: relative; isolation: isolate; }
+.seg.has-indicator .seg-item { position: relative; z-index: 1; }
+.seg.has-indicator .seg-item[aria-checked="true"] { background: transparent; }
+.seg.has-indicator .seg-item[aria-checked="true"]:hover { background: transparent; }
+.seg-indicator { position: absolute; top: 2px; bottom: 2px; left: 0; z-index: 0; width: 0; border-radius: var(--radius-pill); background: var(--color-background-selected); pointer-events: none; transition: transform var(--duration-base) var(--ease-standard), width var(--duration-base) var(--ease-standard); }
+@media (prefers-reduced-motion: reduce) { .seg-indicator { transition: none; } }

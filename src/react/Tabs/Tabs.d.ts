@@ -9,6 +9,9 @@ export interface TabItem {
   count?: number | string;
   /** Icon-only segment (`.tab.is-icon`, pill variant) — label becomes aria-label; pass the glyph here. */
   icon?: React.ReactNode;
+  /** Before the label (L-126): an icon, a progress ring, a Flag — 16px, centred, decorative
+      (aria-hidden). Unlike `icon`, the label stays. Put any state it shows in the label or count. */
+  lead?: React.ReactNode;
   disabled?: boolean;
 }
 

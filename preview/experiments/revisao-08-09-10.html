@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão · Prompts 08, 09 e 10</title>
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+.rv{max-width:1040px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px}
+.rv h1{margin:0;font-size:28px;font-weight:var(--w-bold)}
+.rv h2{margin:0;font-size:20px;font-weight:var(--w-bold)}
+.rv p{margin:0;font-size:14px;line-height:1.55;color:var(--color-foreground-secondary);text-wrap:pretty}
+.rv code{font-family:var(--font-mono);font-size:12px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ov-col{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px;display:flex;flex-direction:column;gap:8px}
+.ov-col h3{margin:0 0 4px;font-size:13px;font-weight:var(--w-bold)}
+.ov-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45}
+.ov-row b{font-family:var(--font-mono);font-size:12px}
+.ov-row.is-now{background:var(--color-background-selected);margin:0 -8px;padding:4px 8px;border-radius:6px}
+.tag{display:inline-block;font-size:11px;font-weight:var(--w-bold);padding:1px 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.t-done{background:var(--color-feedback-success-background);color:var(--color-feedback-success-foreground)}
+.t-new{background:var(--color-feedback-info-background);color:var(--color-feedback-info-foreground)}
+.t-fig{background:var(--color-background-subtle);color:var(--color-foreground-muted)}
+.t-warn{background:var(--color-feedback-warning-background);color:var(--color-feedback-warning-foreground)}
+.item{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:24px;display:flex;flex-direction:column;gap:20px}
+.item-head{display:flex;flex-direction:column;gap:8px}
+.item-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ba-col{display:flex;flex-direction:column;gap:8px}
+.ba-lbl{font-size:12px;font-weight:var(--w-bold)}
+.ba-lbl.is-before{color:var(--color-feedback-danger-foreground)}
+.ba-lbl.is-after{color:var(--color-feedback-success-foreground)}
+.ba-stage{background:var(--color-background-subtle);border-radius:var(--shape-container);padding:20px}
+.ba-note{font-size:12px;color:var(--color-foreground-muted)}
+pre.diff{margin:0;padding:14px 16px;background:var(--color-background-subtle);border-radius:var(--shape-control);font-family:var(--font-mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+.diff .del{color:var(--color-feedback-danger-foreground)}
+.diff .add{color:var(--color-feedback-success-foreground)}
+.ask{border-top:1px solid var(--color-border-subtle);padding-top:16px;font-size:14px;font-weight:var(--w-bold)}
+a{color:var(--color-foreground-accent)}a:hover{color:var(--color-foreground-brand)}
+.rv-after .dt-responsive{}
+@container (max-width: 560px){
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"]:not(.dt-num){grid-row:auto}
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub{display:none}
+}
+.rv-sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:calc(var(--space-4) + var(--icon-sm) + var(--space-3));background-repeat:no-repeat;background-position:right var(--space-4) center;background-size:var(--icon-sm)}
+.rv-m .combobox{flex:none}
+.bnb{display:flex;align-items:center;gap:var(--space-4);min-height:48px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-subtle);background:var(--color-background-surface);min-width:0}
+.bnb-back{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-sm);padding:0 var(--space-3);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;font-size:var(--fs-sm);color:var(--color-foreground-default);cursor:pointer;flex-shrink:0}
+.bnb-back.is-icon{width:var(--control-h-sm);padding:0;justify-content:center}
+.bnb-crumbs{display:flex;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;min-width:0;font-size:var(--fs-sm)}
+.bnb-crumbs li{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap;min-width:0}
+.bnb-crumbs a{color:var(--color-foreground-secondary);text-decoration:none}
+.bnb-crumbs a:hover{color:var(--color-foreground-default);text-decoration:underline}
+.bnb-crumbs b{color:var(--color-foreground-default);font-weight:var(--w-bold);overflow:hidden;text-overflow:ellipsis}
+.rv-tb{display:flex;align-items:center;gap:var(--space-3);height:56px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-default);background:var(--color-background-surface);font-size:13px;color:var(--color-foreground-muted)}
+.rv-page{background:var(--color-background-canvas);border:1px solid var(--color-border-default);border-radius:var(--shape-container);overflow:hidden}
+.rv-body{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.rv-body h3{margin:0;font-size:22px;font-weight:var(--w-bold)}
+</style>
+</head>
+<body>
+<main class="rv">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>Revisão dos prompts 08, 09 e 10</h1>
+<p>Conferi cada item contra o código da 1.5.1. Os que já foram feitos ou são só do Figma ficam listados; os que mudam o código vêm um por vez, com antes e depois, e só aplico depois da sua aprovação.</p>
+</div>
+
+<section class="ov">
+<div class="ov-col">
+<h3>Já resolvidos na 1.5.1</h3>
+<div class="ov-row"><b>08</b><span>L-44, L-47, L-49 a L-53, L-58, L-59, L-60</span></div>
+<div class="ov-row"><b>09</b><span>L-54, L-55, L-56</span></div>
+</div>
+<div class="ov-col">
+<h3>Só Figma (nada no código)</h3>
+<div class="ov-row"><b>08</b><span>L-43, L-45, L-46, L-48, L-61, L-62, L-65 (6 defeitos, já corrigidos no Figma), L-66 ícone <code>scale</code></span></div>
+</div>
+<div class="ov-col">
+<h3>Para aprovar, nesta ordem</h3>
+<div class="ov-row"><b>1</b><span><span class="tag t-done">aplicado</span>L-68 título do CardHeader em Regular</span></div>
+<div class="ov-row"><b>2</b><span><span class="tag t-done">aplicado</span>L-69 respiro do seletor de contexto</span></div>
+<div class="ov-row"><b>3</b><span><span class="tag t-done">aplicado</span>L-67 lista mobile: amount cobre o meta</span></div>
+<div class="ov-row"><b>4</b><span><span class="tag t-done">aplicado</span>L-65 select solto com seta nativa</span></div>
+<div class="ov-row"><b>5</b><span><span class="tag t-done">aplicado</span>L-66 chevron do Combobox colado</span></div>
+<div class="ov-row"><b>6</b><span><span class="tag t-done">aplicado</span>L-64 tamanhos de FilterChip × ToggleChip</span></div>
+<div class="ov-row"><b>7</b><span><span class="tag t-done">aplicado</span>L-57 Breadcrumb e BackNavBar</span></div>
+<div class="ov-row"><b>8</b><span><span class="tag t-done">aplicado</span>L-63 índice do React no pacote npm</span></div>
+</div>
+</section>
+
+<p><span class="tag t-warn">Atenção</span>Os prompts 08 e 09 usam os mesmos números L-65 e L-66 para coisas diferentes (no 08: defeitos do Figma e ícone <code>scale</code>; no 09: select solto e Combobox). Sugiro renumerar os do 09 para <b>L-70</b> e <b>L-71</b> no changelog.</p>
+
+<section class="item" id="l68">
+<div class="item-head">
+<div class="item-eyebrow">1 de 8 · Prompt 10 · L-68</div>
+<h2>Título do CardHeader sai em Regular no código</h2>
+<p>Confirmado. Em <code>cards.css</code>, a regra antiga <code>.card-header h3, .card-header h4</code> (classe + tag) define peso Regular e vence <code>.card-header-title</code> (só classe). Como o <code>CardHeader</code> renderiza o título num <code>&lt;h3 class="card-header-title"&gt;</code>, todo título de card sai Regular. O Figma já está em Bold.</p>
+</div>
+<div class="ba">
+<div class="ba-col">
+<span class="ba-lbl is-before">Antes · como está hoje</span>
+<div class="ba-stage">
+<div class="card"><div class="card-header has-aside"><h3 class="card-header-title">Pedidos ao cliente</h3><span class="card-header-aside"><span class="card-header-meta">3 abertos</span></span></div><div class="card-body"><p style="font-size:13px">Documentos societários pendentes desde 08/11.</p></div></div>
+</div>
+</div>
+<div class="ba-col">
+<span class="ba-lbl is-after">Depois · com a correção</span>
+<div class="ba-stage">
+<div class="card"><div class="card-header has-aside"><h3 class="card-header-title" style="font-weight:var(--w-bold)">Pedidos ao cliente</h3><span class="card-header-aside"><span class="card-header-meta">3 abertos</span></span></div><div class="card-body"><p style="font-size:13px">Documentos societários pendentes desde 08/11.</p></div></div>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: tirar o <code>.card-header-title</code> da regra antiga, sem mexer em quem escreve <code>&lt;h3&gt;</code> solto no header (continua Regular, como hoje).</span>
+<pre class="diff"><span class="del">- .card-header h3,
+- .card-header h4 {</span>
+<span class="add">+ .card-header :is(h3, h4):not(.card-header-title) {</span>
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: var(--w-regular);
+    …</pre>
+<span class="ba-note">Arquivo: <code>preview/components/cards.css</code>. Depois o ATTRUS ONE pode tirar o contorno <code>.card-header .card-header-title { font-weight: bold }</code> do <code>src/styles.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>cards.css</code>.</div>
+</section>
+
+<section class="item" id="l69">
+<div class="item-head">
+<div class="item-eyebrow">2 de 8 · Prompt 10 · L-69</div>
+<h2>Seletor de contexto colado na linha do cabeçalho</h2>
+<p>Confirmado. Em <code>sidebar.css</code>, <code>.sb-context</code> tem <code>padding: 0 var(--space-4) var(--space-3)</code>: zero em cima. O seletor (Fase · CORP · ENT · BIZ) encosta na linha de baixo do cabeçalho do menu. O Figma já foi corrigido com 12px.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Antes · como está hoje</span><div class="ba-stage" style="display:flex;justify-content:center"><div class="sb sb-app" style="width:260px;height:auto;position:relative"><div class="sb-head"><span style="display:inline-flex;align-items:center"><b style="font-size:14px;letter-spacing:.12em">ATTRUS</b><span class="sb-product">ONE</span></span></div><div class="sb-context"><div class="sb-ctx"><button type="button" class="sb-ctx-trigger" aria-label="Trocar contexto"><span class="sb-ctx-text"><span class="sb-ctx-caption">Fase</span><span class="sb-ctx-value">Todos</span></span><span class="sb-ctx-chips"><span class="track-badge track-corporate">CORP</span><span class="track-badge track-enterprise">ENT</span><span class="track-badge track-business">BIZ</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="sb-body" style="padding-top:0"><div class="sb-section">Operação</div><div class="sb-item active"><span class="label">Visão geral</span></div></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Depois · com a correção</span><div class="ba-stage" style="display:flex;justify-content:center"><div class="sb sb-app" style="width:260px;height:auto;position:relative"><div class="sb-head"><span style="display:inline-flex;align-items:center"><b style="font-size:14px;letter-spacing:.12em">ATTRUS</b><span class="sb-product">ONE</span></span></div><div class="sb-context" style="padding-top:var(--space-4)"><div class="sb-ctx"><button type="button" class="sb-ctx-trigger" aria-label="Trocar contexto"><span class="sb-ctx-text"><span class="sb-ctx-caption">Fase</span><span class="sb-ctx-value">Todos</span></span><span class="sb-ctx-chips"><span class="track-badge track-corporate">CORP</span><span class="track-badge track-enterprise">ENT</span><span class="track-badge track-business">BIZ</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="sb-body" style="padding-top:0"><div class="sb-section">Operação</div><div class="sb-item active"><span class="label">Visão geral</span></div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: 12px em cima, igual às laterais, como no Figma.</span>
+<pre class="diff"><span class="del">- .sb-context { padding: 0 var(--space-4) var(--space-3); }</span>
+<span class="add">+ .sb-context { padding: var(--space-4) var(--space-4) var(--space-3); }</span></pre>
+<span class="ba-note">Arquivo: <code>preview/components/sidebar.css</code>. Depois o ATTRUS ONE pode tirar o contorno <code>.sb-context { padding-top }</code> do <code>src/styles.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>sidebar.css</code>.</div>
+</section>
+
+<section class="item" id="l67">
+<div class="item-head">
+<div class="item-eyebrow">3 de 8 · Prompt 10 · L-67</div>
+<h2>Lista no celular: o <code>amount</code> cobre o <code>meta</code></h2>
+<p>Confirmado. No <code>DataTable</code> com <code>mobile="list"</code>, um <code>amount</code> que não é número (aqui, a pill de horas + "limite 24 h") ocupa as duas linhas da direita, por causa da regra <code>td[data-m="amount"]:not(.dt-num) { grid-row: 1 / span 2 }</code>. Quando a linha também tem <code>meta</code> (a pill de status), os dois ficam no mesmo lugar e se sobrepõem. Caso real: T08 · Compliance › Casos.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Antes · como está hoje</span><div class="ba-stage" style="display:flex;justify-content:center"><div class="dt-wrap dt-responsive dt-m-list" style="width:360px;background:var(--color-background-surface);border-radius:var(--shape-container);overflow:hidden"><table class="dt dt-sm"><tbody><tr><td data-m="lead"><span class="av av-sm" aria-hidden="true">AC</span></td><td data-m="title">Acme Ltda</td><td data-m="sub">Caso #2041 · KYC</td><td data-m="amount"><div class="dt-cell-stack" style="align-items:flex-end"><span class="pri"><span class="pill sm warning"><span class="pill-label">18 h</span></span></span><span class="sub">limite 24 h</span></div></td><td data-m="meta"><span class="pill sm info"><span class="pill-label">Em análise</span></span></td></tr><tr><td data-m="lead"><span class="av av-sm" aria-hidden="true">TA</span></td><td data-m="title">Tango SA</td><td data-m="sub">Caso #2038 · PEP</td><td data-m="amount"><div class="dt-cell-stack" style="align-items:flex-end"><span class="pri"><span class="pill sm danger"><span class="pill-label">30 h</span></span></span><span class="sub">limite 24 h</span></div></td><td data-m="meta"><span class="pill sm neutral"><span class="pill-label">Aguardando cliente</span></span></td></tr><tr><td data-m="lead"><span class="av av-sm" aria-hidden="true">IN</span></td><td data-m="title">Inca Pagos</td><td data-m="sub">Caso #2033 · Sanções</td><td data-m="amount"><div class="dt-cell-stack" style="align-items:flex-end"><span class="pri"><span class="pill sm success"><span class="pill-label">4 h</span></span></span><span class="sub">limite 24 h</span></div></td><td data-m="meta"><span class="pill sm brand"><span class="pill-label">Novo</span></span></td></tr></tbody></table></div></div></div>
+<div class="ba-col rv-after"><span class="ba-lbl is-after">Depois · com a correção</span><div class="ba-stage" style="display:flex;justify-content:center"><div class="dt-wrap dt-responsive dt-m-list" style="width:360px;background:var(--color-background-surface);border-radius:var(--shape-container);overflow:hidden"><table class="dt dt-sm"><tbody><tr><td data-m="lead"><span class="av av-sm" aria-hidden="true">AC</span></td><td data-m="title">Acme Ltda</td><td data-m="sub">Caso #2041 · KYC</td><td data-m="amount"><div class="dt-cell-stack" style="align-items:flex-end"><span class="pri"><span class="pill sm warning"><span class="pill-label">18 h</span></span></span><span class="sub">limite 24 h</span></div></td><td data-m="meta"><span class="pill sm info"><span class="pill-label">Em análise</span></span></td></tr><tr><td data-m="lead"><span class="av av-sm" aria-hidden="true">TA</span></td><td data-m="title">Tango SA</td><td data-m="sub">Caso #2038 · PEP</td><td data-m="amount"><div class="dt-cell-stack" style="align-items:flex-end"><span class="pri"><span class="pill sm danger"><span class="pill-label">30 h</span></span></span><span class="sub">limite 24 h</span></div></td><td data-m="meta"><span class="pill sm neutral"><span class="pill-label">Aguardando cliente</span></span></td></tr><tr><td data-m="lead"><span class="av av-sm" aria-hidden="true">IN</span></td><td data-m="title">Inca Pagos</td><td data-m="sub">Caso #2033 · Sanções</td><td data-m="amount"><div class="dt-cell-stack" style="align-items:flex-end"><span class="pri"><span class="pill sm success"><span class="pill-label">4 h</span></span></span><span class="sub">limite 24 h</span></div></td><td data-m="meta"><span class="pill sm brand"><span class="pill-label">Novo</span></span></td></tr></tbody></table></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: o <code>amount</code> só ocupa as duas linhas quando não existe <code>meta</code>. Com <code>meta</code>, ele fica na linha de cima e mostra só a primeira linha (a <code>.sub</code> some, porque a segunda linha é do <code>meta</code>).</span>
+<pre class="diff"><span class="del">- .dt-responsive.dt-m-list .dt tbody td[data-m="amount"]:not(.dt-num) { …; grid-row: 1 / span 2; }</span>
+<span class="add">+ .dt-responsive.dt-m-list .dt tbody td[data-m="amount"]:not(.dt-num) { …; }
++ .dt-responsive.dt-m-list .dt tbody tr:not(:has(> td[data-m="meta"])) > td[data-m="amount"]:not(.dt-num) { grid-row: 1 / span 2; }
++ .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub { display: none; }</span></pre>
+<span class="ba-note">Arquivo: <code>preview/components/table.css</code> (bloco "LIST · EXAMPLE CELL"). Listas sem <code>meta</code> continuam como hoje. Depois o ATTRUS ONE pode tirar o contorno <code>.case-list …</code> do <code>src/styles.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>table.css</code>.</div>
+</section>
+
+<section class="item" id="l70">
+<div class="item-head">
+<div class="item-eyebrow">4 de 8 · Prompt 09 · L-65 (sugiro L-70)</div>
+<h2><code>select.input</code> sem o wrapper mostra a seta do navegador</h2>
+<p>Confirmado. O DS só trata o select dentro de <code>&lt;div class="select"&gt;</code>: lá ele perde a seta nativa, reserva espaço à direita e desenha o chevron do DS a 12px da borda. Um <code>&lt;select class="input"&gt;</code> escrito à mão fica com a seta do navegador, grossa e colada na borda. Acontece no próprio Cabiros, no campo "Role" de <code>modal-drawer.html</code> (duas vezes). O componente React <code>Select</code> não tem o problema.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Antes · select solto, como está hoje</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:16px"><div class="field"><label class="field-label">Role</label><select class="input"><option>Operator</option><option>Approver</option><option>Admin</option></select></div><span class="ba-note">Referência, com wrapper:</span><div class="field"><label class="field-label">Role</label><div class="select"><select class="input"><option>Operator</option><option>Approver</option><option>Admin</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Depois · select solto, com a correção</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:16px"><div class="field"><label class="field-label">Role</label><select class="input rv-sel" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235E6A82' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E&quot;)"><option>Operator</option><option>Approver</option><option>Admin</option></select></div><span class="ba-note">Referência, com wrapper (não muda):</span><div class="field"><label class="field-label">Role</label><div class="select"><select class="input"><option>Operator</option><option>Approver</option><option>Admin</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão, em três partes:</span>
+<p style="font-size:13px">(1) <code>select.input</code> fica autossuficiente: sem seta nativa, com o mesmo espaço à direita e o chevron do DS desenhado como fundo, na mesma posição e cor do <code>.chev</code>. Dentro do wrapper o fundo é desligado, para não aparecerem dois chevrons. (2) Os dois selects de <code>modal-drawer.html</code> passam a usar o wrapper. (3) A página de inputs ganha uma nota: o select solto funciona, mas o caminho recomendado é o wrapper ou o <code>Select</code>.</p>
+<pre class="diff"><span class="add">+ select.input {
++   appearance: none; -webkit-appearance: none; cursor: pointer;
++   padding-right: calc(var(--input-pad-x, var(--space-4)) + var(--icon-sm) + var(--space-3));
++   background: var(--select-chevron) no-repeat right var(--input-pad-x, var(--space-4)) center / var(--icon-sm);
++ }
++ select.input.input-lg  { background-position: right var(--space-5) center; }
++ select.input:disabled  { --select-chevron: var(--select-chevron-disabled); }
++ select.input.on-inverse { --select-chevron: var(--select-chevron-inverse); }</span>
+  .select > select.input { …; background-image: none; }   <span class="ba-note">(já existe)</span></pre>
+<span class="ba-note">Um detalhe para você decidir: um chevron desenhado como fundo não consegue ler variável de cor, então <code>--select-chevron</code> leva a cor escrita dentro do SVG (a mesma de <code>foreground/muted</code>: #5E6A82 no claro, #8A94A8 no escuro), com uma versão para escuro, desabilitado e fundo invertido. Fica tudo em <code>inputs.css</code>, comentado como espelho do token. A alternativa sem cor fixa é não desenhar chevron no select solto (só tirar a seta nativa), mas aí o campo perde o sinal de que abre.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>inputs.css</code>, <code>modal-drawer.html</code> e <code>inputs.html</code>.</div>
+</section>
+
+<section class="item" id="l71">
+<div class="item-head">
+<div class="item-eyebrow">5 de 8 · Prompt 09 · L-66 (sugiro L-71)</div>
+<h2>Chevron do Combobox mais perto da borda que o do Select</h2>
+<p>Confirmado. O gatilho do Combobox tem recuo diferente dos dois lados: no <code>md</code>, 12px à esquerda e 8px à direita; no <code>sm</code>, 8px e 4px. O <code>Select</code> usa 12px dos dois lados. Lado a lado num formulário, o chevron do Combobox parece colado na margem. O número à direita de cada campo é a distância medida do chevron até a borda.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Antes · como está hoje</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:12px"><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Select sm</span><div class="select" style="width:200px"><select class="input input-sm"><option>Todos os status</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Combobox sm</span><div class="combobox combobox-sm" style="width:200px"><button type="button" class="combobox-trigger"><span class="combobox-value">Todos os status</span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Select md</span><div class="select" style="width:200px"><select class="input"><option>Todos os status</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Combobox md</span><div class="combobox" style="width:200px"><button type="button" class="combobox-trigger"><span class="combobox-value">Todos os status</span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Só ícone</span><div class="combobox is-icon-only"><button type="button" class="combobox-trigger" aria-label="Ordenar"><span class="combobox-trigger-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg></span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Depois · com a correção</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:12px"><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Select sm</span><div class="select" style="width:200px"><select class="input input-sm"><option>Todos os status</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Combobox sm</span><div class="combobox combobox-sm" style="width:200px"><button type="button" class="combobox-trigger" style="padding:0 var(--space-4)"><span class="combobox-value">Todos os status</span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Select md</span><div class="select" style="width:200px"><select class="input"><option>Todos os status</option></select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Combobox md</span><div class="combobox" style="width:200px"><button type="button" class="combobox-trigger" style="padding:0 var(--space-4)"><span class="combobox-value">Todos os status</span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div><div class="rv-m" style="display:grid;grid-template-columns:96px 200px 44px;align-items:center;gap:12px"><span class="ba-note">Só ícone</span><div class="combobox is-icon-only"><button type="button" class="combobox-trigger" style="padding:0 var(--space-3)" aria-label="Ordenar"><span class="combobox-trigger-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg></span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><b class="rv-d chart-num" style="font-size:12px;white-space:nowrap"></b></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: o mesmo recuo do campo nos dois lados, igual ao Select (12px). No gatilho só de ícone, que é compacto, 8px dos dois lados em vez de 6 e 4.</span>
+<pre class="diff">  .combobox-trigger {
+<span class="del">-   padding: 0 var(--space-3) 0 var(--space-4);</span>
+<span class="add">+   padding: 0 var(--space-4);</span>
+  }
+<span class="del">- .combobox-sm .combobox-trigger { …; padding: 0 var(--space-2) 0 var(--space-3); … }</span>
+<span class="add">+ .combobox-sm .combobox-trigger { …; padding: 0 var(--space-4); … }</span>
+<span class="del">- .combobox.is-icon-only .combobox-trigger { …; padding: 0 var(--space-2) 0 var(--space-2-5); … }</span>
+<span class="add">+ .combobox.is-icon-only .combobox-trigger { …; padding: 0 var(--space-3); … }</span></pre>
+<span class="ba-note">Arquivo: <code>preview/components/combobox.css</code>. O texto do <code>sm</code> anda 4px para a direita (passa a alinhar com o Select e o Input <code>sm</code>). O gatilho só de ícone fica 6px mais largo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>combobox.css</code>.</div>
+</section>
+
+<section class="item" id="l64">
+<div class="item-head">
+<div class="item-eyebrow">6 de 8 · Prompt 08 · L-64</div>
+<h2><code>size</code> quer dizer alturas diferentes em FilterChip e ToggleChip</h2>
+<p>Confirmado. <code>FilterChip</code>: md 40px, sm 32px, cantos de 10px, tem <code>chevron</code>, não tem <code>count</code>. <code>ToggleChip</code>: md 32px, sm 24px, pílula, tem <code>count</code>, não tem <code>chevron</code>. Numa barra de filtros do ONE, <code>FilterChip sm</code> ao lado de <code>ToggleChip sm</code> sai 32 × 24 e com formas diferentes.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · FilterChip sm + ToggleChip sm</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container)"><button type="button" class="filter-chip is-sm">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="filter-chip is-sm">Responsável<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button><button type="button" class="toggle-chip toggle-chip-sm">Atrasados<span class="toggle-chip-count">8</span></button></div></div><span class="ba-note">Alturas 32 e 24, cantos e pílula na mesma barra.</span></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl ">Opção A · mesma escala nos dois (o que o prompt pede)</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container)"><button type="button" class="filter-chip is-sm">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="filter-chip is-sm">Responsável<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="toggle-chip" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button><button type="button" class="toggle-chip">Atrasados<span class="toggle-chip-count">8</span></button></div></div><span class="ba-note">ToggleChip passa a sm 32 · md 40 · xs 24 (novo). Alturas iguais, mas formas ainda diferentes. <b>Muda a altura de todo ToggleChip que já existe</b>: o padrão vai de 32 para 40 e o sm de 24 para 32, em todos os produtos.</span></div>
+<div class="ba-col"><span class="ba-lbl is-after">Opção B · <code>count</code> no FilterChip (recomendo)</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container)"><button type="button" class="filter-chip is-sm">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="filter-chip is-sm">Responsável<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="filter-chip is-sm" aria-pressed="true">Só parados<span class="toggle-chip-count" style="color:var(--color-foreground-brand)">21</span></button><button type="button" class="filter-chip is-sm">Atrasados<span class="toggle-chip-count" style="">8</span></button></div></div><span class="ba-note">FilterChip ganha <code>count</code>, no mesmo estilo mono do ToggleChip. A barra de filtros usa só FilterChip, uma altura e uma forma. O ToggleChip não muda. É o que o ONE já faz hoje escrevendo "Só parados · 21" no texto.</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: opção B, mais a regra de uso na documentação.</span>
+<p style="font-size:13px"><b>Barra de filtros de uma tabela ou lista</b> (ao lado de busca, select, botões <code>sm</code>): só <code>FilterChip</code>, com <code>chevron</code> quando abre opções e <code>count</code> quando liga e desliga. <b>Grupo de filtros rápidos fora da barra</b> (acima de um gráfico, num painel): <code>ToggleChip</code>. Não misturar os dois na mesma linha.</p>
+<pre class="diff">  export interface FilterChipProps … {
+    …
+<span class="add">+   /** Trailing count, mono (same style as ToggleChip). Use for on/off filters in a bar. */
++   count?: React.ReactNode;</span>
+  }</pre>
+<span class="ba-note">Arquivos: <code>components/Atoms/Atoms.tsx</code> e <code>.d.ts</code>, <code>primitives.css</code> (<code>.filter-chip-count</code>), e a regra em <code>filters.html</code> e <code>toggle-chip.html</code>. Nenhuma altura existente muda. Se preferir a A, ela entra como mudança de visual na 1.6.0, não numa 1.5.x.</span>
+</div>
+<div class="ask" style="color:var(--color-foreground-muted)">Você preferiu a opção A, com FilterChip <code>xs</code>. Veja abaixo.</div>
+</section>
+
+<section class="item" id="l64a">
+<div class="item-head">
+<div class="item-eyebrow">6 de 8 · Prompt 08 · L-64 · sua proposta</div>
+<h2>Opção A + FilterChip <code>xs</code> (24px)</h2>
+<p>Concordo que é a solução mais limpa: os dois chips passam a usar a mesma escala dos controles do DS (<code>--control-h-xs/sm/md</code> = 24/32/40), e <code>size="sm"</code> quer dizer 32px em qualquer lugar, como no Button, Input e Select. O FilterChip ganha o <code>xs</code> de 24px e os dois ficam com os mesmos três tamanhos.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Escala hoje</span><div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px 16px;align-items:center;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px">
+<span></span><b class="ba-note">xs · 24</b><b class="ba-note">sm · 32</b><b class="ba-note">md · 40</b><span class="ba-note">FilterChip</span><span class="ba-note">—</span><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="filter-chip is-sm">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="filter-chip">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
+<span class="ba-note">ToggleChip</span><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button><span class="ba-note">(é o <code>sm</code>)</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="toggle-chip" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button><span class="ba-note">(é o <code>md</code>)</span></div><span class="ba-note">—</span></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Escala com a sua proposta</span><div style="display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:12px 16px;align-items:center;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px">
+<span></span><b class="ba-note">xs · 24</b><b class="ba-note">sm · 32</b><b class="ba-note">md · 40</b><span class="ba-note">FilterChip</span><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="filter-chip" style="height:24px;padding:0 var(--space-3);font-size:var(--fs-xs);gap:var(--space-1-5,6px)">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><span class="tag t-new">novo</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="filter-chip" style="height:32px;padding:0 var(--space-3);font-size:var(--fs-sm);gap:var(--space-2)">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="filter-chip" style="height:40px;padding:0 var(--space-4);font-size:var(--fs-sm);gap:var(--space-2-5)">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
+<span class="ba-note">ToggleChip</span><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="toggle-chip" style="height:24px;padding:0 var(--space-3);font-size:var(--fs-xs);gap:var(--space-1-5,6px);border-radius:var(--radius-pill)" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="toggle-chip" style="height:32px;padding:0 var(--space-3);font-size:var(--fs-sm);gap:var(--space-2);border-radius:var(--radius-pill)" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="toggle-chip" style="height:40px;padding:0 var(--space-4);font-size:var(--fs-sm);gap:var(--space-2-5);border-radius:var(--radius-pill)" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Barra do ONE hoje · sm + sm</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container)"><button type="button" class="filter-chip is-sm">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="filter-chip is-sm">Responsável<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button><button type="button" class="toggle-chip toggle-chip-sm">Atrasados<span class="toggle-chip-count">8</span></button></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Barra do ONE depois · sm + sm</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container)"><button type="button" class="filter-chip" style="height:32px;padding:0 var(--space-3);font-size:var(--fs-sm);gap:var(--space-2)">Etapa<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="filter-chip" style="height:32px;padding:0 var(--space-3);font-size:var(--fs-sm);gap:var(--space-2)">Responsável<span class="chip-chevron" style="display:inline-flex"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" class="toggle-chip" style="height:32px;padding:0 var(--space-3);font-size:var(--fs-sm);gap:var(--space-2);border-radius:var(--radius-pill)" aria-pressed="true">Só parados<span class="toggle-chip-count">21</span></button><button type="button" class="toggle-chip" style="height:32px;padding:0 var(--space-3);font-size:var(--fs-sm);gap:var(--space-2);border-radius:var(--radius-pill)">Atrasados<span class="toggle-chip-count">8</span></button></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">O custo: todo ToggleChip que já existe muda de altura</span>
+<p style="font-size:13px">O ToggleChip padrão vai de 32 para 40px e o <code>sm</code> de 24 para 32px. Quem quiser manter o tamanho de hoje troca <code>size="sm"</code> por <code>xs</code> e o padrão por <code>sm</code>. No Cabiros isso aparece em <code>toggle-chip.html</code>, <code>sheet.html</code> e <code>animated-bg.html</code> (ajusto junto). No ATTRUS ONE e nos outros produtos, quem usa ToggleChip vai ver a mudança ao atualizar. Por isso sugiro que esta mudança vá numa <b>1.6.0</b>, com nota de migração no changelog, e não numa 1.5.x.</p>
+<p style="font-size:13px"><b>O que continua diferente:</b> a forma (FilterChip com cantos de 10px, ToggleChip em pílula). Proponho manter, com a regra na documentação: FilterChip na barra de filtros de tabela ou lista, ToggleChip em grupos de filtros rápidos fora da barra. Se quiser também a forma igual, é uma terceira mudança.</p>
+<p style="font-size:13px"><b>E o <code>count</code> no FilterChip?</b> Com as alturas iguais, ele deixa de ser necessário para a barra do ONE. Sugiro incluir mesmo assim (é só adição), para quem quiser uma barra só com FilterChip.</p>
+<pre class="diff">  ToggleChip   size?: <span class="del">'md' | 'sm'</span>  <span class="add">'xs' | 'sm' | 'md'</span>     <span class="ba-note">md 40 · sm 32 · xs 24 (novo)</span>
+  FilterChip   size?: <span class="del">'sm' | 'md'</span>  <span class="add">'xs' | 'sm' | 'md'</span>     <span class="ba-note">xs 24 (novo)</span>
+<span class="add">+ FilterChip   count?: React.ReactNode</span></pre>
+<span class="ba-note">Arquivos: <code>toggle-chip.css</code>, <code>primitives.css</code>, <code>components/ToggleChip/*</code>, <code>components/Atoms/*</code> (FilterChip), as três páginas acima e a regra de uso em <code>toggle-chip.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>toggle-chip.css</code>, <code>primitives.css</code>, ToggleChip e FilterChip (tsx + d.ts), <code>toggle-chip.html</code>, <code>sheet.html</code>, <code>animated-bg.html</code> e a bancada do ToggleChip. Versão alvo: 1.6.0.</div>
+</section>
+
+<section class="item" id="l57">
+<div class="item-head">
+<div class="item-eyebrow">7 de 8 · Prompt 08 · L-57 (atualização de 11/11)</div>
+<h2><code>Breadcrumb</code> e <code>BackNavBar</code> no DS</h2>
+<p>O prompt mudou depois da 1.5.1: o ONE adotou o padrão do Portal V3, com o breadcrumb numa barra no topo da página, e não na topbar. O <code>TopbarLead items</code> que fizemos na 1.5.1 fica (não removemos nome público), mas a documentação passa a apontar para o <code>BackNavBar</code>.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">1.5.1 · trilha dentro da topbar (TopbarLead items)</span><div class="ba-stage"><div class="rv-page" style="max-width:760px"><div class="rv-tb"><b style="color:var(--color-foreground-default);letter-spacing:.12em">ATTRUS</b><span style="display:inline-flex;gap:8px;align-items:center;margin-left:16px"><a href="#" style="color:var(--color-foreground-secondary);text-decoration:none">Onboarding</a><span>/</span><a href="#" style="color:var(--color-foreground-secondary);text-decoration:none">Funis</a><span>/</span><b style="color:var(--color-foreground-default)">Corporate</b></span><span style="flex:1"></span><span>busca · sino · conta</span></div><div class="rv-body"><h3>Funil Corporate</h3><p style="font-size:13px">142 clientes em 6 etapas</p></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · BackNavBar no topo da página · desktop</span><div class="ba-stage"><div class="rv-page" style="max-width:760px"><div class="rv-tb"><b style="color:var(--color-foreground-default);letter-spacing:.12em">ATTRUS</b><span style="flex:1"></span><span>busca · sino · conta</span></div><div class="bnb"><button type="button" class="bnb-back"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Voltar</button><ol class="bnb-crumbs" aria-label="Breadcrumb"><li><a href="#">Início</a><span style="display:inline-flex;color:var(--color-foreground-muted)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></li><li><a href="#">Onboarding</a><span style="display:inline-flex;color:var(--color-foreground-muted)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></li><li><a href="#">Funis</a><span style="display:inline-flex;color:var(--color-foreground-muted)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></li><li><b aria-current="page">Corporate</b></li></ol></div><div class="rv-body"><h3>Funil Corporate</h3><p style="font-size:13px">142 clientes em 6 etapas</p></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · celular (≤ 560px): só a seta, "…", pai › atual</span><div class="ba-stage" style="display:flex;justify-content:center"><div class="rv-page" style="max-width:360px"><div class="rv-tb"><b style="color:var(--color-foreground-default);letter-spacing:.12em">ATTRUS</b><span style="flex:1"></span><span>busca · sino · conta</span></div><div class="bnb" style="padding:0 var(--space-4);gap:var(--space-3)"><button type="button" class="bnb-back is-icon" aria-label="Voltar para Funis"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><ol class="bnb-crumbs" aria-label="Breadcrumb"><li><span style="color:var(--color-foreground-muted)">…</span><span style="display:inline-flex;color:var(--color-foreground-muted)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></li><li><a href="#">Funis</a><span style="display:inline-flex;color:var(--color-foreground-muted)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></li><li><b aria-current="page">Corporate</b></li></ol></div><div class="rv-body"><h3>Funil Corporate</h3><p style="font-size:13px">142 clientes em 6 etapas</p></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: dois componentes novos, com a API que o Portal V3 já usa</span>
+<pre class="diff"><span class="add">+ &lt;Breadcrumb items={[{ label, href?, onSelect? }, …]} /&gt;</span>     <span class="ba-note">chevron entre níveis, último = página atual (aria-current), sem link</span>
+<span class="add">+ &lt;BackNavBar
++   current="Corporate"
++   trail={[{ label: 'Início', href: '/' }, { label: 'Onboarding', … }, { label: 'Funis', onSelect }]}
++   onBack={…}  backLabel="Voltar"
++   actions={…}                                      </span><span class="ba-note">opcional, à direita</span>
+<span class="add">+ /&gt;</span></pre>
+<p style="font-size:13px"><code>current</code>, <code>trail</code> com <code>onSelect</code> e <code>onBack</code> são os nomes que já aparecem no Portal V3 (<code>USCheckingStatementPage.tsx</code>), então quem usa a versão local troca só o import. A barra tem 48px, linha <code>border/subtle</code> embaixo, botão Voltar <code>sm</code> secundário. No celular, o botão vira só a seta (com nome acessível "Voltar: {pai}" por padrão, ou a frase que você passar em <code>backAriaLabel</code>) e a trilha mostra "…" + pai + atual.</p>
+<p style="font-size:13px"><b>Uma pergunta:</b> eu não tenho o código do <code>BackNavBar</code> do Portal V3, só o uso dele. Se você me mandar <code>src/components/layout/BackNavBar.tsx</code> (e o CSS), copio as medidas exatas. Sem ele, sigo com as medidas acima, tiradas da descrição no prompt.</p>
+<span class="ba-note">Arquivos: <code>components/Breadcrumb/*</code>, <code>components/BackNavBar/*</code>, <code>preview/components/back-nav.css</code>, uma seção na página da topbar e a nota "prefira BackNavBar" no <code>TopbarLead</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/BackNavBar/*</code> (Breadcrumb + BackNavBar), <code>back-nav.css</code>, nota em <code>topbar.html</code> e no <code>TopbarLead</code>.</div>
+</section>
+
+<section class="item" id="l63">
+<div class="item-head">
+<div class="item-eyebrow">8 de 8 · Prompt 08 · L-63</div>
+<h2>Componentes fora do índice do React no pacote npm</h2>
+<p>Este item não muda nada na tela: é como o pacote <code>@attrus-ds/core</code> é montado. Os arquivos de <code>ToggleChip</code>, <code>ToggleChipGroup</code>, <code>SelectableCard</code> e <code>ActionBar</code> chegam ao pacote, mas o índice <code>src/react/index.ts</code> não os reexporta, então o ONE precisou importar por caminho direto. Causa: o <code>tools/sync-to-ds.cjs</code> copia os componentes, mas não mexe no índice; ele é mantido à mão no repositório npm e ficou para trás.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · no ATTRUS ONE</span>
+<pre class="diff"><span class="del">import { ToggleChip } from "@attrus-ds/core/react/ToggleChip/ToggleChip.tsx";</span></pre></div>
+<div class="ba-col"><span class="ba-lbl is-after">Depois</span>
+<pre class="diff"><span class="add">import { ToggleChip } from "@attrus-ds/core/react";</span></pre></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: o sync passa a gerar o índice sozinho, a partir das 43 pastas de componentes</span>
+<p style="font-size:13px">Assim nenhum componente novo fica de fora (os 15 da 1.5.1 e os da 1.6.0 entram automaticamente). Conferi as 43 pastas: nenhum nome exportado se repete entre elas, então <code>export *</code> de todas não dá conflito. O sync também para com erro se um dia dois componentes exportarem o mesmo nome.</p>
+<span class="ba-note">Índice que o sync vai gerar (<code>src/react/index.ts</code>), em verde o que faltava:</span>
+<pre class="diff" style="max-height:320px;overflow:auto">// Gerado por tools/sync-to-ds.cjs — não editar à mão.
+<span class="add">export * from "./ActionBar/ActionBar";   ← faltava (L-63)</span>
+<span>export * from "./AmbientBackdrop/AmbientBackdrop";</span>
+<span>export * from "./AnimatedBackdrop/AnimatedBackdrop";</span>
+<span>export * from "./AppSidebar/AppSidebar";</span>
+<span>export * from "./AppTopbar/AppTopbar";</span>
+<span>export * from "./Atoms/Atoms";</span>
+<span>export * from "./BackNavBar/BackNavBar";</span>
+<span>export * from "./BarChart/BarChart";</span>
+<span>export * from "./BarList/BarList";</span>
+<span>export * from "./Board/Board";</span>
+<span>export * from "./Brand/Brand";</span>
+<span>export * from "./Button/Button";</span>
+<span>export * from "./Callout/Callout";</span>
+<span>export * from "./Card/Card";</span>
+<span>export * from "./Combobox/Combobox";</span>
+<span>export * from "./DTFilters/DTFilters";</span>
+<span>export * from "./DataTable/DataTable";</span>
+<span>export * from "./DateRangePicker/DateRangePicker";</span>
+<span>export * from "./DistributionBar/DistributionBar";</span>
+<span>export * from "./Drawer/Drawer";</span>
+<span>export * from "./DropdownMenu/DropdownMenu";</span>
+<span>export * from "./Hero/Hero";</span>
+<span>export * from "./Input/Input";</span>
+<span>export * from "./Modal/Modal";</span>
+<span>export * from "./NumberInput/NumberInput";</span>
+<span>export * from "./Pill/Pill";</span>
+<span>export * from "./SearchPill/SearchPill";</span>
+<span>export * from "./SegmentedControl/SegmentedControl";</span>
+<span>export * from "./SegmentedProgress/SegmentedProgress";</span>
+<span class="add">export * from "./SelectableCard/SelectableCard";   ← faltava (L-63)</span>
+<span>export * from "./Sheet/Sheet";</span>
+<span>export * from "./Skeleton/Skeleton";</span>
+<span>export * from "./SmartSearch/SmartSearch";</span>
+<span>export * from "./Sparkline/Sparkline";</span>
+<span>export * from "./StageDistribution/StageDistribution";</span>
+<span>export * from "./StageProgress/StageProgress";</span>
+<span>export * from "./Stepper/Stepper";</span>
+<span>export * from "./Tabs/Tabs";</span>
+<span>export * from "./Toast/Toast";</span>
+<span class="add">export * from "./ToggleChip/ToggleChip";   ← faltava (L-63)</span>
+<span>export * from "./Tooltip/Tooltip";</span>
+<span>export * from "./TrackBadge/TrackBadge";</span>
+<span>export * from "./ZeroState/ZeroState";</span></pre>
+<span class="ba-note">Arquivos: <code>tools/sync-to-ds.cjs</code> (novo passo "índice do React") e o roteiro de release. O ATTRUS ONE pode trocar o import por caminho pelo índice depois de atualizar.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado em <code>tools/sync-to-ds.cjs</code> (passo 3b).</div>
+</section>
+</main>
+<script>
+document.querySelectorAll('#l71 .rv-m').forEach(function(r){var box=r.querySelector('.select select, .combobox-trigger'),ch=r.querySelector('.chev, .combobox-chevron');if(!box||!ch)return;var d=box.getBoundingClientRect().right-ch.getBoundingClientRect().right;r.querySelector('.rv-d').textContent=Math.round(d)+' px';});
+</script>
+</body>
+</html>

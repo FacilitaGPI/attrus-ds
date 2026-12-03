@@ -633,7 +633,7 @@ body {
   letter-spacing: var(--ls-title);
   margin: var(--space-2) 0;
 }
-.family.mono .demo, .family.mono .name { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); }
+.family.is-mono .demo, .family.is-mono .name { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); }
 .family .var {
   font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust);
   font-size: var(--fs-xs);

@@ -43,7 +43,7 @@
         <span class="demo" style="font-family: var(--font-sans); font-weight: var(--w-bold);">Aa Bb 1234 — €¥</span>
         <span class="var">--font-sans · --font-display</span>
       </div>
-      <div class="family mono">
+      <div class="family is-mono">
         <span class="label">Mono · IDs, codes, tabular</span>
         <span class="name">JetBrains Mono</span>
         <span class="demo">Aa Bb 1234 — €¥</span>
@@ -105,17 +105,22 @@
         <div class="tokens"><span class="k">--fs-3xl</span></div>
       </div>
       <div class="type-row">
-        <div class="label"><span class="ttl">H4</span><span class="px">20px / 400</span></div>
-        <div class="sample" style="font-weight: var(--w-regular); font-size: var(--fs-2xl); letter-spacing: var(--ls-title); line-height: var(--lh-snug);">Heading 4</div>
-        <div class="tokens"><span class="k">--fs-2xl</span> · <span class="k">--w-regular</span></div>
+        <div class="label"><span class="ttl">H4</span><span class="px">20px / 700</span></div>
+        <div class="sample" style="font-weight: var(--w-bold); font-size: var(--fs-2xl); letter-spacing: var(--ls-title); line-height: var(--lh-snug);">Heading 4</div>
+        <div class="tokens"><span class="k">--fs-2xl</span> · <span class="k">--w-bold</span></div>
       </div>
       <div class="type-row">
-        <div class="label"><span class="ttl">H5</span><span class="px">18px / 400</span></div>
-        <div class="sample" style="font-weight: var(--w-regular); font-size: var(--fs-xl); line-height: var(--lh-snug);">Heading 5</div>
-        <div class="tokens"><span class="k">--fs-xl</span></div>
+        <div class="label"><span class="ttl">H5</span><span class="px">18px / 700</span></div>
+        <div class="sample" style="font-weight: var(--w-bold); font-size: var(--fs-xl); line-height: var(--lh-snug);">Heading 5</div>
+        <div class="tokens"><span class="k">--fs-xl</span> · <span class="k">--w-bold</span></div>
       </div>
       <div class="type-row">
-        <div class="label"><span class="ttl">H6 / Body LG</span><span class="px">16px</span></div>
+        <div class="label"><span class="ttl">H6</span><span class="px">16px / 700</span></div>
+        <div class="sample" style="font-weight: var(--w-bold); font-size: var(--fs-lg); line-height: var(--lh-snug);">Heading 6</div>
+        <div class="tokens"><span class="k">--fs-lg</span> · <span class="k">--w-bold</span></div>
+      </div>
+      <div class="type-row">
+        <div class="label"><span class="ttl">Body LG</span><span class="px">16px / 400</span></div>
         <div class="sample" style="font-size: var(--fs-lg); line-height: var(--lh-relaxed);">Body large — section intros, leads</div>
         <div class="tokens"><span class="k">--fs-lg</span> · <span class="k">--lh-relaxed</span></div>
       </div>
@@ -243,10 +248,15 @@
     <h2>Strong and small-mono styles</h2>
     <p class="lead">So a bold company name, a time or a volume is a style, not an override. <code>.mono-sm</code> is metadata in normal case; <code>.overline-mono</code> stays the caps one.</p>
     <div class="demo-card"><div class="demo-card-canvas" style="display:grid;grid-template-columns:180px 1fr;gap:var(--space-3) var(--space-6);align-items:baseline">
+      <code>.body-strong</code><span class="body-strong">Global Supplies LLC · 2h ago · 18,425.00</span>
       <code>.body-sm-strong</code><span class="body-sm-strong">Global Supplies LLC · 2h ago · 18,425.00</span>
       <code>.caption-strong</code><span class="caption-strong">Due today · 14:00</span>
+      <code>.mono</code><span class="mono">cli_8f2a91 · 11px fixed</span>
       <code>.mono-sm</code><span class="mono-sm" style="color:var(--color-foreground-muted)">cli_8f2a91 · updated 05/11 14:02</span>
+      <code>.number</code><span class="number">1.204</span>
+      <code>.number-lg</code><span class="number-lg">48.210</span>
     </div></div>
+    <p style="margin-top:var(--space-4)">Each text class sets its own weight and tracking, so an <code>h3</code> or a <code>&lt;strong&gt;</code> cannot turn a regular style bold. <code>.mono</code> is 11px whatever the container; <code>code</code>, <code>pre</code> and <code>kbd</code> stay relative to the sentence. <code>.number</code> / <code>.number-lg</code> are the highlight numbers (KPI values), with tabular figures.</p>
   </section>
 </main>
 

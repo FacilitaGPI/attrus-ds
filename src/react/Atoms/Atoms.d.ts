@@ -55,7 +55,12 @@ export declare const Eyebrow: React.FC<EyebrowProps>;
 export type FlagCountry = 'BR' | 'MX' | 'CO' | 'CL' | 'US' | 'EU' | 'ES';
 export type FlagShape = 'rounded' | 'square';
 export interface FlagProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src'> {
-  country: FlagCountry;
+  /** ISO 3166-1 alpha-2 code. BR · MX · CO · CL · US · EU · ES have brand artwork; any
+      other code (AR, PE…) renders the ISO fallback: the code in mono, in the same size
+      and shape, until its SVG is added to assets/flags (L-60). "globe" renders the
+      generic mark — other country / not chosen yet (L-97); its default name is
+      "Other country", pass `alt` to translate. */
+  country: FlagCountry | (string & {});
   size?: number;
   shape?: FlagShape;
   assetsBase?: string;
@@ -83,13 +88,15 @@ export declare const Divider: React.FC<DividerProps>;
 
 /** Toggle with optional chevron. Not for applied filters — use `Pill` with `onRemove` (default size). */
 export interface FilterChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** sm = 32px, text 12 (dense bars) · md = 40px (default). */
-  size?: 'sm' | 'md';
+  /** Control scale: md 40 (default) · sm 32 (dense bars) · xs 24 (L-64). Same heights as ToggleChip. */
+  size?: 'xs' | 'sm' | 'md';
   /** Selected state (aria-pressed). */
   selected?: boolean;
   icon?: React.ReactNode;
   /** Trailing dropdown indicator (`.chip-chevron`). */
   chevron?: boolean;
+  /** Trailing count, mono (same style as ToggleChip's). For on/off filters in a bar (L-64). */
+  count?: React.ReactNode;
 }
 export declare const FilterChip: React.FC<FilterChipProps>;
 

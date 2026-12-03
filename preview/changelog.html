@@ -74,7 +74,118 @@
 
   <!-- ============ v1.5.0 ============ -->
   <section class="release">
-    <div class="release-head"><h2>1.5.0</h2><span class="tag current">Current</span></div>
+    <div class="release-head"><h2>1.6.3</h2><span class="tag current">Current</span></div>
+    <div class="release-date">2026-12-02 · review of Prompts 19 to 39, approved item by item; includes Cabiros 1.5.1 to 1.6.2 · published to npm as @attrus-ds/core</div>
+    <div class="change-group added"><h3><i data-lucide="plus-circle"></i> Added</h3><ul>
+      <li><b>Panel</b> (L-147): side panel for queue screens. Not modal, opens under the top bar and pushes the page (<code>[data-panel-push]</code>); Drawer anatomy with eyebrow, title, pills, header action and a footer ⋯.</li>
+      <li><b>TaskList</b> · <b>TaskRow</b> (L-100, L-113, L-114): task panels, checklists and shortcut rows; index or status mark, highlight, clickable rows, <code>external</code>.</li>
+      <li><b>Combobox</b> <code>multiple</code> (L-120) with chips, checkboxes and "Clear"; <code>label</code>, <code>help</code>, <code>required</code>, <code>valueIcon</code> (L-130).</li>
+      <li><b>Button</b> <code>disabledReason</code> (L-146): disabled look, still focusable, the reason shows in a tooltip.</li>
+      <li><b>DropdownMenu</b> <code>anchor</code> and <code>align</code> (L-132): opens on the top layer, under its button.</li>
+      <li><b>AppTopbar</b> <code>compact</code> and <b>TopbarAccount</b> <code>language</code> (L-121): the phone bar keeps the language in the account menu.</li>
+      <li><b>Stepper</b> <code>clickable="all"</code> and <code>selectedKey</code> (L-122). <b>Tabs</b> <code>items[].lead</code> (L-126). <b>Breadcrumb</b> <code>compact</code> (L-109).</li>
+      <li><b>ToggleChip</b> <code>onRemove</code> / <code>removeLabel</code> (L-131). <b>TrackBadge</b> <code>appearance="outline"</code> (L-153). <b>SegmentedProgress</b> <code>tone="status"</code> (L-112).</li>
+      <li><b>FileRow</b> <code>trailing</code>, <code>error</code>, type from the extension; <b>FileDrop</b> <code>compact</code>, <code>maxSize</code>, <code>maxTotal</code>, <code>onReject</code> (L-107).</li>
+      <li>Tokens <code>--color-track-*-text</code> (L-151). Text classes <code>.body-strong</code>, <code>.number</code>, <code>.number-lg</code> (L-138, L-141). <code>AppSidebar density</code> (L-149).</li>
+      <li>Iconography: "Áreas técnicas" group (L-155).</li>
+    </ul></div>
+    <div class="change-group changed"><h3><i data-lucide="refresh-cw"></i> Changed</h3><ul>
+      <li><b>Sidebar is compact by default</b> (L-149): item 32 · sub-item 30 · level 2 28. <code>density="comfortable"</code> brings back 36 / 38 / 34.</li>
+      <li>All headings are bold: <code>h4</code>–<code>h6</code> (and <code>.h4</code>–<code>.h6</code>) move from regular to bold.</li>
+      <li><b>SegmentedControl</b>: the checked background slides to the new segment (L-136).</li>
+      <li>Track Enterprise on dark uses <code>brand-primary-300</code> (L-133); the TrackBadge ENT edge on dark is gone.</li>
+      <li>Every text class sets its own weight and tracking (L-143). <code>.mono</code> is 11px fixed; <code>code</code>, <code>pre</code>, <code>kbd</code> stay relative (L-144).</li>
+      <li>DataTable cell sizes sit in <code>:where()</code>, so a DS text class on a cell sets the size (L-142).</li>
+    </ul></div>
+    <div class="change-group fixed"><h3><i data-lucide="bug"></i> Fixed</h3><ul>
+      <li><b>LineChart</b>: the scale gutter is measured from the labels, so "R$ 60 mil" no longer runs over the curve and the end dot.</li>
+      <li><b>ToggleChip</b>: an icon or Flag is centred on the chip (was 3.7px high).</li>
+      <li><b>Combobox</b> trigger takes a 16px Flag without shrinking it.</li>
+      <li>A link styled as a button (<code>&lt;a class="btn"&gt;</code>) no longer shows the link underline.</li>
+    </ul></div>
+  </section>
+
+  <!-- ============ v1.6.2 ============ -->
+  <section class="release">
+    <div class="release-head"><h2>1.6.2</h2><span class="tag">Patch</span></div>
+    <div class="release-date">2026-11-30 · review of Prompts 11 to 14, approved item by item</div>
+    <div class="change-group added"><h3><i data-lucide="plus-circle"></i> Added</h3><ul>
+      <li><b>LineChart</b> (L-73): a daily series across the card — monotone curve, tone gradient, end dot, dotted grid with scale, date axis, hover tooltip, sr-only table. See <a href="charts.html#linechart">Charts</a>.</li>
+      <li>Token <code>--color-foreground-subtle</code> (L-71): third-order text under <code>muted</code> — footnotes, "·" separators, tertiary meta only (~3:1).</li>
+      <li><code>.enter-stagger</code> (L-74): page entrance on a container — each direct child rises 10px over 320ms, 40ms apart (Portal V3 values).</li>
+      <li><b>SegmentedControl</b> <code>size="md"</code> (L-78): 40px, beside md selects. Default stays <code>sm</code>.</li>
+    </ul></div>
+    <div class="change-group fixed"><h3><i data-lucide="bug"></i> Fixed</h3><ul>
+      <li><code>.enter</code> and <code>.enter-1…5</code> use fill-mode <code>backwards</code> (L-74): the last frame no longer stays applied, so an entered card stops trapping popovers under the next one.</li>
+      <li><b>MenuItem</b> is 32px on one line and 42px with a description (L-79), no more 24.8 / 40.2px; <b>Combobox</b> options share the 32px floor.</li>
+    </ul></div>
+  </section>
+
+  <!-- ============ v1.6.1 ============ -->
+  <section class="release">
+    <div class="release-head"><h2>1.6.1</h2><span class="tag">Patch</span></div>
+    <div class="release-date">2026-11-30 · review of Prompts 15, 16 and 18, approved item by item (17 cancelled)</div>
+    <div class="change-group added"><h3><i data-lucide="plus-circle"></i> Added</h3><ul>
+      <li><b>DateTiles</b> (L-99): pick a day among a few as 64×72 tiles — weekday, number and month formatted with Intl; radiogroup with ←/→; <code>isDisabled</code>.</li>
+      <li><b>CardStat</b> <code>icon</code>, <code>href</code> and <code>onPress</code> (L-81): an icon beside the number in its tone; the whole stat as a link or button, with hover and focus ring.</li>
+      <li><b>SelectableCard</b> <code>icon</code> (L-88, 36px tile, 32px at sm, top-aligned), <code>badge</code> and <code>children</code> (L-96, rich content after a divider).</li>
+      <li><b>Input</b> <code>size="lg"</code> with <code>prefix</code> / <code>suffix</code> / <code>before</code> / <code>after</code> (L-90): <code>.group-lg</code>, 48px.</li>
+      <li><b>SegmentedControl</b> option <code>icon</code> (L-91): a 12px flag or a 14px glyph before the label.</li>
+      <li><b>Flag</b> <code>country="globe"</code> (L-97): the generic mark for another country.</li>
+    </ul></div>
+    <div class="change-group changed"><h3><i data-lucide="refresh-cw"></i> Changed</h3><ul>
+      <li><b>Callout</b> title is Bold (L-83).</li>
+      <li><b>SelectableCard</b> title is Bold when the card has a description; a title alone stays Regular.</li>
+    </ul></div>
+  </section>
+
+  <!-- ============ v1.6.0 ============ -->
+  <section class="release">
+    <div class="release-head"><h2>1.6.0</h2><span class="tag">Minor</span></div>
+    <div class="release-date">2026-11-27 · minor · review of Prompts 08 (update), 09 and 10, approved item by item</div>
+    <div class="change-group changed"><h3><i data-lucide="alert-triangle"></i> Visual change — migrate</h3><ul>
+      <li><b>ToggleChip</b> joins the control scale (L-64): default 40px (was 32), <code>size="sm"</code> 32px (was 24), new <code>size="xs"</code> 24px. To keep a 1.5 chip as it was: <code>sm</code> → <code>xs</code>, no size → <code>sm</code>. See <a href="toggle-chip.html">ToggleChip</a>.</li>
+    </ul></div>
+    <div class="change-group added"><h3><i data-lucide="plus-circle"></i> Added</h3><ul>
+      <li><b>Breadcrumb</b> and <b>BackNavBar</b> (L-57): the page trail in a 48px bar under the top bar, with a Back button, as in the Portal V3 (<code>current</code>, <code>trail</code>, <code>onBack</code>). On phones the button is the arrow alone and the trail shows "…" + parent + current. Prefer it to <code>TopbarLead items</code>.</li>
+      <li><b>FilterChip</b> <code>size="xs"</code> (24px) and <code>count</code> (L-64), so both chips share one scale. Usage rule: FilterChip in a table or list filter bar, ToggleChip for quick filters elsewhere.</li>
+      <li><code>tools/sync-to-ds.cjs</code> generates <code>src/react/index.ts</code> (L-63): every component folder is re-exported, so <code>ToggleChip</code>, <code>SelectableCard</code> and <code>ActionBar</code> import from <code>@attrus-ds/core/react</code>. The sync stops if two components export the same name.</li>
+    </ul></div>
+    <div class="change-group fixed"><h3><i data-lucide="bug"></i> Fixed</h3><ul>
+      <li><b>CardHeader</b> title back to Bold (L-68).</li>
+      <li><b>AppSidebar</b> context slot gets its top padding (L-69).</li>
+      <li><b>DataTable</b> non-numeric amount takes two lines only without meta (L-67).</li>
+      <li>A plain <code>select.input</code> shows its chevron (prompt 09 · L-65).</li>
+      <li><b>Combobox</b> trigger padding 12px on both sides in sm and md (prompt 09 · L-66).</li>
+    </ul></div>
+  </section>
+
+  <!-- ============ v1.5.1 ============ -->
+  <section class="release">
+    <div class="release-head"><h2>1.5.1</h2><span class="tag">Patch</span></div>
+    <div class="release-date">2026-11-11 · gaps from the Remessa Business onboarding and the ATTRUS ONE funnels (Prompt 08)</div>
+    <div class="change-group added"><h3><i data-lucide="plus-circle"></i> Added</h3><ul>
+      <li><b>Sidebar pieces</b>: <b>SidebarItem</b> (pin on hover), <b>SidebarGroup</b>, <b>SidebarSubItem</b> (<code>level</code> 1 | 2, a third menu level), <b>SidebarSection</b> (⋯ menu), <b>SidebarPinned</b> (edit mode, drag or Alt+↑/↓, unpin), <b>SidebarFoot</b>, <b>SidebarContextSelect</b>. <b>AppSidebar</b> takes <code>children</code>; <code>sections</code> is optional and renders with the pieces.</li>
+      <li><b>BarList</b>: horizontal bars per row, stacked or simple, common scale, value + %, tooltip per segment, clickable rows, screen-reader table. See <a href="charts.html#barlist">Charts</a>.</li>
+      <li><b>Board</b> · <b>BoardColumn</b> · <b>BoardCard</b>: read-only stage board; columns scroll sideways on phones; cards never drag.</li>
+      <li><b>SegmentedProgress</b>: progress by module, 3px line + mono label. See <a href="segmented-menu.html#segmented-progress">Segmented &amp; menu</a>.</li>
+      <li><b>Wordmark</b> and <b>Glyph</b>: the ATTRUS marks as inline SVG in currentColor, <code>tone</code> dark | light | auto.</li>
+      <li><b>TopbarLead</b> <code>items</code>: multi-level breadcrumb; on phones only the current page with a back link. See <a href="topbar.html#breadcrumb">Top bar</a>.</li>
+      <li>Tokens <code>--dataviz-sequential-1…5</code>: stage scale that stays visible on the surface in light and dark.</li>
+      <li><b>Flag</b> accepts any ISO code; countries without artwork show the code in the flag's box.</li>
+    </ul></div>
+    <div class="change-group changed"><h3><i data-lucide="refresh-cw"></i> Changed</h3><ul>
+      <li><code>.body-sm-strong</code> is 13px and <code>.caption-strong</code> 12px: the regular pair in Bold, same size.</li>
+      <li><b>DataTable</b> <code>size="sm"</code>: a row with a lead cell is 52px (md 58, lg 67).</li>
+    </ul></div>
+    <div class="change-group fixed"><h3><i data-lucide="bug"></i> Fixed</h3><ul>
+      <li><b>StageDistribution</b>: a narrow stage's label no longer runs under its neighbour; a column is never narrower than its label.</li>
+    </ul></div>
+  </section>
+
+  <!-- ============ v1.5.0 ============ -->
+  <section class="release">
+    <div class="release-head"><h2>1.5.0</h2><span class="tag">Minor</span></div>
     <div class="release-date">2026-11-06 · minor · ATTRUS ONE components and tokens, gaps found while building the Figma library; synced from Cabiros v1.4.0 + v1.5.0 · published to npm as @attrus-ds/core</div>
     <div class="change-group added"><h3><i data-lucide="plus-circle"></i> Added</h3><ul>
       <li><b>Team tokens</b> <code>--color-team-*</code> and <b>track tokens</b> <code>--color-track-corporate|enterprise|business</code>; <b>TrackBadge</b> (CORP · ENT · BIZ, 10px caps in a 15px box). <b>Pill</b> <code>tone="team-*"</code> with the outline appearance.</li>

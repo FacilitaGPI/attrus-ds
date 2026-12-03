@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão · Prompts 15 a 18</title>
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+.rv{max-width:1040px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px}
+.rv h1{margin:0;font-size:28px;font-weight:var(--w-bold)}
+.rv h2{margin:0;font-size:20px;font-weight:var(--w-bold)}
+.rv p{margin:0;font-size:14px;line-height:1.55;color:var(--color-foreground-secondary);text-wrap:pretty}
+.rv code{font-family:var(--font-mono);font-size:12px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ov-col{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px;display:flex;flex-direction:column;gap:8px}
+.ov-col h3{margin:0 0 4px;font-size:13px;font-weight:var(--w-bold)}
+.ov-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45}
+.ov-row b{font-family:var(--font-mono);font-size:12px}
+.ov-row.is-now{background:var(--color-background-selected);margin:0 -8px;padding:4px 8px;border-radius:6px}
+.tag{display:inline-block;font-size:11px;font-weight:var(--w-bold);padding:1px 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.t-done{background:var(--color-feedback-success-background);color:var(--color-feedback-success-foreground)}
+.t-new{background:var(--color-feedback-info-background);color:var(--color-feedback-info-foreground)}
+.t-fig{background:var(--color-background-subtle);color:var(--color-foreground-muted)}
+.t-warn{background:var(--color-feedback-warning-background);color:var(--color-feedback-warning-foreground)}
+.item{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:24px;display:flex;flex-direction:column;gap:20px}
+.item-head{display:flex;flex-direction:column;gap:8px}
+.item-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ba-col{display:flex;flex-direction:column;gap:8px}
+.ba-lbl{font-size:12px;font-weight:var(--w-bold)}
+.ba-lbl.is-before{color:var(--color-feedback-danger-foreground)}
+.ba-lbl.is-after{color:var(--color-feedback-success-foreground)}
+.ba-stage{background:var(--color-background-subtle);border-radius:var(--shape-container);padding:20px}
+.ba-note{font-size:12px;color:var(--color-foreground-muted)}
+pre.diff{margin:0;padding:14px 16px;background:var(--color-background-subtle);border-radius:var(--shape-control);font-family:var(--font-mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+.diff .del{color:var(--color-feedback-danger-foreground)}
+.diff .add{color:var(--color-feedback-success-foreground)}
+.ask{border-top:1px solid var(--color-border-subtle);padding-top:16px;font-size:14px;font-weight:var(--w-bold)}
+a{color:var(--color-foreground-accent)}a:hover{color:var(--color-foreground-brand)}
+.rv-after .dt-responsive{}
+@container (max-width: 560px){
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"]:not(.dt-num){grid-row:auto}
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub{display:none}
+}
+.rv-sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:calc(var(--space-4) + var(--icon-sm) + var(--space-3));background-repeat:no-repeat;background-position:right var(--space-4) center;background-size:var(--icon-sm)}
+.rv-m .combobox{flex:none}
+.bnb{display:flex;align-items:center;gap:var(--space-4);min-height:48px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-subtle);background:var(--color-background-surface);min-width:0}
+.bnb-back{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-sm);padding:0 var(--space-3);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;font-size:var(--fs-sm);color:var(--color-foreground-default);cursor:pointer;flex-shrink:0}
+.bnb-back.is-icon{width:var(--control-h-sm);padding:0;justify-content:center}
+.bnb-crumbs{display:flex;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;min-width:0;font-size:var(--fs-sm)}
+.bnb-crumbs li{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap;min-width:0}
+.bnb-crumbs a{color:var(--color-foreground-secondary);text-decoration:none}
+.bnb-crumbs a:hover{color:var(--color-foreground-default);text-decoration:underline}
+.bnb-crumbs b{color:var(--color-foreground-default);font-weight:var(--w-bold);overflow:hidden;text-overflow:ellipsis}
+.rv-tb{display:flex;align-items:center;gap:var(--space-3);height:56px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-default);background:var(--color-background-surface);font-size:13px;color:var(--color-foreground-muted)}
+.rv-page{background:var(--color-background-canvas);border:1px solid var(--color-border-default);border-radius:var(--shape-container);overflow:hidden}
+.rv-body{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.rv-body h3{margin:0;font-size:22px;font-weight:var(--w-bold)}
+.rv-stat{display:flex;flex-direction:column;gap:var(--space-2);margin:calc(var(--space-3) * -1);padding:var(--space-3);border-radius:var(--shape-control);color:inherit;text-decoration:none;transition:background var(--transition-fast)}
+.rv-stat.is-hover{background:var(--color-background-hover)}
+.rv-stat.is-focus{box-shadow:var(--shadow-focus)}
+.rv-stat .stat-value{display:inline-flex;align-items:center;gap:var(--space-2)}
+.rv-stat .stat-icon{display:inline-flex;flex-shrink:0}
+.rv-stat .stat-icon svg{width:20px;height:20px}
+.rv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rv-cards .card{padding:var(--space-5)}
+.rv-sel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-row{display:flex;gap:8px;align-items:center;max-width:460px}
+.rv-row .group{flex:1}
+.rv-lbl{font-size:12px;color:var(--color-foreground-muted);margin:0 0 6px}
+.seg-icon img{width:12px;height:12px}
+.rv-flags{display:flex;flex-direction:column;gap:14px}
+.rv-flags-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-foreground-muted)}
+.rv-flags-row b{width:44px;font-family:var(--font-mono);font-weight:var(--w-regular)}
+.rv-flags-row img{border-radius:50%;display:inline-block}
+.rv-sum{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.rv-sum span{display:inline-flex;align-items:center;gap:8px}
+.rv-acc{font-size:var(--fs-xs);font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.rv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);color:var(--color-foreground-secondary)}
+.rv-list li{display:flex;gap:8px;align-items:flex-start}
+.rv-list svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;color:var(--color-feedback-success-foreground)}
+.rv-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-opt{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.rv-opt b{font-size:14px}
+.rv-cb-stage{display:flex;flex-direction:column;gap:6px;min-height:300px}
+.rv-cb-stage .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-stage .combobox{max-width:340px}
+.rv-cb-field{position:relative;max-width:340px}
+.rv-cb-field .affix .lead svg{width:16px;height:16px}
+.rv-cb-field .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-cap{font-size:12px;color:var(--color-foreground-muted)}
+.rv-tiles{display:flex;gap:8px;flex-wrap:wrap}
+.rv-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;height:72px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;color:var(--color-foreground-default);cursor:pointer;transition:background var(--transition-fast),border-color var(--transition-fast)}
+.rv-tile .wd{font-family:var(--font-mono);font-size-adjust:var(--font-mono-adjust);font-size:var(--fs-xxs);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--color-foreground-muted)}
+.rv-tile .d{font-size:var(--fs-xl);font-weight:var(--w-bold);line-height:1.1;font-variant-numeric:tabular-nums}
+.rv-tile .m{font-size:var(--fs-xs);color:var(--color-foreground-secondary)}
+.rv-tile.is-hover{background:var(--color-background-hover);border-color:var(--color-border-strong)}
+.rv-tile[aria-checked="true"]{background:var(--color-background-selected);border-color:var(--color-foreground-brand);box-shadow:inset 0 0 0 1px var(--color-foreground-brand)}
+.rv-tile[aria-checked="true"] .d,.rv-tile[aria-checked="true"] .wd{color:var(--color-foreground-brand)}
+.rv-tile:disabled{background:var(--color-background-subtle);color:var(--color-foreground-disabled);cursor:not-allowed}
+.rv-tile:disabled .wd,.rv-tile:disabled .m,.rv-tile:disabled .d{color:var(--color-foreground-disabled)}
+.rv-tile.is-focus{box-shadow:var(--shadow-focus)}
+.rv-sched{display:flex;flex-direction:column;gap:14px}
+.rv-sched-l{font-size:12px;font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+</style>
+</head>
+<body>
+<main class="rv">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>Revisão dos prompts 15 a 18</h1>
+<p>Conferi cada item contra o código da 1.6.0. Os que o código já resolve, os que são só do Figma e o prompt cancelado ficam listados. Os que mudam o código vêm um por vez, com antes e depois, e só aplico depois da sua aprovação.</p>
+</div>
+
+<section class="ov">
+<div class="ov-col">
+<h3>O código já resolve (só relatar)</h3>
+<div class="ov-row"><b>L-80</b><span>CardStat: <code>tone</code> + <code>foot</code> + <code>footTone</code> já combinam livremente. Só Figma.</span></div>
+<div class="ov-row"><b>L-82</b><span>Callout warn: no código o fundo e a borda vêm da cor do tom misturada à superfície, então seguem o tema escuro. Só Figma.</span></div>
+<div class="ov-row"><b>L-84</b><span>Eyebrow <code>inverse</code>: sem fundo nem margem; a cor é <code>--color-foreground-inverse-muted</code> (o Figma deve usar esse token, não <code>inverse-secondary</code>).</span></div>
+<div class="ov-row"><b>L-85</b><span>Tabs: o rótulo é <code>inline-grid</code> de largura automática; o truque do <code>data-label</code> continua valendo.</span></div>
+<div class="ov-row"><b>L-86</b><span>FilterChip: o ícone já é opcional (<code>icon</code>); sem ele o padding é 16px dos dois lados.</span></div>
+<div class="ov-row"><b>L-93</b><span>Pill: <code>onRemove</code> funciona em qualquer tom e tamanho. Só Figma.</span></div>
+<div class="ov-row"><b>L-95</b><span>Tooltip rich: largura máxima de 260px, texto quebra. Só Figma.</span></div>
+</div>
+<div class="ov-col">
+<h3>Só Figma</h3>
+<div class="ov-row"><b>L-89</b><span><code>hand-coins</code>, <code>briefcase-business</code></span></div>
+<div class="ov-row"><b>L-92</b><span><code>waypoints</code>, <code>nfc</code>, <code>earth</code></span></div>
+<div class="ov-row"><b>L-98</b><span><code>phone</code>, <code>phone-call</code>, <code>calendar-check</code>, <code>calendar-plus</code>; ToggleChip com <code>icon</code> e <code>count</code> desligáveis</span></div>
+<p style="font-size:12px">No código o <code>Icon</code> desenha qualquer ícone Lucide pelo nome, e o ToggleChip só mostra ícone e contador quando você passa.</p>
+<h3 style="margin-top:8px">Cancelado</h3>
+<div class="ov-row"><b>17</b><span><span class="tag t-fig">cancelado</span>L-87 BreakdownList. Não aplicar.</span></div>
+</div>
+<div class="ov-col">
+<h3>Para aprovar, nesta ordem</h3>
+<div class="ov-row"><b>1</b><span><span class="tag t-done">aplicado</span>L-83 peso do título do Callout</span></div>
+<div class="ov-row"><b>2</b><span><span class="tag t-done">aplicado</span>L-81 CardStat com ícone e clicável</span></div>
+<div class="ov-row"><b>3</b><span><span class="tag t-done">aplicado</span>L-88 SelectableCard com ícone</span></div>
+<div class="ov-row"><b>4</b><span><span class="tag t-done">aplicado</span>L-90 Input lg com prefixo</span></div>
+<div class="ov-row"><b>5</b><span><span class="tag t-done">aplicado</span>L-91 SegmentedControl com ícone por item</span></div>
+<div class="ov-row"><b>6</b><span><span class="tag t-done">aplicado</span>L-97 Flag genérica (globo)</span></div>
+<div class="ov-row"><b>7</b><span><span class="tag t-done">aplicado · A</span>L-96 card de escolha com conteúdo rico</span></div>
+<div class="ov-row"><b>8</b><span><span class="tag t-done">decidido · B</span>L-94 Combobox com busca no campo</span></div>
+<div class="ov-row"><b>9</b><span><span class="tag t-done">aplicado · A</span>L-99 seletor de dia em tiles</span></div>
+</div>
+</section>
+
+<section class="item" id="l83">
+<div class="item-head">
+<div class="item-eyebrow">1 de 9 · Prompt 15 · L-83</div>
+<h2>Peso do título do Callout</h2>
+<p>O prompt diz que no código o título é semibold e pede para alinhar o Figma. Não bate: hoje o código desenha o título em <b>Regular</b> (<code>.callout-title { font-weight: var(--w-regular) }</code>). Ele nasceu semibold em junho e virou Regular na limpeza de pesos (o DS só tem Regular e Bold). Então o Figma está igual ao código; a dúvida é qual dos dois é o certo.</p>
+<p>A outra metade do L-83 (a ação ser uma instância de <code>Button secondary sm</code>) é só do Figma: no código a ação já é o <code>.btn</code> do DS.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · título Regular</span><div class="ba-stage"><div class="callout callout-warn" role="status"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="callout-content"><div class="callout-title">2 pedidos vencem hoje</div><div class="callout-body">Aprove até as 18h para não perder o prazo do cliente.</div><div class="callout-actions"><button type="button" class="btn btn-secondary btn-sm">Ver pedidos</button></div></div></div></div><div class="ba-stage" data-theme="dark" style="background:var(--color-background-canvas);color:var(--color-foreground-default)"><div class="callout callout-warn" role="status"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="callout-content"><div class="callout-title">2 pedidos vencem hoje</div><div class="callout-body">Aprove até as 18h para não perder o prazo do cliente.</div><div class="callout-actions"><button type="button" class="btn btn-secondary btn-sm">Ver pedidos</button></div></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Sugestão · título Bold</span><div class="ba-stage"><div class="callout callout-warn" role="status"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="callout-content"><div class="callout-title" style="font-weight:var(--w-bold)">2 pedidos vencem hoje</div><div class="callout-body">Aprove até as 18h para não perder o prazo do cliente.</div><div class="callout-actions"><button type="button" class="btn btn-secondary btn-sm">Ver pedidos</button></div></div></div></div><div class="ba-stage" data-theme="dark" style="background:var(--color-background-canvas);color:var(--color-foreground-default)"><div class="callout callout-warn" role="status"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="callout-content"><div class="callout-title" style="font-weight:var(--w-bold)">2 pedidos vencem hoje</div><div class="callout-body">Aprove até as 18h para não perder o prazo do cliente.</div><div class="callout-actions"><button type="button" class="btn btn-secondary btn-sm">Ver pedidos</button></div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão: Bold</span>
+<p style="font-size:13px">Com o título em Regular, título e texto têm o mesmo peso e a única diferença é 1px de tamanho; a frase que pede ação não se destaca. Em Bold o Callout fica igual ao título do <code>CardHeader</code>, que voltou a Bold na 1.6.0 (L-68). O título do <code>Toast</code> também é Regular hoje; se você aprovar, sugiro olhar o Toast depois, no mesmo critério.</p>
+<pre class="diff"><span class="del">- .callout-title { font-weight: var(--w-regular); … }</span>
+<span class="add">+ .callout-title { font-weight: var(--w-bold); … }</span></pre>
+<span class="ba-note">Arquivo: <code>preview/components/callout.css</code>. Muda o visual de todo Callout com título.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>preview/components/callout.css</code>. No Figma, o título do Callout passa a Lato Bold.</div>
+</section>
+
+<section class="item" id="l81">
+<div class="item-head">
+<div class="item-eyebrow">2 de 9 · Prompt 15 · L-81</div>
+<h2>CardStat com ícone e clicável</h2>
+<p>Para o número que pede ação ("Aguardando sua aprovação"), o prompt pede um ícone ao lado do valor, na cor do <code>tone</code>, e o número inteiro clicável. Hoje o CardStat não tem nenhum dos dois. O L-80 (tom + rodapé juntos) já funciona no código e aparece aqui também.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · número âmbar + rodapé, sem ícone, não clicável</span><div class="ba-stage"><div class="rv-cards"><div class="card"><div class="card-stat"><span class="stat-label">Aguardando sua aprovação</span><span class="stat-value tone-warning">2</span><span class="stat-foot tone-warning">1 vence hoje · ver pedidos</span></div></div><div class="card"><div class="card-stat"><span class="stat-label">Em análise</span><span class="stat-value">14</span><span class="stat-foot">média 2,3 dias</span></div></div><div class="card"><div class="card-stat"><span class="stat-label">Aprovados no mês</span><span class="stat-value">38</span><span class="stat-foot tone-success">+6 vs outubro</span></div></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · ícone de 20px na cor do tom · em repouso</span><div class="ba-stage"><div class="rv-cards"><div class="card"><a href="#" class="card-stat rv-stat"><span class="stat-label">Aguardando sua aprovação</span><span class="stat-value tone-warning"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>2</span><span class="stat-foot tone-warning">1 vence hoje · ver pedidos</span></a></div><div class="card"><div class="card-stat"><span class="stat-label">Em análise</span><span class="stat-value">14</span><span class="stat-foot">média 2,3 dias</span></div></div><div class="card"><div class="card-stat"><span class="stat-label">Aprovados no mês</span><span class="stat-value">38</span><span class="stat-foot tone-success">+6 vs outubro</span></div></div></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Passando o mouse</span><div class="ba-stage"><div class="rv-cards"><div class="card"><a href="#" class="card-stat rv-stat is-hover"><span class="stat-label">Aguardando sua aprovação</span><span class="stat-value tone-warning"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>2</span><span class="stat-foot tone-warning">1 vence hoje · ver pedidos</span></a></div><div class="card"><div class="card-stat"><span class="stat-label">Em análise</span><span class="stat-value">14</span><span class="stat-foot">média 2,3 dias</span></div></div><div class="card"><div class="card-stat"><span class="stat-label">Aprovados no mês</span><span class="stat-value">38</span><span class="stat-foot tone-success">+6 vs outubro</span></div></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Foco pelo teclado</span><div class="ba-stage"><div class="rv-cards"><div class="card"><a href="#" class="card-stat rv-stat is-focus"><span class="stat-label">Aguardando sua aprovação</span><span class="stat-value tone-warning"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>2</span><span class="stat-foot tone-warning">1 vence hoje · ver pedidos</span></a></div><div class="card"><div class="card-stat"><span class="stat-label">Em análise</span><span class="stat-value">14</span><span class="stat-foot">média 2,3 dias</span></div></div><div class="card"><div class="card-stat"><span class="stat-label">Aprovados no mês</span><span class="stat-value">38</span><span class="stat-foot tone-success">+6 vs outubro</span></div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ icon?: ReactNode   </span><span class="ba-note">ao lado do número, 20px, cor do tone (currentColor)</span>
+<span class="add">+ href?: string      </span><span class="ba-note">o stat inteiro vira um link</span>
+<span class="add">+ onPress?: () =&gt; void  </span><span class="ba-note">o stat inteiro vira um botão</span></pre>
+<p style="font-size:13px">Usei <code>onPress</code> em vez de <code>onClick</code> porque o <code>onClick</code> já existe hoje (vem do <code>div</code>) e quem o usa não espera que o stat vire botão. Clicável, o stat ganha um fundo de hover e o anel de foco, com 12px de folga em volta, sem mudar o alinhamento com os outros stats do card. O nome acessível é o próprio conteúdo (rótulo, número e rodapé).</p>
+<span class="ba-note">Arquivos: <code>components/Card/Card.tsx</code> e <code>.d.ts</code>, <code>preview/components/cards.css</code>, exemplo em <code>preview/cards.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/Card/Card.tsx</code> e <code>.d.ts</code>, <code>preview/components/cards.css</code>.</div>
+</section>
+
+<section class="item" id="l88">
+<div class="item-head">
+<div class="item-eyebrow">3 de 9 · Prompt 18 · L-88</div>
+<h2>SelectableCard com ícone</h2>
+<p>O chat do Self Onboarding mostra a intenção em quatro cards com um ícone à esquerda. O componente não tem esse lugar: no Figma o ícone ficou sobreposto, com padding aumentado na mão. A proposta segue a medida do prompt: quadrado de 36px, cantos 8px, fundo <code>accent-subtle</code>, ícone de 18px em <code>foreground-accent</code>. No tamanho <code>sm</code>, 32px com ícone de 16px.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · sem lugar para ícone</span><div class="ba-stage"><div class="rv-sel-grid"><label class="sel-card"><input type="radio" name="rv-m"><span class="sel-card-body"><span class="sel-card-title">Aceitar pagamentos</span><span class="sel-card-desc">Receber de clientes no exterior por link ou API</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card is-selected"><input type="radio" name="rv-m" checked><span class="sel-card-body"><span class="sel-card-title">Receber por serviços prestados</span><span class="sel-card-desc">Faturar empresas de fora do Brasil</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card"><input type="radio" name="rv-m"><span class="sel-card-body"><span class="sel-card-title">Enviar pagamentos</span><span class="sel-card-desc">Pagar fornecedores e parceiros</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card"><input type="radio" name="rv-m"><span class="sel-card-body"><span class="sel-card-title">Ainda estou conhecendo</span></span><span class="radio-dot" aria-hidden="true"></span></label></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · md, com ícone (o 2º selecionado)</span><div class="ba-stage"><div class="rv-sel-grid"><label class="sel-card has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Aceitar pagamentos</span><span class="sel-card-desc">Receber de clientes no exterior por link ou API</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card is-selected has-icon"><input type="radio" name="rv-ic" checked><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Receber por serviços prestados</span><span class="sel-card-desc">Faturar empresas de fora do Brasil</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Enviar pagamentos</span><span class="sel-card-desc">Pagar fornecedores e parceiros</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Ainda estou conhecendo</span></span><span class="radio-dot" aria-hidden="true"></span></label></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · sm</span><div class="ba-stage"><div class="rv-sel-grid"><label class="sel-card sel-card-sm has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Aceitar pagamentos</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card sel-card-sm is-selected has-icon"><input type="radio" name="rv-ic" checked><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Receber por serviços prestados</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card sel-card-sm has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Enviar pagamentos</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card sel-card-sm has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Ainda estou conhecendo</span></span><span class="radio-dot" aria-hidden="true"></span></label></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · onInverse</span><div class="ba-stage" style="background:var(--brand-attrus-navy)"><div class="rv-sel-grid"><label class="sel-card sel-card-sm on-inverse has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Aceitar pagamentos</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card sel-card-sm is-selected on-inverse has-icon"><input type="radio" name="rv-ic" checked><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Receber por serviços prestados</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card sel-card-sm on-inverse has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Enviar pagamentos</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card sel-card-sm on-inverse has-icon"><input type="radio" name="rv-ic"><span class="sel-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="sel-card-body"><span class="sel-card-title">Ainda estou conhecendo</span></span><span class="radio-dot" aria-hidden="true"></span></label></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ icon?: ReactNode   </span><span class="ba-note">quadrado à esquerda; sem ícone o card fica como hoje</span></pre>
+<p style="font-size:13px"><b>Ajustes pedidos:</b> o quadrado do ícone fica alinhado ao topo, junto com o título e o marcador (sem empurrar o texto). O título fica em Bold quando o card tem descrição; sozinho, continua Regular (como o rótulo de um radio ou checkbox). O ícone é decorativo (<code>aria-hidden</code>); o nome do card continua sendo o título. Se o card tiver <code>index</code> e <code>icon</code>, o número vem antes do quadrado.</p>
+<p style="font-size:13px">O L-63 (SelectableCard fora do índice do React) já foi resolvido na 1.6.0: depois do próximo sync, o Self Onboarding pode importar de <code>@attrus-ds/core/react</code>.</p>
+<span class="ba-note">Arquivos: <code>components/SelectableCard/SelectableCard.tsx</code> e <code>.d.ts</code>, <code>preview/components/sel-card.css</code>, exemplo na página do SelectableCard.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado (ícone no topo, título Bold só com descrição, versão sem ícone mantida): <code>components/SelectableCard/*</code>, <code>preview/components/sel-card.css</code>.</div>
+</section>
+
+<section class="item" id="l90">
+<div class="item-head">
+<div class="item-eyebrow">4 de 9 · Prompt 18 · L-90</div>
+<h2>Input <code>lg</code> com prefixo</h2>
+<p>O campo de site do chat tem 48px (igual aos outros campos da conversa e ao botão só ícone ao lado) com o prefixo fixo <code>https://</code>. Conferi: no código, o campo com <code>prefix</code> ou <code>suffix</code> só existe em <code>md</code> (40px) e <code>sm</code> (32px). <code>&lt;Input size="lg" prefix="https://"&gt;</code> sai com 40px e fica desalinhado do botão de 48px. O sufixo já é opcional: só o prefixo funciona hoje.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · size="lg" + prefix → 40px, ao lado do botão lg de 48px</span><div class="ba-stage"><div class="rv-row"><div class="group"><span class="fix l">https://</span><input placeholder="suaempresa.com"></div><button type="button" class="btn btn-primary btn-icon btn-lg" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · 48px, prefixo e texto no tamanho do lg</span><div class="ba-stage"><div class="rv-row"><div class="group group-lg"><span class="fix l">https://</span><input placeholder="suaempresa.com"></div><button type="button" class="btn btn-primary btn-icon btn-lg" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Os três tamanhos com prefixo</span><div class="ba-stage" style="display:flex;flex-direction:column;gap:12px;max-width:460px">
+<div><p class="rv-lbl">sm · 32px</p><div class="group group-sm"><span class="fix l">https://</span><input placeholder="suaempresa.com"></div></div>
+<div><p class="rv-lbl">md · 40px</p><div class="group"><span class="fix l">https://</span><input placeholder="suaempresa.com"></div></div>
+<div><p class="rv-lbl">lg · 48px (novo)</p><div class="group group-lg"><span class="fix l">https://</span><input placeholder="suaempresa.com"></div></div>
+<div><p class="rv-lbl">lg · erro</p><div class="group group-lg is-error"><span class="fix l">https://</span><input placeholder="suaempresa.com" aria-invalid="true"></div></div>
+<div><p class="rv-lbl">lg · desabilitado</p><div class="group group-lg"><span class="fix l">https://</span><input placeholder="suaempresa.com" disabled></div></div>
+</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ .group.group-lg { height: var(--control-h-lg); border-radius: var(--radius-md); }</span>
+<span class="add">+ .group.group-lg &gt; input { font-size: var(--fs-lg); padding: 0 var(--space-5); }</span>
+<span class="add">+ .group.group-lg &gt; .fix { padding: 0 var(--space-5); }</span>
+<span class="del">- className={['group', size === 'sm' ? 'group-sm' : '', …]}</span>
+<span class="add">+ className={['group', size === 'sm' ? 'group-sm' : size === 'lg' ? 'group-lg' : '', …]}</span></pre>
+<p style="font-size:13px">Mesmas medidas do <code>Input lg</code> simples (altura, texto e recuo), para os dois ficarem iguais numa coluna de formulário. Foco, erro e desabilitado vêm das regras do grupo que já existem; não muda nada no <code>sm</code> e no <code>md</code>. O <code>before</code>/<code>after</code> (select ou botão encaixado) também passa a funcionar em <code>lg</code>.</p>
+<span class="ba-note">Arquivos: <code>components/Input/Input.tsx</code> e <code>.d.ts</code> (o comentário "group row is md-only" sai), <code>preview/components/inputs.css</code>, exemplo em <code>preview/inputs.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>preview/components/inputs.css</code> (<code>.group-lg</code>), <code>components/Input/Input.tsx</code> e <code>.d.ts</code>.</div>
+</section>
+
+<section class="item" id="l91">
+<div class="item-head">
+<div class="item-eyebrow">5 de 9 · Prompt 18 · L-91</div>
+<h2>SegmentedControl com ícone por item</h2>
+<p>O seletor de idioma do chat (PT · EN · ES) mostra uma bandeira de 12px antes de cada sigla. Hoje cada opção do <code>SegmentedControl</code> só tem texto, contagem e menu. A proposta é um <code>icon</code> opcional por opção, que serve tanto para bandeira quanto para ícone.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · só texto</span><div class="ba-stage"><div class="seg" role="radiogroup" aria-label="Idioma"><button type="button" class="seg-item" role="radio" aria-checked="true" tabindex="0"><span class="seg-text">PT</span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1"><span class="seg-text">EN</span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1"><span class="seg-text">ES</span></button></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · bandeira de 12px antes da sigla</span><div class="ba-stage"><div class="seg" role="radiogroup" aria-label="Idioma"><button type="button" class="seg-item" role="radio" aria-checked="true" tabindex="0"><span class="seg-icon" aria-hidden="true"><img src="../../assets/flags/Brazil-rounded.svg" alt=""></span><span class="seg-text">PT</span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1"><span class="seg-icon" aria-hidden="true"><img src="../../assets/flags/EUA-rounded.svg" alt=""></span><span class="seg-text">EN</span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1"><span class="seg-icon" aria-hidden="true"><img src="../../assets/flags/Spain-rounded.svg" alt=""></span><span class="seg-text">ES</span></button></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">O mesmo campo com ícone (14px), ex.: Lista · Quadro</span><div class="ba-stage"><div class="seg" role="radiogroup" aria-label="Visualização"><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1"><span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></span><span class="seg-text">Lista</span></button><button type="button" class="seg-item" role="radio" aria-checked="true" tabindex="0"><span class="seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span><span class="seg-text">Quadro</span></button></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff">  interface SegmentedOption {
+    value; label; count?; menu?;
+<span class="add">+   icon?: ReactNode   </span><span class="ba-note">antes do rótulo; bandeira 12px (&lt;Flag size={12}&gt;) ou ícone 14px</span>
+  }</pre>
+<pre class="diff">&lt;SegmentedControl aria-label="Idioma" value={lang} onChange={setLang} options={[
+  { value: 'pt', label: 'PT', icon: &lt;Flag country="BR" size={12} /&gt; },
+  { value: 'en', label: 'EN', icon: &lt;Flag country="US" size={12} /&gt; },
+  { value: 'es', label: 'ES', icon: &lt;Flag country="ES" size={12} /&gt; },
+]} /&gt;</pre>
+<p style="font-size:13px">O ícone é decorativo: o nome de cada opção continua sendo o rótulo ("PT"). Se quiser que o leitor de tela diga "Português", passe o nome por extenso no <code>label</code> visível ou peça e eu acrescento um <code>ariaLabel</code> por opção. O espaço entre ícone e rótulo é de 6px, menor que o de rótulo e contagem, para o ícone ficar junto da sigla. Ícones Lucide ficam com 14px; o <code>Flag</code> define o próprio tamanho.</p>
+<span class="ba-note">Arquivos: <code>components/SegmentedControl/SegmentedControl.tsx</code> e <code>.d.ts</code>, <code>preview/components/segmented.css</code>, exemplo em <code>preview/segmented-menu.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/SegmentedControl/*</code>, <code>preview/components/segmented.css</code>.</div>
+</section>
+
+<section class="item" id="l97">
+<div class="item-head">
+<div class="item-eyebrow">6 de 9 · Prompt 18 · L-97</div>
+<h2>Flag: genérica (globo)</h2>
+<p>O prompt pede um <code>Flag</code> redondo em 12, 14 e 16px com BR, MX, CO, US, AR, CL, PE e um genérico. No código, quase tudo já existe: <code>Flag</code> desenha BR, MX, CO, US, CL, ES e EU com a arte da marca, em qualquer tamanho, e desde a 1.5.1 qualquer outro código (AR, PE) sai com a sigla no mesmo círculo. Falta só o genérico, para "outro país" ou país ainda não escolhido.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · arte da marca + sigla para AR e PE</span><div class="ba-stage rv-flags"><div class="rv-flags-row"><b>12px</b><img src="../../assets/flags/Brazil-rounded.svg" width="12" height="12" alt="BR"><img src="../../assets/flags/Mexico-rounded.svg" width="12" height="12" alt="MX"><img src="../../assets/flags/Colombia-rounded.svg" width="12" height="12" alt="CO"><img src="../../assets/flags/EUA-rounded.svg" width="12" height="12" alt="US"><img src="../../assets/flags/Chile-rounded.svg" width="12" height="12" alt="CL"><span class="flag-iso" role="img" aria-label="AR" style="width:12px;height:12px;font-size:6px">AR</span><span class="flag-iso" role="img" aria-label="PE" style="width:12px;height:12px;font-size:6px">PE</span></div><div class="rv-flags-row"><b>14px</b><img src="../../assets/flags/Brazil-rounded.svg" width="14" height="14" alt="BR"><img src="../../assets/flags/Mexico-rounded.svg" width="14" height="14" alt="MX"><img src="../../assets/flags/Colombia-rounded.svg" width="14" height="14" alt="CO"><img src="../../assets/flags/EUA-rounded.svg" width="14" height="14" alt="US"><img src="../../assets/flags/Chile-rounded.svg" width="14" height="14" alt="CL"><span class="flag-iso" role="img" aria-label="AR" style="width:14px;height:14px;font-size:6px">AR</span><span class="flag-iso" role="img" aria-label="PE" style="width:14px;height:14px;font-size:6px">PE</span></div><div class="rv-flags-row"><b>16px</b><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="BR"><img src="../../assets/flags/Mexico-rounded.svg" width="16" height="16" alt="MX"><img src="../../assets/flags/Colombia-rounded.svg" width="16" height="16" alt="CO"><img src="../../assets/flags/EUA-rounded.svg" width="16" height="16" alt="US"><img src="../../assets/flags/Chile-rounded.svg" width="16" height="16" alt="CL"><span class="flag-iso" role="img" aria-label="AR" style="width:16px;height:16px;font-size:6px">AR</span><span class="flag-iso" role="img" aria-label="PE" style="width:16px;height:16px;font-size:6px">PE</span></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · + globo no fim</span><div class="ba-stage rv-flags"><div class="rv-flags-row"><b>12px</b><img src="../../assets/flags/Brazil-rounded.svg" width="12" height="12" alt="BR"><img src="../../assets/flags/Mexico-rounded.svg" width="12" height="12" alt="MX"><img src="../../assets/flags/Colombia-rounded.svg" width="12" height="12" alt="CO"><img src="../../assets/flags/EUA-rounded.svg" width="12" height="12" alt="US"><img src="../../assets/flags/Chile-rounded.svg" width="12" height="12" alt="CL"><span class="flag-iso" role="img" aria-label="AR" style="width:12px;height:12px;font-size:6px">AR</span><span class="flag-iso" role="img" aria-label="PE" style="width:12px;height:12px;font-size:6px">PE</span><span class="flag-iso is-globe" role="img" aria-label="Outro país" style="width:12px;height:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></div><div class="rv-flags-row"><b>14px</b><img src="../../assets/flags/Brazil-rounded.svg" width="14" height="14" alt="BR"><img src="../../assets/flags/Mexico-rounded.svg" width="14" height="14" alt="MX"><img src="../../assets/flags/Colombia-rounded.svg" width="14" height="14" alt="CO"><img src="../../assets/flags/EUA-rounded.svg" width="14" height="14" alt="US"><img src="../../assets/flags/Chile-rounded.svg" width="14" height="14" alt="CL"><span class="flag-iso" role="img" aria-label="AR" style="width:14px;height:14px;font-size:6px">AR</span><span class="flag-iso" role="img" aria-label="PE" style="width:14px;height:14px;font-size:6px">PE</span><span class="flag-iso is-globe" role="img" aria-label="Outro país" style="width:14px;height:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></div><div class="rv-flags-row"><b>16px</b><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="BR"><img src="../../assets/flags/Mexico-rounded.svg" width="16" height="16" alt="MX"><img src="../../assets/flags/Colombia-rounded.svg" width="16" height="16" alt="CO"><img src="../../assets/flags/EUA-rounded.svg" width="16" height="16" alt="US"><img src="../../assets/flags/Chile-rounded.svg" width="16" height="16" alt="CL"><span class="flag-iso" role="img" aria-label="AR" style="width:16px;height:16px;font-size:6px">AR</span><span class="flag-iso" role="img" aria-label="PE" style="width:16px;height:16px;font-size:6px">PE</span><span class="flag-iso is-globe" role="img" aria-label="Outro país" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">No resumo do chat</span><div class="ba-stage rv-sum"><span><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="BR">Sede: Brasil</span><span><span class="flag-iso" role="img" aria-label="AR" style="width:16px;height:16px;font-size:6px">AR</span>Filial: Argentina</span><span><span class="flag-iso is-globe" role="img" aria-label="Outro país" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>Clientes em outros países</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ &lt;Flag country="globe" /&gt;   </span><span class="ba-note">globo Lucide no círculo neutro, mesmo contorno das bandeiras</span></pre>
+<p style="font-size:13px">O globo ocupa 72% do círculo, em <code>foreground-muted</code> sobre <code>background-subtle</code>, como a sigla do fallback, para os dois lerem como "sem bandeira". O nome acessível padrão é "Other country" (passe <code>alt</code> para traduzir). As bandeiras de AR e PE com a arte da marca continuam esperando os SVGs: quando chegarem, entram em <code>assets/flags</code> e substituem a sigla sem mudar a API.</p>
+<span class="ba-note">Arquivos: <code>components/Atoms/Atoms.tsx</code> e <code>.d.ts</code>, <code>preview/components/primitives.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>components/Atoms/*</code> (<code>Flag country="globe"</code>), <code>preview/components/primitives.css</code>.</div>
+</section>
+
+<section class="item" id="l96">
+<div class="item-head">
+<div class="item-eyebrow">7 de 9 · Prompt 18 · L-96 · decisão</div>
+<h2>Card de escolha com conteúdo rico</h2>
+<p>O T5 do chat escolhe o caminho (Só o App · API integrada) em cards grandes: selo "Recomendado", título, descrição, uma divisória e a lista "Você terá acesso a". O <code>SelectableCard</code> só tem título e descrição, então o card foi feito à mão. O prompt pede para decidir entre ampliar o <code>SelectableCard</code> ou criar um <code>ChoiceCard</code>.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · o que o SelectableCard consegue mostrar</span><div class="ba-stage"><div class="rv-path"><label class="sel-card"><input type="radio" name="rv-path"><span class="sel-card-body"><span class="sel-card-title">Só o App</span><span class="sel-card-desc">Comece a receber hoje, sem integração.</span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card is-selected"><input type="radio" name="rv-path" checked><span class="sel-card-body"><span class="sel-card-title">API integrada</span><span class="sel-card-desc">Automatize cobranças no seu sistema.</span></span><span class="radio-dot" aria-hidden="true"></span></label></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · SelectableCard com <code>badge</code> e conteúdo extra (<code>children</code>)</span><div class="ba-stage"><div class="rv-path"><label class="sel-card"><input type="radio" name="rv-path"><span class="sel-card-body"><span class="sel-card-title">Só o App</span><span class="sel-card-desc">Comece a receber hoje, sem integração.</span><span class="sel-card-extra"><span class="rv-acc">Você terá acesso a</span><ul class="rv-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Painel web e app</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Links de pagamento</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Conversão e saque em reais</li></ul></span></span><span class="radio-dot" aria-hidden="true"></span></label><label class="sel-card is-selected"><input type="radio" name="rv-path" checked><span class="sel-card-body"><span class="pill brand sm sel-card-badge">Recomendado</span><span class="sel-card-title">API integrada</span><span class="sel-card-desc">Automatize cobranças no seu sistema.</span><span class="sel-card-extra"><span class="rv-acc">Você terá acesso a</span><ul class="rv-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tudo do App</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>API de cobranças e webhooks</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Sandbox para testar antes de ir ao ar</li></ul></span></span><span class="radio-dot" aria-hidden="true"></span></label></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">As duas opções</span>
+<div class="ba">
+<div class="rv-opt"><b>A · Ampliar o SelectableCard (sugestão)</b><span>Duas props novas: <code>badge</code> (um Pill acima do título) e <code>children</code> (bloco abaixo da descrição, com a divisória). Seleção, marcador, teclado, foco, tamanhos, <code>onInverse</code> e o ícone do L-88 continuam os mesmos. Um componente a menos para manter, e quem já usa o card não muda nada.</span></div>
+<div class="rv-opt"><b>B · Criar um ChoiceCard</b><span>Um componente separado só para escolhas grandes. Dá liberdade de layout (ex.: preço em destaque, imagem), mas repete toda a lógica de seleção e acessibilidade do SelectableCard, e as duas peças tendem a se afastar com o tempo.</span></div>
+</div>
+<pre class="diff"><span class="add">+ badge?: ReactNode     </span><span class="ba-note">acima do título; ex.: &lt;Pill tone="brand" size="sm"&gt;Recomendado&lt;/Pill&gt;</span>
+<span class="add">+ children?: ReactNode  </span><span class="ba-note">abaixo da descrição, depois de uma divisória</span></pre>
+<p style="font-size:13px"><b>Uma regra:</b> o card inteiro é um <code>&lt;label&gt;</code>, então o conteúdo extra não pode ter link nem botão (o clique selecionaria o card). Para "Saiba mais", o link fica fora do card. Vou deixar isso no JSDoc.</p>
+<span class="ba-note">Arquivos (opção A): <code>components/SelectableCard/*</code>, <code>preview/components/sel-card.css</code>, exemplo na página do SelectableCard.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Opção A aplicada: <code>badge</code> e <code>children</code> em <code>components/SelectableCard/*</code>, <code>preview/components/sel-card.css</code>.</div>
+</section>
+
+<section class="item" id="l94">
+<div class="item-head">
+<div class="item-eyebrow">8 de 9 · Prompt 18 · L-94 · decisão</div>
+<h2>Combobox com busca no próprio campo</h2>
+<p>Duas partes. A primeira é só do Figma: o popover tem 360px fixos, mas no código ele já acompanha a largura do campo. A segunda é uma decisão: o campo de país do chat busca <b>no próprio campo</b> (globo + digitação), enquanto o Combobox do DS abre o popover e busca num campo dentro dele.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Combobox do DS hoje · busca dentro do popover</span><div class="ba-stage"><div class="rv-cb-stage"><span class="rv-cb-cap">1. Clica no campo · 2. digita na busca dentro do popover</span><div class="combobox is-open"><button class="combobox-trigger" type="button"><svg class="combobox-trigger-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span class="combobox-value"><span class="combobox-placeholder">País da sede</span></span><svg class="combobox-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="combobox-popover"><div class="combobox-search"><svg class="combobox-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" value="c" aria-label="Buscar país"></div><ul class="combobox-list" role="listbox"><li class="combobox-option is-active" role="option"><span class="combobox-option-icon"><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="combobox-option-content"><span class="combobox-option-label">Brasil</span></span></li><li class="combobox-option" role="option"><span class="combobox-option-icon"><img src="../../assets/flags/Chile-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="combobox-option-content"><span class="combobox-option-label">Chile</span></span></li><li class="combobox-option" role="option"><span class="combobox-option-icon"><img src="../../assets/flags/Colombia-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="combobox-option-content"><span class="combobox-option-label">Colômbia</span></span></li></ul></div></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Opção A · <code>searchable="inline"</code> · busca no campo</span><div class="ba-stage"><div class="rv-cb-stage"><span class="rv-cb-cap">Digita direto no campo; a lista abre embaixo</span><div class="rv-cb-field"><div class="affix"><span class="lead"><svg class="" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><input class="input" value="c" role="combobox" aria-expanded="true" aria-label="País da sede"></div><div class="combobox-popover"><ul class="combobox-list" role="listbox"><li class="combobox-option is-active" role="option"><span class="combobox-option-icon"><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="combobox-option-content"><span class="combobox-option-label">Brasil</span></span></li><li class="combobox-option" role="option"><span class="combobox-option-icon"><img src="../../assets/flags/Chile-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="combobox-option-content"><span class="combobox-option-label">Chile</span></span></li><li class="combobox-option" role="option"><span class="combobox-option-icon"><img src="../../assets/flags/Colombia-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="combobox-option-content"><span class="combobox-option-label">Colômbia</span></span></li></ul></div></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">As duas opções</span>
+<div class="ba">
+<div class="rv-opt"><b>A · Novo modo <code>searchable="inline"</code></b><span>O gatilho vira um campo de texto (padrão <code>combobox</code> do ARIA: o foco fica no campo, ↑/↓ movem o destaque, Enter escolhe, Esc fecha). É mais rápido para listas longas que a pessoa conhece (países, moedas), e fica igual ao chat. Custa mais: é um segundo jeito de digitar no mesmo componente, com regras próprias de teclado e de "o que acontece se digitar e sair sem escolher".</span></div>
+<div class="rv-opt"><b>B · O chat usa o Combobox como está (sugestão)</b><span>Um clique a mais (abrir e depois digitar), mas um só comportamento no DS inteiro, já testado com teclado e leitor de tela. Para país, a lista é curta o bastante: a busca dentro do popover resolve. Se mais telas pedirem busca no campo, reabrimos com casos reais.</span></div>
+</div>
+<p style="font-size:13px">Sugiro B agora: o ganho do A é pequeno para uma lista de países, e um segundo modo de digitação é o tipo de coisa difícil de tirar depois de publicado.</p>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Decidido: opção B. O Combobox fica como está; o chat passa a usar o Combobox do DS. No Figma, só o popover acompanhar a largura do campo.</div>
+</section>
+
+<section class="item" id="l99">
+<div class="item-head">
+<div class="item-eyebrow">9 de 9 · Prompt 18 · L-99 · decisão</div>
+<h2>Seletor de dia em tiles</h2>
+<p>O agendamento do desvio D2 (Vendas) mostra os próximos 5 dias úteis como tiles (dia da semana · número · mês), escolha única, ao lado de chips de horário. Hoje é feito à mão no chat e no Figma. O prompt pede para avaliar um componente novo ou um modo de um componente que já existe.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · estados (repouso, hover no 2º, selecionado o 3º, desabilitado o 5º)</span><div class="ba-stage"><div class="rv-tiles" role="radiogroup" aria-label="Dia"><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Seg</span><span class="d">1</span><span class="m">dez</span></button><button type="button" class="rv-tile is-hover" role="radio" aria-checked="false"><span class="wd">Ter</span><span class="d">2</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="true"><span class="wd">Qua</span><span class="d">3</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Qui</span><span class="d">4</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false" disabled><span class="wd">Sex</span><span class="d">5</span><span class="m">dez</span></button></div></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-after">Foco pelo teclado (← → movem, como no SegmentedControl)</span><div class="ba-stage"><div class="rv-tiles" role="radiogroup" aria-label="Dia"><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Seg</span><span class="d">1</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Ter</span><span class="d">2</span><span class="m">dez</span></button><button type="button" class="rv-tile is-focus" role="radio" aria-checked="true"><span class="wd">Qua</span><span class="d">3</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Qui</span><span class="d">4</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Sex</span><span class="d">5</span><span class="m">dez</span></button></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">No agendamento, com os horários (ToggleChip sm)</span><div class="ba-stage rv-sched"><span class="rv-sched-l">Escolha um dia</span><div class="rv-tiles" role="radiogroup" aria-label="Dia"><button type="button" class="rv-tile" role="radio" aria-checked="true"><span class="wd">Seg</span><span class="d">1</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Ter</span><span class="d">2</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Qua</span><span class="d">3</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Qui</span><span class="d">4</span><span class="m">dez</span></button><button type="button" class="rv-tile" role="radio" aria-checked="false"><span class="wd">Sex</span><span class="d">5</span><span class="m">dez</span></button></div><span class="rv-sched-l">Horário</span><div class="toggle-chip-group"><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">09:00</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">10:30</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true">14:00</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false">16:30</button></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">As opções</span>
+<div class="ba">
+<div class="rv-opt"><b>A · Componente novo <code>DateTiles</code> (sugestão)</b><span><code>days</code> (lista de datas), <code>value</code>, <code>onChange</code>, <code>isDisabled(date)</code>, <code>locale</code>. Ele mesmo formata dia da semana, número e mês com <code>Intl</code> (pt-BR, en, es), então cada tela só passa as datas. Radiogroup com ← → e foco só no selecionado, igual ao SegmentedControl.</span></div>
+<div class="rv-opt"><b>B · Modo <code>tiles</code> no SegmentedControl ou no ToggleChipGroup</b><span>Reaproveita a seleção, mas os dois são linhas de rótulos curtos; um tile de três linhas com data muda a anatomia deles e obriga cada tela a formatar a data. O nome também confunde ("segmented" para escolher dia).</span></div>
+</div>
+<p style="font-size:13px">Sugiro A: é pequeno, a data tem regras próprias (formato por idioma, dias desabilitados) e fica fora dos dois componentes de rótulo. Tile de 64×72px, selecionado com o fundo e o contorno de marca do DS; os horários continuam com ToggleChip.</p>
+<span class="ba-note">Arquivos (opção A): <code>components/DateTiles/*</code> (tsx, d.ts, página de exemplo), <code>preview/components/date-tiles.css</code>, import em <code>styles.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Opção A aplicada: <code>components/DateTiles/*</code>, <code>preview/components/date-tiles.css</code>, import em <code>styles.css</code>.</div>
+</section>
+</main>
+</body>
+</html>

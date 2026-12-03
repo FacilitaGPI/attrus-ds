@@ -19,6 +19,11 @@
   --color-track-corporate:     #0F6B7A;
   --color-track-enterprise:    #002142;
   --color-track-business:      #1E6DC4;
+  /* Track as TEXT (L-151): the fills above carry white text; these are for a track name
+     painted in its colour on the surface. Light = the fill; dark lifts them (see dark block). */
+  --color-track-corporate-text:  var(--color-track-corporate);
+  --color-track-enterprise-text: var(--color-track-enterprise);
+  --color-track-business-text:   var(--color-track-business);
 
   /* --- Brand (from manual: Lato + 4 HEX stops) --- */
   --brand-attrus-ink:        #0F0F1A;   /* almost-black, blue-tinted */

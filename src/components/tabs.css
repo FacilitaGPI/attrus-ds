@@ -341,3 +341,12 @@
 }
 .tabs-pill.tabs-sm.is-count-inline .tab[aria-selected="true"] .tab-count,
 .tabs-pill.tabs-sm.is-count-inline .tab.is-active .tab-count { background: none; color: var(--color-foreground-muted); }
+
+/* LEAD (L-126) — an icon, progress ring or Flag before the label. 16px box, centred on the
+   tab; the label keeps its bold-width reservation and the sliding indicator still measures
+   the whole tab. */
+.tab.has-lead { gap: var(--space-2); }
+.tab-lead { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; }
+.tab-lead > svg, .tab-lead > i { width: 16px; height: 16px; stroke-width: var(--icon-stroke); }
+.tab-lead > img { display: block; }
+.tabs-sm .tab-lead, .tabs.is-sm .tab-lead { width: 14px; height: 14px; }

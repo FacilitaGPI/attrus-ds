@@ -253,7 +253,7 @@
 .topbar.is-glass.is-sticky {
   position: sticky;
   top: 0;
-  z-index: 800;
+  z-index: var(--z-sticky);
 }
 /* No backdrop-filter (older Safari, Firefox with the flag off): fall back to an
    opaque surface rather than a washed-out translucent bar with unreadable text. */
@@ -329,5 +329,40 @@
 .tb-lead { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); color: var(--color-foreground-secondary); }
   .tb-lead b { color: var(--color-foreground-default); font-weight: var(--w-bold); }
   .tb-lead svg { width: 16px; height: 16px; }
+  /* Multi-level trail (L-57): parents are links in secondary ink, "/" muted, current page bold.
+     Under 720px only the current page shows, after a back link to the parent. */
+  .tb-crumbs { min-width: 0; }
+  .tb-crumbs ol { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; min-width: 0; }
+  .tb-crumbs li { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; white-space: nowrap; }
+  .tb-crumbs li.is-current { overflow: hidden; }
+  .tb-crumbs li.is-current b { overflow: hidden; text-overflow: ellipsis; }
+  .tb-crumbs a { color: var(--color-foreground-secondary); text-decoration: none; border-radius: var(--radius-2xs); }
+  .tb-crumbs a:hover { color: var(--color-foreground-default); text-decoration: underline; }
+  .tb-crumbs a:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .tb-crumbs-sep { color: var(--color-foreground-muted); }
+  .tb-crumbs-back { display: none; align-items: center; justify-content: center; width: var(--control-h-xs); height: var(--control-h-xs); margin-left: calc(var(--space-1) * -1); }
+  @media (max-width: 720px) {
+    .tb-crumbs li:not(.is-current) { display: none; }
+    .tb-crumbs-back { display: inline-flex; }
+  }
   .tb-lang { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-h-sm); padding: 0 var(--space-3); border-radius: var(--radius-pill); border: var(--border-hairline) solid var(--color-border-default); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-secondary); background: transparent; }
   .tb-lang svg { width: 14px; height: 14px; }
+/* ===== Phone bar (L-121) =====
+   Below 720px, or .topbar.is-compact at any width: 20px sides, the account trigger is the
+   avatar alone (no chevron), and the language moves into the account menu as its first item.
+   On wider bars that item stays hidden, because TopbarLanguage sits in the bar. */
+.tb-account-menu .tb-account-lang, .tb-account-menu .tb-account-lang-sep { display: none; }
+.tb-account-lang .menu-item-meta { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-muted); }
+.topbar.is-compact { padding: 0 var(--space-5); }
+.topbar.is-compact .tb-account { width: var(--tb-control-h, var(--control-h-md)); padding: 0; justify-content: center; }
+.topbar.is-compact .tb-account .tb-account-id,
+.topbar.is-compact .tb-account .chev { display: none; }
+.topbar.is-compact .tb-account-menu .tb-account-lang { display: grid; }
+.topbar.is-compact .tb-account-menu .tb-account-lang-sep { display: block; }
+@media (max-width: 720px) {
+  .topbar { padding: 0 var(--space-5); }
+  .topbar .tb-account { width: var(--tb-control-h, var(--control-h-md)); padding: 0; justify-content: center; }
+  .topbar .tb-account .chev { display: none; }
+  .topbar .tb-account-menu .tb-account-lang { display: grid; }
+  .topbar .tb-account-menu .tb-account-lang-sep { display: block; }
+}

@@ -23,27 +23,38 @@ html, body {
 h1, .h1 { font-weight: var(--w-bold);     font-size: var(--fs-5xl); line-height: var(--lh-tight); letter-spacing: var(--ls-display); }
 h2, .h2 { font-weight: var(--w-bold);     font-size: var(--fs-4xl); line-height: var(--lh-snug);  letter-spacing: var(--ls-title); }
 h3, .h3 { font-weight: var(--w-bold);     font-size: var(--fs-3xl); line-height: var(--lh-snug);  letter-spacing: var(--ls-title); }
-h4, .h4 { font-weight: var(--w-regular); font-size: var(--fs-2xl); line-height: var(--lh-snug);  letter-spacing: var(--ls-title); }
-h5, .h5 { font-weight: var(--w-regular); font-size: var(--fs-xl);  line-height: var(--lh-snug);  letter-spacing: var(--ls-title); }
-h6, .h6 { font-weight: var(--w-regular); font-size: var(--fs-lg);  line-height: var(--lh-snug);  letter-spacing: var(--ls-body);  }
+h4, .h4 { font-weight: var(--w-bold); font-size: var(--fs-2xl); line-height: var(--lh-snug);  letter-spacing: var(--ls-title); }
+h5, .h5 { font-weight: var(--w-bold); font-size: var(--fs-xl);  line-height: var(--lh-snug);  letter-spacing: var(--ls-title); }
+h6, .h6 { font-weight: var(--w-bold); font-size: var(--fs-lg);  line-height: var(--lh-snug);  letter-spacing: var(--ls-body);  }
 
 .body-lg  { font-size: var(--fs-lg);  line-height: var(--lh-relaxed); }
-.body     { font-size: var(--fs-base);line-height: var(--lh-normal);  }
-.body-sm  { font-size: var(--fs-md);  line-height: var(--lh-normal);  }
-.caption  { font-size: var(--fs-sm);  line-height: var(--lh-normal); color: var(--color-foreground-muted); }
+/* Every text class sets its own weight and tracking (L-143), so an h3, a <strong> or a bold
+   parent cannot turn a regular style bold. */
+.body     { font-size: var(--fs-base); line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: var(--ls-body); }
+.body-sm  { font-size: var(--fs-md);  line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: var(--ls-body); }
+.caption  { font-size: var(--fs-sm);  line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: var(--ls-body); color: var(--color-foreground-muted); }
 /* Strong and small-mono text styles (L-32) — so a bold company name, a time or
-   a volume is a style, not an override. .mono-sm is metadata in normal case;
-   .overline-mono stays the caps one. */
-.body-sm-strong { font-size: var(--fs-sm); line-height: var(--lh-normal); font-weight: var(--w-bold); }
-.caption-strong { font-size: var(--fs-xs); line-height: var(--lh-normal); font-weight: var(--w-bold); }
-.mono-sm { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: 10px; line-height: var(--lh-normal); letter-spacing: 0; text-transform: none; }
+   a volume is a style, not an override. Each -strong is its regular pair in Bold,
+   same size (L-55): body-sm-strong = body-sm (13), caption-strong = caption (12).
+   .mono-sm is metadata in normal case; .overline-mono stays the caps one. */
+.body-strong    { font-size: var(--fs-base); line-height: var(--lh-normal); font-weight: var(--w-bold); letter-spacing: var(--ls-body); }  /* L-141 · CardHeader compact title */
+.body-sm-strong { font-size: var(--fs-md); line-height: var(--lh-normal); font-weight: var(--w-bold); letter-spacing: var(--ls-body); }  /* CardHeader title */
+.caption-strong { font-size: var(--fs-sm); line-height: var(--lh-normal); font-weight: var(--w-bold); letter-spacing: var(--ls-body); }
+/* Highlight numbers (L-138): KPI values, counters. Tabular figures so columns of numbers do not
+   jump; not headings. CardStat's value uses .number. (Not .stat: that is the KPI tile in primitives.css.) */
+.number    { font-size: var(--fs-3xl); line-height: 1.1; font-weight: var(--w-bold); letter-spacing: var(--ls-display); font-variant-numeric: tabular-nums; }
+.number-lg { font-size: var(--fs-5xl); line-height: 1.1; font-weight: var(--w-bold); letter-spacing: var(--ls-display); font-variant-numeric: tabular-nums; }
+.mono-sm { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: 10px; line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; text-transform: none; }
 .overline { font-size: var(--fs-xs);  line-height: var(--lh-normal); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); font-weight: var(--w-regular); }
 .overline-mono { font-family: var(--font-mono);
   font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); line-height: var(--lh-normal); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); font-weight: var(--w-regular); }
 .label    { font-size: var(--fs-sm);  font-weight: var(--w-regular); letter-spacing: var(--ls-label); }
 
-.mono, code, pre, kbd { font-family: var(--font-mono);
+/* code / pre / kbd stay relative: inline code reads at the size of the sentence around it. */
+code, pre, kbd { font-family: var(--font-mono);
   font-size-adjust: var(--font-mono-adjust); font-size: .92em; }
+/* .mono is a text style (L-144): 11px fixed, like the Figma style, whatever the container. */
+.mono { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; }
 
 /* Numbers that must line up in tables */
 /* Visually hidden but announced — for text that a screen reader needs and the
@@ -71,15 +82,34 @@ h6, .h6 { font-weight: var(--w-regular); font-size: var(--fs-lg);  line-height: 
   to   { opacity: 1; transform: none; }
 }
 .enter {
-  animation: ds-enter var(--duration-entrance) var(--ease-entrance) both;
+  animation: ds-enter var(--duration-entrance) var(--ease-entrance) backwards;
 }
-.enter-1 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) both; animation-delay: calc(var(--stagger-base) * 0); }
-.enter-2 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) both; animation-delay: calc(var(--stagger-base) * 1); }
-.enter-3 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) both; animation-delay: calc(var(--stagger-base) * 2); }
-.enter-4 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) both; animation-delay: calc(var(--stagger-base) * 3); }
-.enter-5 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) both; animation-delay: calc(var(--stagger-base) * 4); }
+.enter-1 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) backwards; animation-delay: calc(var(--stagger-base) * 0); }
+.enter-2 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) backwards; animation-delay: calc(var(--stagger-base) * 1); }
+.enter-3 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) backwards; animation-delay: calc(var(--stagger-base) * 2); }
+.enter-4 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) backwards; animation-delay: calc(var(--stagger-base) * 3); }
+.enter-5 { animation: ds-enter var(--duration-entrance) var(--ease-entrance) backwards; animation-delay: calc(var(--stagger-base) * 4); }
+/* L-74 · .enter* use fill-mode "backwards": it holds the first frame during the
+   delay (no flash) and releases everything at the end. "both" kept the last
+   transform for good, which made every entered card its own stacking context —
+   a popover inside one slid under the next card.
+   Page entrance (Portal V3 values): .enter-stagger on a container enters each
+   direct child, 10px rise, --duration-slow, --ease-standard, 40ms apart (up to
+   the 8th; later children share the 8th delay). .enter stays for hero/wizard. */
+@keyframes ds-enter-page {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+}
+.enter-stagger > * { animation: ds-enter-page var(--duration-slow) var(--ease-standard) backwards; animation-delay: calc(var(--stagger-tight) * 7); }
+.enter-stagger > :nth-child(1) { animation-delay: 0ms; }
+.enter-stagger > :nth-child(2) { animation-delay: calc(var(--stagger-tight) * 1); }
+.enter-stagger > :nth-child(3) { animation-delay: calc(var(--stagger-tight) * 2); }
+.enter-stagger > :nth-child(4) { animation-delay: calc(var(--stagger-tight) * 3); }
+.enter-stagger > :nth-child(5) { animation-delay: calc(var(--stagger-tight) * 4); }
+.enter-stagger > :nth-child(6) { animation-delay: calc(var(--stagger-tight) * 5); }
+.enter-stagger > :nth-child(7) { animation-delay: calc(var(--stagger-tight) * 6); }
+
 @media (prefers-reduced-motion: reduce) {
-  .enter, .enter-1, .enter-2, .enter-3, .enter-4, .enter-5 {
+  .enter, .enter-1, .enter-2, .enter-3, .enter-4, .enter-5, .enter-stagger > * {
     animation: none;
     opacity: 1;
     transform: none;

@@ -2,8 +2,16 @@
    Edit the source there, then re-run the sync — do not hand-edit this file. */
 
 [data-theme="dark"] {
-  /* Identity (L-23 / L-24) — team colours lift for text on the dark surface;
-     track fills keep the light tone, since they carry white text. */
+  /* Identity (L-23 / L-24) — team colours lift for text on the dark surface.
+     Track fills keep the light tone (they carry white text), except Enterprise (below). */
+  /* Track Enterprise on dark (L-133): the navy fill sat at 1.04:1 on the dark card. Slate
+     brand-primary-300 keeps white caps (4.7:1) and clears the card (3.3:1) and canvas (3.8:1).
+     Light is unchanged. */
+  --color-track-enterprise: var(--color-brand-primary-300);
+  /* Track names as text on dark (L-151): 6.6 · 7.8 · 7.5:1 on the card. */
+  --color-track-corporate-text:  #4DB6C4;
+  --color-track-enterprise-text: #A6B9D6;
+  --color-track-business-text:   var(--color-brand-accent-300);
   --color-team-sales:          #8B93F8;
   --color-team-compliance:     #C38AF0;
   --color-team-implementation: #2DD4BF;
@@ -38,6 +46,7 @@
   --color-foreground-default:     var(--color-neutral-50);
   --color-foreground-secondary:   var(--color-neutral-300);
   --color-foreground-muted:       var(--color-neutral-400);
+  --color-foreground-subtle:   var(--color-neutral-500);   /* L-71 · one step under dark muted; ~2.9:1 on ink-raised */
   --color-foreground-placeholder: var(--color-neutral-600);
   --color-foreground-accent:      var(--color-brand-accent-400);   /* Sky lightens on dark for contrast (light used accent-700) */
   --color-foreground-highlight:   var(--color-brand-accent-300);   /* links on dark */
@@ -79,6 +88,13 @@
 
   /* Data-viz categorical — lift the dark hues so every series reads on dark ink.
      Ramps (seq/div) + structure follow the semantic tokens already remapped above. */
+  /* Sequential stages on dark: same light → dark order, shifted up the ramp so stop 5
+     still clears 3:1 on ink-raised (900 would sink to 1.5:1). */
+  --dataviz-sequential-1: var(--color-brand-accent-100);  /* #D9ECFF · 14.0:1 on ink-raised */
+  --dataviz-sequential-2: var(--color-brand-accent-200);  /* #ADD2FF · 10.9:1 */
+  --dataviz-sequential-3: var(--color-brand-accent-300);  /* #7AB8FF · 8.2:1 */
+  --dataviz-sequential-4: var(--color-brand-accent-500);  /* #3399FF · 5.8:1 */
+  --dataviz-sequential-5: var(--color-brand-accent-700);  /* #1E6DC4 · 3.3:1 */
   --dataviz-cat-1: #6B95FB;  /* Royal 300 — 500 is invisible on dark */
   --dataviz-cat-2: #7AB8FF;  /* Sky, lightened */
   --dataviz-cat-3: #2BC2B1;  /* Teal, lightened */

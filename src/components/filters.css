@@ -71,7 +71,7 @@
 /* Apply with a hint balloon while anything is pending (and on hover) */
 .dt-filters-applywrap { position: relative; display: inline-flex; }
 .dt-filters-hint {
-  position: absolute; left: 0; bottom: calc(100% + var(--space-2)); z-index: 8000;
+  position: absolute; left: 0; bottom: calc(100% + var(--space-2)); z-index: var(--z-tooltip);
   width: max-content; max-width: 260px; padding: var(--space-2) var(--space-3);
   background: var(--color-background-inverse); color: var(--color-foreground-inverse-default);
   border-radius: var(--radius-sm); font-size: var(--fs-xs); line-height: var(--lh-snug);
@@ -95,7 +95,7 @@
 .date-range-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .date-range-sm > .date-trigger { height: var(--control-h-sm); font-size: var(--fs-sm); }
 .date-range-panel {
-  z-index: 7000; display: flex; gap: var(--space-4); box-sizing: border-box;
+  z-index: var(--z-popover); display: flex; gap: var(--space-4); box-sizing: border-box;
   padding: var(--space-4); width: max-content; max-width: calc(100vw - var(--space-6));
   background: var(--color-background-surface); color: var(--color-foreground-default);
   border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--shape-overlay, var(--radius-lg));

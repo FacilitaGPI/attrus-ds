@@ -41,7 +41,7 @@
 <a class="doc-back" href="index.html"><i data-lucide="arrow-left"></i>Design system</a>
 <main class="doc">
   <div class="ey">Components · Controls · new in v1.5.0</div>
-  <h1>Segmented control, menu, stage progress</h1>
+  <h1>Segmented control, menu, progress</h1>
   <p class="lead">Three small controls from the ATTRUS ONE client list: a row of choices with counts, the menu one segment opens, and the step strip in a table row.</p>
 
   <section id="segmented">
@@ -54,9 +54,9 @@
           <button class="seg-item" role="radio" aria-checked="false" tabindex="-1" aria-haspopup="menu" aria-expanded="false" id="segmenu"><span class="seg-text">Out of onboarding</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         </div>
         <div class="menu" role="menu" aria-label="Status" hidden id="menu">
-          <button class="menu-item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu-item-dot" style="background:var(--color-team-implementation)"></span><span><span class="menu-item-title">Live</span><span class="menu-item-desc">Operating normally</span></span><span class="menu-item-meta">1,204</span></button>
-          <button class="menu-item" role="menuitemradio" aria-checked="true" tabindex="-1"><span class="menu-item-dot" style="background:var(--color-team-compliance)"></span><span><span class="menu-item-title">In attention</span><span class="menu-item-desc">Compliance pending</span></span><span class="menu-item-meta">38</span></button>
-          <button class="menu-item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu-item-dot" style="background:var(--color-team-product)"></span><span><span class="menu-item-title">Inactive</span><span class="menu-item-desc">No transactions in 90 days</span></span><span class="menu-item-meta">97</span></button>
+          <button class="menu-item has-desc" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu-item-dot" style="background:var(--color-team-implementation)"></span><span><span class="menu-item-title">Live</span><span class="menu-item-desc">Operating normally</span></span><span class="menu-item-meta">1,204</span></button>
+          <button class="menu-item has-desc" role="menuitemradio" aria-checked="true" tabindex="-1"><span class="menu-item-dot" style="background:var(--color-team-compliance)"></span><span><span class="menu-item-title">In attention</span><span class="menu-item-desc">Compliance pending</span></span><span class="menu-item-meta">38</span></button>
+          <button class="menu-item has-desc" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu-item-dot" style="background:var(--color-team-product)"></span><span><span class="menu-item-title">Inactive</span><span class="menu-item-desc">No transactions in 90 days</span></span><span class="menu-item-meta">97</span></button>
           <div class="menu-sep" role="separator"></div>
           <button class="menu-item is-danger" role="menuitem" tabindex="-1"><span></span><span class="menu-item-title">Closed</span><span class="menu-item-meta">12</span></button>
         </div>
@@ -82,6 +82,22 @@
   &lt;MenuItem title="Closed" danger /&gt;
 &lt;/DropdownMenu&gt;</pre>
     <a class="bench-link" href="../components/DropdownMenu/DropdownMenu.html">Parity bench →</a>
+  </section>
+
+  <section id="segmented-progress">
+    <h2>SegmentedProgress</h2>
+    <p>Progress by module in a header: one 3px line per segment with the label in mono caps under it. The current segment is accent; done segments are one neutral step darker than the ones still to do, so the progress reads without colour. Use it when the steps are sections of a flow, not numbered tasks (that is the Stepper).</p>
+    <div class="stage" style="background:var(--color-background-surface);border-radius:var(--shape-container);padding:var(--space-6);display:block">
+      <ol class="seg-progress" aria-label="Onboarding"><li class="seg-progress-item is-done"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Identificação<span class="sr-only"> (completed)</span></span></li><li class="seg-progress-item is-current" aria-current="step"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Perfil</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Contato</span></li><li class="seg-progress-item is-todo"><span class="seg-progress-bar" aria-hidden="true"></span><span class="seg-progress-lbl">Cadastro</span></li></ol>
+    </div>
+<pre style="margin-top:var(--space-5)">&lt;SegmentedProgress label="Onboarding" segments={[
+  { label: 'Identificação', state: 'done' },
+  { label: 'Perfil', state: 'current' },
+  { label: 'Contato' }, { label: 'Cadastro' },
+]} /&gt;
+
+<span class="c">// Verification: done green, current amber</span>
+&lt;SegmentedProgress tone="status" segments={…} /&gt;</pre>
   </section>
 
   <section id="stage">

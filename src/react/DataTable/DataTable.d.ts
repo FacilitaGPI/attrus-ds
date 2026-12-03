@@ -49,7 +49,8 @@ export interface DataTableProps<T> {
   loading?: boolean;
   /** How many skeleton rows. Default 4. */
   loadingRows?: number;
-  /** sm | md (default) | lg — .dt--sm / .dt--lg. */
+  /** sm | md (default) | lg — .dt-sm / .dt-lg. Row height with a DTCellLead
+      (avatar + two lines): sm 52px · md 58px · lg 67px (L-56). */
   size?: DataTableSize;
   zebra?: boolean;
   sticky?: boolean;

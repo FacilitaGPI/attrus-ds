@@ -31,6 +31,13 @@ export interface StepperProps extends React.OlHTMLAttributes<HTMLOListElement> {
   collapseOnMobile?: boolean;
   /** Step click (e.g. jump back to a done step). */
   onStepClick?: (key: string) => void;
+  /** Which steps respond to onStepClick (L-122). 'done' (default): done and error steps, as
+      before. 'all': every step. The whole step (marker + label + help) is one real button
+      with hover, visible focus, Enter and Space. */
+  clickable?: 'done' | 'all';
+  /** The step whose detail is open (L-122): subtle background, label in default ink, bold.
+      Separate from the current step; its button carries aria-current="true". */
+  selectedKey?: string;
 }
 
 const CheckGlyph: React.FC = () => (
@@ -53,6 +60,8 @@ export const Stepper: React.FC<StepperProps> = ({
   rule = false,
   collapseOnMobile = false,
   onStepClick,
+  clickable: clickMode = 'done',
+  selectedKey,
   className,
   ...rest
 }) => {
@@ -63,6 +72,7 @@ export const Stepper: React.FC<StepperProps> = ({
     labelSize ? 'stepper-label-' + labelSize : '',
     rule ? 'is-rule' : '',
     collapseOnMobile ? 'is-collapse-sm' : '',
+    onStepClick ? 'is-clickable' : '',
     className || '',
   ]
     .filter(Boolean)
@@ -75,22 +85,22 @@ export const Stepper: React.FC<StepperProps> = ({
         const stepCls = ['step', state !== 'todo' ? `is-${state}` : ''].filter(Boolean).join(' ');
         const marker =
           state === 'done' ? <CheckGlyph /> : state === 'error' ? <XGlyph /> : <span>{i + 1}</span>;
-        const clickable = onStepClick && (state === 'done' || state === 'error');
-        return (
-          <li key={s.key} className={stepCls} aria-current={state === 'current' ? 'step' : undefined}>
-            <span
-              className="step-marker"
-              role={clickable ? 'button' : undefined}
-              tabIndex={clickable ? 0 : undefined}
-              style={clickable ? { cursor: 'pointer' } : undefined}
-              onClick={clickable ? () => onStepClick!(s.key) : undefined}
-            >
-              {marker}
-            </span>
+        const clickable = !!onStepClick && (clickMode === 'all' || state === 'done' || state === 'error');
+        const selected = selectedKey != null && s.key === selectedKey;
+        const inner = (
+          <React.Fragment>
+            <span className="step-marker">{marker}</span>
             <span className="step-body">
               <span className="step-label">{s.label}</span>
               {s.help != null ? <span className="step-help">{s.help}</span> : null}
             </span>
+          </React.Fragment>
+        );
+        return (
+          <li key={s.key} className={[stepCls, selected ? 'is-selected' : ''].filter(Boolean).join(' ')} aria-current={state === 'current' ? 'step' : undefined}>
+            {clickable ? (
+              <button type="button" className="step-hit" aria-current={selected ? 'true' : undefined} onClick={() => onStepClick!(s.key)}>{inner}</button>
+            ) : inner}
           </li>
         );
       })}

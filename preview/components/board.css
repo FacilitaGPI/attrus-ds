@@ -1,0 +1,33 @@
+/* BOARD (L-59) — read-only stage board. Columns 272px, gap 12; the board scrolls sideways
+   when they do not fit (always on phones). Cards never drag; a card with href / onClick
+   is a link / button with hover and focus. */
+.board { display: flex; gap: var(--space-3); align-items: flex-start; overflow-x: auto; padding-bottom: var(--space-2); scroll-snap-type: x proximity; }
+.board:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--shape-container); }
+.board-col { flex: 0 0 272px; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-3); border-radius: var(--shape-container); background: var(--color-background-subtle); scroll-snap-align: start; }
+  .board-col-head { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-1) var(--space-1) var(--space-2); }
+  .board-col-title { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
+  .board-col-title h3 { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); font-weight: var(--w-bold); line-height: var(--lh-normal); color: var(--color-foreground-default); }
+  .board-col-idx { font-size: var(--fs-xxs); color: var(--color-foreground-muted); }
+  .board-col-count { font-size: var(--fs-xs); font-weight: var(--w-bold); color: var(--color-foreground-secondary); }
+  .board-col-meta { font-size: var(--fs-xs); color: var(--color-foreground-muted); }
+  .board-col-meta.is-warning { color: var(--color-feedback-warning-foreground); }
+  .board-col-meta.is-danger { color: var(--color-feedback-danger-foreground); }
+  .board-col-cards { display: flex; flex-direction: column; gap: var(--space-2); }
+  .board-col-foot { display: block; padding: var(--space-2) var(--space-1) var(--space-1); border: 0; background: transparent; font: inherit; font-size: var(--fs-xs); text-align: left; color: var(--color-foreground-accent); text-decoration: none; cursor: pointer; border-radius: var(--radius-2xs); }
+  a.board-col-foot:hover, button.board-col-foot:hover { text-decoration: underline; }
+  .board-col-foot:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  div.board-col-foot { color: var(--color-foreground-muted); cursor: default; }
+
+.board-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--shape-control); background: var(--color-background-surface); box-shadow: var(--shadow-xs); font: inherit; text-align: left; color: var(--color-foreground-default); text-decoration: none; }
+  .board-card.is-link { cursor: pointer; transition: var(--transition-fast); }
+  .board-card.is-link:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-sm); }
+  .board-card.is-link:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  .board-card-title { font-size: var(--fs-sm); font-weight: var(--w-bold); line-height: var(--lh-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board-card-country { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-xs); color: var(--color-foreground-secondary); }
+  .board-card-time { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
+  .board-card-days { font-size: var(--fs-xxs); color: var(--color-foreground-muted); white-space: nowrap; }
+  .board-card-days.is-late { color: var(--color-feedback-danger-foreground); font-weight: var(--w-bold); }
+  .board-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+  .board-card-pills { display: flex; flex-wrap: wrap; gap: var(--space-1); min-width: 0; }
+  .board-card-owner { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--color-brand-solid); color: var(--color-brand-on-solid); font-size: 9px; font-weight: var(--w-bold); }
+@media (max-width: 640px) { .board-col { flex-basis: 85%; } }

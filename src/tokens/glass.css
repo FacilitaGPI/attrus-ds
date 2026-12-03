@@ -32,6 +32,9 @@
   --glass-overlay:     var(--glass-white-hi);
   --glass-overlay-fg:  var(--color-foreground-default);
   --glass-hero:        var(--glass-ink);
+  /* Glass on the navy surface (L-111): Navy 900 at 45%, edge = border-inverse-strong.
+     Only over .surface-navy; same in both themes. */
+  --glass-navy:        color-mix(in srgb, var(--color-brand-primary-900) 45%, transparent);  /* @kind color */
   --glass-hero-fg:     var(--color-foreground-inverse-default);
   --glass-blur:      saturate(140%) blur(18px);  /* @kind other */
   --glass-blur-sm:   saturate(130%) blur(10px);  /* @kind other */

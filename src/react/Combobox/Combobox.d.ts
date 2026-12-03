@@ -20,8 +20,22 @@ export type ComboboxStatus = 'default' | 'error';
 
 export interface ComboboxProps {
   options: ComboOption[];
-  value?: string | null;
-  onChange?: (value: string) => void;
+  /** Selected value. With `multiple`, an array of values. */
+  value?: string | string[] | null;
+  /** Single: the chosen value. With `multiple`: the whole new array of values. */
+  onChange?(value: string | string[]): void;
+  /** Several values (L-120): checkbox per option, the list stays open after a pick, the
+      picks show as removable chips in the trigger. Backspace with an empty search removes
+      the last one. `value` and `onChange` work with string[]. */
+  multiple?: boolean;
+  /** multiple: above this many picks the trigger shows selectedLabel(n) instead of chips. */
+  maxChips?: number;
+  /** multiple: "N selected" text (trigger summary and list footer). Default n + " selected". */
+  selectedLabel?: (n: number) => React.ReactNode;
+  /** multiple: text of the clear-all action in the list footer. Default "Clear". */
+  clearLabel?: string;
+  /** multiple: accessible name of a chip's × button. Default "Remove " + the option text. */
+  removeLabel?: (optionText: string) => string;
   placeholder?: string;
   /** Shows the search header inside the popover. */
   searchable?: boolean;
@@ -57,6 +71,14 @@ export interface ComboboxProps {
   iconOnly?: boolean;
   className?: string;
   style?: React.CSSProperties;
+  /** Field label (L-130): wraps the control in .field; the trigger is named by label + value. */
+  label?: React.ReactNode;
+  /** Helper line under the control; error tone with status="error", tied to the trigger (aria-describedby). */
+  help?: React.ReactNode;
+  /** Required mark (*) after the label, as in Input. */
+  required?: boolean;
+  /** The trigger shows the chosen option's icon (e.g. the country's Flag) before the value. */
+  valueIcon?: boolean;
   'aria-label'?: string;
 }
 

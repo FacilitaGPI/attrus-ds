@@ -73,6 +73,9 @@
   color: var(--color-foreground-default);
   line-height: var(--lh-snug);
 }
+/* A title over a description is the heading of the card: Bold. A title alone is
+   the option itself: Regular, like a radio or checkbox label. */
+.sel-card-body:has(> .sel-card-desc) > .sel-card-title { font-weight: var(--w-bold); }
 .sel-card-desc {
   font-size: var(--fs-sm);
   color: var(--color-foreground-secondary);
@@ -121,6 +124,35 @@
 .sel-card[aria-disabled="true"] .sel-card-index,
 .sel-card:has(input:disabled) .sel-card-desc,
 .sel-card:has(input:disabled) .sel-card-index { color: var(--color-foreground-disabled); }
+
+/* ---------- Leading icon (L-88) ----------
+   A 36px tile (32px dense), top-aligned with the title like every other leading
+   element of the card (index, marker). The card keeps align-items: flex-start. */
+.sel-card-icon {
+  flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm-md);
+  background: var(--color-accent-subtle);
+  color: var(--color-foreground-accent);
+}
+.sel-card-icon svg, .sel-card-icon i { width: 18px; height: 18px; stroke-width: var(--icon-stroke); }
+.sel-card-sm .sel-card-icon { width: 32px; height: 32px; }
+.sel-card-sm .sel-card-icon svg, .sel-card-sm .sel-card-icon i { width: 16px; height: 16px; }
+.sel-card.on-inverse .sel-card-icon { background: color-mix(in srgb, var(--color-pure-white) 10%, transparent); color: var(--color-foreground-inverse-default); }
+.sel-card[aria-disabled="true"] .sel-card-icon, .sel-card:has(input:disabled) .sel-card-icon { background: var(--color-background-subtle); color: var(--color-foreground-disabled); }
+
+/* ---------- Badge + rich content (L-96) ----------
+   A badge above the title; rich content under the description, after a hairline.
+   The block is a span inside a <label>: it stacks with flex, no interactive children. */
+.sel-card-badge { display: flex; margin-bottom: var(--space-1); }
+.sel-card-extra {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  margin-top: var(--space-3); padding-top: var(--space-4);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  font-size: var(--fs-sm); color: var(--color-foreground-secondary);
+}
+.sel-card.on-inverse .sel-card-extra { border-top-color: color-mix(in srgb, var(--color-pure-white) 14%, transparent); color: var(--color-foreground-inverse-secondary); }
 
 /* ---------- Dense ---------- */
 .sel-card-sm { padding: var(--space-4); gap: var(--space-3); }

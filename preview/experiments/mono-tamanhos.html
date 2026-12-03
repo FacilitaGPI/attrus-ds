@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mono · tamanhos em combinação · ATTRUS</title>
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+main{max-width:1500px;margin:0 auto;padding:40px 32px 80px;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-size:28px}
+.lead{margin:0;max-width:860px;font-size:14px;line-height:1.6;color:var(--color-foreground-secondary)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:14px;padding:20px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface)}
+.col.now{box-shadow:inset 0 0 0 2px var(--color-border-strong)}
+.col-h{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:var(--border-hairline) solid var(--color-border-subtle)}
+.col-h b{font-size:15px}.col-h code{font-size:12px}.col-h span{font-size:12px;color:var(--color-foreground-muted)}
+.cb{display:flex;flex-direction:column;gap:6px}
+.k{font-size:11px;color:var(--color-foreground-muted)}
+.m{font-family:var(--font-mono)}
+.zoom{zoom:1.6}
+.ctl{display:flex;gap:16px;font-size:13px}
+.guide .cb > :not(.k){background-image:linear-gradient(transparent calc(100% - 1px),color-mix(in srgb,var(--color-feedback-info-foreground) 35%,transparent) 0);background-size:100% 1em}
+</style></head>
+<body><main>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>JetBrains Mono · tamanhos em combinação com o Lato</h1>
+<p class="lead">A fonte fica. O que muda é a régua de tamanho da mono (<code>--font-mono-adjust</code>). Hoje ela iguala a altura das <b>minúsculas</b> ao Lato; como o JetBrains tem maiúsculas proporcionalmente mais baixas, os <b>números e IDs</b> (a maior parte do mono no DS) parecem menores ao lado do texto. As três colunas mostram as mesmas combinações do DS com três réguas.</p>
+</div>
+<div class="ctl"><label><input type="checkbox" id="zm"> Ampliar 160%</label><label><input type="checkbox" id="dark"> Tema escuro</label></div>
+<div class="cols" id="cols"><div class="col now" style="--a:0.5065"><div class="col-h"><b>Hoje · minúsculas iguais</b><code>--font-mono-adjust: 0.5065</code><span>x igual ao Lato; maiúsculas e números da mono ficam ~6% mais baixos</span></div>
+<div class="cb"><span class="k">Frase 14 · mono inline</span><p style="margin:0;font-size:14px">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> às <span class="m">14:02</span>, lote <span class="m">BATCH-1105</span>.</p></div>
+<div class="cb"><span class="k">Célula 13 · ID ao lado de nome</span><div style="display:flex;gap:16px;align-items:baseline;font-size:13px"><span>Açai Brasil S.A.</span><span class="m" style="font-size:13px">N-741469</span><span class="m" style="font-size:13px">2026-04-12</span></div></div>
+<div class="cb"><span class="k">Célula 13 + linha 11</span><div style="display:flex;flex-direction:column;font-size:13px"><span>Mineração Sertão MG</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">cli_77b0c4 · CNPJ 98.765.432/0001-10</span></div></div>
+<div class="cb"><span class="k">Rótulo 12 + contagem 11</span><div style="display:flex;gap:6px;align-items:baseline;font-size:12px"><span>Em onboarding</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">323</span><span style="margin-left:14px">Saíram</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">41</span></div></div>
+<div class="cb"><span class="k">Overline mono 10 + legenda 12</span><div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)">Etapa 03 · KYC</span><span style="font-size:12px;color:var(--color-foreground-muted)">Documentos em análise pela ATTRUS</span></div></div>
+<div class="cb"><span class="k">Metadado 10 sob texto 13</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px">Contrato social atualizado</span><span class="m" style="font-size:10px;color:var(--color-foreground-muted)">atualizado 05/11 14:02 · req_3fa91c</span></div></div>
+<div class="cb"><span class="k">Valor 13 alinhado à direita</span><div style="display:grid;grid-template-columns:auto auto;gap:4px 24px;font-size:13px;justify-content:start"><span>Débito</span><span class="m" style="text-align:right">4.812.300,15</span><span>Crédito</span><span class="m" style="text-align:right">4.812.300,15</span></div></div></div><div class="col" style="--a:0.523"><div class="col-h"><b>Meio-termo</b><code>--font-mono-adjust: 0.523</code><span>metade da diferença; minúsculas um pouco maiores, números quase na altura do Lato</span></div>
+<div class="cb"><span class="k">Frase 14 · mono inline</span><p style="margin:0;font-size:14px">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> às <span class="m">14:02</span>, lote <span class="m">BATCH-1105</span>.</p></div>
+<div class="cb"><span class="k">Célula 13 · ID ao lado de nome</span><div style="display:flex;gap:16px;align-items:baseline;font-size:13px"><span>Açai Brasil S.A.</span><span class="m" style="font-size:13px">N-741469</span><span class="m" style="font-size:13px">2026-04-12</span></div></div>
+<div class="cb"><span class="k">Célula 13 + linha 11</span><div style="display:flex;flex-direction:column;font-size:13px"><span>Mineração Sertão MG</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">cli_77b0c4 · CNPJ 98.765.432/0001-10</span></div></div>
+<div class="cb"><span class="k">Rótulo 12 + contagem 11</span><div style="display:flex;gap:6px;align-items:baseline;font-size:12px"><span>Em onboarding</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">323</span><span style="margin-left:14px">Saíram</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">41</span></div></div>
+<div class="cb"><span class="k">Overline mono 10 + legenda 12</span><div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)">Etapa 03 · KYC</span><span style="font-size:12px;color:var(--color-foreground-muted)">Documentos em análise pela ATTRUS</span></div></div>
+<div class="cb"><span class="k">Metadado 10 sob texto 13</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px">Contrato social atualizado</span><span class="m" style="font-size:10px;color:var(--color-foreground-muted)">atualizado 05/11 14:02 · req_3fa91c</span></div></div>
+<div class="cb"><span class="k">Valor 13 alinhado à direita</span><div style="display:grid;grid-template-columns:auto auto;gap:4px 24px;font-size:13px;justify-content:start"><span>Débito</span><span class="m" style="text-align:right">4.812.300,15</span><span>Crédito</span><span class="m" style="text-align:right">4.812.300,15</span></div></div></div><div class="col" style="--a:0.540"><div class="col-h"><b>Maiúsculas iguais</b><code>--font-mono-adjust: 0.540</code><span>maiúsculas e números na mesma altura do Lato; minúsculas ~7% maiores</span></div>
+<div class="cb"><span class="k">Frase 14 · mono inline</span><p style="margin:0;font-size:14px">Transferência <span class="m">TX-90412</span> de <b>R$ 184.200,00</b> às <span class="m">14:02</span>, lote <span class="m">BATCH-1105</span>.</p></div>
+<div class="cb"><span class="k">Célula 13 · ID ao lado de nome</span><div style="display:flex;gap:16px;align-items:baseline;font-size:13px"><span>Açai Brasil S.A.</span><span class="m" style="font-size:13px">N-741469</span><span class="m" style="font-size:13px">2026-04-12</span></div></div>
+<div class="cb"><span class="k">Célula 13 + linha 11</span><div style="display:flex;flex-direction:column;font-size:13px"><span>Mineração Sertão MG</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">cli_77b0c4 · CNPJ 98.765.432/0001-10</span></div></div>
+<div class="cb"><span class="k">Rótulo 12 + contagem 11</span><div style="display:flex;gap:6px;align-items:baseline;font-size:12px"><span>Em onboarding</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">323</span><span style="margin-left:14px">Saíram</span><span class="m" style="font-size:11px;color:var(--color-foreground-muted)">41</span></div></div>
+<div class="cb"><span class="k">Overline mono 10 + legenda 12</span><div style="display:flex;flex-direction:column;gap:4px"><span class="m" style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)">Etapa 03 · KYC</span><span style="font-size:12px;color:var(--color-foreground-muted)">Documentos em análise pela ATTRUS</span></div></div>
+<div class="cb"><span class="k">Metadado 10 sob texto 13</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px">Contrato social atualizado</span><span class="m" style="font-size:10px;color:var(--color-foreground-muted)">atualizado 05/11 14:02 · req_3fa91c</span></div></div>
+<div class="cb"><span class="k">Valor 13 alinhado à direita</span><div style="display:grid;grid-template-columns:auto auto;gap:4px 24px;font-size:13px;justify-content:start"><span>Débito</span><span class="m" style="text-align:right">4.812.300,15</span><span>Crédito</span><span class="m" style="text-align:right">4.812.300,15</span></div></div></div></div>
+</main>
+<script>
+document.querySelectorAll('.col').forEach(function(c){var a=c.style.getPropertyValue('--a');c.querySelectorAll('.m').forEach(function(e){e.style.fontSizeAdjust=a})});
+document.getElementById('zm').addEventListener('change',function(e){document.getElementById('cols').classList.toggle('zoom',e.target.checked)});
+document.getElementById('dark').addEventListener('change',function(e){document.documentElement.setAttribute('data-theme',e.target.checked?'dark':'light')});
+</script>
+</body></html>

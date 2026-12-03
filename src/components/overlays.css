@@ -11,7 +11,7 @@
   background: var(--color-scrim);
   backdrop-filter: blur(var(--scrim-blur));
   -webkit-backdrop-filter: blur(var(--scrim-blur));
-  z-index: 9000;
+  z-index: var(--z-scrim);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--duration-base) var(--ease-standard);
@@ -29,7 +29,7 @@
 /* =================== MODAL =================== */
 .modal {
   position: fixed;
-  z-index: 9100;
+  z-index: var(--z-modal);
   top: 50%; left: 50%;
   transform: translate(-50%, calc(-50% + 32px)) scale(0.96);
   width: min(560px, calc(100vw - var(--space-8)));
@@ -162,7 +162,7 @@
 /* =================== DRAWER =================== */
 .drawer {
   position: fixed;
-  z-index: 9100;
+  z-index: var(--z-modal);
   background: var(--color-background-surface);
   display: flex;
   flex-direction: column;
@@ -417,7 +417,7 @@
 .sheet {
   position: fixed;
   left: 0; right: 0; bottom: 0;
-  z-index: 9200;
+  z-index: var(--z-sheet);
   max-height: 80vh;
   display: flex; flex-direction: column;
   background: var(--color-background-surface);

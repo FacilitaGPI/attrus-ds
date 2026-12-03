@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Charts" subtitle="DistributionBar · StageDistribution · BarChart · Sparkline" viewport="1280x900" -->
+<!-- @dsCard group="Components" name="Charts" subtitle="DistributionBar · StageDistribution · BarChart · BarList · Sparkline · sequential scale" viewport="1280x900" -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -84,6 +84,45 @@
 <pre style="margin-top:var(--space-5)">&lt;Sparkline values={[30, 34, 29, 38, 41, 36, 48]} tone="brand" /&gt;
 &lt;Sparkline values={…} tone="success" variant="line" /&gt;</pre>
     <a class="bench-link" href="../components/Sparkline/Sparkline.html">Bench →</a>
+  </section>
+
+  <section id="linechart">
+    <h2>LineChart</h2>
+    <p>A daily series across the card (new in 1.6.2). The curve passes every point without overshooting; a gradient in the tone fades under it; the last point is ringed in the surface colour. A dotted grid carries the scale on the right and five dates run under the plot. Hover shows a guide, the point and a tooltip with date and value. It is drawn at the measured width, so the stroke never stretches. <code>tone="brand"</code> uses the accent, as the Sparkline does: navy sinks on the dark theme. A screen-reader table repeats every value.</p>
+<pre>&lt;LineChart values={daily} labels={dates} label="Volume diário, 30 dias"
+  format={(v) =&gt; 'R$ ' + v + ' mil'} /&gt;
+&lt;LineChart … height={72} axis={false} scale={false} /&gt;   <span class="c">// compact, inside a KPI</span></pre>
+    <a class="bench-link" href="../components/LineChart/LineChart.html">Bench →</a>
+  </section>
+
+  <section id="barlist">
+    <h2>BarList</h2>
+    <p>One horizontal bar per row on a common scale: label (with an optional lead such as a flag) on the left, value and share on the right in fixed columns, so the numbers line up. A row is stacked (<code>segments</code>) or simple (<code>value</code>). Hovering a segment shows its name and value. With <code>onRowClick</code> each row is a button. <code>max</code> sets a shared scale across several lists. A screen-reader table repeats every number.</p>
+    <div class="panel">
+      <div class="panel-t">Entradas por origem</div>
+      <figure class="chart-barlist"><div class="chart-barlist-rows" aria-hidden="true">
+        <div class="chart-barlist-row"><span class="chart-barlist-lbl"><span class="chart-barlist-name">Indicação</span></span><span class="chart-barlist-track"><span class="chart-barlist-bar" style="width:100%"><span class="chart-seg" style="--seg:var(--dataviz-cat-1);flex-grow:1"></span></span></span><span class="chart-barlist-val chart-num">84</span><span class="chart-barlist-pct chart-num">52%</span></div>
+        <div class="chart-barlist-row"><span class="chart-barlist-lbl"><span class="chart-barlist-name">Site</span></span><span class="chart-barlist-track"><span class="chart-barlist-bar" style="width:62%"><span class="chart-seg" style="--seg:var(--dataviz-cat-1);flex-grow:1"></span></span></span><span class="chart-barlist-val chart-num">52</span><span class="chart-barlist-pct chart-num">32%</span></div>
+        <div class="chart-barlist-row"><span class="chart-barlist-lbl"><span class="chart-barlist-name">Evento</span></span><span class="chart-barlist-track"><span class="chart-barlist-bar" style="width:20%"><span class="chart-seg" style="--seg:var(--dataviz-cat-1);flex-grow:1"></span></span></span><span class="chart-barlist-val chart-num">17</span><span class="chart-barlist-pct chart-num">10%</span></div>
+        <div class="chart-barlist-row"><span class="chart-barlist-lbl"><span class="chart-barlist-name">Parceiro</span></span><span class="chart-barlist-track"><span class="chart-barlist-bar" style="width:11%"><span class="chart-seg" style="--seg:var(--dataviz-cat-1);flex-grow:1"></span></span></span><span class="chart-barlist-val chart-num">9</span><span class="chart-barlist-pct chart-num">6%</span></div>
+      </div></figure>
+    </div>
+<pre style="margin-top:var(--space-5)">&lt;BarList label="Clientes por país de sede e etapa" legend onRowClick={open}
+  rows={[{ key: 'BR', label: 'Brasil', lead: &lt;Flag country="BR" /&gt;,
+           segments: [{ label: 'Etapa 01', value: 40, color: 'var(--dataviz-sequential-1)' }, …] }, …]} /&gt;</pre>
+    <a class="bench-link" href="../components/BarList/BarList.html">Bench →</a>
+  </section>
+
+  <section id="sequential">
+    <h2>Sequential scale for stages</h2>
+    <p><code>--dataviz-sequential-1…5</code> paint ordered stages in one hue, from light to dark. Unlike opacity over one colour, every stop stays visible against the surface in both themes: at least 2.7:1 on white and 3.3:1 on the dark surface. For more than five stages, group them.</p>
+    <div class="panel" style="display:flex;gap:2px">
+      <span class="chart-seg" style="--seg:var(--dataviz-sequential-1);flex:1;height:24px;border-radius:2px"></span>
+      <span class="chart-seg" style="--seg:var(--dataviz-sequential-2);flex:1;height:24px;border-radius:2px"></span>
+      <span class="chart-seg" style="--seg:var(--dataviz-sequential-3);flex:1;height:24px;border-radius:2px"></span>
+      <span class="chart-seg" style="--seg:var(--dataviz-sequential-4);flex:1;height:24px;border-radius:2px"></span>
+      <span class="chart-seg" style="--seg:var(--dataviz-sequential-5);flex:1;height:24px;border-radius:2px"></span>
+    </div>
   </section>
 </main>
 <script>

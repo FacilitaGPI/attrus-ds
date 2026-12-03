@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão dos prompts 25 a 28 · ATTRUS</title>
+<link rel="stylesheet" href="../../src/index.css">
+<style>
+body{margin:0;background:var(--color-background-canvas);color:var(--color-foreground-default);font-family:var(--font-sans)}
+.rv{max-width:1040px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px}
+.rv h1{margin:0;font-size:28px;font-weight:var(--w-bold)}
+.rv h2{margin:0;font-size:20px;font-weight:var(--w-bold)}
+.rv p{margin:0;font-size:14px;line-height:1.55;color:var(--color-foreground-secondary);text-wrap:pretty}
+.rv code{font-family:var(--font-mono);font-size:12px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ov-col{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:16px;display:flex;flex-direction:column;gap:8px}
+.ov-col h3{margin:0 0 4px;font-size:13px;font-weight:var(--w-bold)}
+.ov-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.45}
+.ov-row b{font-family:var(--font-mono);font-size:12px}
+.ov-row.is-now{background:var(--color-background-selected);margin:0 -8px;padding:4px 8px;border-radius:6px}
+.tag{display:inline-block;font-size:11px;font-weight:var(--w-bold);padding:1px 6px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.t-done{background:var(--color-feedback-success-background);color:var(--color-feedback-success-foreground)}
+.t-new{background:var(--color-feedback-info-background);color:var(--color-feedback-info-foreground)}
+.t-fig{background:var(--color-background-subtle);color:var(--color-foreground-muted)}
+.t-warn{background:var(--color-feedback-warning-background);color:var(--color-feedback-warning-foreground)}
+.item{background:var(--color-background-surface);border:1px solid var(--color-border-default);border-radius:var(--shape-container);padding:24px;display:flex;flex-direction:column;gap:20px}
+.item-head{display:flex;flex-direction:column;gap:8px}
+.item-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ba-col{display:flex;flex-direction:column;gap:8px}
+.ba-lbl{font-size:12px;font-weight:var(--w-bold)}
+.ba-lbl.is-before{color:var(--color-feedback-danger-foreground)}
+.ba-lbl.is-after{color:var(--color-feedback-success-foreground)}
+.ba-stage{background:var(--color-background-subtle);border-radius:var(--shape-container);padding:20px}
+.ba-note{font-size:12px;color:var(--color-foreground-muted)}
+pre.diff{margin:0;padding:14px 16px;background:var(--color-background-subtle);border-radius:var(--shape-control);font-family:var(--font-mono);font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre}
+.diff .del{color:var(--color-feedback-danger-foreground)}
+.diff .add{color:var(--color-feedback-success-foreground)}
+.ask{border-top:1px solid var(--color-border-subtle);padding-top:16px;font-size:14px;font-weight:var(--w-bold)}
+a{color:var(--color-foreground-accent)}a:hover{color:var(--color-foreground-brand)}
+.rv-after .dt-responsive{}
+@container (max-width: 560px){
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"]:not(.dt-num){grid-row:auto}
+.rv-after .dt-responsive.dt-m-list .dt tbody tr:has(> td[data-m="meta"]) > td[data-m="amount"] .dt-cell-stack > .sub{display:none}
+}
+.rv-sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:calc(var(--space-4) + var(--icon-sm) + var(--space-3));background-repeat:no-repeat;background-position:right var(--space-4) center;background-size:var(--icon-sm)}
+.rv-m .combobox{flex:none}
+.bnb{display:flex;align-items:center;gap:var(--space-4);min-height:48px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-subtle);background:var(--color-background-surface);min-width:0}
+.bnb-back{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-h-sm);padding:0 var(--space-3);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;font-size:var(--fs-sm);color:var(--color-foreground-default);cursor:pointer;flex-shrink:0}
+.bnb-back.is-icon{width:var(--control-h-sm);padding:0;justify-content:center}
+.bnb-crumbs{display:flex;align-items:center;gap:var(--space-2);margin:0;padding:0;list-style:none;min-width:0;font-size:var(--fs-sm)}
+.bnb-crumbs li{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap;min-width:0}
+.bnb-crumbs a{color:var(--color-foreground-secondary);text-decoration:none}
+.bnb-crumbs a:hover{color:var(--color-foreground-default);text-decoration:underline}
+.bnb-crumbs b{color:var(--color-foreground-default);font-weight:var(--w-bold);overflow:hidden;text-overflow:ellipsis}
+.rv-tb{display:flex;align-items:center;gap:var(--space-3);height:56px;padding:0 var(--space-6);border-bottom:var(--border-hairline) solid var(--color-border-default);background:var(--color-background-surface);font-size:13px;color:var(--color-foreground-muted)}
+.rv-page{background:var(--color-background-canvas);border:1px solid var(--color-border-default);border-radius:var(--shape-container);overflow:hidden}
+.rv-body{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.rv-body h3{margin:0;font-size:22px;font-weight:var(--w-bold)}
+.rv-stat{display:flex;flex-direction:column;gap:var(--space-2);margin:calc(var(--space-3) * -1);padding:var(--space-3);border-radius:var(--shape-control);color:inherit;text-decoration:none;transition:background var(--transition-fast)}
+.rv-stat.is-hover{background:var(--color-background-hover)}
+.rv-stat.is-focus{box-shadow:var(--shadow-focus)}
+.rv-stat .stat-value{display:inline-flex;align-items:center;gap:var(--space-2)}
+.rv-stat .stat-icon{display:inline-flex;flex-shrink:0}
+.rv-stat .stat-icon svg{width:20px;height:20px}
+.rv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rv-cards .card{padding:var(--space-5)}
+.rv-sel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-row{display:flex;gap:8px;align-items:center;max-width:460px}
+.rv-row .group{flex:1}
+.rv-lbl{font-size:12px;color:var(--color-foreground-muted);margin:0 0 6px}
+.seg-icon img{width:12px;height:12px}
+.rv-flags{display:flex;flex-direction:column;gap:14px}
+.rv-flags-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--color-foreground-muted)}
+.rv-flags-row b{width:44px;font-family:var(--font-mono);font-weight:var(--w-regular)}
+.rv-flags-row img{border-radius:50%;display:inline-block}
+.rv-sum{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.rv-sum span{display:inline-flex;align-items:center;gap:8px}
+.rv-acc{font-size:var(--fs-xs);font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.rv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);color:var(--color-foreground-secondary)}
+.rv-list li{display:flex;gap:8px;align-items:flex-start}
+.rv-list svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;color:var(--color-feedback-success-foreground)}
+.rv-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rv-opt{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.rv-opt b{font-size:14px}
+.rv-cb-stage{display:flex;flex-direction:column;gap:6px;min-height:300px}
+.rv-cb-stage .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-stage .combobox{max-width:340px}
+.rv-cb-field{position:relative;max-width:340px}
+.rv-cb-field .affix .lead svg{width:16px;height:16px}
+.rv-cb-field .combobox-popover{position:static;margin-top:4px;box-shadow:var(--shadow-md)}
+.rv-cb-cap{font-size:12px;color:var(--color-foreground-muted)}
+.rv-tiles{display:flex;gap:8px;flex-wrap:wrap}
+.rv-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;height:72px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-surface);font:inherit;color:var(--color-foreground-default);cursor:pointer;transition:background var(--transition-fast),border-color var(--transition-fast)}
+.rv-tile .wd{font-family:var(--font-mono);font-size-adjust:var(--font-mono-adjust);font-size:var(--fs-xxs);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--color-foreground-muted)}
+.rv-tile .d{font-size:var(--fs-xl);font-weight:var(--w-bold);line-height:1.1;font-variant-numeric:tabular-nums}
+.rv-tile .m{font-size:var(--fs-xs);color:var(--color-foreground-secondary)}
+.rv-tile.is-hover{background:var(--color-background-hover);border-color:var(--color-border-strong)}
+.rv-tile[aria-checked="true"]{background:var(--color-background-selected);border-color:var(--color-foreground-brand);box-shadow:inset 0 0 0 1px var(--color-foreground-brand)}
+.rv-tile[aria-checked="true"] .d,.rv-tile[aria-checked="true"] .wd{color:var(--color-foreground-brand)}
+.rv-tile:disabled{background:var(--color-background-subtle);color:var(--color-foreground-disabled);cursor:not-allowed}
+.rv-tile:disabled .wd,.rv-tile:disabled .m,.rv-tile:disabled .d{color:var(--color-foreground-disabled)}
+.rv-tile.is-focus{box-shadow:var(--shadow-focus)}
+.rv-sched{display:flex;flex-direction:column;gap:14px}
+.rv-sched-l{font-size:12px;font-weight:var(--w-bold);color:var(--color-foreground-secondary)}
+.zx{position:relative;height:330px;border-radius:var(--shape-container);overflow:hidden;background:var(--color-background-canvas)}
+.zx .page{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:8px}
+.zx .page i{display:block;height:10px;border-radius:4px;background:var(--color-border-default);width:70%}
+.zx .scrim{position:absolute;inset:0;background:rgba(15,15,26,.42)}
+.zx .mdl{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:min(86%,360px);padding:18px;border-radius:var(--shape-container);background:var(--color-background-surface);box-shadow:var(--shadow-xl);display:flex;flex-direction:column;gap:12px}
+.zx .mdl h4{margin:0;font-size:16px}
+.zx .trg{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 12px;border:1px solid var(--color-border-focus);border-radius:var(--shape-control);font-size:14px;color:var(--color-foreground-muted);box-shadow:var(--shadow-focus)}
+.zx .pop{position:absolute;left:calc(50% - min(43%,180px) + 18px);top:124px;width:min(calc(86% - 36px),324px);padding:6px;border:1px solid var(--color-border-default);border-radius:var(--shape-control);background:var(--color-background-raised);box-shadow:var(--shadow-lg);font-size:14px}
+.zx .pop div{padding:8px 10px;border-radius:6px}.zx .pop div:first-child{background:var(--color-background-hover)}
+.zx .mdl .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:70px}
+.zt{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 14px;font-size:13px;align-items:center}
+.zt b{font-family:var(--font-mono);font-size:12px}
+.zt .bad{color:var(--color-feedback-danger-foreground)}.zt .ok{color:var(--color-feedback-success-foreground)}
+.rv-ic .btn-sm>svg{width:var(--rv-ic);height:var(--rv-ic)}
+.nv{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--shape-container);min-height:250px;color:#F4F6FA}
+.nv h4{margin:0;font-size:16px;color:inherit}
+.nv p{margin:0;font-size:13px;color:#A9B2C3}
+.nv .bub{align-self:flex-start;max-width:85%;padding:10px 12px;border-radius:12px;font-size:13px;background:rgba(255,255,255,.08);color:#F4F6FA}
+.nv .bub.me{align-self:flex-end;background:var(--color-brand-accent-600);color:#fff}
+.nv .gl{padding:14px;border-radius:12px;background:rgba(5,11,28,.45);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.nv .gl b{font-size:14px}
+.nv-sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nv-sw div{height:56px;border-radius:8px;display:flex;align-items:flex-end;padding:8px;font-family:var(--font-mono);font-size:11px;color:#fff}
+.sp-st .seg-progress-item.is-done .seg-progress-bar{background:var(--color-feedback-success-foreground-muted)}
+.sp-st .seg-progress-item.is-current .seg-progress-bar{background:var(--color-feedback-warning-foreground-muted)}
+.surface-navy.sp-inv .seg-progress-item.is-todo .seg-progress-bar{background:var(--color-border-inverse-strong)}
+.surface-navy .seg-progress-lbl{color:var(--color-foreground-inverse-muted)}
+.surface-navy .seg-progress-item.is-current .seg-progress-lbl{color:var(--color-foreground-inverse-default)}
+.tl{display:flex;flex-direction:column;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);overflow:hidden}
+.tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:var(--border-hairline) solid var(--color-border-subtle)}
+.tr:first-child{border-top:0}
+.tr .ix{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted);align-self:start;padding-top:2px}
+.tr .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tr .tx b{font-size:14px}
+.tr .tx span{font-size:13px;color:var(--color-foreground-secondary)}
+.tr.hl-warn{background:color-mix(in srgb,var(--color-feedback-warning-background) 50%,var(--color-background-surface))}
+.tr.hl-info{background:color-mix(in srgb,var(--color-feedback-info-background) 50%,var(--color-background-surface))}
+.tr .mk{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;align-self:start;margin-top:1px}
+.tr .mk svg{width:12px;height:12px}
+.tr .mk.done{background:var(--color-feedback-success-foreground-muted);color:#fff}
+.tr .mk.current{box-shadow:inset 0 0 0 2px var(--color-feedback-warning-foreground-muted)}
+.tr .mk.current::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-feedback-warning-foreground-muted)}
+.tr .mk.todo{box-shadow:inset 0 0 0 1.5px var(--color-border-strong)}
+.tr .mt{font-size:12px;color:var(--color-foreground-muted)}
+.tr .chev{width:16px;height:16px;color:var(--color-foreground-muted)}
+.tr.nolead{grid-template-columns:minmax(0,1fr) auto}
+.tr .ext{width:16px;height:16px;color:var(--color-foreground-muted)}
+.surface-navy .tl{background:transparent;border-color:var(--color-border-inverse)}
+.surface-navy .tr{border-color:var(--color-border-inverse)}
+.surface-navy .tr .tx span{color:var(--color-foreground-inverse-muted)}
+.surface-navy .tr .ext{color:var(--color-foreground-inverse-muted)}
+.fl{display:flex;flex-direction:column;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);overflow:hidden}
+.fi{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px 10px 14px;border-top:var(--border-hairline) solid var(--color-border-subtle)}
+.fi:first-child{border-top:0}
+.fi .ty{display:inline-flex;align-items:center;justify-content:center;width:34px;height:22px;border-radius:4px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.04em}
+.fi .ty.pdf{background:color-mix(in srgb,var(--color-feedback-danger-background) 70%,var(--color-background-surface));color:var(--color-feedback-danger-foreground)}
+.fi .ty.xls{background:color-mix(in srgb,var(--color-feedback-success-background) 70%,var(--color-background-surface));color:var(--color-feedback-success-foreground)}
+.fi .ty.doc{background:color-mix(in srgb,var(--color-feedback-info-background) 70%,var(--color-background-surface));color:var(--color-feedback-info-foreground)}
+.fi .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fi .nm b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .nm span{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted)}
+.fi .nm .er{font-family:inherit;font-size:12px;color:var(--color-feedback-danger-foreground)}
+.fi .rm{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:var(--color-foreground-muted);cursor:pointer}
+.fi .rm svg{width:15px;height:15px}
+.fi .bar{height:3px;border-radius:2px;background:var(--color-border-default);overflow:hidden;margin-top:4px}
+.fi .bar i{display:block;height:100%;width:62%;background:var(--color-accent-solid)}
+.fdc{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px dashed var(--color-border-default);border-radius:var(--radius-md);background:var(--color-background-canvas);font-size:13px;color:var(--color-foreground-secondary)}
+.fdc svg{width:18px;height:18px;color:var(--color-foreground-muted)}
+.fdc .a{color:var(--color-foreground-highlight)}
+.fdc .s{margin-left:auto;font-size:12px;color:var(--color-foreground-muted)}
+.fdfull{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 20px;border:1.5px dashed var(--color-border-default);border-radius:var(--radius-md);background:var(--color-background-canvas);text-align:center;font-size:13px;color:var(--color-foreground-muted)}
+.fdfull b{font-size:14px;font-weight:400;color:var(--color-foreground-default)}
+.fdfull svg{width:28px;height:28px}
+.fdfull .sub{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+.ph{width:390px;max-width:100%;padding:14px 16px;background:var(--color-background-surface);border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);box-sizing:border-box}
+.crumbs.cmp ol{flex-wrap:wrap;row-gap:2px}
+.crumbs.cmp li:not(.is-current){font-size:var(--fs-xs)}
+.crumbs.cmp li.is-current{flex-basis:100%;overflow:visible;white-space:normal}
+.crumbs.cmp li.is-current b{font-size:var(--fs-md);overflow:visible;white-space:normal}
+.crumbs.cmp li:nth-last-child(2) .crumbs-sep{display:none}
+.cbx{width:340px;max-width:100%;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.cbx-l{font-size:13px;font-weight:700}
+.cbx-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:40px;padding:4px 8px 4px 10px;border:var(--border-hairline) solid var(--color-border-strong);border-radius:var(--shape-control);background:var(--color-background-surface);box-sizing:border-box}
+.cbx-t.is-open{border-color:var(--color-accent-solid);box-shadow:var(--shadow-focus)}
+.cbx-t .ph{flex:1;min-width:60px;color:var(--color-foreground-muted)}
+.cbx-t svg.cv{width:16px;height:16px;color:var(--color-foreground-muted);margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 8px;border-radius:var(--radius-sm);background:var(--color-background-subtle);font-size:12px}
+.chip svg{width:12px;height:12px;color:var(--color-foreground-muted)}
+.cbx-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cbx-pills .pill svg{width:12px;height:12px}
+.cbx-m{border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-raised);box-shadow:var(--shadow-lg);padding:4px}
+.cbx-o{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:center;padding:8px 10px;border-radius:var(--shape-control)}
+.cbx-o.is-hov{background:var(--color-background-hover)}
+.cbx-o .bx{width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--color-border-strong);display:inline-flex;align-items:center;justify-content:center}
+.cbx-o.is-on .bx{background:var(--color-accent-solid);box-shadow:none;color:#fff}
+.cbx-o .bx svg{width:12px;height:12px}
+.cbx-o.is-on b{font-weight:700}
+.cbx-f{display:flex;justify-content:space-between;padding:8px 10px 4px;border-top:var(--border-hairline) solid var(--color-border-subtle);margin-top:4px;font-size:12px;color:var(--color-foreground-muted)}
+.cbx-f a{color:var(--color-foreground-accent)}
+</style>
+<style>
+.ph390{width:390px;max-width:100%;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-canvas);overflow:hidden;position:relative;min-height:300px}
+.mb{display:flex;align-items:center;gap:8px;height:56px;border-bottom:var(--border-hairline) solid var(--color-border-subtle);background:var(--color-background-surface);box-sizing:border-box}
+.mb .tt{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb .ib{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--shape-control);border:var(--border-hairline) solid var(--color-border-default);color:var(--color-foreground-secondary)}
+.mb .ib svg{width:16px;height:16px}
+.mb .acc{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 6px;border-radius:var(--shape-control);border:var(--border-hairline) solid var(--color-border-default)}
+.mb .acc.only{padding:0;width:36px;justify-content:center}
+.mb .acc.is-open{border-color:var(--color-border-strong);background:var(--color-background-hover)}
+.mb .av{width:24px;height:24px;border-radius:50%;background:var(--color-brand-solid);color:var(--color-brand-on-solid,#fff);font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.mb .acc svg{width:12px;height:12px;color:var(--color-foreground-muted)}
+.gone{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--color-feedback-danger-foreground);padding:2px 6px;border:1px dashed currentColor;border-radius:999px}
+.mm{position:absolute;top:60px;right:20px;width:260px}
+.mm .mh{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.mm .mh .av{width:32px;height:32px;border-radius:50%;background:var(--color-brand-solid);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.mm .mh b{display:block;font-size:13px}
+.mm .mh span{font-size:12px;color:var(--color-foreground-muted)}
+.mm .menu-item .lang{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted)}
+.ruler{position:absolute;top:0;height:56px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--color-feedback-info-foreground);background:color-mix(in srgb,var(--color-feedback-info-background) 70%,transparent)}
+</style>
+<style>
+.rv-hit{display:flex;align-items:flex-start;gap:var(--space-4);margin:calc(var(--space-2) * -1);padding:var(--space-2);border-radius:var(--shape-control);flex:1;min-width:0;position:relative;z-index:1}
+.rv-hit.hov{background:var(--color-background-hover)}
+.rv-hit.sel{background:var(--color-background-subtle)}
+.rv-hit.sel .step-label{color:var(--color-foreground-default)!important;font-weight:var(--w-bold)}
+.rv-hit.foc{box-shadow:var(--shadow-focus)}
+.rv-dash{outline:1.5px dashed var(--color-feedback-info-foreground);outline-offset:3px;border-radius:50%}
+.rv-cap{font-size:11px;color:var(--color-foreground-muted);margin-left:auto;align-self:center;white-space:nowrap}
+.rv-side{display:grid;grid-template-columns:240px 1fr;gap:16px;width:100%}
+.rv-panel{border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);padding:16px;font-size:13px;color:var(--color-foreground-secondary)}
+.rv-panel b{display:block;font-size:14px;color:var(--color-foreground-default);margin-bottom:4px}
+</style>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%}
+.ig .g{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);background:var(--color-background-surface)}
+.ig .g svg{width:20px;height:20px;stroke-width:var(--icon-stroke)}
+.ig .g .n{font-family:var(--font-mono);font-size:10px;color:var(--color-foreground-muted)}
+.ig .g .u{font-size:11px;color:var(--color-foreground-secondary)}
+.ig.old .g{opacity:.55}
+</style>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toggle-chip.fix-c{display:inline-flex;align-items:center}
+.fix-c .tc-ic{display:inline-flex;flex-shrink:0}
+.fix-c .tc-tx{display:inline-grid;grid-auto-flow:column;align-items:baseline;gap:inherit;line-height:1}
+.rm-x{display:inline-flex;align-self:center;margin-right:-4px;color:var(--color-foreground-muted)}
+.rm-x svg{width:14px;height:14px}
+.zoom{zoom:1.5;padding:4px 0}
+</style>
+<style>
+.seg.rv-ind{position:relative;isolation:isolate}
+.seg.rv-ind .seg-item[aria-checked="true"]{background:transparent}
+.seg.rv-ind .seg-item{position:relative;z-index:1}
+.rv-bar{position:absolute;top:2px;bottom:2px;left:0;border-radius:var(--radius-pill);background:var(--color-background-selected);z-index:0;transition:transform var(--duration-base) var(--ease-standard),width var(--duration-base) var(--ease-standard)}
+@media (prefers-reduced-motion:reduce){.rv-bar{transition:none}}
+.rv-segs{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+</style>
+<style>
+.dk{padding:20px;border-radius:var(--shape-container);background:var(--color-background-surface);color:var(--color-foreground-default);display:flex;flex-direction:column;gap:14px;width:100%;box-sizing:border-box}
+.dk h4{margin:0;font-size:13px}
+.dbar{display:flex;gap:2px;height:8px}
+.dbar i{display:block;border-radius:2px}
+.dleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--color-foreground-secondary);align-items:center}
+.dleg span{display:inline-flex;align-items:center;gap:6px}
+.ctr{font-family:var(--font-mono);font-size:11px;color:var(--color-foreground-muted)}
+</style>
+<style>
+.tl6{width:100%;border-collapse:collapse;font-size:13px}
+.tl6 th{text-align:left;font-size:11px;font-weight:700;color:var(--color-foreground-muted);padding:6px 8px;border-bottom:var(--border-hairline) solid var(--color-border-default)}
+.tl6 td{padding:8px;border-bottom:var(--border-hairline) solid var(--color-border-subtle);vertical-align:middle}
+.tl6 td code{font-size:11px}
+.tl6 .new{color:var(--color-feedback-success-foreground);font-weight:700;font-size:11px}
+.sp{color:var(--color-foreground-default)}
+.stat-demo{display:flex;gap:24px;flex-wrap:wrap}
+.stat-card{display:flex;flex-direction:column;gap:4px;padding:16px;min-width:150px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface)}
+.stat-card small{font-size:12px;color:var(--color-foreground-muted)}
+.stat-card b{font-variant-numeric:tabular-nums;letter-spacing:var(--ls-display);line-height:1.1;color:var(--color-foreground-default)}
+.opt-tag{font-size:11px;font-weight:700;color:var(--color-foreground-accent)}
+</style>
+</head>
+<body>
+<main class="rv">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1>Revisão dos prompts 25 a 28</h1>
+<p>Conferi os 22 itens contra o código atual. Muitos já estão resolvidos ou são só do Figma; os que mudam o código vêm um por vez, e só aplico depois da sua aprovação.</p>
+</div>
+<section class="ov">
+<div class="ov-col">
+<h3>O código já resolve</h3>
+<div class="ov-row"><b>L-132</b><span>Combobox: a lista já abre num portal no <code>body</code>, com <code>--z-popover</code> (feito no L-119). O DropdownMenu ainda não; vai no item 8.</span></div>
+<div class="ov-row"><b>L-134</b><span>Pill <code>onInverse</code>: já existe no código para success, warning, danger, info e neutral. Falta no Figma.</span></div>
+<div class="ov-row"><b>L-141 (parte)</b><span><code>body-sm-strong</code> já é 13 bold e <code>caption-strong</code> 12 bold desde o L-55. O Figma ainda tem 12 e 11. O que falta (14 bold) vai no item 6.</span></div>
+<div class="ov-row"><b>L-129</b><span>Stepper <code>compact</code> (marcador 24px) existe no código. Falta a variante no Figma.</span></div>
+</div>
+<div class="ov-col">
+<h3>Só Figma</h3>
+<div class="ov-row"><b>L-123</b><span>Button <code>onInverse</code>: ligar a cor a todos os vetores do ícone.</span></div>
+<div class="ov-row"><b>L-124</b><span>ToggleChip: <code>icon</code> e <code>count</code> opcionais, slot do ícone aceitando Flag 16px.</span></div>
+<div class="ov-row"><b>L-125</b><span>Ícones <code>message-square(-plus)</code>, <code>file-signature</code>, <code>calendar-plus</code>, <code>panel-left-close/open</code>. O código já desenha.</span></div>
+<div class="ov-row"><b>L-128</b><span>Stepper feito de instâncias de <code>Stepper/Step</code>.</span></div>
+<div class="ov-row"><b>L-135</b><span>Sidebar: <code>active</code> por item e seção aberta/fechada por variante. No código já existem.</span></div>
+<div class="ov-row"><b>L-139</b><span>Documentar no Figma que o <code>mono-sm</code> 9,2 é o 10px com ajuste (o export já leva a nota).</span></div>
+</div>
+</section>
+<section class="ov">
+<div class="ov-col">
+<h3>Decisão sem mudança no DS</h3>
+<div class="ov-row"><b>L-127</b><span>Tamanhos 10, 11, 15, 17 e SemiBold/ExtraBold do app: sigo a preferência do prompt, o app se ajusta à escala do DS. Nenhum estilo novo de tamanho avulso.</span></div>
+</div>
+<div class="ov-col">
+<h3>Mudam o código (um por vez)</h3>
+<div class="ov-row"><b>1</b><span><span class="tag t-done">aplicado</span>L-131 ToggleChip: bandeira fora do centro + removível</span></div>
+<div class="ov-row"><b>2</b><span><span class="tag t-done">aplicado</span>L-136 SegmentedControl com fundo deslizando</span></div>
+<div class="ov-row"><b>3</b><span><span class="tag t-done">aplicado</span>L-133 trilha Enterprise no escuro</span></div>
+<div class="ov-row"><b>4</b><span><span class="tag t-done">aplicado</span>L-126 Tabs com ícone antes do rótulo</span></div>
+<div class="ov-row"><b>5</b><span><span class="tag t-done">aplicado</span>L-130 Combobox com rótulo, ajuda e bandeira</span></div>
+<div class="ov-row"><b>6</b><span><span class="tag t-done">aplicado</span>L-137 · L-138 · L-141 · L-143 · L-144 estilos de texto</span></div>
+<div class="ov-row"><b>7</b><span><span class="tag t-done">aplicado</span>L-140 <code>foreground/faint</code> · L-142 classes dentro da tabela</span></div>
+<div class="ov-row"><b>8</b><span><span class="tag t-done">aplicado</span>L-132 DropdownMenu na camada do topo</span></div>
+</div>
+</section>
+
+<section class="item" id="l131">
+<div class="item-head">
+<div class="item-eyebrow">1 de 8 · Prompt 25 · L-131 · bug + novo</div>
+<h2>ToggleChip: bandeira fora do centro e chip removível</h2>
+<p>A regra em grid com <code>align-items: baseline</code> é proposital (L-18: rótulo e contador na mesma linha de base). Mas ela alinha o ícone à linha do texto, não ao chip: a bandeira fica 3,7px acima do centro das maiúsculas. A primeira tentativa (só centrar a imagem) ainda deixava 1,3px. A correção é separar as duas coisas: a linha do chip é centrada, e só o rótulo com o contador mantém a linha de base comum.</p>
+<p style="font-size:13px"><b>Medido na proposta:</b> centro da bandeira = centro do chip, e 0,4px do centro das maiúsculas do rótulo (antes: 3,7px).</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje (render real do DS)</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:8px"><div class="zoom"><div class="chips"><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="false"><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="" style="border-radius:50%">Brasil</button><button type="button" class="toggle-chip toggle-chip-sm" aria-pressed="true"><img src="../../assets/flags/Chile-rounded.svg" width="16" height="16" alt="" style="border-radius:50%">Chile</button></div></div><span style="font-size:12px;color:var(--color-foreground-muted)">A bandeira senta na linha de base e fica acima do rótulo.</span></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:8px"><div class="zoom"><div class="chips"><button type="button" class="toggle-chip toggle-chip-sm fix-c" aria-pressed="false"><span class="tc-ic"><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="tc-tx">Brasil</span></button><button type="button" class="toggle-chip toggle-chip-sm fix-c" aria-pressed="true" aria-label="Tirar Chile"><span class="tc-ic"><img src="../../assets/flags/Chile-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="tc-tx">Chile</span><span class="rm-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button><button type="button" class="toggle-chip toggle-chip-sm fix-c" aria-pressed="true" aria-label="Tirar México"><span class="tc-ic"><img src="../../assets/flags/Mexico-rounded.svg" width="16" height="16" alt="" style="border-radius:50%"></span><span class="tc-tx">México</span><span class="rm-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button></div></div><span style="font-size:12px;color:var(--color-foreground-muted)">Bandeira centrada · os dois da direita com <code>onRemove</code> (32px, mesmo tom do selecionado).</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ chip com ícone: a linha é centrada (flex); o ícone vai num &lt;span class="toggle-chip-icon"&gt;</span>
+<span class="add">+ rótulo e contador ficam juntos num &lt;span class="toggle-chip-text"&gt; com a linha de base comum (L-18)</span>
+<span class="add">+ vale para svg, i, img, Flag e o fallback ISO</span>
+<span class="add">+ onRemove?: () =&gt; void   </span><span class="ba-note">chip "selecionado e removível": tom do selecionado, X depois do rótulo</span>
+<span class="add">+ removeLabel?: string    </span><span class="ba-note">padrão "Remove " + rótulo; o produto passa "Tirar Chile"</span></pre>
+<p style="font-size:13px">Com <code>onRemove</code>, o chip inteiro é o botão de tirar (sem <code>aria-pressed</code>, porque não alterna). Assim não há um botão dentro do outro, e a altura acompanha o <code>size</code> (32px no <code>sm</code>). O rótulo e o contador continuam na mesma linha de base. No Figma: <code>ToggleChip removable=true</code>.</p>
+<span class="ba-note">Arquivos: <code>components/Atoms/*</code>, <code>preview/components/toggle-chip.css</code>, exemplo na demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>ToggleChip</code> com <code>.toggle-chip-icon</code> / <code>.toggle-chip-text</code>, <code>onRemove</code> e <code>removeLabel</code>; CSS em <code>toggle-chip.css</code>; exemplo com bandeiras na demo.</div>
+</section>
+
+<section class="item" id="l136">
+<div class="item-head">
+<div class="item-eyebrow">2 de 8 · Prompt 27 · L-136</div>
+<h2>SegmentedControl com o fundo deslizando</h2>
+<p>Hoje o fundo da opção marcada troca de lugar de uma vez. O padrão do produto (indicador do ui-sdk, seletores do V3) é o fundo deslizar até a opção nova. O ATTRUS ONE resolveu com um invólucro próprio que mede a opção e desenha o fundo; a proposta traz isso para dentro do componente, sem mudar a API.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · troca seca (clique ou espere)</span><div class="ba-stage"><div class="rv-segs" id="rv-seg-a"><div class="seg seg-md " role="radiogroup" aria-label="Fase"><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-v="todos"><span class="seg-text">Todos</span></button><button type="button" class="seg-item" role="radio" aria-checked="true" tabindex="0" data-v="onb"><span class="seg-text">Em onboarding<span class="seg-count">323</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-v="prod"><span class="seg-text">Em produção<span class="seg-count">1.204</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-v="enc"><span class="seg-text">Encerrados</span></button></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · o fundo desliza (200ms, ease padrão)</span><div class="ba-stage"><div class="rv-segs" id="rv-seg-b"><div class="seg seg-md rv-ind" role="radiogroup" aria-label="Fase"><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-v="todos"><span class="seg-text">Todos</span></button><button type="button" class="seg-item" role="radio" aria-checked="true" tabindex="0" data-v="onb"><span class="seg-text">Em onboarding<span class="seg-count">323</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-v="prod"><span class="seg-text">Em produção<span class="seg-count">1.204</span></span></button><button type="button" class="seg-item" role="radio" aria-checked="false" tabindex="-1" data-v="enc"><span class="seg-text">Encerrados</span></button></div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ &lt;span class="seg-indicator"&gt; dentro do .seg, posicionado pela opção marcada</span>
+<span class="add">+ transição de posição (transform) e largura: --duration-base, --ease-standard</span>
+<span class="add">+ remede quando a largura muda (ResizeObserver: fonte, contagem nova, tamanho da tela)</span>
+<span class="add">+ prefers-reduced-motion: troca sem animar · primeira pintura: sem deslizar a partir do 0</span></pre>
+<p style="font-size:13px">A API não muda (<code>options</code>, <code>value</code>, <code>onChange</code>). A cor do texto da opção marcada continua trocando na hora; só o fundo anda. Quem usa o CSS puro (<code>.seg</code> sem o indicador) continua como hoje. Teclado (← →), foco e o segmento com menu não mudam. No Figma a variante não muda; a transição vai na descrição do componente.</p>
+<span class="ba-note">Arquivos: <code>components/SegmentedControl/*</code>, <code>preview/components/segmented.css</code>. Depois, o ATTRUS ONE pode apagar o <code>animated-segmented-control.tsx</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>.seg-indicator</code> no <code>SegmentedControl</code>, CSS em <code>segmented.css</code>.</div>
+</section>
+<script>
+(function(){
+function wire(box,animated){var g=box.querySelector('.seg'),items=[].slice.call(g.querySelectorAll('.seg-item')),bar=null;
+if(animated){bar=document.createElement('span');bar.className='rv-bar';bar.setAttribute('aria-hidden','true');g.insertBefore(bar,g.firstChild);}
+function place(b,instant){if(!bar)return;if(instant)bar.style.transition='none';bar.style.width=b.offsetWidth+'px';bar.style.transform='translateX('+b.offsetLeft+'px)';if(instant){bar.offsetWidth;bar.style.transition='';}}
+function pick(b,instant){items.forEach(function(x){x.setAttribute('aria-checked',String(x===b));x.tabIndex=x===b?0:-1});place(b,instant)}
+items.forEach(function(b){b.addEventListener('click',function(){pick(b);stop()})});
+pick(items[1],true);
+var i=1,t=setInterval(function(){i=(i+1)%items.length;pick(items[i])},1400);function stop(){clearInterval(t)}
+return {go:function(n){i=n;pick(items[n])}}}
+var a=wire(document.getElementById('rv-seg-a'),false),b=wire(document.getElementById('rv-seg-b'),true);
+})();
+</script>
+<section class="item" id="l133">
+<div class="item-head">
+<div class="item-eyebrow">3 de 8 · Prompt 26 · L-133 · aplicado</div>
+<h2>Trilha Enterprise no modo escuro</h2>
+<p>O navy (#002142) tinha 1,04:1 contra o card escuro e a fatia Enterprise quase sumia. No escuro, a trilha passou a usar <code>brand-primary-300</code> (#5F7596): 3,33:1 contra o card, 3,81:1 contra o canvas e 4,7:1 com o texto branco do TrackBadge. O claro não mudou.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Antes no escuro · #002142</span><div class="ba-stage" style="flex-direction:column;gap:12px"><div class="dk" data-theme="dark"><h4>Clientes em produção</h4><div class="dbar"><i style="flex:142;background:var(--color-track-corporate)"></i><i style="flex:84;background:#002142"></i><i style="flex:97;background:var(--color-track-business)"></i></div><div class="dleg"><span><span class="track-badge track-corporate">CORP</span>142</span><span><span class="track-badge" style="--track:#002142;box-shadow:none">ENT</span>84</span><span><span class="track-badge track-business">BIZ</span>97</span></div><span class="ctr">ENT contra o card: 1,04:1</span></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Agora no escuro · brand-primary-300</span><div class="ba-stage" style="flex-direction:column;gap:12px"><div class="dk" data-theme="dark"><h4>Clientes em produção</h4><div class="dbar"><i style="flex:142;background:var(--color-track-corporate)"></i><i style="flex:84;background:var(--color-track-enterprise)"></i><i style="flex:97;background:var(--color-track-business)"></i></div><div class="dleg"><span><span class="track-badge track-corporate">CORP</span>142</span><span><span class="track-badge" style="--track:var(--color-track-enterprise);box-shadow:none">ENT</span>84</span><span><span class="track-badge track-business">BIZ</span>97</span></div><span class="ctr">ENT contra o card: 3,33:1 · texto branco: 4,7:1</span></div><div class="dk" data-theme="light" style="border:var(--border-hairline) solid var(--color-border-default)"><h4>Clientes em produção · claro (não muda)</h4><div class="dbar"><i style="flex:142;background:var(--color-track-corporate)"></i><i style="flex:84;background:var(--color-track-enterprise)"></i><i style="flex:97;background:var(--color-track-business)"></i></div><div class="dleg"><span><span class="track-badge track-corporate">CORP</span>142</span><span><span class="track-badge" style="--track:var(--color-track-enterprise);box-shadow:none">ENT</span>84</span><span><span class="track-badge track-business">BIZ</span>97</span></div></div></div></div>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>--color-track-enterprise</code> no escuro = <code>brand-primary-300</code>; filete do TrackBadge ENT removido no escuro.</div>
+</section>
+
+<section class="item" id="l126">
+<div class="item-head">
+<div class="item-eyebrow">4 de 8 · Prompt 25 · L-126</div>
+<h2>Tabs com ícone antes do rótulo</h2>
+<p>As abas da Verificação mostram o progresso de cada parte num anel antes do rótulo. O <code>Tabs</code> já aceita <code>icon</code>, mas ele quer dizer "aba só de ícone": o rótulo some e vira <code>aria-label</code>. Mudar esse significado quebraria quem já usa as abas só de ícone.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · só rótulo</span><div class="ba-stage"><div class="tabs" role="tablist" aria-label="Partes"><button type="button" class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Empresa">Empresa</span></button><button type="button" class="tab" role="tab" aria-selected="true"><span class="tab-label" data-label="Sócios">Sócios</span></button><button type="button" class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="O negócio">O negócio</span></button></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · items[].lead antes do rótulo (underline e pill)</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:16px"><div class="tabs" role="tablist" aria-label="Partes"><button type="button" class="tab" role="tab" aria-selected="false" style="gap:var(--space-2)"><span class="tab-lead" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-border-strong)" stroke-width="2"/><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-feedback-success-foreground-muted)" stroke-width="2" stroke-linecap="round" stroke-dasharray="34.56 34.56" transform="rotate(-90 7 7)"/></svg></span><span class="tab-label" data-label="Empresa">Empresa</span></button><button type="button" class="tab" role="tab" aria-selected="true" style="gap:var(--space-2)"><span class="tab-lead" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-border-strong)" stroke-width="2"/><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-feedback-warning-foreground-muted)" stroke-width="2" stroke-linecap="round" stroke-dasharray="17.28 34.56" transform="rotate(-90 7 7)"/></svg></span><span class="tab-label" data-label="Sócios">Sócios</span></button><button type="button" class="tab" role="tab" aria-selected="false" style="gap:var(--space-2)"><span class="tab-lead" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-border-strong)" stroke-width="2"/></svg></span><span class="tab-label" data-label="O negócio">O negócio</span></button></div><div class="tabs tabs-pill" role="tablist" aria-label="Partes"><button type="button" class="tab" role="tab" aria-selected="false" style="gap:var(--space-2)"><span class="tab-lead" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-border-strong)" stroke-width="2"/><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-feedback-success-foreground-muted)" stroke-width="2" stroke-linecap="round" stroke-dasharray="34.56 34.56" transform="rotate(-90 7 7)"/></svg></span><span class="tab-label" data-label="Empresa">Empresa</span></button><button type="button" class="tab" role="tab" aria-selected="true" style="gap:var(--space-2)"><span class="tab-lead" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-border-strong)" stroke-width="2"/><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-feedback-warning-foreground-muted)" stroke-width="2" stroke-linecap="round" stroke-dasharray="17.28 34.56" transform="rotate(-90 7 7)"/></svg></span><span class="tab-label" data-label="Sócios">Sócios</span></button><button type="button" class="tab" role="tab" aria-selected="false" style="gap:var(--space-2)"><span class="tab-lead" style="display:inline-flex;align-items:center"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" style="flex-shrink:0"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--color-border-strong)" stroke-width="2"/></svg></span><span class="tab-label" data-label="O negócio">O negócio</span></button></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ items[].lead?: ReactNode   </span><span class="ba-note">ícone, anel, Flag; 16px, centrado, antes do rótulo</span>
+<span class="add">  items[].icon continua sendo a aba só de ícone (sem mudança)</span></pre>
+<p style="font-size:13px">O <code>lead</code> é decorativo (<code>aria-hidden</code>): o estado de cada parte precisa estar no texto (no <code>count</code> ou no rótulo) para o leitor de tela. A reserva de largura do negrito e o indicador que desliza continuam funcionando. O anel é local da Verificação; o DS só abre o espaço. No Figma: <code>Tab</code> com <code>lead?</code> e slot de instância.</p>
+<span class="ba-note">Arquivos: <code>components/Tabs/*</code>, <code>preview/components/tabs.css</code>, exemplo na demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>items[].lead</code> no <code>Tabs</code>, CSS em <code>tabs.css</code>, exemplo na demo.</div>
+</section>
+<section class="item" id="l130">
+<div class="item-head">
+<div class="item-eyebrow">5 de 8 · Prompt 25 · L-130</div>
+<h2>Combobox com rótulo, ajuda e bandeira</h2>
+<p>O campo de país do Self Onboarding tem rótulo, bandeira do país escolhido, valor e chevron, com uma ajuda embaixo. O <code>Combobox</code> é só o gatilho: o app monta o rótulo e a ajuda por fora e liga tudo à mão. O <code>Input</code> já faz isso com <code>label</code>, <code>help</code> e <code>leadIcon</code>; o Combobox ganha o mesmo.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje</span><div class="ba-stage"><div style="width:320px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--color-foreground-muted)">O Combobox é só o gatilho; rótulo, ajuda e bandeira ficam fora dele.</span><div class="combobox" style="width:100%"><button type="button" class="combobox-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="combobox-value">Brasil</span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · label, help e a bandeira da opção escolhida</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start"><div class="field" style="width:320px"><label id="rv-cl">País de sede <span class="req">*</span></label><div class="combobox" style="width:100%"><button type="button" class="combobox-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rv-cl rv-cv"><span class="combobox-trigger-icon" style="display:inline-flex;width:16px;height:16px"><img src="../../assets/flags/Brazil-rounded.svg" width="16" height="16" alt="" style="border-radius:50%;display:block"></span><span class="combobox-value" id="rv-cv">Brasil</span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="help">Onde a empresa está registrada.</div></div>
+<div class="field" style="width:320px;margin-top:16px"><label>País de sede <span class="req">*</span></label><div class="combobox is-invalid" style="width:100%"><button type="button" class="combobox-trigger" aria-haspopup="listbox"><span class="combobox-value"><span class="combobox-placeholder">Selecione o país</span></span><svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="help is-error">Escolha o país de sede.</div></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ label?: ReactNode     </span><span class="ba-note">envolve no .field; o gatilho é nomeado pelo rótulo + valor</span>
+<span class="add">+ help?: ReactNode      </span><span class="ba-note">linha embaixo; com status="error" fica no tom de erro e é ligada ao gatilho</span>
+<span class="add">+ required?: boolean    </span><span class="ba-note">o * do rótulo, como no Input</span>
+<span class="add">+ valueIcon?: boolean   </span><span class="ba-note">o gatilho mostra o icon da opção escolhida (a bandeira do país)</span>
+<span class="add">  icon continua sendo o ícone fixo do gatilho; Flag de 16px cabe nele sem travar o tamanho</span></pre>
+<p style="font-size:13px">Sem <code>label</code>, nada muda (o <code>aria-label</code> continua valendo). O <code>valueIcon</code> é explícito para não mudar os Combobox de hoje cujas opções têm ícone mas o gatilho só mostra o texto. No Figma: <code>Combobox</code> com <code>label?</code>, <code>help?</code> e um slot de instância à esquerda para a bandeira.</p>
+<span class="ba-note">Arquivos: <code>components/Combobox/*</code>, <code>preview/components/combobox.css</code>, exemplo na demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>label</code>, <code>help</code>, <code>required</code> e <code>valueIcon</code> no <code>Combobox</code>; CSS em <code>combobox.css</code>; exemplo 5 na demo.</div>
+</section>
+<section class="item" id="l141">
+<div class="item-head">
+<div class="item-eyebrow">6 de 8 · Prompt 28 · L-137 · L-138 · L-141 · L-143 · L-144</div>
+<h2>Estilos de texto</h2>
+<p>Cinco pedidos sobre a mesma escala. Parte já está resolvida no código (desde o L-55, <code>body-sm-strong</code> é 13 bold e <code>caption-strong</code> é 12 bold); o Figma ainda tem os valores antigos. O que falta: o bold de 14, o número de destaque, cada classe decidir o próprio peso, e separar o <code>mono</code> de texto do <code>code</code> inline.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="ba-lbl is-after">A · família strong (L-137, L-141): cada regular com o seu bold, mesmo tamanho</span>
+<table class="tl6"><thead><tr><th>Classe</th><th>Tamanho / peso</th><th>Amostra</th><th>Uso</th></tr></thead><tbody>
+<tr><td><code>.body</code></td><td>14 / regular</td><td class="sp" style="font-size:14px;font-weight:400">Acme Ltda · 1.204</td><td style="font-size:12px;color:var(--color-foreground-muted)">texto corrido</td></tr>
+<tr><td><code>.body-strong</code> <span class="new">novo</span></td><td>14 / bold</td><td class="sp" style="font-size:14px;font-weight:700">Acme Ltda · 1.204</td><td style="font-size:12px;color:var(--color-foreground-muted)">título de CardHeader compacto, nome em destaque</td></tr>
+<tr><td><code>.body-sm</code></td><td>13 / regular</td><td class="sp" style="font-size:13px;font-weight:400">Acme Ltda · 1.204</td><td style="font-size:12px;color:var(--color-foreground-muted)">célula de tabela, formulário</td></tr>
+<tr><td><code>.body-sm-strong</code></td><td>13 / bold</td><td class="sp" style="font-size:13px;font-weight:700">Acme Ltda · 1.204</td><td style="font-size:12px;color:var(--color-foreground-muted)">título de CardHeader (já é assim no código; no Figma está 12)</td></tr>
+<tr><td><code>.caption</code></td><td>12 / regular</td><td class="sp" style="font-size:12px;font-weight:400;color:var(--color-foreground-muted)">Acme Ltda · 1.204</td><td style="font-size:12px;color:var(--color-foreground-muted)">legenda, ajuda</td></tr>
+<tr><td><code>.caption-strong</code></td><td>12 / bold</td><td class="sp" style="font-size:12px;font-weight:700">Acme Ltda · 1.204</td><td style="font-size:12px;color:var(--color-foreground-muted)">rótulo curto em negrito (no Figma está 11)</td></tr>
+</tbody></table>
+<p style="font-size:13px">Não crio <code>title-sm</code>/<code>title</code>: seriam o mesmo 13 e 14 bold com outro nome. O <code>CardHeader</code> passa a documentar que o título é <code>body-sm-strong</code> (compacto: <code>body-strong</code>). Também não crio o 11 bold (<code>caption-xs-strong</code>): pela decisão do L-127, o app usa a escala do DS.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="ba-lbl is-after">B · número de destaque (L-138): <code>.stat</code> 24 e <code>.stat-lg</code> 32, com algarismos tabulares · escolha o peso</span>
+<div class="stat-demo">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="opt-tag">Opção 1 · bold (como o CardStat hoje)</span><div style="display:flex;gap:12px"><div class="stat-card"><small>Clientes em produção</small><b style="font-size:32px;font-weight:700">1.204</b></div><div class="stat-card"><small>Em onboarding</small><b style="font-size:24px;font-weight:700">323</b></div></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="opt-tag">Opção 2 · regular (como o app do ATTRUS ONE)</span><div style="display:flex;gap:12px"><div class="stat-card"><small>Clientes em produção</small><b style="font-size:32px;font-weight:400">1.204</b></div><div class="stat-card"><small>Em onboarding</small><b style="font-size:24px;font-weight:400">323</b></div></div></div>
+</div>
+<p style="font-size:13px">Diferem de <code>h1</code>/<code>h3</code> pelos algarismos tabulares (as colunas de número não pulam) e por não serem título. O <code>CardStat</code> passa a usar o <code>.stat</code>, com o peso que você escolher.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">C · hoje (L-143): a classe herda o peso do pai</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:6px"><h3 class="body" style="margin:0">h3 com .body → sai em bold</h3><strong class="caption">strong com .caption → bold</strong></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta: cada classe declara peso e espaçamento</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:6px"><h3 class="body" style="margin:0;font-weight:400;letter-spacing:0">h3 com .body → regular</h3><strong class="caption" style="font-weight:400">strong com .caption → regular</strong></div></div>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">D · hoje (L-144): <code>.mono</code> é 0,92 do pai</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:6px"><div style="font-size:18px">pai 18px: <span class="mono">CP-847123</span></div><div style="font-size:12px">pai 12px: <span class="mono">CP-847123</span></div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta: <code>.mono</code> 11px fixo · <code>code</code>/<code>kbd</code> continuam relativos</span><div class="ba-stage" style="flex-direction:column;align-items:flex-start;gap:6px"><div style="font-size:18px">pai 18px: <span class="mono" style="font-size:11px">CP-847123</span> · <code>code</code></div><div style="font-size:12px">pai 12px: <span class="mono" style="font-size:11px">CP-847123</span> · <code>code</code></div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ .body-strong { 14px · bold · lh-normal }</span>
+<span class="add">+ .stat { 24px } · .stat-lg { 32px } · tabular-nums · ls-display · peso da opção escolhida</span>
+<span class="add">+ .body · .body-sm · .caption · .label · .mono · .mono-sm: font-weight e letter-spacing próprios</span>
+<span class="add">+ .mono { 11px fixo } · code, pre, kbd { .92em, como hoje }</span>
+<span class="add">+ export de estilos para o Figma: body-strong, stat, stat-lg; -strong com 13 e 12</span></pre>
+<p style="font-size:13px">Antes de fixar o <code>.mono</code> em 11px, confiro onde ele está dentro de texto corrido nas páginas e componentes do DS; onde a intenção for "código no meio da frase", troco por <code>&lt;code&gt;</code>.</p>
+<span class="ba-note">Arquivos: <code>colors_and_type.css</code>, <code>preview/components/cards.css</code>, <code>components/Card/*</code>, <code>export/attrus-type-styles.json</code>, <code>tools/export-figma.html</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>.body-strong</code>, <code>.number</code>/<code>.number-lg</code> (bold, como o CardStat hoje), peso e espaçamento em todas as classes, <code>.mono</code> 11px fixo. Export de tipografia atualizado.</div>
+</section>
+<section class="item" id="l140">
+<div class="item-head">
+<div class="item-eyebrow">7 de 8 · Prompt 28 · L-140 · L-142</div>
+<h2><code>foreground/faint</code> e classes de texto dentro da tabela</h2>
+<p>Dois pedidos pequenos sobre texto. O segundo é direto. O primeiro esbarra em contraste: o tom pedido (claro <code>neutral-400</code>, escuro <code>neutral-500</code>) fica em <b>3,05:1</b> no branco e <b>2,87:1</b> no card escuro, abaixo dos 4,5:1 que o DS exige para texto. Os contadores e os separadores da Início são texto que precisa ser lido.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Pedido · faint (neutral-400 claro / neutral-500 escuro)</span><div class="ba-stage" style="flex-direction:column;gap:12px"><div class="dk" data-theme="light" style="border:var(--border-hairline) solid var(--color-border-default);gap:10px"><div style="display:flex;gap:28px"><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">323</b><span style="font-size:12px;color:#8A94A8">em onboarding</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">38</b><span style="font-size:12px;color:#8A94A8">em atenção</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">12</b><span style="font-size:12px;color:#8A94A8">parados</span></div></div><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A94A8">Seção · Operação</span></div><div class="dk" data-theme="dark" style="gap:10px"><div style="display:flex;gap:28px"><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">323</b><span style="font-size:12px;color:#5E6A82">em onboarding</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">38</b><span style="font-size:12px;color:#5E6A82">em atenção</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">12</b><span style="font-size:12px;color:#5E6A82">parados</span></div></div><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5E6A82">Seção · Operação</span></div><span style="font-size:11px;color:var(--color-feedback-danger-foreground)">3,05:1 no branco · 2,87:1 no card escuro</span></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Recomendado · foreground/muted, que já existe</span><div class="ba-stage" style="flex-direction:column;gap:12px"><div class="dk" data-theme="light" style="border:var(--border-hairline) solid var(--color-border-default);gap:10px"><div style="display:flex;gap:28px"><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">323</b><span style="font-size:12px;color:var(--color-foreground-muted)">em onboarding</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">38</b><span style="font-size:12px;color:var(--color-foreground-muted)">em atenção</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">12</b><span style="font-size:12px;color:var(--color-foreground-muted)">parados</span></div></div><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)">Seção · Operação</span></div><div class="dk" data-theme="dark" style="gap:10px"><div style="display:flex;gap:28px"><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">323</b><span style="font-size:12px;color:var(--color-foreground-muted)">em onboarding</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">38</b><span style="font-size:12px;color:var(--color-foreground-muted)">em atenção</span></div><div style="display:flex;flex-direction:column;gap:2px"><b style="font-size:20px">12</b><span style="font-size:12px;color:var(--color-foreground-muted)">parados</span></div></div><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-foreground-muted)">Seção · Operação</span></div><span style="font-size:11px;color:var(--color-feedback-success-foreground)">5,44:1 no branco · 5,12:1 no card escuro</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:13px"><b>Sugestão para o L-140:</b> não criar <code>foreground/faint</code> como cor de texto. O ATTRUS ONE troca o <code>--one-fg-faint</code> local por <code>foreground/muted</code>; a hierarquia entre número e legenda vem do tamanho e do peso (número 20 bold, legenda 12 regular), que já separa bem. Se você quiser mesmo um terceiro nível de texto, a alternativa é criar o token, mas só para texto que não precisa ser lido (marca d'água, placeholder decorativo), com essa regra na descrição.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">L-142 hoje · a tabela vence a classe</span><div class="ba-stage" style="flex-direction:column;align-items:stretch;gap:6px"><table class="dt" style="width:100%"><thead><tr><th>Cliente</th><th>Observação</th></tr></thead><tbody><tr><td><span class="dt-cell-stack"><span class="pri">Acme Ltda</span><span class="sub">CNPJ 12.345</span></span></td><td class="caption">Aguardando contrato</td></tr></tbody></table><span style="font-size:11px;color:var(--color-foreground-muted)">célula com .caption: sai em 13px (a regra da tabela vence)</span></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · tamanhos da tabela em :where()</span><div class="ba-stage" style="flex-direction:column;align-items:stretch;gap:6px"><table class="dt" style="width:100%"><thead><tr><th>Cliente</th><th>Observação</th></tr></thead><tbody><tr><td><span class="dt-cell-stack"><span class="pri">Acme Ltda</span><span class="sub">CNPJ 12.345</span></span></td><td class="caption" style="font-size:var(--fs-sm)">Aguardando contrato</td></tr></tbody></table><span style="font-size:11px;color:var(--color-foreground-muted)">célula com .caption: 12px, como o estilo</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão para o L-142</span>
+<pre class="diff"><span class="add">+ só o font-size das células e de .pri/.sub sai para regras com :where(.dt …)</span>
+<span class="add">  (padding, cor e alinhamento continuam com a especificidade de hoje)</span>
+<span class="add">+ uma classe de texto do DS na célula (.body, .body-sm, .caption, .mono…) passa a mandar no tamanho</span>
+<span class="add">  sem classe, nada muda: sm 12 · md 13 · lg 14, como hoje</span></pre>
+<span class="ba-note">Arquivo: <code>preview/components/table.css</code>.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: tamanhos da tabela em <code>:where()</code> (L-142). L-140: sem token novo; o ATTRUS ONE troca o <code>--one-fg-faint</code> por <code>foreground/muted</code>.</div>
+</section>
+<section class="item" id="l132">
+<div class="item-head">
+<div class="item-eyebrow">8 de 8 · Prompt 25 · L-132</div>
+<h2>DropdownMenu na camada do topo</h2>
+<p>O Combobox já abre a lista num portal no <code>body</code> (L-119). O <code>DropdownMenu</code> ainda abre dentro do próprio pai, com <code>position: absolute</code>. Dentro de um card com <code>overflow: hidden</code>, ou de um bloco com animação de entrada (que cria uma camada própria), o menu é cortado ou fica atrás do bloco seguinte. Foi o que o Self Onboarding contornou à mão.</p>
+</div>
+<div class="ba">
+<div class="ba-col"><span class="ba-lbl is-before">Hoje · o menu fica preso no card</span><div class="ba-stage"><div style="position:relative;width:300px;height:220px">
+<div style="position:absolute;inset:0 0 auto 0;height:120px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);overflow:hidden;padding:14px;box-sizing:border-box;transform:translateZ(0)">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">Funil Corporate</b><button type="button" class="btn btn-secondary btn-sm" style="width:32px;padding:0">⋯</button></div>
+<div style="font-size:12px;color:var(--color-foreground-muted);margin-top:8px">card com overflow: hidden (ou com animação de entrada)</div>
+<div class="menu" role="menu" style="position:absolute;top:52px;right:14px;left:auto;width:190px"><button class="menu-item" role="menuitem"><span></span><span class="menu-item-title">Exportar CSV</span><span></span></button><button class="menu-item" role="menuitem"><span></span><span class="menu-item-title">Duplicar funil</span><span></span></button><div class="menu-sep"></div><button class="menu-item is-danger" role="menuitem"><span></span><span class="menu-item-title">Arquivar</span><span></span></button></div>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:132px;height:80px;border-radius:var(--shape-container);background:var(--color-background-subtle);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--color-foreground-muted)">bloco seguinte da página</div>
+</div></div></div>
+<div class="ba-col"><span class="ba-lbl is-after">Proposta · anchor: o menu abre na camada do topo</span><div class="ba-stage"><div style="position:relative;width:300px;height:220px">
+<div style="position:absolute;inset:0 0 auto 0;height:120px;border:var(--border-hairline) solid var(--color-border-default);border-radius:var(--shape-container);background:var(--color-background-surface);overflow:hidden;padding:14px;box-sizing:border-box;">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px">Funil Corporate</b><button type="button" class="btn btn-secondary btn-sm" style="width:32px;padding:0">⋯</button></div>
+<div style="font-size:12px;color:var(--color-foreground-muted);margin-top:8px">card com overflow: hidden (ou com animação de entrada)</div>
+
+</div>
+<div class="menu" role="menu" style="position:absolute;top:52px;right:14px;left:auto;width:190px;z-index:5"><button class="menu-item" role="menuitem"><span></span><span class="menu-item-title">Exportar CSV</span><span></span></button><button class="menu-item" role="menuitem"><span></span><span class="menu-item-title">Duplicar funil</span><span></span></button><div class="menu-sep"></div><button class="menu-item is-danger" role="menuitem"><span></span><span class="menu-item-title">Arquivar</span><span></span></button></div>
+<div style="position:absolute;left:0;right:0;top:132px;height:80px;border-radius:var(--shape-container);background:var(--color-background-subtle);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--color-foreground-muted)">bloco seguinte da página</div>
+</div></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="ba-lbl">Sugestão</span>
+<pre class="diff"><span class="add">+ anchor?: HTMLElement | null   </span><span class="ba-note">o botão que abriu o menu</span>
+<span class="add">    com anchor: portal no body, posição fixa sob o botão, z-index --z-popover</span>
+<span class="add">    acompanha rolagem e redimensionamento; vira para cima se não couber embaixo</span>
+<span class="add">+ align?: 'start' | 'end'       </span><span class="ba-note">borda do botão em que o menu se alinha (padrão 'start')</span>
+<span class="add">  sem anchor: igual a hoje (o menu fica onde o produto o colocou)</span></pre>
+<p style="font-size:13px">Teclado, foco no item marcado ao abrir, Esc e clique fora continuam iguais; o clique no próprio botão não conta como "fora" (assim ele pode abrir e fechar). O ⋯ das seções da Sidebar e o segmento com menu do SegmentedControl (o <code>onMenu</code> já entrega o botão) passam a usar <code>anchor</code>. O menu da conta na topbar não muda: ele fica sempre na barra, que já está na camada de cima. Tooltip: hoje é só CSS (aparece no hover dentro do próprio elemento) e não foi relatado com esse problema; fica como está.</p>
+<span class="ba-note">Arquivos: <code>components/DropdownMenu/*</code>, <code>components/AppSidebar/AppSidebar.tsx</code>, demo.</span>
+</div>
+<div class="ask" style="color:var(--color-feedback-success-foreground)">Aplicado: <code>DropdownMenu anchor</code> e <code>align</code>; o ⋯ das seções da Sidebar já usa; checagem nova na bancada do DropdownMenu.</div>
+</section>
+</main>
+<script>window.lucide&&lucide.createIcons();</script>
+</body>
+</html>

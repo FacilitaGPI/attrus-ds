@@ -7,6 +7,14 @@ export interface SelectableCardProps {
   desc?: React.ReactNode;
   /** Leading index chip — "01", "02"… */
   index?: React.ReactNode;
+  /** Leading icon in a 36px tile (32px at size="sm"), accent-subtle ground, accent glyph (L-88).
+      Decorative: the card's name stays its title. Without it the card is unchanged. */
+  icon?: React.ReactNode;
+  /** Above the title (L-96): e.g. <Pill tone="brand" size="sm">Recommended</Pill>. */
+  badge?: React.ReactNode;
+  /** Rich content under the description, after a divider (L-96): a feature list, terms.
+      The whole card is a <label>: no links or buttons inside — keep "Learn more" outside. */
+  children?: React.ReactNode;
   /** Selected state (controlled). */
   selected?: boolean;
   onSelect?: (next: boolean) => void;
