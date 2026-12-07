@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../src/index.css">
 <link rel="stylesheet" href="../src/themes/index.css">
 <script src="../theme-toggle.js"></script>
-<link rel="stylesheet" href="components/toast.css?v=6">
+<link rel="stylesheet" href="components/toast.css?v=7">
 <link rel="stylesheet" href="components/overlays.css?v=30">
 <link rel="stylesheet" href="components/demo-card.css?v=5">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -383,7 +383,7 @@
           <div class="toast-body">
             <p class="toast-title">Transfer scheduled</p>
             <p class="toast-desc">$ 12,400.00 to Banco Itaú will settle on Apr 18.</p>
-            <button class="toast-action">Undo</button>
+            <button type="button" class="toast-action btn btn-secondary btn-sm">Undo</button>
           </div>
           <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
           <div class="toast-progress"></div>
@@ -394,7 +394,7 @@
           <li><strong>Leading icon</strong>Semantic glyph reinforces the variant. Match icon to severity (check / alert-triangle / x-circle / info).</li>
           <li><strong>Title</strong>One line, sentence case, action-oriented. Required.</li>
           <li><strong>Description</strong>Optional second line for context, IDs, amounts. Stays under 2 lines.</li>
-          <li><strong>Action</strong>Optional inline link — Undo, View, Retry. Single button only.</li>
+          <li><strong>Action</strong>Optional secondary sm Button below the text — Undo, View, Retry. One only.</li>
           <li><strong>Close</strong>Always present. Lets users dismiss before timeout.</li>
           <li><strong>Progress bar</strong>Visual countdown to auto-dismiss. Hides when <code>duration: 0</code>.</li>
         </ol>
@@ -460,7 +460,7 @@
           <div class="toast-body">
             <p class="toast-title">Approaching daily limit</p>
             <p class="toast-desc">You've used 87% of today's transfer cap. Increase limit in Settings.</p>
-            <button class="toast-action">Open settings</button>
+            <button type="button" class="toast-action btn btn-secondary btn-sm">Open settings</button>
           </div>
           <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
           <div class="toast-progress"></div>
@@ -481,7 +481,7 @@
           <div class="toast-body">
             <p class="toast-title">Transfer rejected</p>
             <p class="toast-desc">Insufficient balance in CHL-001. Required: $ 24,800.00.</p>
-            <button class="toast-action">Retry with another account</button>
+            <button type="button" class="toast-action btn btn-secondary btn-sm">Retry with another account</button>
           </div>
           <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
           <div class="toast-progress"></div>
@@ -522,7 +522,7 @@
           <div class="toast-body">
             <p class="toast-title">Multi-currency view is live</p>
             <p class="toast-desc">Switch between BRL, USD and CLP from the dashboard header.</p>
-            <button class="toast-action">Take the tour</button>
+            <button type="button" class="toast-action btn btn-secondary btn-sm">Take the tour</button>
           </div>
           <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
           <div class="toast-progress"></div>
@@ -636,7 +636,7 @@
   <!-- ========== ACTIONS ========== -->
   <section class="doc-section" id="actions">
     <h2><span class="num">05</span>Actions</h2>
-    <p class="lead">A toast can carry <strong>one</strong> inline action. More than one and it should become a Modal or an Inline Banner instead.</p>
+    <p class="lead">A toast can carry <strong>one</strong> action — a secondary sm Button below the text. More than one and it should become a Modal or an Inline Banner instead.</p>
 
     <div class="spec">
       <div class="spec-head">
@@ -652,7 +652,7 @@
             <div class="toast-body">
               <p class="toast-title">Counterparty archived</p>
               <p class="toast-desc">Banco Itaú · BR moved to archive.</p>
-              <button class="toast-action">Undo</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm">Undo</button>
             </div>
             <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
             <div class="toast-progress"></div>
@@ -662,7 +662,7 @@
             <div class="toast-body">
               <p class="toast-title">Connection lost</p>
               <p class="toast-desc">Last 3 changes weren't saved. Check your network.</p>
-              <button class="toast-action">Retry sync</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm">Retry sync</button>
             </div>
             <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
             <div class="toast-progress"></div>
@@ -700,7 +700,7 @@
             <div class="toast-body">
               <p class="toast-title">Session expiring</p>
               <p class="toast-desc">You'll be signed out in 2 minutes for inactivity.</p>
-              <button class="toast-action">Stay signed in</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm on-inverse">Stay signed in</button>
             </div>
             <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
             <div class="toast-progress"></div>
@@ -758,7 +758,7 @@
             <div class="toast-body">
               <p class="toast-title">Are you sure you want to delete?</p>
               <p class="toast-desc">This action is permanent.</p>
-              <button class="toast-action">Yes, delete</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm">Yes, delete</button>
             </div>
           </div>
         </div>
@@ -787,9 +787,9 @@
             <span class="toast-icon"><i data-lucide="check-circle-2"></i></span>
             <div class="toast-body">
               <p class="toast-title">Saved</p>
-              <button class="toast-action">View</button>
-              <button class="toast-action" style="margin-left: var(--space-3);">Edit</button>
-              <button class="toast-action" style="margin-left: var(--space-3);">Share</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm">View</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm" style="margin-left: var(--space-3);">Edit</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm" style="margin-left: var(--space-3);">Share</button>
             </div>
           </div>
         </div>
@@ -834,7 +834,7 @@
             <div class="toast-body">
               <p class="toast-title">Limit nearly reached</p>
               <p class="toast-desc">87% of daily cap used.</p>
-              <button class="toast-action">Upgrade plan</button>
+              <button type="button" class="toast-action btn btn-secondary btn-sm">Upgrade plan</button>
             </div>
             <div class="toast-progress"></div>
           </div>
@@ -878,16 +878,16 @@
         <tr><td>Border (hairline)</td><td><code>--color-border-default</code>, <code>--color-border-inverse</code></td></tr>
         <tr><td>Variant accent (left border)</td><td><code>--color-feedback-{success|warning|danger|info}-border</code>, <code>--color-brand-secondary-300</code></td></tr>
         <tr><td>Variant icon</td><td><code>--color-feedback-{success|warning|danger|info}-foreground</code>, <code>--color-foreground-accent</code></td></tr>
-        <tr><td>Title color</td><td><code>--color-foreground-default</code>, <code>--color-foreground-inverse-default</code></td></tr>
+        <tr><td>Title</td><td><code>--color-foreground-default</code>, <code>--color-foreground-inverse-default</code>; weight <code>--w-bold</code> — the one strong line</td></tr>
         <tr><td>Description color</td><td><code>--color-foreground-secondary</code>, <code>--color-foreground-inverse-muted</code></td></tr>
-        <tr><td>Action link</td><td><code>--color-foreground-accent</code>, <code>--color-brand-secondary-700</code> (hover)</td></tr>
+        <tr><td>Action</td><td>Button secondary sm (<code>.btn .btn-secondary .btn-sm</code>; <code>.on-inverse</code> on <code>.toast-inverse</code>), <code>--space-3</code> above</td></tr>
         <tr><td>Close button</td><td><code>--color-foreground-muted</code>, <code>--color-background-hover</code></td></tr>
         <tr><td>Progress track</td><td><code>--color-border-subtle</code></td></tr>
         <tr><td>Progress fill</td><td>Variant <code>foreground</code> + <code>--color-foreground-muted</code> (default)</td></tr>
         <tr><td>Shadow</td><td><code>--shadow-lg</code> (light surface), <code>--shadow-2xl</code> (inverse)</td></tr>
         <tr><td>Spacing</td><td><code>--space-{1,2,3,4,5,6}</code></td></tr>
         <tr><td>Radius</td><td><code>--radius-md</code>, <code>--radius-xs</code>, <code>--radius-pill</code></td></tr>
-        <tr><td>Typography</td><td><code>--font-sans</code>, <code>--fs-sm</code>, <code>--w-semibold</code>, <code>--lh-relaxed</code>, <code>--ls-tight</code></td></tr>
+        <tr><td>Typography</td><td><code>--font-sans</code>, <code>--fs-sm</code>, <code>--w-bold</code> (title), <code>--w-regular</code>, <code>--lh-relaxed</code>, <code>--ls-tight</code></td></tr>
         <tr><td>Icon sizing</td><td><code>--icon-sm</code>, <code>--icon-md</code>, <code>--icon-stroke</code></td></tr>
         <tr><td>Motion</td><td><code>--duration-fast</code>, <code>--ease-emphasized</code>, <code>--transition-fast</code></td></tr>
         <tr><td>Focus ring</td><td><code>--shadow-focus</code></td></tr>
@@ -929,7 +929,7 @@
         <div class="toast-body">
           <p class="toast-title">${v.title}</p>
           <p class="toast-desc">${v.desc}</p>
-          ${v.action ? `<button class="toast-action">${v.action}</button>` : ''}
+          ${v.action ? `<button type="button" class="toast-action btn btn-secondary btn-sm">${v.action}</button>` : ''}
         </div>
         <button class="toast-close" aria-label="Dismiss"><i data-lucide="x"></i></button>
         <div class="toast-progress"></div>

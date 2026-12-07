@@ -52,13 +52,19 @@
   stroke-width: var(--icon-stroke);
 }
 
+/* No icon (icon={null}, or no tone): drop the leading column, so the text
+   is not indented by an empty cell plus the gap (L-175). */
+.toast.toast-no-icon { grid-template-columns: 1fr auto; }
+
 /* Body — title + description */
 .toast-body {
   min-width: 0;
 }
 .toast-title {
   font-size: var(--fs-sm);
-  font-weight: var(--w-regular);
+  /* L-175 · the one strong line: what happened. Description stays regular
+     in secondary colour, so the eye lands on the title first. */
+  font-weight: var(--w-bold);
   color: var(--color-foreground-default);
   margin: 0 0 var(--space-1);
   letter-spacing: var(--ls-tight);
@@ -73,25 +79,11 @@
   margin: 0;
 }
 
-/* Inline action link */
+/* Action — the next step, a secondary sm Button (.btn .btn-secondary
+   .btn-sm) set apart from the text (L-176). It used to be an underlined
+   accent link glued to the description. */
 .toast-action {
-  display: inline-block;
-  margin-top: var(--space-2);
-  background: transparent;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-weight: var(--w-regular);
-  color: var(--color-foreground-accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.toast-action:hover { color: var(--color-brand-secondary-700); }
-.toast-action:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-focus);
-  border-radius: var(--radius-xs);
+  margin-top: var(--space-3);
 }
 
 /* Close button */
@@ -187,8 +179,6 @@
 .toast-inverse .toast-desc  { color: var(--color-foreground-inverse-muted); }
 .toast-inverse .toast-close { color: var(--color-foreground-inverse-muted); }
 .toast-inverse .toast-close:hover { background: var(--color-background-inverse-hover); color: var(--color-foreground-inverse-default); }
-.toast-inverse .toast-action { color: var(--color-foreground-on-solid); }
-.toast-inverse .toast-action:hover { color: var(--color-brand-secondary-100); }
 
 /* ============================================================
    STACK — viewport positioning
@@ -210,6 +200,15 @@
 .toast-stack-br { bottom: var(--space-6); right: var(--space-6); align-items: flex-end; flex-direction: column-reverse; }
 .toast-stack-bl { bottom: var(--space-6); left:  var(--space-6); align-items: flex-start; flex-direction: column-reverse; }
 .toast-stack-bc { bottom: var(--space-6); left: 50%; transform: translateX(-50%); align-items: center; flex-direction: column-reverse; }
+
+/* Phone (L-177): min-width 320px pushed the toast past the left edge of a
+   390px screen. The stack spans the width with a 16px margin. */
+@media (max-width: 560px) {
+  .toast { min-width: 0; max-width: none; }
+  .toast-stack { left: var(--space-4); right: var(--space-4); transform: none; align-items: stretch; }
+  .toast-stack-tr, .toast-stack-tl, .toast-stack-tc { top: var(--space-4); }
+  .toast-stack-br, .toast-stack-bl, .toast-stack-bc { bottom: var(--space-4); }
+}
 
 /* ============================================================
    ENTER / EXIT animations
