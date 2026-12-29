@@ -37,6 +37,7 @@ export * from "./Sheet/Sheet";
 export * from "./Skeleton/Skeleton";
 export * from "./SmartSearch/SmartSearch";
 export * from "./Sparkline/Sparkline";
+export * from "./SpendLimit/SpendLimit";
 export * from "./StageDistribution/StageDistribution";
 export * from "./StageProgress/StageProgress";
 export * from "./Stepper/Stepper";
