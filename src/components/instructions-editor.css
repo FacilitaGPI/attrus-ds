@@ -1,0 +1,116 @@
+/* ============================================================
+   INSTRUCTIONS EDITOR (PAY-2145)
+   ------------------------------------------------------------
+   A fixed, read-only instruction next to an editable one, and a
+   collapsible preview of the combined text. Composes .card,
+   .field, .input, .help and the .disclosure markup.
+
+     <div class="instr-editor">
+       <div class="instr-split">
+         <section class="card subtle instr-card" aria-labelledby="t1">
+           <h4 class="instr-title" id="t1">General instructions</h4>
+           <div class="instr-text">…</div>
+         </section>
+         <div class="card instr-card is-editable field">
+           <label class="instr-title" for="f1">This task</label>
+           <textarea class="input" id="f1"></textarea>
+         </div>
+       </div>
+       <details class="disclosure">
+         <summary><span class="disclosure-title">Preview</span></summary>
+         <div class="disclosure-body">
+           <ol class="instr-parts">
+             <li class="instr-part">
+               <span class="instr-part-label">1. General instructions</span>
+               <div class="instr-text">…</div>
+             </li>
+             <li class="instr-part is-request">…</li>
+             <li class="instr-part is-context">…</li>
+           </ol>
+         </div>
+       </details>
+     </div>
+
+   .instr-text keeps line breaks: write it with no space between
+   the tags and the text. Empty: add .is-empty and a short notice.
+   Error: .has-error on the editable card, .is-error on the field.
+   Read-only and disabled: the native attributes on the textarea.
+   ============================================================ */
+.instr-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.instr-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.card.instr-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--shape-control);
+}
+.card.instr-card.is-editable {
+  border-color: var(--color-brand-border);
+  box-shadow: 0 0 0 1px var(--color-brand-border);
+}
+.card.instr-card.is-editable:not(.has-error):has(> .input:read-only) {
+  border-color: var(--color-border-default);
+  box-shadow: none;
+}
+.card.instr-card.is-editable.has-error {
+  border-color: var(--color-border-danger);
+  box-shadow: none;
+}
+.instr-card > .instr-title {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--w-bold);
+  color: var(--color-foreground-muted);
+  overflow-wrap: anywhere;
+}
+.instr-card > p { margin: 0; }
+.instr-card > .help { font-size: var(--fs-xs); color: var(--color-foreground-muted); }
+.instr-card > .btn { align-self: flex-start; }
+
+.instr-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+}
+.instr-text.is-empty { color: var(--color-foreground-muted); }
+
+.instr-parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.instr-part {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-border-strong);
+  border-radius: 0 var(--shape-control) var(--shape-control) 0;
+  background: var(--color-background-subtle);
+}
+.instr-part.is-request { border-left-color: var(--color-brand-solid); }
+.instr-part.is-context { border-left-color: var(--color-accent-solid); }
+.instr-part-label {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-xs);
+  font-weight: var(--w-bold);
+  color: var(--color-foreground-muted);
+}
+
+@media (max-width: 760px) {
+  .instr-split { grid-template-columns: minmax(0, 1fr); }
+  .instr-card > .btn { min-height: 44px; }
+}
