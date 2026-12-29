@@ -220,7 +220,9 @@ for (const name of ["palette", "color-semantic", "radius", "shape", "spacing", "
 }
 const resolveToken = (key) => {
   const value = emailTokens.get(key);
-  if (value === undefined || /(?:color-mix|calc)\(/.test(value)) {
+  // Only literals and plain var(--name) pass: any other function, or a double
+  // quote (it would end the style attribute), is not a static value.
+  if (value === undefined || /[("]/.test(value.replace(/var\(--[\w-]+\)/g, ""))) {
     throw new Error(`Email layout: ${key} is missing or has no static value`);
   }
   return value.replace(/var\((--[\w-]+)\)/g, (_, inner) => resolveToken(inner));
@@ -230,6 +232,7 @@ for (const [variant, tone] of Object.entries(EMAIL_TONES)) {
   const html = emailLayout
     .replaceAll("{{tone}}", tone)
     .replace(/var\((--[\w-]+)\)/g, (_, key) => resolveToken(key));
+  if (html.includes("var(")) throw new Error(`Email layout: unresolved var() in ${variant}`);
   write(path.join(dist, "email", `${variant}.html`), html);
 }
 

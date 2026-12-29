@@ -3,7 +3,8 @@
  * clients (tables, inline styles, no CSS variables) and follow the tokens.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const root = join(__dirname, '..');
@@ -43,7 +44,8 @@ beforeAll(() => {
 }, 60000);
 
 test('the source takes every colour and size from a token', () => {
-  const source = read('src/email/layout.html');
+  // Outlook does not load web fonts, so its block names system fonts.
+  const source = read('src/email/layout.html').replace(/<!--\[if mso\]><style>.*?<\/style><!\[endif\]-->/, '');
   expect(source).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
   // Structural sizes only: widths, breakpoint, note rule and the hidden preheader.
   const literals = [...source.matchAll(/(\d+)px/g)].map((m) => m[1]);
@@ -58,6 +60,52 @@ test('the package exports the folder the build writes', () => {
 test('the preview contract lists exactly the slots of the template', () => {
   const api = read('preview/email.html').match(/id="ds-api">(.*?)<\/script>/)![1];
   expect(JSON.parse(api).props.map((p: { name: string }) => p.name).sort()).toEqual(SLOTS);
+});
+
+describe('the build refuses what a mail client cannot read', () => {
+  let copy: string;
+
+  beforeAll(() => {
+    copy = mkdtempSync(join(tmpdir(), 'email-build-'));
+    for (const entry of ['assets', 'export', 'package.json', 'scripts', 'src']) {
+      cpSync(join(root, entry), join(copy, entry), { recursive: true });
+    }
+    symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'));
+  });
+
+  afterAll(() => rmSync(copy, { recursive: true, force: true }));
+
+  const buildWith = (file: string, from: RegExp, to: string) => {
+    const path = join(copy, file);
+    const original = readFileSync(path, 'utf8');
+    expect(original).toMatch(from);
+    writeFileSync(path, original.replace(from, to));
+    try {
+      execFileSync('node', [join(copy, 'scripts/build.mjs')], { stdio: 'pipe' });
+    } finally {
+      writeFileSync(path, original);
+    }
+  };
+
+  test.each([
+    ['a var() with a fallback', 'color-semantic', '--color-background-surface', 'var(--color-pure-white, #FFFFFF)'],
+    ['a spaced var()', 'color-semantic', '--color-background-surface', 'var( --color-pure-white )'],
+    ['light-dark()', 'color-semantic', '--color-background-surface', 'light-dark(#FFFFFF, #000000)'],
+    ['color-mix()', 'color-semantic', '--color-background-surface', 'color-mix(in srgb, red, blue)'],
+    ['clamp()', 'spacing', '--space-8', 'clamp(20px, 5vw, 32px)'],
+    ['a double quote', 'typography', '--font-sans', '"Lato", sans-serif'],
+  ])('a token with %s', (_, file, token, value) => {
+    const declaration = new RegExp(`${token}:[^;]+;`);
+    expect(() => buildWith(`src/tokens/${file}.css`, declaration, `${token}: ${value};`)).toThrow(
+      `${token} is missing or has no static value`,
+    );
+  });
+
+  test('a var() left in the layout', () => {
+    expect(() => buildWith('src/email/layout.html', /\{\{title\}\}/, 'var( --space-1 ){{title}}')).toThrow(
+      'unresolved var()',
+    );
+  });
 });
 
 describe.each(Object.entries(VARIANTS))('%s', (variant, tone) => {
@@ -80,6 +128,22 @@ describe.each(Object.entries(VARIANTS))('%s', (variant, tone) => {
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
     expect(doc.querySelectorAll('a')).toHaveLength(1);
     expect(doc.querySelectorAll('div:not([style*="display:none"])')).toHaveLength(0);
+  });
+
+  test('closes every Outlook conditional and wraps unbroken values', () => {
+    const marks = html().match(/<!--\[if mso\]>|<!\[endif\]-->/g)!;
+    expect(marks).toEqual(Array(marks.length / 2).fill(['<!--[if mso]>', '<![endif]-->']).flat());
+    const outlook = [...html().matchAll(/<!--\[if mso\]>([\s\S]*?)<!\[endif\]-->/g)].map((m) => m[1]).join('');
+    for (const tag of ['table', 'tr', 'td']) {
+      const opened = outlook.match(new RegExp(`<${tag}[ >]`, 'g')) ?? [];
+      expect(opened.length).toBeGreaterThan(0);
+      expect(outlook.match(new RegExp(`</${tag}>`, 'g'))).toHaveLength(opened.length);
+    }
+    const cells = [...parse().querySelectorAll('td')];
+    for (const slot of ['sender_name', 'badge_label', 'action_label', 'footer_reason']) {
+      const cell = cells.filter((td) => td.textContent!.includes(`{{${slot}}}`)).pop()!;
+      expect([slot, cell.getAttribute('style')]).toEqual([slot, expect.stringContaining('overflow-wrap:anywhere')]);
+    }
   });
 
   test('keeps the optional blocks removable as whole rows', () => {

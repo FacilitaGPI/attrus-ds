@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>{{subject}}</title>
 <style>@media only screen and (max-width:620px) { .pad { padding-left:var(--space-6) !important; padding-right:var(--space-6) !important; } }</style>
+<!--[if mso]><style>td, p, h1, a { font-family:'Segoe UI', Arial, sans-serif !important; }</style><![endif]-->
 </head>
 <body style="margin:0;padding:0;background-color:var(--color-background-subtle);font-family:var(--font-sans);color:var(--color-foreground-default);-webkit-text-size-adjust:100%;">
 <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{{preheader}}</div>
@@ -13,9 +14,9 @@
 <tr><td align="center" style="padding:var(--space-8) var(--space-4);">
 <!--[if mso]><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600"><tr><td><![endif]-->
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" bgcolor="var(--color-background-surface)" style="width:100%;max-width:600px;background-color:var(--color-background-surface);border:var(--border-hairline) solid var(--color-background-press);border-radius:var(--shape-container);border-collapse:separate;">
-<tr><td class="pad" bgcolor="var(--color-brand-solid)" style="padding:var(--space-6) var(--space-8);background-color:var(--color-brand-solid);border-radius:var(--shape-container) var(--shape-container) 0 0;font-family:var(--font-sans);font-size:var(--fs-xl);line-height:var(--lh-snug);color:var(--color-foreground-on-solid);font-weight:var(--w-bold);">{{sender_name}}</td></tr>
+<tr><td class="pad" bgcolor="var(--color-brand-solid)" style="padding:var(--space-6) var(--space-8);background-color:var(--color-brand-solid);border-radius:var(--shape-container) var(--shape-container) 0 0;font-family:var(--font-sans);font-size:var(--fs-xl);line-height:var(--lh-snug);color:var(--color-foreground-on-solid);font-weight:var(--w-bold);overflow-wrap:anywhere;word-break:break-word;">{{sender_name}}</td></tr>
 <tr><td class="pad" style="padding:var(--space-8) var(--space-8) 0;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="var(--color-feedback-{{tone}}-background)" style="padding:var(--space-2) var(--space-4);background-color:var(--color-feedback-{{tone}}-background);border-radius:var(--radius-pill);font-family:var(--font-sans);font-size:var(--fs-sm);line-height:var(--lh-normal);font-weight:var(--w-bold);color:var(--color-feedback-{{tone}}-foreground);">{{badge_label}}</td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="var(--color-feedback-{{tone}}-background)" style="padding:var(--space-2) var(--space-4);background-color:var(--color-feedback-{{tone}}-background);border-radius:var(--radius-pill);font-family:var(--font-sans);font-size:var(--fs-sm);line-height:var(--lh-normal);font-weight:var(--w-bold);color:var(--color-feedback-{{tone}}-foreground);overflow-wrap:anywhere;word-break:break-word;">{{badge_label}}</td></tr></table>
 <h1 style="margin:var(--space-5) 0;font-family:var(--font-sans);font-size:var(--fs-3xl);line-height:var(--lh-snug);color:var(--color-foreground-default);font-weight:var(--w-bold);overflow-wrap:anywhere;">{{title}}</h1>
 <p style="margin:0 0 var(--space-4);font-family:var(--font-sans);font-size:var(--fs-lg);line-height:var(--lh-relaxed);color:var(--color-foreground-default);overflow-wrap:anywhere;">{{greeting}}</p>
 <p style="margin:0 0 var(--space-6);font-family:var(--font-sans);font-size:var(--fs-lg);line-height:var(--lh-relaxed);color:var(--color-foreground-default);overflow-wrap:anywhere;">{{intro}}</p>
@@ -33,9 +34,9 @@
 <!-- end:note -->
 <tr><td class="pad" style="padding:0 var(--space-8) var(--space-8);">
 <p style="margin:0 0 var(--space-6);font-family:var(--font-sans);font-size:var(--fs-lg);line-height:var(--lh-relaxed);color:var(--color-foreground-secondary);overflow-wrap:anywhere;">{{closing}}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="var(--color-brand-solid)" style="background-color:var(--color-brand-solid);border-radius:var(--radius-pill);"><a href="{{action_url}}" target="_blank" style="display:inline-block;padding:var(--space-4) var(--space-6);border:var(--border-hairline) solid var(--color-brand-solid);border-radius:var(--radius-pill);font-family:var(--font-sans);font-size:var(--fs-lg);line-height:var(--lh-snug);color:var(--color-foreground-on-solid);font-weight:var(--w-bold);text-decoration:none;">{{action_label}}</a></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="var(--color-brand-solid)" style="background-color:var(--color-brand-solid);border-radius:var(--radius-pill);mso-padding-alt:var(--space-4) var(--space-6);overflow-wrap:anywhere;word-break:break-word;"><a href="{{action_url}}" target="_blank" style="display:inline-block;padding:var(--space-4) var(--space-6);border:var(--border-hairline) solid var(--color-brand-solid);border-radius:var(--radius-pill);font-family:var(--font-sans);font-size:var(--fs-lg);line-height:var(--lh-snug);color:var(--color-foreground-on-solid);font-weight:var(--w-bold);text-decoration:none;">{{action_label}}</a></td></tr></table>
 </td></tr>
-<tr><td class="pad" bgcolor="var(--color-background-canvas)" style="padding:var(--space-6) var(--space-8);background-color:var(--color-background-canvas);border-top:var(--border-hairline) solid var(--color-background-press);border-radius:0 0 var(--shape-container) var(--shape-container);font-family:var(--font-sans);font-size:var(--fs-sm);line-height:var(--lh-relaxed);color:var(--color-foreground-muted);">{{footer_reason}}<br>{{footer_notice}}</td></tr>
+<tr><td class="pad" bgcolor="var(--color-background-canvas)" style="padding:var(--space-6) var(--space-8);background-color:var(--color-background-canvas);border-top:var(--border-hairline) solid var(--color-background-press);border-radius:0 0 var(--shape-container) var(--shape-container);font-family:var(--font-sans);font-size:var(--fs-sm);line-height:var(--lh-relaxed);color:var(--color-foreground-muted);overflow-wrap:anywhere;word-break:break-word;">{{footer_reason}}<br>{{footer_notice}}</td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
