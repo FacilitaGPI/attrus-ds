@@ -65,6 +65,8 @@ export const Wizard: React.FC<WizardProps> = ({
   const hasError = !sent && Boolean(error);
   const position = `${sent}:${steps.find((s) => s.state === 'current')?.key}`;
   const shown = React.useRef(position);
+  // Counts submits, so a failed retry focuses again while the error stays shown.
+  const [attempt, setAttempt] = React.useState(0);
 
   React.useEffect(() => {
     if (shown.current === position) return;
@@ -75,7 +77,7 @@ export const Wizard: React.FC<WizardProps> = ({
   // After the title effect, so an invalid field wins when both change.
   React.useEffect(() => {
     if (hasError && !sending) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-  }, [hasError, sending]);
+  }, [hasError, sending, attempt]);
 
   return (
     <div className={['wizard', className || ''].filter(Boolean).join(' ')} {...rest}>
@@ -96,7 +98,9 @@ export const Wizard: React.FC<WizardProps> = ({
         aria-busy={sending || undefined}
         onSubmit={(e) => {
           e.preventDefault();
-          if (!sending && !sent) onContinue();
+          if (sending || sent) return;
+          onContinue();
+          setAttempt((n) => n + 1);
         }}
       >
         <div className="wizard-body card-body">

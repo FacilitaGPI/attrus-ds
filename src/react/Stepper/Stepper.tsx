@@ -87,7 +87,7 @@ export const Stepper: React.FC<StepperProps> = ({
         const stepCls = ['step', state !== 'todo' ? `is-${state}` : ''].filter(Boolean).join(' ');
         const marker =
           state === 'done' ? <CheckGlyph /> : state === 'error' ? <XGlyph /> : <span>{i + 1}</span>;
-        const clickable = !!onStepClick && (clickMode === 'all' || state === 'done' || state === 'error');
+        const clickable = !!onStepClick && (clickMode === 'all' || state === 'done' || (state === 'error' && !s.current));
         const selected = selectedKey != null && s.key === selectedKey;
         const inner = (
           <React.Fragment>

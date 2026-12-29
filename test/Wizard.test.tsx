@@ -65,6 +65,14 @@ describe('Wizard', () => {
     }
   });
 
+  it('does not make the current step clickable when it is in error', () => {
+    const onStepClick = jest.fn();
+    const { container } = setup({ error: 'x', onStepClick });
+    const hits = Array.from(container.querySelectorAll('.step-hit'));
+    hits.forEach((hit) => fireEvent.click(hit));
+    expect(onStepClick.mock.calls).toEqual([['s0']]);
+  });
+
   it('shows the error on the current step and keeps it current', () => {
     setup({ error: 'Name is missing' });
     expect(screen.getByRole('alert').textContent).toBe('Name is missing');
@@ -95,6 +103,37 @@ describe('Wizard', () => {
     screen.getByLabelText('Bad').blur();
     update({ children: bad, error: 'x', sending: false });
     expect(document.activeElement).toBe(screen.getByLabelText('Bad'));
+  });
+
+  it('focuses the invalid field on every failed submit while the error stays shown', () => {
+    const Form = () => {
+      const [values, setValues] = React.useState({ name: '', age: '' });
+      const [missing, setMissing] = React.useState<'name' | 'age'>();
+      return (
+        <Wizard
+          steps={at(1)}
+          title="Title"
+          error={missing && `Fix ${missing}`}
+          onContinue={() => setMissing(!values.name ? 'name' : !values.age ? 'age' : undefined)}
+        >
+          {(['name', 'age'] as const).map((k) => (
+            <input key={k} aria-label={k} aria-invalid={missing === k} value={values[k]} onChange={(e) => setValues({ ...values, [k]: e.target.value })} />
+          ))}
+        </Wizard>
+      );
+    };
+    render(<Form />);
+    const submit = () => {
+      button('Continue').focus();
+      fireEvent.click(button('Continue'));
+    };
+    submit();
+    expect(document.activeElement).toBe(screen.getByLabelText('name'));
+    submit();
+    expect(document.activeElement).toBe(screen.getByLabelText('name'));
+    fireEvent.change(screen.getByLabelText('name'), { target: { value: 'Ada' } });
+    submit();
+    expect(document.activeElement).toBe(screen.getByLabelText('age'));
   });
 
   it('moves focus to the title on step change only', () => {

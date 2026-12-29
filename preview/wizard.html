@@ -75,8 +75,8 @@
   <section class="doc-section">
     <h2><span class="num">01</span>Comportamento sem React</h2>
     <ul>
-      <li>Ao trocar de etapa, mova o foco para <code>.wizard-title</code> (<code>tabindex="-1"</code>). Em LiveView: dê ao título um <code>id</code> por etapa e use <code>phx-mounted={JS.focus()}</code>.</li>
-      <li>Erro: marque a etapa com <code>.is-error</code> mantendo <code>aria-current="step"</code>, marque os campos com <code>aria-invalid="true"</code> e foque o primeiro.</li>
+      <li>Ao trocar de etapa, mova o foco para <code>.wizard-title</code> (<code>tabindex="-1"</code>). Em LiveView: dê ao título um <code>id</code> por etapa e use <code>phx-mounted={JS.focus()}</code>. Isso também foca o título no primeiro carregamento; aplique só depois da primeira troca de etapa se não quiser isso.</li>
+      <li>Erro: marque a etapa com <code>.is-error</code> mantendo <code>aria-current="step"</code>, marque os campos com <code>aria-invalid="true"</code> e foque o primeiro, a cada envio que falhar.</li>
       <li>Só etapas concluídas ganham <code>button.step-hit</code>.</li>
       <li>Enviando: <code>aria-busy="true"</code> no form, botões <code>disabled</code> e <code>.is-loading</code> no primário (rótulo dentro de um <code>span</code>). Em LiveView, <code>phx-disable-with</code> evita o envio duplo até o servidor responder.</li>
       <li>Enviado: remova stepper, resumo e rodapé, e foque o título.</li>
