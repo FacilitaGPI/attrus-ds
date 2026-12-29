@@ -1,0 +1,139 @@
+/* ============================================================
+   CONVERSATION — message log, specialist groups and composer
+   ------------------------------------------------------------
+   <section class="conversation">
+     <div class="conversation-log" role="log|region" aria-label="Conversation" tabindex="0">
+       <article class="msg msg-user">          (msg-agent · msg-specialist)
+         <header class="msg-head"><span class="msg-author">You</span> <time class="msg-time">09:15</time></header>
+         <div class="msg-body"><div class="msg-text">Hello</div></div>
+       </article>
+       <div class="conversation-group" role="group" aria-label="Research specialist" aria-live="off">
+         …msg-specialist…
+       </div>
+     </div>
+     <form class="composer">…</form>
+   </section>
+
+   .msg-text keeps line breaks: write it with no indentation inside.
+   States: .is-streaming · .is-error · .is-concealed
+   .conversation.is-authors-hidden: authors for screen readers only
+   Markup, ARIA and behaviour: preview/conversation.html
+   ============================================================ */
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--color-foreground-default);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+}
+
+.conversation-log,
+.conversation-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.conversation-log { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-5); }
+.conversation-log:focus-visible { outline: none; box-shadow: inset var(--shadow-focus); }
+.conversation-empty { margin: auto; padding: var(--space-8) 0; text-align: center; color: var(--color-foreground-muted); }
+
+/* ---------- Message ---------- */
+.msg {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 78%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.msg:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.msg-user { align-self: flex-end; align-items: flex-end; }
+.msg-head { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--fs-xs); color: var(--color-foreground-muted); }
+.msg-author { font-weight: var(--w-bold); }
+/* One person and one agent: the author is for screen readers only */
+.conversation.is-authors-hidden .msg-author {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.msg-body {
+  max-width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--shape-container);
+  background: var(--color-background-subtle);
+}
+.msg-text { margin: 0; white-space: pre-wrap; }
+.msg-user .msg-body { background: var(--color-brand-solid); border-color: transparent; color: var(--color-foreground-on-solid); }
+.msg-specialist .msg-body { border: calc(var(--border-hairline) * 2) dashed var(--color-foreground-accent); background: var(--color-background-subtle); }
+.msg-foot { font-size: var(--fs-sm); color: var(--color-foreground-secondary); }
+
+/* Answer arriving bit by bit */
+.msg.is-streaming .msg-text::after {
+  content: "";
+  display: inline-block;
+  width: var(--space-2);
+  height: 1em;
+  margin-left: var(--space-1);
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: msg-caret 1s steps(2, jump-none) infinite;
+}
+@keyframes msg-caret { to { opacity: 0; } }
+
+/* Text withheld: the text itself is not in the DOM */
+.msg.is-concealed .msg-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  background: var(--color-background-surface);
+  color: var(--color-foreground-secondary);
+}
+
+.msg.is-error .msg-body { border: var(--border-hairline) solid var(--color-border-danger); }
+.msg-error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); color: var(--color-feedback-danger-foreground); font-size: var(--fs-sm); }
+
+/* ---------- Specialist answers: always visible, indented ---------- */
+.conversation-group { margin-left: var(--space-10); }
+.conversation-group .conversation-group { margin-left: 0; }
+
+/* ---------- Composer ---------- */
+.composer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+.composer textarea.input { flex: 1; min-width: 0; min-height: var(--control-h-md); max-height: 9em; field-sizing: content; }
+/* Sending: read-only, but the field keeps its frame (inputs.css removes it) */
+.composer textarea.input[readonly] { padding-inline: var(--space-4); border-color: var(--color-border-default); background: var(--color-background-surface); }
+.composer textarea.input[readonly]:focus { border-color: var(--color-border-focus); }
+.composer-note { flex-basis: 100%; margin: 0; font-size: var(--fs-sm); color: var(--color-foreground-muted); }
+.composer-note.is-error { color: var(--color-feedback-danger-foreground); }
+
+@media (max-width: 760px) {
+  .msg { max-width: 92%; }
+  .conversation-group { margin-left: var(--space-6); }
+  .conversation .btn,
+  .composer textarea.input { min-height: 44px; }
+  .msg-foot summary { min-height: 44px; line-height: 44px; }
+  /* 16px keeps iOS from zooming into the field */
+  .composer textarea.input { font-size: var(--fs-lg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg.is-streaming .msg-text::after { animation: none; }
+}

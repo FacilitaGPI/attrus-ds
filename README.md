@@ -78,7 +78,7 @@ import "@attrus-ds/core/components/table.css";
 
 Available component stylesheets:
 
-`buttons` · `callout` · `cards` · `combobox` · `empty-states` ·
+`buttons` · `callout` · `cards` · `combobox` · `conversation` · `empty-states` ·
 `error-summary` · `inputs` · `number-input` · `overlays` · `primitives` ·
 `secret` · `sidebar` · `smart-search` · `status-pills` · `stepper` · `table` ·
 `tabs` · `toast` · `tooltip` · `topbar` · `version-compare` · `wizard`
@@ -121,7 +121,7 @@ Divider…) · `Stepper` · `NumberInput` · `Combobox` · `SmartSearch` · `Toa
 `Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar` ·
 `NumberedSection` · `Disclosure` · `SpendLimit` · `Wizard` · `ErrorSummary` ·
 `InstructionsEditor` · `SecretForm` · `CredentialOnce` · `AdminLayout` ·
-`VersionCompare`.
+`VersionCompare` · `Conversation`.
 
 ### Fonts
 
