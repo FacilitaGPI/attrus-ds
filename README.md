@@ -78,9 +78,10 @@ import "@attrus-ds/core/components/table.css";
 
 Available component stylesheets:
 
-`buttons` · `callout` · `cards` · `combobox` · `empty-states` · `inputs` ·
-`number-input` · `overlays` · `primitives` · `sidebar` · `smart-search` ·
-`status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar`
+`buttons` · `callout` · `cards` · `combobox` · `empty-states` ·
+`error-summary` · `inputs` · `number-input` · `overlays` · `primitives` ·
+`secret` · `sidebar` · `smart-search` · `status-pills` · `stepper` · `table` ·
+`tabs` · `toast` · `tooltip` · `topbar` · `wizard`
 
 ### React components
 
@@ -111,7 +112,8 @@ Component roster: `Button` · `Pill` · `Callout` · `Tabs` · `Input` ·
 `SearchPill` · `Card` · `DataTable` · `Atoms` (Money/Metric/Avatar/Eyebrow/Flag/
 Divider…) · `Stepper` · `NumberInput` · `Combobox` · `SmartSearch` · `Toast` ·
 `Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar` ·
-`NumberedSection` · `Disclosure` · `AdminLayout`.
+`NumberedSection` · `Disclosure` · `SpendLimit` · `Wizard` · `ErrorSummary` ·
+`InstructionsEditor` · `SecretForm` · `CredentialOnce` · `AdminLayout`.
 
 ### Fonts
 
