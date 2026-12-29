@@ -38,6 +38,15 @@
   overflow-wrap: anywhere;
 }
 
+.spend-limit-head > .pill {
+  max-width: 100%;
+  height: auto;
+  min-height: 24px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .spend-limit-bar {
   --scale: max(100, var(--spend-pct, 0));
   position: relative;
@@ -64,6 +73,8 @@
   bottom: calc(-1 * var(--space-2));
   width: 2px;
   transform: translateX(-50%);
+  /* keeps the mark apart from a fill of any colour behind it */
+  box-shadow: 0 0 0 2px var(--color-background-surface);
 }
 .spend-limit-mark.is-alert {
   left: calc(var(--alert-pct, 0) / var(--scale) * 100%);
@@ -72,7 +83,7 @@
 .spend-limit-mark.is-limit {
   left: calc(100 / var(--scale) * 100%);
   width: 4px;
-  background: var(--color-border-danger);
+  background: var(--color-foreground-default);
 }
 
 .spend-limit-text {

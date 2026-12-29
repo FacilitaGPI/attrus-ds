@@ -60,6 +60,7 @@ describe('SpendLimit', () => {
     const { container } = view({ limit: limit as number });
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(root(container)).toHaveClass('is-none');
+    expect(pill(container)).toHaveClass('neutral');
     expect(pill(container)).toHaveTextContent('No limit set');
     expect(screen.getByText('Spent $8.00. There is no limit.')).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Alert at|%/);

@@ -37,7 +37,7 @@ const DEFAULT_LABELS: SpendLimitLabels = {
 };
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const TONE: Record<SpendLimitState, string> = { none: '', below: 'success', alert: 'warning', over: 'danger' };
+const TONE: Record<SpendLimitState, string> = { none: 'neutral', below: 'success', alert: 'warning', over: 'danger' };
 
 export const SpendLimit: React.FC<SpendLimitProps> = ({
   title,
