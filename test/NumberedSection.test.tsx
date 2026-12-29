@@ -8,6 +8,8 @@ import React from 'react';
 import fs from 'fs';
 import path from 'path';
 import { render, screen, fireEvent, act } from '@testing-library/react';
+// the node build: the browser one needs MessageChannel, which jsdom does not have
+const { renderToString } = require('react-dom/server.node');
 import { Disclosure, NumberedSection } from '../src/react';
 
 const details = (root: HTMLElement) => root.querySelector('details') as HTMLDetailsElement;
@@ -81,6 +83,10 @@ describe('Disclosure', () => {
     expect(details(container).open).toBe(true);
   });
 
+  it('is already open with an error in server-rendered output', () => {
+    expect(renderToString(<Disclosure title="t" error="1 error">x</Disclosure>)).toMatch(/<details[^>]* open/);
+  });
+
   it('cannot be focused or toggled when disabled', async () => {
     const { container } = render(<Disclosure title="t" disabled>body</Disclosure>);
     expect(summary(container)).toHaveAttribute('tabindex', '-1');
@@ -112,5 +118,12 @@ describe('numbered-sections.css', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
     expect(fs.readFileSync(path.join(__dirname, '../src/components/index.css'), 'utf8'))
       .toContain('numbered-sections.css');
+  });
+
+  it('keeps a long title beside its marker and lets a long error wrap', () => {
+    expect(css).toMatch(/\.num-section-head \{ flex-wrap: nowrap;/);
+    expect(css).toMatch(/\.num-section-head > \.pill \{ flex-shrink: 0; max-width: 40%; \}/);
+    expect(css).toMatch(/\.disclosure > summary > \.pill \{[^}]*white-space: normal;/);
+    expect(css).toMatch(/\.disclosure > summary > \.pill \{[^}]*padding-block: 2px;/);
   });
 });

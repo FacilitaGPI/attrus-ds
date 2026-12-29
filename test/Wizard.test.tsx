@@ -193,3 +193,8 @@ describe('Stepper current flag', () => {
     expect(document.querySelectorAll('[aria-current="step"]')).toHaveLength(1);
   });
 });
+
+it('keeps an error step that is not current clickable', () => {
+  const { container } = render(<Stepper steps={[{ key: 'a', label: 'A', state: 'error' }]} onStepClick={jest.fn()} />);
+  expect(container.querySelectorAll('.step-hit')).toHaveLength(1);
+});

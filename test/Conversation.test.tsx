@@ -115,6 +115,10 @@ describe('Conversation log', () => {
     ['paragraphs', <><p>one</p><p>two</p></>, 'one two'],
     ['list items', <ul><li>one</li><li>two</li></ul>, 'one two'],
     ['line breaks', <>one<br />two</>, 'one two'],
+    ['a summary', <details><summary>one</summary>two</details>, 'one two'],
+    ['page sections', <><header>a</header><main>b</main><footer>c</footer><nav>d</nav><aside>e</aside><article>f</article><address>g</address></>, 'a b c d e f g'],
+    ['a caption', <table><caption>one</caption><tbody><tr><td>two</td></tr></tbody></table>, 'one two'],
+    ['an HTML comment', <div dangerouslySetInnerHTML={{ __html: 'pay<!-- -->ment' }} />, 'payment'],
     ['inline markup inside a word', <p><strong>on</strong>e <em>two</em></p>, 'one two'],
   ])('announces %s as separate words only where they are', (_name, children, spoken) => {
     const { rerender } = render(answers({ id: 'a', streaming: true, children }));

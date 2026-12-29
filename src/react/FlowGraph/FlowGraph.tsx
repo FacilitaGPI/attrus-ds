@@ -137,8 +137,11 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
   React.useLayoutEffect(() => {
     if (!tip) return;
     // new data can take the described link, or the whole graph, away
-    if (tipRef.current && tip.link.isConnected) placeTip(tipRef.current, tip.link);
-    else setTip(null);
+    if (!tipRef.current || !tip.link.isConnected) { setTip(null); return; }
+    // links are keyed by position: the same element can now be another link
+    const said = tip.link.getAttribute('aria-label')!;
+    if (said !== tip.text) setTip({ ...tip, text: said });
+    placeTip(tipRef.current, tip.link);
   });
 
   const spread = () => {
@@ -248,7 +251,7 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
                   onFocus={(e) => setTip({ text: said, link: e.currentTarget })} onBlur={() => setTip(null)}
                   onMouseEnter={(e) => setTip({ text: said, link: e.currentTarget })} onMouseLeave={() => setTip(null)}>
                   <path className="flow-graph-line" d={r.d} style={{ strokeWidth: r.strokeWidth }} markerEnd={`url(#${uid})`} mask={`url(#${uid}-cut)`} />
-                  <path className="flow-graph-flow" d={r.d} mask={`url(#${uid}-cut)`} />
+                  <path className="flow-graph-flow" d={r.d} />
                   <path className="flow-graph-hit" d={r.d} />
                   {r.label ? (
                     <g className="flow-graph-label" transform={`translate(${r.x} ${r.y})`}>

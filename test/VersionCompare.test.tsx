@@ -206,3 +206,22 @@ describe('VersionCompare restore', () => {
     expect(screen.getByText('Restaurar Version 1')).toBeInTheDocument();
   });
 });
+
+describe('version-compare.css', () => {
+  const css = require('fs').readFileSync(require('path').join(__dirname, '../src/components/version-compare.css'), 'utf8');
+
+  it('lets a long version label wrap in the restore button', () => {
+    expect(css).toMatch(/\.version-compare-restore \.btn \{[^}]*height: auto;[^}]*white-space: normal;/);
+    expect(css).toContain('.version-compare .version-compare-restore .btn { height: auto; min-height: var(--control-h-lg); }');
+  });
+
+  it('keeps the lines of a wrapped restore button off its rounded border', () => {
+    expect(css).toMatch(/\.version-compare-restore \.btn \{[^}]*padding-block: var\(--space-2\);/);
+  });
+
+  it('tints the whole cell when the columns are side by side', () => {
+    const wide = css.slice(css.indexOf('@container (min-width: 560.02px)'));
+    expect(wide).toContain('.version-compare-cell:has(del) { background: var(--color-feedback-danger-background); }');
+    expect(wide).toContain('.version-compare-cell:has(ins) { background: var(--color-feedback-success-background); }');
+  });
+});

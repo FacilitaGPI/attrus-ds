@@ -60,15 +60,17 @@
 @media (max-width: 760px) {
   .admin .admin-nav.sb {
     position: fixed; inset: 0 auto 0 0; width: 280px; max-width: 85vw; height: auto;
-    box-shadow: var(--shadow-xl); transform: translateX(-100%);
-    transition: transform var(--duration-base) var(--ease-standard), display var(--duration-base) allow-discrete, overlay var(--duration-base) allow-discrete;
+    /* slides with `left`: a transform would become the containing block of the fixed scrim */
+    box-shadow: var(--shadow-xl); left: -280px;
+    transition: left var(--duration-base) var(--ease-standard), display var(--duration-base) allow-discrete, overlay var(--duration-base) allow-discrete;
   }
   .admin .admin-nav.sb:not(:popover-open) { display: none; }
-  .admin .admin-nav.sb:popover-open { transform: none; }
-  @starting-style { .admin .admin-nav.sb:popover-open { transform: translateX(-100%); } }
+  .admin .admin-nav.sb:popover-open { left: 0; }
+  @starting-style { .admin .admin-nav.sb:popover-open { left: -280px; } }
   .admin .admin-nav.sb::backdrop { background: var(--color-scrim); }
   /* ::backdrop lets taps through to the page: this button takes them and closes */
-  .admin .admin-nav.sb:popover-open .admin-scrim { display: block; position: fixed; inset: 0 0 0 min(280px, 85vw); padding: 0; border: 0; background: transparent; }
+  .admin .admin-nav.sb:popover-open .admin-scrim { display: block; position: fixed; inset: 0 0 0 min(280px, 85vw); padding: 0; border: 0; background: transparent; transition: left var(--duration-base) var(--ease-standard); }
+  @starting-style { .admin .admin-nav.sb:popover-open .admin-scrim { left: 0; } }
   /* AppSidebar before it knows the viewport: never paint the desktop rail */
   .admin .admin-rail > .sb:not(.is-drawer) { display: none; }
 
@@ -78,6 +80,8 @@
   .admin .topbar { --tb-control-h: 44px; }
   .admin .sb-item, .admin .sb-subitem { min-height: 44px; }
   .admin .sb-foot button.logout, .admin .tb-crumbs-back { min-width: 44px; min-height: 44px; justify-content: center; }
+  /* cancels the negative margin of topbar.css, which cuts the focus ring */
+  .admin .tb-crumbs-back { margin-left: 0; }
   .admin-page { padding: var(--space-5); }
   .admin-page-actions .btn { min-height: 44px; }
 
@@ -85,7 +89,8 @@
   .admin .admin-nav.sb.collapsed .sb-head { justify-content: space-between; padding: 0 var(--space-2-5) 0 18px; }
   .admin .admin-nav.sb.collapsed .sb-head img { display: inline; }
   .admin .admin-nav.sb.collapsed .sb-section { height: auto; margin: 0; padding: var(--space-5) var(--space-5) var(--space-2); background: transparent; font-size: var(--fs-xxs); color: var(--color-foreground-muted); }
-  .admin .admin-nav.sb.collapsed .sb-item { justify-content: flex-start; gap: var(--space-4); padding: 6px 10px; }
+  .admin .admin-nav.sb.collapsed .sb-body > .sb-section:first-child { padding-top: var(--space-2); }
+  .admin .admin-nav.sb.collapsed .sb-item { justify-content: flex-start; gap: 11px; padding: 6px 10px; }
   .admin .admin-nav.sb.collapsed .sb-item .label { position: static; width: auto; height: auto; clip-path: none; }
   .admin .admin-nav.sb.collapsed .sb-item.active::before { display: block; }
   .admin .admin-nav.sb.collapsed .sb-count, .admin .admin-nav.sb.collapsed .sb-badge { display: inline-flex; }
@@ -100,5 +105,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin .admin-nav.sb, .admin .sb.sb-app { transition: none; }
+  .admin .admin-nav.sb, .admin .sb.sb-app, .admin .admin-nav.sb:popover-open .admin-scrim { transition: none; }
 }

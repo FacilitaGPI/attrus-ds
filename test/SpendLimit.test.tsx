@@ -1,4 +1,6 @@
 import * as React from 'react';
+import fs from 'fs';
+import path from 'path';
 import '@testing-library/jest-dom';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { SpendLimit, Input, Combobox } from '../src/react';
@@ -129,5 +131,17 @@ describe('SpendLimit', () => {
     );
     expect(screen.getByRole('progressbar', { name: 'First' })).toHaveAttribute('aria-valuenow', '50');
     expect(screen.getByRole('progressbar', { name: 'Second' })).toHaveAttribute('aria-valuenow', '25');
+  });
+});
+
+describe('spend-limit.css', () => {
+  it('outranks .card whatever the import order', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../src/components/spend-limit.css'), 'utf8');
+    expect(css).toMatch(/^\.card\.spend-limit \{[^}]*display: flex;/m);
+  });
+
+  it('keeps the lines of a wrapped pill off its rounded border', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../src/components/spend-limit.css'), 'utf8');
+    expect(css.match(/\.spend-limit-head > \.pill \{([^}]*)\}/)![1]).toContain('padding-block: 2px;');
   });
 });

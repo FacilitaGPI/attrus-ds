@@ -93,11 +93,18 @@ describe('the build refuses what a mail client cannot read', () => {
     ['light-dark()', 'color-semantic', '--color-background-surface', 'light-dark(#FFFFFF, #000000)'],
     ['color-mix()', 'color-semantic', '--color-background-surface', 'color-mix(in srgb, red, blue)'],
     ['clamp()', 'spacing', '--space-8', 'clamp(20px, 5vw, 32px)'],
+    ['an empty value', 'color-semantic', '--color-background-surface', ''],
     ['a double quote', 'typography', '--font-sans', '"Lato", sans-serif'],
   ])('a token with %s', (_, file, token, value) => {
     const declaration = new RegExp(`${token}:[^;]+;`);
     expect(() => buildWith(`src/tokens/${file}.css`, declaration, `${token}: ${value};`)).toThrow(
       `${token} is missing or has no static value`,
+    );
+  });
+
+  test('an upper-case VAR() left in the layout', () => {
+    expect(() => buildWith('src/email/layout.html', /\{\{title\}\}/, 'VAR(--space-1){{title}}')).toThrow(
+      'unresolved var()',
     );
   });
 
@@ -139,11 +146,16 @@ describe.each(Object.entries(VARIANTS))('%s', (variant, tone) => {
       expect(opened.length).toBeGreaterThan(0);
       expect(outlook.match(new RegExp(`</${tag}>`, 'g'))).toHaveLength(opened.length);
     }
-    const cells = [...parse().querySelectorAll('td')];
-    for (const slot of ['sender_name', 'badge_label', 'action_label', 'footer_reason']) {
-      const cell = cells.filter((td) => td.textContent!.includes(`{{${slot}}}`)).pop()!;
+    const cells = [...parse().querySelectorAll('td, p')];
+    for (const slot of ['sender_name', 'badge_label', 'row_label', 'note_title', 'action_label', 'footer_reason']) {
+      const cell = cells.filter((el) => el.textContent!.includes(`{{${slot}}}`)).pop()!;
       expect([slot, cell.getAttribute('style')]).toEqual([slot, expect.stringContaining('overflow-wrap:anywhere')]);
     }
+  });
+
+  test('keeps the Outlook font block and the button padding', () => {
+    expect(html()).toMatch(/<!--\[if mso\]><style>[^<]*font-family:'Segoe UI', Arial/);
+    expect(html()).toMatch(/mso-padding-alt:\d+px \d+px/);
   });
 
   test('keeps the optional blocks removable as whole rows', () => {

@@ -172,10 +172,17 @@ const pointer = (el: Element, type: string, pointerId: number, clientX: number, 
   fireEvent(el, event);
 };
 
-/** Every line and its moving dashes are masked, with one hole per label, where the label is. */
+/** Every line is masked, with one hole per label, where the label is; the moving dashes are not. */
 const holes = (root: Element) => {
   const mask = root.querySelector('mask')!;
-  const strokes = [...root.querySelectorAll('.flow-graph-line, .flow-graph-flow')];
+  const strokes = [...root.querySelectorAll('.flow-graph-line')];
+  root.querySelectorAll('.flow-graph-flow').forEach((p) => expect(p.hasAttribute('mask')).toBe(false));
+  // user space of the whole canvas, or a straight horizontal line disappears
+  const size = root.querySelector('.flow-graph-svg')!.getAttribute('viewBox')!.split(' ').slice(2);
+  const all = mask.querySelector('rect')!;
+  expect(mask.getAttribute('maskUnits')).toBe('userSpaceOnUse');
+  expect(all.getAttribute('fill')).toBe('white');
+  [mask, all].forEach((el) => expect([el.getAttribute('width'), el.getAttribute('height')]).toEqual(size));
   expect(strokes.length).toBeGreaterThan(0);
   strokes.forEach((p) => expect(p.getAttribute('mask')).toBe(`url(#${mask.id})`));
   const labels = [...root.querySelectorAll('.flow-graph-label')].map((label) => {
@@ -316,6 +323,18 @@ describe('FlowGraph', () => {
     expect(screen.getByText('Nothing to show in the graph.')).toBeTruthy();
     redraw(nodes, links);
     expect(tip().hidden).toBe(true);
+  });
+
+  it('says the new text when another link takes the place of the described one', () => {
+    const { container, rerender } = draw();
+    const redraw = (l: FlowGraphLink[]) => rerender(<FlowGraph aria-label="Relations" nodes={nodes} links={l} current="a" />);
+    const link = () => container.querySelector('.flow-graph-link')!;
+    const tip = () => container.querySelector('.flow-graph-tip')!.textContent;
+    fireEvent.focus(link());
+    redraw(links.slice(1));
+    expect(tip()).toBe(link().getAttribute('aria-label'));
+    redraw([{ ...links[1], label: '99', description: undefined }, ...links.slice(2)]);
+    expect(tip()).toContain('99');
   });
 
   it('keeps the tooltip by its label while the canvas scrolls', () => {
@@ -485,6 +504,7 @@ describe('preview/flow-graph.html hook', () => {
         ['viewBox', 'x', 'y', 'width', 'height', 'd', 'transform'].forEach((a) => n.matches('marker path') || n.removeAttribute(a)));
       expect(geometry(root)).not.toEqual(baked);
       mount(root, layoutFlowGraph);
+      mount(root, layoutFlowGraph); // a LiveView patch mounts again: no second set of holes
       expect(geometry(root)).toEqual(baked);
     });
 

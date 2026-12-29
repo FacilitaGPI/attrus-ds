@@ -78,10 +78,11 @@ import "@attrus-ds/core/components/table.css";
 
 Available component stylesheets:
 
-`buttons` · `callout` · `cards` · `combobox` · `conversation` · `empty-states` ·
-`error-summary` · `flow-graph` · `inputs` · `number-input` · `overlays` ·
-`primitives` · `secret` · `sidebar` · `smart-search` · `status-pills` ·
-`stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` ·
+`admin-layout` · `buttons` · `callout` · `cards` · `combobox` · `conversation` ·
+`empty-states` · `error-summary` · `flow-graph` · `inputs` ·
+`instructions-editor` · `number-input` · `numbered-sections` · `overlays` ·
+`primitives` · `secret` · `sidebar` · `smart-search` · `spend-limit` ·
+`status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` ·
 `version-compare` · `wizard`
 
 ### Transactional email

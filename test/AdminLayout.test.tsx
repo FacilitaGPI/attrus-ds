@@ -213,6 +213,23 @@ describe('admin-layout.css', () => {
     ['.sb-context', '.sb-item .chev', '.sb-section-action', '.sb-section-link', '.sb-pin'].forEach((part) => {
       expect(phone).toContain('.admin .admin-nav.sb.collapsed ' + part);
     });
+    expect(phone).toContain('.admin .admin-nav.sb.collapsed .sb-context { display: block; }');
+    expect(phone).toContain('.sb.collapsed .sb-item { justify-content: flex-start; gap: 11px;'); // as in the expanded menu
+    expect(phone).toContain('.admin .admin-nav.sb.collapsed .sb-body > .sb-section:first-child { padding-top: var(--space-2); }');
+  });
+
+  it('slides the drawer without a transform, so the scrim covers the page while it moves', () => {
+    expect(phone).not.toContain('translateX');
+    expect(phone).toContain('.admin .admin-nav.sb:popover-open { left: 0; }');
+    expect(phone).toContain('@starting-style { .admin .admin-nav.sb:popover-open { left: -280px; } }');
+    expect(phone).toContain('.admin .tb-crumbs-back { margin-left: 0; }');
+  });
+
+  it('moves the scrim edge along with the opening drawer, and not under reduced motion', () => {
+    const scrim = '.admin .admin-nav.sb:popover-open .admin-scrim';
+    expect(phone).toContain('background: transparent; transition: left var(--duration-base) var(--ease-standard); }');
+    expect(phone).toContain(`@starting-style { ${scrim} { left: 0; } }`);
+    expect(css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))).toContain(`${scrim} { transition: none; }`);
   });
 
   it('exports the prop types from the component module', () => {

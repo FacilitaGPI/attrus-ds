@@ -24,8 +24,7 @@ export interface StepperProps extends React.OlHTMLAttributes<HTMLOListElement> {
   collapseOnMobile?: boolean;
   /** Step click (e.g. jump back to a done step). */
   onStepClick?: (key: string) => void;
-  /** Which steps respond to onStepClick (L-122). 'done' (default): done and error steps, as
-      before. 'all': every step. The whole step (marker + label + help) is one real button
+  /** Which steps respond to onStepClick (L-122). 'done' (default): done and error steps, except an error step with `current`. 'all': every step. The whole step (marker + label + help) is one real button
       with hover, visible focus, Enter and Space. */
   clickable?: 'done' | 'all';
   /** The step whose detail is open (L-122): subtle background, label in default ink, bold.
