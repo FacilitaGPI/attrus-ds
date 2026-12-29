@@ -71,6 +71,21 @@ describe('SecretForm', () => {
     expect(field()).toHaveAccessibleDescription('Could not store it.');
   });
 
+  it.each([true, false])('focuses the field when a send fails (error with the status: %j)', (together) => {
+    const { rerender } = render(<SecretForm {...props} />);
+    type(FAKE);
+    rerender(<SecretForm {...props} status="sending" />);
+    field().blur();
+    if (!together) rerender(<SecretForm {...props} />);
+    rerender(<SecretForm {...props} error="Could not store it." />);
+    expect(field()).toHaveFocus();
+  });
+
+  it('does not steal focus for an error that answers no send', () => {
+    render(<SecretForm {...props} error="Could not store it." />);
+    expect(document.body).toHaveFocus();
+  });
+
   it('removes the value once sent and moves focus to the confirmation', () => {
     const { rerender, container } = render(<SecretForm {...props} />);
     type(FAKE);
@@ -79,7 +94,7 @@ describe('SecretForm', () => {
     expect(container.querySelector('textarea')).toBeNull();
     expect(container.innerHTML).not.toContain(FAKE);
     expect(screen.getByRole('status')).toHaveTextContent('Secret sent');
-    expect(document.activeElement).toContainElement(screen.getByRole('status'));
+    expect(container.querySelector('.secret-done')).toHaveFocus();
     rerender(<SecretForm {...props} />);
     expect(field()).toHaveValue('');
   });

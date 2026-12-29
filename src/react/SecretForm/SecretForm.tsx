@@ -20,6 +20,10 @@ export interface SecretFormProps {
   /** Server-side error for the field. */
   error?: React.ReactNode;
   disabled?: boolean;
+  /**
+   * Set status="sending" (or disabled) synchronously in here: until you do,
+   * a second submit calls it again.
+   */
   onSubmit: (value: string) => void;
   className?: string;
 }
@@ -39,12 +43,23 @@ export const SecretForm: React.FC<SecretFormProps> = ({
   const field = React.useRef<HTMLTextAreaElement>(null);
   const done = React.useRef<HTMLDivElement>(null);
   const previous = React.useRef(status);
+  const awaiting = React.useRef(false);
   const [blank, setBlank] = React.useState(false);
 
   React.useEffect(() => {
     if (previous.current !== status) done.current?.focus();
     previous.current = status;
   }, [status]);
+
+  // A server error that answers a send puts the person back on the field.
+  React.useEffect(() => {
+    if (status === 'sending') {
+      awaiting.current = true;
+    } else if (status === 'fill' && error && awaiting.current) {
+      awaiting.current = false;
+      field.current?.focus();
+    }
+  }, [status, error]);
 
   const message = blank ? 'Paste the secret before sending.' : error;
   const sending = status === 'sending';

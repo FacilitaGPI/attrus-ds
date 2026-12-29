@@ -14,6 +14,7 @@ export interface CredentialOnceProps {
   label: string;
   /** Omit it when the credential was already shown. */
   value?: string;
+  /** Drop the value here: the component hides it, but you still hold it. */
   onClose?: () => void;
   /** Shows the revoke button; called only after the confirmation. */
   onRevoke?: () => void;

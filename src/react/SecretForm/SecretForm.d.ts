@@ -11,6 +11,10 @@ export interface SecretFormProps {
   /** Server-side error for the field. */
   error?: React.ReactNode;
   disabled?: boolean;
+  /**
+   * Set status="sending" (or disabled) synchronously in here: until you do,
+   * a second submit calls it again.
+   */
   onSubmit: (value: string) => void;
   className?: string;
 }
