@@ -83,6 +83,13 @@ Available component stylesheets:
 `secret` · `sidebar` · `smart-search` · `status-pills` · `stepper` · `table` ·
 `tabs` · `toast` · `tooltip` · `topbar` · `version-compare` · `wizard`
 
+### Transactional email
+
+`@attrus-ds/core/email/{information,alert,error,success}.html` — static,
+table-based layout with inline styles and the token values already resolved (no
+CSS needed). Fill the `{{placeholder}}` slots with any engine, **escaping every
+value**; the contract is in `preview/email.html`.
+
 ### React components
 
 The typed React layer is shipped as TSX source under `@attrus-ds/core/react`.
