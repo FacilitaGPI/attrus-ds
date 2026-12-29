@@ -21,6 +21,7 @@ export * from "./DistributionBar/DistributionBar";
 export * from "./Drawer/Drawer";
 export * from "./DropdownMenu/DropdownMenu";
 export * from "./DTFilters/DTFilters";
+export * from "./ErrorSummary/ErrorSummary";
 export * from "./Hero/Hero";
 export * from "./Input/Input";
 export * from "./LineChart/LineChart";

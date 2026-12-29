@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error summary · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<link rel="stylesheet" href="components/buttons.css?v=3">
+<script src="../theme-toggle.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 1180px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-16); }
+
+  .page-theme { position: fixed; top: var(--space-5); right: var(--space-5); z-index: 100; display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); background: var(--color-background-surface); color: var(--color-foreground-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); transition: var(--transition-fast); }
+  .page-theme:hover { border-color: var(--color-border-strong); color: var(--color-foreground-default); background: var(--color-background-hover); }
+  .page-theme [data-theme-icon] { font-size: var(--fs-md); line-height: 1; }
+
+  .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-7); border-bottom: 1px solid var(--color-border-default); margin-bottom: var(--space-10); }
+  .doc-header h1 { font-size: var(--fs-6xl); font-weight: var(--w-bold); letter-spacing: var(--ls-display); margin: 0 0 var(--space-3); }
+  .doc-header p { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 60ch; }
+  .doc-meta-pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); border: 1px solid var(--color-feedback-success-border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap; }
+  .doc-meta-pill i, .doc-meta-pill svg { width: var(--icon-xs); height: var(--icon-xs); stroke-width: var(--icon-stroke); }
+
+  .doc-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-4); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--space-10); box-shadow: var(--shadow-xs); }
+  .doc-nav a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); color: var(--color-foreground-secondary); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--w-regular); transition: var(--transition-fast); }
+  .doc-nav a:hover { background: var(--color-background-hover); color: var(--color-foreground-default); }
+
+  .doc-section { margin-bottom: var(--space-12); scroll-margin-top: var(--space-8); }
+  .doc-section h2 { font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .doc-section h2 .num { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-muted); letter-spacing: var(--ls-caps); margin-right: var(--space-3); vertical-align: 0.25em; }
+  .doc-section > p.lead { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); max-width: 70ch; margin: 0 0 var(--space-7); }
+
+  .spec { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-6); box-shadow: var(--shadow-xs); }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-head h3 { font-size: var(--fs-xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .spec-head h3 code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-accent); background: color-mix(in srgb, var(--color-brand-secondary-500) 12%, transparent); padding: var(--space-1) var(--space-3); border-radius: var(--radius-xs); margin-left: var(--space-3); vertical-align: 2px; }
+  .spec-head p { font-size: var(--fs-md); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 56ch; }
+  .spec-tag { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); white-space: nowrap; flex-shrink: 0; }
+  .spec-body { padding: var(--space-7) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
+
+  .demo-label { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-3); }
+
+  .map { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .map th, .map td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .map th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); }
+  .map td code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .map td:last-child { color: var(--color-foreground-secondary); }
+
+  .code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); line-height: var(--lh-relaxed); color: var(--color-foreground-secondary); background: var(--color-background-subtle); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: var(--space-4) var(--space-5); white-space: pre; overflow-x: auto; }
+  .code .t { color: var(--color-foreground-accent); }
+  .code .c { color: var(--color-foreground-muted); }
+
+  .doc-foot { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); font-size: var(--fs-sm); color: var(--color-foreground-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+  .doc-foot a { color: var(--color-foreground-accent); text-decoration: none; font-weight: var(--w-regular); }
+  /* API summary + agentic contract tables */
+  .api { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); margin-bottom: var(--space-8); box-shadow: var(--shadow-xs); }
+  .api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-5) var(--space-6); }
+  .api-k { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-3); }
+  .api-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .api-tags code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); color: var(--color-foreground-accent); background: var(--color-brand-subtle); padding: 2px var(--space-2); border-radius: var(--radius-2xs); }
+  .api-prefer { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .api-prefer strong { color: var(--color-foreground-brand); }
+  .api-prefer code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .cls { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .cls th, .cls td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .cls thead th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); }
+  .cls tbody td:first-child { width: 34%; color: var(--color-foreground-default); }
+  .cls tbody td:last-child { color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .cls tr:last-child td { border-bottom: 0; }
+  .cls code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+</style>
+</head>
+<body>
+<a class="doc-back" href="index.html"><i data-lucide="arrow-left"></i>Design system</a>
+
+<button class="page-theme" data-theme-toggle aria-label="Toggle theme">
+  <span data-theme-icon aria-hidden="true">☾</span>
+  <span data-theme-label>Dark</span>
+</button>
+
+<main class="doc">
+
+  <header class="doc-header">
+    <div>
+      <h1>Error summary</h1>
+      <p>After a failed submit, lists every invalid field at the top of the form. Each item is a link that moves focus to its field.</p>
+    </div>
+  </header>
+
+  <script type="application/json" id="ds-api">{"component":"ErrorSummary","import":"const { ErrorSummary, focusErrorField } = ATTRUS","cssClass":".error-summary","status":"ready","intent":"Lists all invalid fields of a form after a submit attempt, with links to each.","variants":["one error","several errors"],"props":[{"name":"errors","type":"FieldError[]","required":true,"note":"{ fieldId, message }; empty renders nothing"},{"name":"title","type":"React.ReactNode","required":false,"note":"Default 'Fix N field(s) before continuing'"}],"useWhen":["A form with more than one field was submitted and failed"],"useInstead":[{"when":"A single field is checked while typing","use":"Input error/hint"},{"when":"The failure is not tied to a field","use":"Callout danger"}],"antiPatterns":["Showing it before the first submit","Removing the message under the field","Items that are not links"],"constraints":["One per form, first child of the form or dialog body","Item order follows field order"],"behaviour":{"shippedInTsx":["role=alert and aria-labelledby","Renders nothing with no errors","Link click opens closed details, focuses the field or the first control inside it","focusErrorField(id) for the submit handler"],"cssOnlyMustImplement":["role=alert and aria-labelledby","Remove or hide the block with no errors","On failed submit, focus the first invalid field","Update title count and list as errors are fixed","aria-invalid and aria-describedby on each field","A field id that is a group wrapper needs tabindex=-1","Open a closed details that holds an invalid field"],"presentationalOnly":["The icon; meaning comes from the title text"]}}</script>
+
+  <section class="doc-section" id="variants">
+    <h2><span class="num">01</span>Variants</h2>
+    <p class="lead">One error and several errors. With no errors the block is not in the page.</p>
+
+    <div class="demo-label">One error</div>
+    <div class="error-summary" role="alert" aria-labelledby="es-one">
+      <p class="error-summary-title" id="es-one"><i data-lucide="circle-alert" aria-hidden="true"></i>Fix 1 field before continuing</p>
+      <ul><li><a href="#f-name">Enter a name.</a></li></ul>
+    </div>
+
+    <div class="demo-label">Several errors, long message</div>
+    <div class="error-summary" role="alert" aria-labelledby="es-many">
+      <p class="error-summary-title" id="es-many"><i data-lucide="circle-alert" aria-hidden="true"></i>Fix 3 fields before continuing</p>
+      <ul>
+        <li><a href="#f-name">Enter a name.</a></li>
+        <li><a href="#f-limit">Enter a monthly limit greater than zero, using only digits, with no currency symbol, separators or spaces.</a></li>
+        <li><a href="#f-channels">Choose at least one channel.</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc-section" id="live">
+    <h2><span class="num">02</span>Submit, fix, update</h2>
+    <p class="lead">Submit the empty form: focus goes to the first invalid field. Each fix removes its item; the last one removes the block. The script on this page is the behaviour a consumer without React has to provide.</p>
+
+    <form id="demo" novalidate style="display:flex;flex-direction:column;gap:var(--space-4)">
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input class="input" id="f-name" required data-msg="Enter a name.">
+      </div>
+      <div class="field">
+        <label for="f-limit">Monthly limit</label>
+        <input class="input" id="f-limit" inputmode="numeric" required data-msg="Enter a monthly limit.">
+      </div>
+      <details>
+        <summary>Advanced</summary>
+        <div class="field">
+          <label for="f-note">Note</label>
+          <input class="input" id="f-note" required data-msg="Enter a note.">
+        </div>
+      </details>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start">Save</button>
+    </form>
+  </section>
+
+  <section class="doc-section" id="markup">
+    <h2><span class="num">03</span>Markup</h2>
+<pre class="code">&lt;div class="error-summary" role="alert" aria-labelledby="signup-errors"&gt;
+  &lt;p class="error-summary-title" id="signup-errors"&gt;
+    &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;Fix 2 fields before continuing
+  &lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#name"&gt;Enter a name.&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#team"&gt;Choose a team.&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;input class="input is-error" id="name" aria-invalid="true" aria-describedby="name-error"&gt;
+&lt;span class="help is-error" id="name-error"&gt;Enter a name.&lt;/span&gt;
+
+&lt;!-- A group of controls: the link targets the wrapper --&gt;
+&lt;div id="team" role="group" aria-label="Team" tabindex="-1"&gt;…&lt;/div&gt;</pre>
+    <p class="lead">The link is a plain <code>href="#field-id"</code>: the browser focuses a focusable target without script. A group wrapper needs <code>tabindex="-1"</code>. Keep a <code>&lt;details&gt;</code> with an invalid field <code>open</code>, because not every browser opens it on navigation. A client router that owns the URL hash must handle the click and call <code>focus()</code>.</p>
+  </section>
+
+</main>
+
+<script>
+  lucide.createIcons();
+  (function () {
+    var form = document.getElementById('demo');
+    var tried = false;
+
+    function paint() {
+      var old = form.querySelector('.error-summary');
+      var invalid = [].filter.call(form.querySelectorAll('[required]'), function (f) { return !f.value.trim(); });
+      form.querySelectorAll('[required]').forEach(function (f) {
+        var bad = invalid.indexOf(f) !== -1;
+        f.classList.toggle('is-error', bad);
+        f.setAttribute('aria-invalid', String(bad));
+      });
+      if (!invalid.length) { if (old) old.remove(); return invalid; }
+      var box = old || document.createElement('div');
+      box.className = 'error-summary';
+      box.setAttribute('role', 'alert');
+      box.setAttribute('aria-labelledby', 'es-demo');
+      var html = '<p class="error-summary-title" id="es-demo">Fix ' + invalid.length + (invalid.length === 1 ? ' field' : ' fields') + ' before continuing</p><ul>' +
+        invalid.map(function (f) { return '<li><a href="#' + f.id + '">' + f.dataset.msg + '</a></li>'; }).join('') + '</ul>';
+      if (box.innerHTML !== html) box.innerHTML = html;
+      if (!old) form.prepend(box);
+      return invalid;
+    }
+
+    function focusField(field) {
+      var details = field.closest('details');
+      if (details) details.open = true;
+      field.focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      tried = true;
+      var invalid = paint();
+      if (invalid.length) focusField(invalid[0]);
+    });
+    form.addEventListener('input', function () { if (tried) paint(); });
+    form.addEventListener('click', function (e) {
+      var link = e.target.closest('.error-summary a');
+      if (!link) return;
+      e.preventDefault();
+      focusField(document.getElementById(link.hash.slice(1)));
+    });
+  })();
+</script>
+
+</body>
+</html>
