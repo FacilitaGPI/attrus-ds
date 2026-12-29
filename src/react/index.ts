@@ -27,6 +27,7 @@ export * from "./Input/Input";
 export * from "./LineChart/LineChart";
 export * from "./Modal/Modal";
 export * from "./NumberInput/NumberInput";
+export * from "./NumberedSection/NumberedSection";
 export * from "./Panel/Panel";
 export * from "./Pill/Pill";
 export * from "./SearchPill/SearchPill";
