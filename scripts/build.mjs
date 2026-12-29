@@ -19,6 +19,7 @@
  *   dist/tokens/*.json         -> machine-readable token export
  *   dist/assets/**             -> brand logos, icons, country flags (SVG)
  *   dist/react/**              -> typed React components (TSX source + .d.ts)
+ *   dist/email/*.html          -> transactional email layout, tokens resolved
  */
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -207,6 +208,31 @@ if (fs.existsSync(reactSrc)) {
   countFiles(reactSrc);
 }
 
+/* --------------------------------------------------------------- 8. email */
+// Mail clients read no CSS variables: src/email/layout.html is written with
+// var(--token) and resolved here to the light Enterprise values, one file per
+// badge tone. An unknown or non-literal token fails the build.
+const EMAIL_TONES = { information: "info", alert: "warning", error: "danger", success: "success" };
+const emailTokens = new Map();
+for (const name of ["palette", "color-semantic", "radius", "shape", "spacing", "typography"]) {
+  const css = read(path.join(src, "tokens", `${name}.css`)).replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, key, value] of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) emailTokens.set(key, value.trim());
+}
+const resolveToken = (key) => {
+  const value = emailTokens.get(key);
+  if (value === undefined || /(?:color-mix|calc)\(/.test(value)) {
+    throw new Error(`Email layout: ${key} is missing or has no static value`);
+  }
+  return value.replace(/var\((--[\w-]+)\)/g, (_, inner) => resolveToken(inner));
+};
+const emailLayout = read(path.join(src, "email", "layout.html"));
+for (const [variant, tone] of Object.entries(EMAIL_TONES)) {
+  const html = emailLayout
+    .replaceAll("{{tone}}", tone)
+    .replace(/var\((--[\w-]+)\)/g, (_, key) => resolveToken(key));
+  write(path.join(dist, "email", `${variant}.html`), html);
+}
+
 /* ------------------------------------------------------------------ report */
 const fontCount = FONTS.reduce((n, f) => n + f.faces.length, 0);
 console.log("Built dist/:");
@@ -217,4 +243,5 @@ console.log(`  css/index.css       (full bundle)`);
 console.log(`  fonts/              (${fontCount} woff2 + licenses)`);
 console.log(`  tokens/             (json export)`);
 console.log(`  assets/             (svg)`);
+console.log(`  email/              (${Object.keys(EMAIL_TONES).length} static layouts)`);
 console.log(`  react/              (${reactComponents} components, ${reactFiles} source files)`);
