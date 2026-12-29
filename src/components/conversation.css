@@ -16,6 +16,7 @@
 
    .msg-text keeps line breaks: write it with no indentation inside.
    States: .is-streaming · .is-error · .is-concealed
+   .conversation.is-authors-hidden: authors for screen readers only
    Markup, ARIA and behaviour: preview/conversation.html
    ============================================================ */
 
@@ -54,8 +55,8 @@
 .msg-user { align-self: flex-end; align-items: flex-end; }
 .msg-head { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--fs-xs); color: var(--color-foreground-muted); }
 .msg-author { font-weight: var(--w-bold); }
-/* Live conversation (role=log): the author is for screen readers only */
-.conversation-log[role="log"] .msg-author {
+/* One person and one agent: the author is for screen readers only */
+.conversation.is-authors-hidden .msg-author {
   position: absolute;
   width: 1px;
   height: 1px;

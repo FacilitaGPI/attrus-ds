@@ -81,6 +81,61 @@ describe('Conversation log', () => {
     expect(document.querySelector('.msg-foot')!.getAttribute('aria-live')).toBe('off');
   });
 
+  const answers = (...list: Array<Partial<React.ComponentProps<typeof ConversationMessage>> & { id: string }>) => (
+    <Conversation composer={composer}>
+      {list.map(({ id, ...props }) => (
+        <ConversationMessage key={id} from="agent" author="Agent" {...props}>{props.children ?? id}</ConversationMessage>
+      ))}
+    </Conversation>
+  );
+  const status = () => document.querySelector('section > [role="status"]')!.textContent;
+
+  it.each([['with partial text', 'The rel'], ['before any text', '']])('announces why an answer failed %s', (_name, text) => {
+    const { rerender } = render(answers({ id: 'a', streaming: true, children: text }));
+    rerender(answers({ id: 'a', children: text, error: 'The answer failed' }));
+    expect(status()).toBe('The answer failed');
+  });
+
+  it('announces every answer that ends in the same render', () => {
+    const { rerender } = render(answers({ id: 'A', streaming: true }, { id: 'B', streaming: true }));
+    rerender(answers({ id: 'A' }, { id: 'B' }));
+    expect(status()).toBe('A B');
+  });
+
+  it('empties the status when the next answer starts', () => {
+    const { rerender } = render(answers({ id: 'A', streaming: true }));
+    rerender(answers({ id: 'A' }));
+    expect(status()).toBe('A');
+    rerender(answers({ id: 'A' }, { id: 'B', streaming: true }));
+    expect(status()).toBe('');
+  });
+
+  it('never announces an answer removed while streaming', () => {
+    const { rerender } = render(answers({ id: 'A', streaming: true }, { id: 'B', streaming: true }));
+    rerender(answers({ id: 'B' }));
+    expect(status()).toBe('B');
+  });
+
+  it.each([
+    ['concealed', answers({ id: 'a', concealed: true, children: SECRET })],
+    ['removed', answers()],
+  ])('keeps no announced text once the message is %s', (_name, after) => {
+    const { rerender } = render(answers({ id: 'a', streaming: true, children: SECRET }));
+    rerender(answers({ id: 'a', children: SECRET }));
+    expect(status()).toBe(SECRET);
+    rerender(after);
+    expect(status()).toBe('');
+    expect(document.body.innerHTML).not.toContain(SECRET);
+  });
+
+  it('shows authors unless asked to keep them for screen readers', () => {
+    const section = () => document.querySelector('section')!.className;
+    const { rerender } = render(<Conversation composer={composer} />);
+    expect(section()).toBe('conversation');
+    rerender(<Conversation composer={composer} hideAuthors />);
+    expect(section()).toBe('conversation is-authors-hidden');
+  });
+
   it('accepts block content in a message', () => {
     const error = jest.spyOn(console, 'error');
     render(<ConversationMessage from="agent" author="Agent"><ul><li>a</li></ul></ConversationMessage>);

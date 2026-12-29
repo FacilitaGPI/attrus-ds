@@ -11,26 +11,35 @@ export type { ConversationComposerProps, ConversationGroupProps, ConversationMes
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
 export const Conversation: React.FC<ConversationProps> = ({
-  label = 'Conversation', busy = false, empty, composer, className, children, ...rest
+  label = 'Conversation', busy = false, hideAuthors = false, empty, composer, className, children, ...rest
 }) => {
   // Only a conversation with a composer receives new messages; history must not be announced.
   const live = composer != null;
   const log = React.useRef<HTMLDivElement>(null);
   const streaming = React.useRef<Element[]>([]);
+  const spoken = React.useRef<Element[]>([]);
   const [announcement, setAnnouncement] = React.useState('');
 
-  // A streaming message is aria-live=off: speak its text once, when it stops streaming.
+  // A streaming message is aria-live=off: speak it once, when it stops streaming.
+  // The status must not keep text that was concealed or removed afterwards.
   React.useEffect(() => {
+    const gone = (msg: Element) => !msg.isConnected || msg.classList.contains('is-concealed');
     const now = Array.from(log.current!.querySelectorAll('.msg.is-streaming'));
-    const done = streaming.current.find((msg) => msg.isConnected && !now.includes(msg));
+    const done = streaming.current.filter((msg) => !now.includes(msg) && !gone(msg));
     const started = now.some((msg) => !streaming.current.includes(msg));
     streaming.current = now;
-    if (done) setAnnouncement(done.querySelector('.msg-error, .msg-text')?.textContent ?? '');
-    else if (started) setAnnouncement('');
+    if (done.length) {
+      spoken.current = done;
+      // Two queries: a selector list would return the text, which comes before the error.
+      setAnnouncement(done.map((msg) => (msg.querySelector('.msg-error') ?? msg.querySelector('.msg-text'))?.textContent ?? '').join(' '));
+    } else if (started || spoken.current.some(gone)) {
+      spoken.current = [];
+      setAnnouncement('');
+    }
   });
 
   return (
-    <section {...rest} className={cx('conversation', className)}>
+    <section {...rest} className={cx('conversation', hideAuthors && 'is-authors-hidden', className)}>
       <div ref={log} className="conversation-log" role={live ? 'log' : 'region'} aria-label={label} aria-busy={busy || undefined} tabIndex={0}>
         {React.Children.toArray(children).length ? children : empty != null && <p className="conversation-empty">{empty}</p>}
       </div>

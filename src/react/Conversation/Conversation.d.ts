@@ -5,6 +5,8 @@ export interface ConversationProps extends React.HTMLAttributes<HTMLElement> {
   label?: string;
   /** An answer is arriving: sets aria-busy on the message list. */
   busy?: boolean;
+  /** Authors are for screen readers only, for a chat of one person and one agent. Default false. */
+  hideAuthors?: boolean;
   /** Shown when there are no children. */
   empty?: React.ReactNode;
   /** A ConversationComposer: the list is then role=log. Leave it out to show history only (role=region). */
@@ -19,7 +21,10 @@ export interface ConversationMessageProps extends React.HTMLAttributes<HTMLEleme
   time?: React.ReactNode;
   /** Status of the message, in its header, for example a pill. */
   badge?: React.ReactNode;
-  /** The answer is still arriving. */
+  /**
+   * The answer is still arriving. Its end is announced only if Conversation renders in that change:
+   * keep this state, concealed and the message list in the component that renders Conversation.
+   */
   streaming?: boolean;
   /** Why the message failed. */
   error?: React.ReactNode;
