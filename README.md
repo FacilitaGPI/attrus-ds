@@ -80,7 +80,8 @@ Available component stylesheets:
 
 `buttons` · `callout` · `cards` · `combobox` · `empty-states` · `inputs` ·
 `number-input` · `overlays` · `primitives` · `sidebar` · `smart-search` ·
-`status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar`
+`status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` ·
+`version-compare`
 
 ### React components
 
@@ -110,7 +111,8 @@ so plain HTML consumers and React consumers render identically.
 Component roster: `Button` · `Pill` · `Callout` · `Tabs` · `Input` ·
 `SearchPill` · `Card` · `DataTable` · `Atoms` (Money/Metric/Avatar/Eyebrow/Flag/
 Divider…) · `Stepper` · `NumberInput` · `Combobox` · `SmartSearch` · `Toast` ·
-`Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar`.
+`Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar` ·
+`VersionCompare`.
 
 ### Fonts
 

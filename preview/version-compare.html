@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version compare · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="../theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 1180px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-16); }
+
+  .page-theme { position: fixed; top: var(--space-5); right: var(--space-5); z-index: 100; display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); background: var(--color-background-surface); color: var(--color-foreground-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); transition: var(--transition-fast); }
+  .page-theme:hover { border-color: var(--color-border-strong); color: var(--color-foreground-default); background: var(--color-background-hover); }
+  .page-theme [data-theme-icon] { font-size: var(--fs-md); line-height: 1; }
+
+  .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-7); border-bottom: 1px solid var(--color-border-default); margin-bottom: var(--space-10); }
+  .doc-header h1 { font-size: var(--fs-6xl); font-weight: var(--w-bold); letter-spacing: var(--ls-display); margin: 0 0 var(--space-3); }
+  .doc-header p { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 60ch; }
+  .doc-meta-pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); border: 1px solid var(--color-feedback-success-border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap; }
+  .doc-meta-pill i, .doc-meta-pill svg { width: var(--icon-xs); height: var(--icon-xs); stroke-width: var(--icon-stroke); }
+
+  .doc-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-4); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--space-10); box-shadow: var(--shadow-xs); }
+  .doc-nav a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); color: var(--color-foreground-secondary); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--w-regular); transition: var(--transition-fast); }
+  .doc-nav a:hover { background: var(--color-background-hover); color: var(--color-foreground-default); }
+
+  .doc-section { margin-bottom: var(--space-12); scroll-margin-top: var(--space-8); }
+  .doc-section h2 { font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .doc-section h2 .num { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-muted); letter-spacing: var(--ls-caps); margin-right: var(--space-3); vertical-align: 0.25em; }
+  .doc-section > p.lead { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); max-width: 70ch; margin: 0 0 var(--space-7); }
+
+  .spec { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-6); box-shadow: var(--shadow-xs); }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-head h3 { font-size: var(--fs-xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .spec-head h3 code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-accent); background: color-mix(in srgb, var(--color-brand-secondary-500) 12%, transparent); padding: var(--space-1) var(--space-3); border-radius: var(--radius-xs); margin-left: var(--space-3); vertical-align: 2px; }
+  .spec-head p { font-size: var(--fs-md); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 56ch; }
+  .spec-tag { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); white-space: nowrap; flex-shrink: 0; }
+  .spec-body { padding: var(--space-7) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
+
+  .demo-label { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-3); }
+
+  .map { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .map th, .map td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .map th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); }
+  .map td code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .map td:last-child { color: var(--color-foreground-secondary); }
+
+  .code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); line-height: var(--lh-relaxed); color: var(--color-foreground-secondary); background: var(--color-background-subtle); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: var(--space-4) var(--space-5); white-space: pre; overflow-x: auto; }
+  .code .t { color: var(--color-foreground-accent); }
+  .code .c { color: var(--color-foreground-muted); }
+
+  .doc-foot { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); font-size: var(--fs-sm); color: var(--color-foreground-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+  .doc-foot a { color: var(--color-foreground-accent); text-decoration: none; font-weight: var(--w-regular); }
+  /* API summary + agentic contract tables */
+  .api { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); margin-bottom: var(--space-8); box-shadow: var(--shadow-xs); }
+  .api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-5) var(--space-6); }
+  .api-k { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-3); }
+  .api-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .api-tags code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); color: var(--color-foreground-accent); background: var(--color-brand-subtle); padding: 2px var(--space-2); border-radius: var(--radius-2xs); }
+  .api-prefer { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .api-prefer strong { color: var(--color-foreground-brand); }
+  .api-prefer code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .cls { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .cls th, .cls td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .cls thead th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); }
+  .cls tbody td:first-child { width: 34%; color: var(--color-foreground-default); }
+  .cls tbody td:last-child { color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .cls tr:last-child td { border-bottom: 0; }
+  .cls code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+</style>
+</head>
+<body>
+<button class="page-theme" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Dark</span></button>
+<main class="doc">
+  <header class="doc-header">
+    <div>
+      <h1>Version compare</h1>
+      <p>Two versions of a configuration side by side, part by part, with removed and added marked in text and a confirmed restore.</p>
+    </div>
+  </header>
+  <script type="application/json" id="ds-api">{"component": "VersionCompare", "import": "const { VersionCompare } = ATTRUS", "cssClass": ".version-compare", "status": "stable", "intent": "Two versions of a configuration, part by part. Receives parts already compared; never computes a diff.", "variants": ["full", "onlyDifferences"], "props": [{"name": "title", "type": "React.ReactNode", "required": true}, {"name": "versions", "type": "Array<{ value: string; label: string }>", "required": true}, {"name": "from", "type": "string", "required": true}, {"name": "to", "type": "string", "required": true}, {"name": "onFromChange", "type": "(value: string) => void", "required": true}, {"name": "onToChange", "type": "(value: string) => void", "required": true}, {"name": "parts", "type": "VersionPart[]", "required": true}, {"name": "onlyDifferences", "type": "boolean", "required": false}, {"name": "loading", "type": "boolean", "required": false}, {"name": "error", "type": "React.ReactNode", "required": false}, {"name": "onRetry", "type": "() => void", "required": false}, {"name": "onRestore", "type": "() => void", "required": false}, {"name": "restoreDisabledReason", "type": "string", "required": false}, {"name": "labels", "type": "Partial<VersionCompareLabels>", "required": false}]}</script>
+  <section class="doc-section" id="full">
+    <h2><span class="num">01</span>Full content</h2>
+    <p class="lead">Every part, with the unchanged ones. Open the restore button to see the confirmation.</p>
+    <section class="card version-compare" aria-labelledby="vc1-title">
+      <div class="card-header"><h3 class="card-header-title" id="vc1-title">Compare versions</h3></div>
+      <div class="version-compare-controls">
+        <div class="field"><label for="vc1-from">From</label><div class="select"><select class="input input-sm" id="vc1-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+        <div class="field"><label for="vc1-to">To</label><div class="select"><select class="input input-sm" id="vc1-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      </div>
+      <div class="dt-responsive">
+        <table class="dt" aria-labelledby="vc1-title">
+          <thead><tr><th scope="col">Part</th><th scope="col">Version 3</th><th scope="col">Version 4</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr data-change="changed">
+            <th scope="row">Instructions</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><del><span class="sr-only">Removed: </span>Read the new ticket and add an internal note.</del></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><ins><span class="sr-only">Added: </span>Read the new ticket, add an internal note and set its priority.
+Never answer the customer.</ins></div></td>
+            <td data-label="Change"><span class="pill warning"><span class="pill-label">Changed</span></span></td>
+          </tr>
+          <tr data-change="added">
+            <th scope="row">Schedule</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><span aria-hidden="true">—</span><span class="sr-only">Not present</span></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><ins><span class="sr-only">Added: </span>Every day at 09:00</ins></div></td>
+            <td data-label="Change"><span class="pill success"><span class="pill-label">Added</span></span></td>
+          </tr>
+          <tr data-change="removed">
+            <th scope="row">Events</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><del><span class="sr-only">Removed: </span>Ticket created</del></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><span aria-hidden="true">—</span><span class="sr-only">Not present</span></div></td>
+            <td data-label="Change"><span class="pill danger"><span class="pill-label">Removed</span></span></td>
+          </tr>
+          <tr data-change="same">
+            <th scope="row">Model</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value">Default model</div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value">Default model</div></td>
+            <td data-label="Change"><span class="pill neutral"><span class="pill-label">Same</span></span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer version-compare-restore">
+        <details>
+          <summary class="btn btn-secondary btn-sm">Restore Version 3</summary>
+          <p>Restoring saves the old content as a new version, which needs approval.</p>
+          <button type="button" class="btn btn-primary btn-sm">Confirm restore</button>
+        </details>
+      </div>
+    </section>
+  </section>
+  <section class="doc-section" id="differences">
+    <h2><span class="num">02</span>Only differences</h2>
+    <p class="lead">Same markup plus <code>.is-differences-only</code>.</p>
+    <section class="card version-compare is-differences-only" aria-labelledby="vc2-title">
+      <div class="card-header"><h3 class="card-header-title" id="vc2-title">Compare versions</h3></div>
+      <div class="version-compare-controls">
+        <div class="field"><label for="vc2-from">From</label><div class="select"><select class="input input-sm" id="vc2-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+        <div class="field"><label for="vc2-to">To</label><div class="select"><select class="input input-sm" id="vc2-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      </div>
+      <div class="dt-responsive">
+        <table class="dt" aria-labelledby="vc2-title">
+          <thead><tr><th scope="col">Part</th><th scope="col">Version 3</th><th scope="col">Version 4</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr data-change="changed">
+            <th scope="row">Instructions</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><del><span class="sr-only">Removed: </span>Read the new ticket and add an internal note.</del></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><ins><span class="sr-only">Added: </span>Read the new ticket, add an internal note and set its priority.
+Never answer the customer.</ins></div></td>
+            <td data-label="Change"><span class="pill warning"><span class="pill-label">Changed</span></span></td>
+          </tr>
+          <tr data-change="added">
+            <th scope="row">Schedule</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><span aria-hidden="true">—</span><span class="sr-only">Not present</span></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><ins><span class="sr-only">Added: </span>Every day at 09:00</ins></div></td>
+            <td data-label="Change"><span class="pill success"><span class="pill-label">Added</span></span></td>
+          </tr>
+          <tr data-change="removed">
+            <th scope="row">Events</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><del><span class="sr-only">Removed: </span>Ticket created</del></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><span aria-hidden="true">—</span><span class="sr-only">Not present</span></div></td>
+            <td data-label="Change"><span class="pill danger"><span class="pill-label">Removed</span></span></td>
+          </tr>
+          <tr data-change="same">
+            <th scope="row">Model</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value">Default model</div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value">Default model</div></td>
+            <td data-label="Change"><span class="pill neutral"><span class="pill-label">Same</span></span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer version-compare-restore">
+        <details>
+          <summary class="btn btn-secondary btn-sm">Restore Version 3</summary>
+          <p>Restoring saves the old content as a new version, which needs approval.</p>
+          <button type="button" class="btn btn-primary btn-sm">Confirm restore</button>
+        </details>
+      </div>
+    </section>
+  </section>
+  <section class="doc-section" id="none">
+    <h2><span class="num">03</span>No differences</h2>
+    <p class="lead">Every part is the same. With only differences, leave the table out.</p>
+    <section class="card version-compare is-differences-only" aria-labelledby="vc3-title">
+      <div class="card-header"><h3 class="card-header-title" id="vc3-title">Compare versions</h3></div>
+      <div class="version-compare-controls">
+        <div class="field"><label for="vc3-from">From</label><div class="select"><select class="input input-sm" id="vc3-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+        <div class="field"><label for="vc3-to">To</label><div class="select"><select class="input input-sm" id="vc3-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      </div>
+      <div class="version-compare-state" role="status">No differences between these versions.</div>
+    </section>
+  </section>
+  <section class="doc-section" id="loading">
+    <h2><span class="num">04</span>Loading</h2>
+    <p class="lead">No rows and no restore while the comparison loads.</p>
+    <section class="card version-compare" aria-labelledby="vc4-title">
+      <div class="card-header"><h3 class="card-header-title" id="vc4-title">Compare versions</h3></div>
+      <div class="version-compare-controls">
+        <div class="field"><label for="vc4-from">From</label><div class="select"><select class="input input-sm" id="vc4-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+        <div class="field"><label for="vc4-to">To</label><div class="select"><select class="input input-sm" id="vc4-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      </div>
+      <div class="skeleton-group version-compare-state" role="status" aria-busy="true"><span class="sr-only">Loading comparison</span><span class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></span></div>
+    </section>
+  </section>
+  <section class="doc-section" id="error">
+    <h2><span class="num">05</span>Error</h2>
+    <p class="lead">A danger callout with a retry button. No rows and no restore.</p>
+    <section class="card version-compare" aria-labelledby="vc5-title">
+      <div class="card-header"><h3 class="card-header-title" id="vc5-title">Compare versions</h3></div>
+      <div class="version-compare-controls">
+        <div class="field"><label for="vc5-from">From</label><div class="select"><select class="input input-sm" id="vc5-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+        <div class="field"><label for="vc5-to">To</label><div class="select"><select class="input input-sm" id="vc5-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      </div>
+      <div class="version-compare-state">
+        <div class="callout callout-danger" role="alert"><div class="callout-content"><div class="callout-body">Could not load the comparison.</div><div class="callout-actions"><button type="button" class="btn btn-secondary btn-sm">Try again</button></div></div></div>
+      </div>
+    </section>
+  </section>
+  <section class="doc-section" id="disabled">
+    <h2><span class="num">06</span>Restore disabled</h2>
+    <p class="lead">A disabled button and the reason in visible text, tied by <code>aria-describedby</code>. No <code>details</code>.</p>
+    <section class="card version-compare" aria-labelledby="vc6-title">
+      <div class="card-header"><h3 class="card-header-title" id="vc6-title">Compare versions</h3></div>
+      <div class="version-compare-controls">
+        <div class="field"><label for="vc6-from">From</label><div class="select"><select class="input input-sm" id="vc6-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+        <div class="field"><label for="vc6-to">To</label><div class="select"><select class="input input-sm" id="vc6-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      </div>
+      <div class="dt-responsive">
+        <table class="dt" aria-labelledby="vc6-title">
+          <thead><tr><th scope="col">Part</th><th scope="col">Version 3</th><th scope="col">Version 4</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr data-change="changed">
+            <th scope="row">Instructions</th>
+            <td class="version-compare-cell" data-label="Version 3"><div class="version-compare-value"><del><span class="sr-only">Removed: </span>Read the new ticket and add an internal note.</del></div></td>
+            <td class="version-compare-cell" data-label="Version 4"><div class="version-compare-value"><ins><span class="sr-only">Added: </span>Read the new ticket, add an internal note and set its priority.
+Never answer the customer.</ins></div></td>
+            <td data-label="Change"><span class="pill warning"><span class="pill-label">Changed</span></span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer version-compare-restore">
+        <button type="button" class="btn btn-secondary btn-sm" disabled aria-describedby="vc6-reason">Restore Version 3</button>
+        <p id="vc6-reason">A change is already waiting for approval.</p>
+      </div>
+    </section>
+  </section>
+  <section class="doc-section" id="behaviour">
+    <h2><span class="num">07</span>Behaviour without React</h2>
+    <table class="cls"><tbody>
+      <tr><td>Compare</td><td>The server compares. Each <code>tr</code> takes <code>data-change="changed|added|removed|same"</code>, and the pill says it in words.</td></tr>
+      <tr><td>Marks</td><td>Old value in <code>del</code>, new value in <code>ins</code>, each starting with a <code>.sr-only</code> "Removed: " or "Added: ". The missing side shows a dash hidden from screen readers and a <code>.sr-only</code> "Not present".</td></tr>
+      <tr><td>Selects</td><td>On <code>change</code> (in LiveView, a form with <code>phx-change</code> around <code>.version-compare-controls</code>), render the new rows, column headers, <code>data-label</code>s and the restore text.</td></tr>
+      <tr><td>Confirmation</td><td>A native <code>details</code>: the summary opens it with Enter or Space, no script. The confirm button does the restore; disable or remove the block on submit (<code>phx-disable-with</code>) and render it closed afterwards. In LiveView keep it open across patches with <code>JS.ignore_attributes(["open"])</code>, and give it an <code>id</code> with the older version so another version starts closed.</td></tr>
+      <tr><td>Narrow screens</td><td>Below 560px of container width, <code>.dt-responsive</code> stacks each row. Every <code>td</code> needs its <code>data-label</code>.</td></tr>
+    </tbody></table>
+  </section>
+</main>
+</body>
+</html>
