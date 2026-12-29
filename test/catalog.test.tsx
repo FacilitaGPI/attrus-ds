@@ -17,6 +17,14 @@ it.each(['preview/index.html', 'preview/components.html'])('%s has one card per 
   });
 });
 
+it('names the file at the foot of each new component card in components.html', () => {
+  const doc = new DOMParser().parseFromString(read('preview/components.html'), 'text/html');
+  // the cards added with this catalog update
+  ['email', 'flow-graph', 'instructions-editor', 'numbered-sections', 'secret', 'spend-limit', 'version-compare'].forEach((page) => {
+    expect(doc.querySelector(`a.ds-card[href="${page}.html"] .ds-card-foot`)?.textContent).toBe(`${page}.html`);
+  });
+});
+
 it('the README lists the stylesheet of every new component', () => {
   const list = read('README.md').split('Available component stylesheets:')[1].split('###')[0];
   // email is an HTML layout, not a stylesheet

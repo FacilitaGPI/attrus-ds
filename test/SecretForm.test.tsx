@@ -215,3 +215,14 @@ describe('CredentialOnce', () => {
     jest.useRealTimers();
   });
 });
+
+it.each([[{ disabled: true }], [{ status: 'sending' as const }]])('does not take focus from another field when a send fails (%j)', (busy) => {
+  const ui = (p: object) => <><input aria-label="Other" /><SecretForm {...props} {...p} /></>;
+  const { rerender } = render(ui({}));
+  fireEvent.input(screen.getByLabelText('Secret'), { target: { value: 'abc' } });
+  fireEvent.submit(screen.getByLabelText('Secret').closest('form')!);
+  rerender(ui(busy));
+  screen.getByLabelText('Other').focus();
+  rerender(ui({ error: 'Could not store it.' }));
+  expect(screen.getByLabelText('Other')).toHaveFocus();
+});

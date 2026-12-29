@@ -124,5 +124,6 @@ describe('numbered-sections.css', () => {
     expect(css).toMatch(/\.num-section-head \{ flex-wrap: nowrap;/);
     expect(css).toMatch(/\.num-section-head > \.pill \{ flex-shrink: 0; max-width: 40%; \}/);
     expect(css).toMatch(/\.disclosure > summary > \.pill \{[^}]*white-space: normal;/);
+    expect(css).toMatch(/\.disclosure > summary > \.pill \{[^}]*padding-block: 2px;/);
   });
 });

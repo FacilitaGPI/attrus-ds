@@ -51,13 +51,15 @@ export const SecretForm: React.FC<SecretFormProps> = ({
     previous.current = status;
   }, [status]);
 
-  // A server error that answers a send puts the person back on the field.
+  // A server error that answers a send puts the person back on the field,
+  // unless they have moved on to something outside the form.
   React.useEffect(() => {
     if (status === 'sending') {
       awaiting.current = true;
     } else if (status === 'fill' && !disabled && error && awaiting.current) {
       awaiting.current = false;
-      field.current?.focus();
+      const at = document.activeElement;
+      if (!at || at === document.body || field.current?.form?.contains(at)) field.current?.focus();
     }
   }, [status, error, disabled]);
 

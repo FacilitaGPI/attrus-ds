@@ -17,7 +17,8 @@
    the limit mark moves inside the bar and the fill runs past it.
    ================================================================ */
 
-.spend-limit {
+/* .card too, so stylesheet import order does not matter */
+.card.spend-limit {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

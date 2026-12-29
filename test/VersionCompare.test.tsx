@@ -215,6 +215,10 @@ describe('version-compare.css', () => {
     expect(css).toContain('.version-compare .version-compare-restore .btn { height: auto; min-height: var(--control-h-lg); }');
   });
 
+  it('keeps the lines of a wrapped restore button off its rounded border', () => {
+    expect(css).toMatch(/\.version-compare-restore \.btn \{[^}]*padding-block: var\(--space-2\);/);
+  });
+
   it('tints the whole cell when the columns are side by side', () => {
     const wide = css.slice(css.indexOf('@container (min-width: 560.02px)'));
     expect(wide).toContain('.version-compare-cell:has(del) { background: var(--color-feedback-danger-background); }');

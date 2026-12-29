@@ -69,7 +69,8 @@
   @starting-style { .admin .admin-nav.sb:popover-open { left: -280px; } }
   .admin .admin-nav.sb::backdrop { background: var(--color-scrim); }
   /* ::backdrop lets taps through to the page: this button takes them and closes */
-  .admin .admin-nav.sb:popover-open .admin-scrim { display: block; position: fixed; inset: 0 0 0 min(280px, 85vw); padding: 0; border: 0; background: transparent; }
+  .admin .admin-nav.sb:popover-open .admin-scrim { display: block; position: fixed; inset: 0 0 0 min(280px, 85vw); padding: 0; border: 0; background: transparent; transition: left var(--duration-base) var(--ease-standard); }
+  @starting-style { .admin .admin-nav.sb:popover-open .admin-scrim { left: 0; } }
   /* AppSidebar before it knows the viewport: never paint the desktop rail */
   .admin .admin-rail > .sb:not(.is-drawer) { display: none; }
 
@@ -104,5 +105,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .admin .admin-nav.sb, .admin .sb.sb-app { transition: none; }
+  .admin .admin-nav.sb, .admin .sb.sb-app, .admin .admin-nav.sb:popover-open .admin-scrim { transition: none; }
 }

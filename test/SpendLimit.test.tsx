@@ -135,6 +135,11 @@ describe('SpendLimit', () => {
 });
 
 describe('spend-limit.css', () => {
+  it('outranks .card whatever the import order', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../src/components/spend-limit.css'), 'utf8');
+    expect(css).toMatch(/^\.card\.spend-limit \{[^}]*display: flex;/m);
+  });
+
   it('keeps the lines of a wrapped pill off its rounded border', () => {
     const css = fs.readFileSync(path.join(__dirname, '../src/components/spend-limit.css'), 'utf8');
     expect(css.match(/\.spend-limit-head > \.pill \{([^}]*)\}/)![1]).toContain('padding-block: 2px;');

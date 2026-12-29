@@ -84,7 +84,7 @@
 }
 .version-compare-restore p { margin: 0; }
 /* a long version label wraps inside the button instead of widening the page */
-.version-compare-restore .btn { max-width: 100%; height: auto; min-height: var(--control-h-sm); white-space: normal; overflow-wrap: anywhere; }
+.version-compare-restore .btn { max-width: 100%; height: auto; min-height: var(--control-h-sm); padding-block: var(--space-2); white-space: normal; overflow-wrap: anywhere; }
 .version-compare-restore summary { list-style: none; box-sizing: border-box; }
 .version-compare-restore summary::-webkit-details-marker { display: none; }
 .version-compare-restore details > p { margin: var(--space-3) 0; }
