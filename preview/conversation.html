@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="../theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 860px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h1 { font-size: var(--fs-6xl); margin: 0 0 var(--space-3); }
+  .doc h2 { font-size: var(--fs-2xl); margin: var(--space-10) 0 var(--space-4); }
+  .demo { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--shape-container); }
+  pre { overflow-x: auto; padding: var(--space-5); background: var(--color-background-subtle); border-radius: var(--shape-container); font-size: var(--fs-sm); }
+  li { margin-bottom: var(--space-2); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <a href="index.html">← Back to catalog</a> · <button class="btn btn-ghost btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Conversation</h1>
+  <p>Messages between a person and an agent, the specialist conversations nested between turns, and a composer. Leave the composer out to show history.</p>
+
+  <h2>History with a specialist, hidden text and errors</h2>
+  <div class="demo">
+    <section class="conversation">
+      <div class="conversation-log" role="log" aria-label="Conversation" tabindex="0">
+        <article class="msg msg-user" tabindex="-1">
+          <header class="msg-head"><span class="msg-author">You</span> <span class="msg-time">09:15</span></header>
+          <div class="msg-body"><p class="msg-text">Which tickets are still open today?</p></div>
+        </article>
+        <details class="conversation-group" open>
+          <summary>Conversation with the research specialist · 2 messages</summary>
+          <div class="conversation-group-body">
+            <article class="msg msg-agent">
+              <header class="msg-head"><span class="msg-author">Agent asked the research specialist</span></header>
+              <div class="msg-body"><p class="msg-text">List the open tickets.</p></div>
+            </article>
+            <article class="msg msg-specialist">
+              <header class="msg-head"><span class="msg-author">Research specialist</span></header>
+              <div class="msg-body"><p class="msg-text">Two tickets are open:
+DEMO-101 and DEMO-102.</p></div>
+            </article>
+          </div>
+        </details>
+        <details class="conversation-group">
+          <summary>Conversation with the documentation specialist · collapsed</summary>
+          <div class="conversation-group-body">
+            <article class="msg msg-specialist">
+              <header class="msg-head"><span class="msg-author">Documentation specialist</span></header>
+              <div class="msg-body"><p class="msg-text">No related page.</p></div>
+            </article>
+          </div>
+        </details>
+        <article class="msg msg-agent">
+          <header class="msg-head"><span class="msg-author">Agent</span> <span class="msg-time">09:16</span></header>
+          <div class="msg-body"><p class="msg-text">DEMO-101 and DEMO-102 are open.</p></div>
+          <div class="msg-foot"><details><summary>Turn details</summary>Took 12 s · 3 tool uses</details></div>
+        </article>
+        <article class="msg msg-user is-concealed" tabindex="-1">
+          <header class="msg-head"><span class="msg-author">Customer</span> <span class="sr-only" role="status"></span></header>
+          <div class="msg-body"><span>Text hidden</span> <button type="button" class="btn btn-secondary btn-sm" data-demo-reveal>Show text</button></div>
+        </article>
+        <article class="msg msg-user is-error">
+          <header class="msg-head"><span class="msg-author">You</span></header>
+          <div class="msg-body"><p class="msg-text">And yesterday?</p></div>
+          <div class="msg-error">Not sent. <button type="button" class="btn btn-secondary btn-sm">Try again</button></div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <h2>Playground, answer arriving</h2>
+  <div class="demo">
+    <section class="conversation">
+      <div class="conversation-log" role="log" aria-label="Test conversation" aria-busy="true" tabindex="0">
+        <article class="msg msg-user">
+          <header class="msg-head"><span class="msg-author">You</span></header>
+          <div class="msg-body"><p class="msg-text">Summarise the last release.</p></div>
+        </article>
+        <article class="msg msg-agent is-streaming">
+          <header class="msg-head"><span class="msg-author">Agent</span></header>
+          <div class="msg-body"><p class="msg-text">The release added</p></div>
+        </article>
+      </div>
+      <form class="composer">
+        <label class="sr-only" for="c1">Message</label>
+        <textarea class="input" id="c1" rows="1" placeholder="Write a message" readonly></textarea>
+        <button type="submit" class="btn btn-primary is-loading" disabled>Send</button>
+      </form>
+    </section>
+  </div>
+
+  <h2>Empty, send failure, sending disabled</h2>
+  <div class="demo">
+    <section class="conversation">
+      <div class="conversation-log" role="log" aria-label="Empty conversation" tabindex="0">
+        <p class="conversation-empty">Send a message to test the agent.</p>
+      </div>
+      <form class="composer">
+        <label class="sr-only" for="c2">Message</label>
+        <textarea class="input" id="c2" rows="1" aria-describedby="c2-note">Hello</textarea>
+        <button type="submit" class="btn btn-primary">Send</button>
+        <p class="composer-note is-error" id="c2-note" role="alert">The message was not sent. Try again.</p>
+      </form>
+    </section>
+  </div>
+  <div class="demo">
+    <form class="composer">
+      <label class="sr-only" for="c3">Message</label>
+      <textarea class="input" id="c3" rows="1" aria-describedby="c3-note" disabled></textarea>
+      <button type="submit" class="btn btn-primary" disabled>Send</button>
+      <p class="composer-note" id="c3-note">Pick an agent to start.</p>
+    </form>
+  </div>
+
+  <h2>Markup</h2>
+<pre><code>&lt;section class="conversation"&gt;
+  &lt;div class="conversation-log" role="log" aria-label="Conversation" tabindex="0"&gt;
+    &lt;article class="msg msg-user|msg-agent|msg-specialist [is-streaming|is-error|is-concealed]" tabindex="-1"&gt;
+      &lt;header class="msg-head"&gt;&lt;span class="msg-author"&gt;You&lt;/span&gt; &lt;span class="msg-time"&gt;09:15&lt;/span&gt;&lt;/header&gt;
+      &lt;div class="msg-body"&gt;&lt;p class="msg-text"&gt;Text, no indentation inside&lt;/p&gt;&lt;/div&gt;
+      &lt;div class="msg-error"&gt;…&lt;/div&gt;   &lt;div class="msg-foot"&gt;…&lt;/div&gt;
+    &lt;/article&gt;
+    &lt;details class="conversation-group"&gt;
+      &lt;summary&gt;Conversation with …&lt;/summary&gt;
+      &lt;div class="conversation-group-body"&gt;…articles…&lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/div&gt;
+  &lt;form class="composer"&gt;
+    &lt;label class="sr-only" for="m"&gt;Message&lt;/label&gt;
+    &lt;textarea class="input" id="m" rows="1"&gt;&lt;/textarea&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Send&lt;/button&gt;
+    &lt;p class="composer-note [is-error]"&gt;…&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/section&gt;</code></pre>
+
+  <h2>Behaviour without React</h2>
+  <ul>
+    <li><strong>Order.</strong> The DOM order is the chronological order. Put each specialist group where the agent asked.</li>
+    <li><strong>Streaming.</strong> Append to the text of the same <code>.msg-text</code>. Keep <code>is-streaming</code> on the message and <code>aria-busy="true"</code> on the log until the answer ends, then remove both.</li>
+    <li><strong>Hidden text.</strong> Do not send the text to the browser: no hidden element, attribute or comment. On reveal, render the text, remove <code>is-concealed</code>, write "Text shown" into the message's <code>role="status"</code> element (it must already exist) and focus the message. If the view is recorded, say so in <code>.msg-foot</code>.</li>
+    <li><strong>Composer.</strong> The button submits. Enter adds a line; Ctrl or Cmd with Enter may call <code>form.requestSubmit()</code>. While sending, set <code>readonly</code> on the field and <code>disabled</code> plus <code>is-loading</code> on the button.</li>
+    <li><strong>Scroll.</strong> If the log has a fixed height, the consumer scrolls it to the newest message.</li>
+  </ul>
+
+  <script type="application/json" id="ds-api">{"component":"Conversation","import":"const { Conversation, ConversationMessage, ConversationGroup, ConversationComposer } = ATTRUS","cssClass":".conversation","status":"stable","intent":"A chronological log of messages between a person and agents, with nested specialist conversations and a composer.","variants":["msg-user","msg-agent","msg-specialist","is-streaming","is-error","is-concealed"],"props":[{"name":"label","type":"string","default":"Conversation","note":"Conversation: name of the log"},{"name":"busy","type":"boolean","default":"false","note":"Conversation: an answer is arriving"},{"name":"empty","type":"ReactNode"},{"name":"composer","type":"ReactNode","note":"Omit for history"},{"name":"from","type":"'user' | 'agent' | 'specialist'","note":"ConversationMessage, required"},{"name":"author","type":"ReactNode","note":"ConversationMessage, required"},{"name":"time","type":"ReactNode"},{"name":"streaming","type":"boolean","default":"false"},{"name":"error","type":"ReactNode"},{"name":"concealed","type":"boolean","default":"false","note":"Children are not rendered"},{"name":"onReveal","type":"() => void","note":"Renders the reveal button"},{"name":"concealedLabel","type":"string","default":"Text hidden"},{"name":"revealLabel","type":"string","default":"Show text"},{"name":"revealedAnnouncement","type":"string","default":"Text shown"},{"name":"footer","type":"ReactNode"},{"name":"title","type":"ReactNode","note":"ConversationGroup, required"},{"name":"defaultOpen","type":"boolean","default":"false","note":"ConversationGroup"},{"name":"value","type":"string","note":"ConversationComposer, required"},{"name":"onChange","type":"(value: string) => void","note":"ConversationComposer, required"},{"name":"onSubmit","type":"(value: string) => void","note":"ConversationComposer, required"},{"name":"placeholder","type":"string"},{"name":"sendLabel","type":"string","default":"Send"},{"name":"sending","type":"boolean","default":"false"},{"name":"disabled","type":"boolean","default":"false"},{"name":"note","type":"ReactNode"}],"useWhen":["The reader follows who said what, in order","A person tests or talks to an agent"],"useInstead":[{"when":"A list of conversations","use":"DataTable"},{"when":"A short notice","use":"Callout"}],"antiPatterns":["Hiding private text with CSS instead of not rendering it","A second component for specialist conversations","Indentation inside .msg-text"],"constraints":["Every message names its author","The DOM order is chronological"],"behaviour":{"shippedInTsx":["role=log with a name and aria-busy","Children are not rendered while concealed","Focus and announcement after a reveal","No send when blank, sending or disabled","Ctrl/Cmd+Enter sends"],"cssOnlyMustImplement":["The ARIA shown in the markup","Reveal focus and announcement","Submit guard","Scroll to the newest message"],"presentationalOnly":["The caret is decorative"]}}</script>
+</main>
+<script>
+  document.addEventListener('submit', function (e) { e.preventDefault(); });
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-demo-reveal]');
+    if (!button) return;
+    var msg = button.closest('.msg');
+    var text = document.createElement('p');
+    text.className = 'msg-text';
+    text.textContent = 'This is the revealed message.';
+    button.parentNode.replaceChildren(text);
+    msg.classList.remove('is-concealed');
+    msg.querySelector('[role="status"]').textContent = 'Text shown';
+    msg.focus();
+  });
+</script>
+</body>
+</html>
