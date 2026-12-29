@@ -26,9 +26,16 @@ export interface ConversationMessageProps extends React.HTMLAttributes<HTMLEleme
    * keep this state, concealed and the message list in the component that renders Conversation.
    */
   streaming?: boolean;
-  /** Why the message failed. */
+  /**
+   * Why the message failed. Set it in the same change that ends streaming: set later, or together
+   * with concealed, the failure is not announced.
+   */
   error?: React.ReactNode;
-  /** Withholds the text: children are not rendered. When it turns false the message takes focus and is announced. */
+  /**
+   * Withholds the text: children are not rendered. When it turns false the message takes focus and is announced.
+   * Always withhold with this prop: replacing the children of a finished message (for example with
+   * redacted text) leaves the old text announced until the next answer.
+   */
   concealed?: boolean;
   /** Renders the reveal button. Leave it out when the reader may not reveal. */
   onReveal?: () => void;

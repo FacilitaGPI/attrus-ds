@@ -10,6 +10,21 @@ export type { ConversationComposerProps, ConversationGroupProps, ConversationMes
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
+const BLOCKS = /^(BLOCKQUOTE|BR|DD|DIV|DL|DT|FIGURE|FIGCAPTION|H[1-6]|HR|LI|OL|P|PRE|SECTION|TABLE|TD|TH|TR|UL)$/;
+
+// textContent glues blocks together ("onetwo"); only blocks get a space, so inline markup never splits a word.
+const textOf = (node: Node): string => {
+  if (!(node instanceof Element)) return node.textContent ?? '';
+  const text = Array.from(node.childNodes, textOf).join('');
+  return BLOCKS.test(node.nodeName) ? ` ${text} ` : text;
+};
+
+const spokenText = (msg: Element) => {
+  // Two queries: a selector list would return the text, which comes before the error.
+  const source = msg.querySelector('.msg-error') ?? msg.querySelector('.msg-text');
+  return source ? textOf(source).replace(/\s+/g, ' ').trim() : '';
+};
+
 export const Conversation: React.FC<ConversationProps> = ({
   label = 'Conversation', busy = false, hideAuthors = false, empty, composer, className, children, ...rest
 }) => {
@@ -30,8 +45,7 @@ export const Conversation: React.FC<ConversationProps> = ({
     streaming.current = now;
     if (done.length) {
       spoken.current = done;
-      // Two queries: a selector list would return the text, which comes before the error.
-      setAnnouncement(done.map((msg) => (msg.querySelector('.msg-error') ?? msg.querySelector('.msg-text'))?.textContent ?? '').join(' '));
+      setAnnouncement(done.map(spokenText).join(' '));
     } else if (started || spoken.current.some(gone)) {
       spoken.current = [];
       setAnnouncement('');

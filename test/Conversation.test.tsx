@@ -102,6 +102,26 @@ describe('Conversation log', () => {
     expect(status()).toBe('A B');
   });
 
+  it('empties the status when only one of two announced answers is concealed', () => {
+    const { rerender } = render(answers({ id: 'a', streaming: true, children: SECRET }, { id: 'B', streaming: true }));
+    rerender(answers({ id: 'a', children: SECRET }, { id: 'B' }));
+    expect(status()).toBe(`${SECRET} B`);
+    rerender(answers({ id: 'a', concealed: true, children: SECRET }, { id: 'B' }));
+    expect(status()).toBe('');
+    expect(document.body.innerHTML).not.toContain(SECRET);
+  });
+
+  it.each([
+    ['paragraphs', <><p>one</p><p>two</p></>, 'one two'],
+    ['list items', <ul><li>one</li><li>two</li></ul>, 'one two'],
+    ['line breaks', <>one<br />two</>, 'one two'],
+    ['inline markup inside a word', <p><strong>on</strong>e <em>two</em></p>, 'one two'],
+  ])('announces %s as separate words only where they are', (_name, children, spoken) => {
+    const { rerender } = render(answers({ id: 'a', streaming: true, children }));
+    rerender(answers({ id: 'a', children }));
+    expect(status()).toBe(spoken);
+  });
+
   it('empties the status when the next answer starts', () => {
     const { rerender } = render(answers({ id: 'A', streaming: true }));
     rerender(answers({ id: 'A' }));
