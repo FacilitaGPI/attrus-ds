@@ -55,11 +55,11 @@ export const SecretForm: React.FC<SecretFormProps> = ({
   React.useEffect(() => {
     if (status === 'sending') {
       awaiting.current = true;
-    } else if (status === 'fill' && error && awaiting.current) {
+    } else if (status === 'fill' && !disabled && error && awaiting.current) {
       awaiting.current = false;
       field.current?.focus();
     }
-  }, [status, error]);
+  }, [status, error, disabled]);
 
   const message = blank ? 'Paste the secret before sending.' : error;
   const sending = status === 'sending';
@@ -73,6 +73,8 @@ export const SecretForm: React.FC<SecretFormProps> = ({
       field.current?.focus();
       return;
     }
+    // also covers a parent that reports the send with `disabled` only
+    awaiting.current = true;
     onSubmit(value);
   };
 

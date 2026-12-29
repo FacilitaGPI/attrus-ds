@@ -86,6 +86,43 @@ describe('SecretForm', () => {
     expect(document.body).toHaveFocus();
   });
 
+  it('focuses the field when a send reported with `disabled` fails', () => {
+    const { rerender } = render(<SecretForm {...props} />);
+    type(FAKE);
+    send();
+    rerender(<SecretForm {...props} disabled />);
+    field().blur();
+    rerender(<SecretForm {...props} disabled error="Could not store it." />);
+    expect(document.body).toHaveFocus();
+    rerender(<SecretForm {...props} error="Could not store it." />);
+    expect(field()).toHaveFocus();
+  });
+
+  it('focuses the field once per failed send, not on later errors', () => {
+    const { rerender } = render(<SecretForm {...props} />);
+    type(FAKE);
+    rerender(<SecretForm {...props} status="sending" />);
+    rerender(<SecretForm {...props} error="Could not store it." />);
+    field().blur();
+    rerender(<SecretForm {...props} error="Still could not." />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it('does not focus the field when a send ends without an error', () => {
+    const { rerender } = render(<SecretForm {...props} />);
+    type(FAKE);
+    rerender(<SecretForm {...props} status="sending" />);
+    field().blur();
+    rerender(<SecretForm {...props} />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it('styles the card so the import order of cards.css does not matter', () => {
+    const css = require('fs').readFileSync(require('path').join(__dirname, '../src/components/secret.css'), 'utf8');
+    expect(css).toMatch(/^\.card\.secret \{/m);
+    expect(css).not.toMatch(/^\s*\.secret \{/m);
+  });
+
   it('removes the value once sent and moves focus to the confirmation', () => {
     const { rerender, container } = render(<SecretForm {...props} />);
     type(FAKE);
