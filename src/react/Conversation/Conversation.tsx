@@ -10,10 +10,12 @@ export type { ConversationComposerProps, ConversationGroupProps, ConversationMes
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
 
-const BLOCKS = /^(BLOCKQUOTE|BR|DD|DIV|DL|DT|FIGURE|FIGCAPTION|H[1-6]|HR|LI|OL|P|PRE|SECTION|TABLE|TD|TH|TR|UL)$/;
+const BLOCKS = /^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|BR|CAPTION|DD|DETAILS|DIV|DL|DT|FIGURE|FIGCAPTION|FOOTER|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|PRE|SECTION|SUMMARY|TABLE|TD|TH|TR|UL)$/;
 
 // textContent glues blocks together ("onetwo"); only blocks get a space, so inline markup never splits a word.
 const textOf = (node: Node): string => {
+  // React puts comments between server-rendered text nodes
+  if (node.nodeType === Node.COMMENT_NODE) return '';
   if (!(node instanceof Element)) return node.textContent ?? '';
   const text = Array.from(node.childNodes, textOf).join('');
   return BLOCKS.test(node.nodeName) ? ` ${text} ` : text;
