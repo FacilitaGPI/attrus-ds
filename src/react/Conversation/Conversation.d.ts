@@ -1,13 +1,13 @@
 import * as React from 'react';
 
 export interface ConversationProps extends React.HTMLAttributes<HTMLElement> {
-  /** Accessible name of the log. Default "Conversation". */
+  /** Accessible name of the message list. Default "Conversation". */
   label?: string;
-  /** An answer is arriving: sets aria-busy on the log. */
+  /** An answer is arriving: sets aria-busy on the message list. */
   busy?: boolean;
   /** Shown when there are no children. */
   empty?: React.ReactNode;
-  /** A ConversationComposer. Leave it out to show history only. */
+  /** A ConversationComposer: the list is then role=log. Leave it out to show history only (role=region). */
   composer?: React.ReactNode;
 }
 export declare const Conversation: React.FC<ConversationProps>;
@@ -17,6 +17,8 @@ export interface ConversationMessageProps extends React.HTMLAttributes<HTMLEleme
   /** Name of who wrote the message. */
   author: React.ReactNode;
   time?: React.ReactNode;
+  /** Status of the message, in its header, for example a pill. */
+  badge?: React.ReactNode;
   /** The answer is still arriving. */
   streaming?: boolean;
   /** Why the message failed. */
@@ -33,17 +35,16 @@ export interface ConversationMessageProps extends React.HTMLAttributes<HTMLEleme
 }
 export declare const ConversationMessage: React.FC<ConversationMessageProps>;
 
-export interface ConversationGroupProps extends Omit<React.DetailsHTMLAttributes<HTMLDetailsElement>, 'title'> {
-  /** Text of the summary: who was asked. */
-  title: React.ReactNode;
-  defaultOpen?: boolean;
+export interface ConversationGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Accessible name of the indented group: who answered. */
+  title: string;
 }
 export declare const ConversationGroup: React.FC<ConversationGroupProps>;
 
 export interface ConversationComposerProps extends Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit' | 'onChange'> {
   value: string;
   onChange: (value: string) => void;
-  /** Called by the button and by Ctrl/Cmd+Enter. Never with a blank value, while sending or disabled. */
+  /** Called by the button and by Enter (Shift+Enter adds a line). Never with a blank value, while sending or disabled. */
   onSubmit: (value: string) => void;
   /** Accessible name of the field. Default "Message". */
   label?: string;

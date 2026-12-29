@@ -1,6 +1,6 @@
 /**
  * Conversation contract: a named log, authored messages, withheld text that
- * never reaches the DOM, native details for specialist turns, and a composer
+ * never reaches the DOM, visible indented specialist turns, and a composer
  * that cannot send blank or twice.
  */
 import React from 'react';
@@ -10,7 +10,8 @@ import {
 } from '../src/react/Conversation/Conversation';
 
 const SECRET = 'account 000-123';
-const log = () => screen.getByRole('log', { name: 'Conversation' });
+const log = () => screen.getByRole('region', { name: 'Conversation' });
+const composer = <ConversationComposer value="" onChange={() => {}} onSubmit={() => {}} />;
 const articles = () => Array.from(document.querySelectorAll('article'));
 
 describe('Conversation log', () => {
@@ -44,11 +45,48 @@ describe('Conversation log', () => {
     expect(articles().map((a) => a.classList[1])).toEqual(['msg-user', 'msg-specialist', 'msg-agent']);
   });
 
-  it('collapses a group by default and opens it on request', () => {
-    render(<><ConversationGroup title="closed">x</ConversationGroup><ConversationGroup title="open" defaultOpen>y</ConversationGroup></>);
-    const [closed, open] = Array.from(document.querySelectorAll('details.conversation-group')) as HTMLDetailsElement[];
-    expect([closed.open, open.open]).toEqual([false, true]);
-    expect(closed.querySelector('summary')!.textContent).toBe('closed');
+  it('shows specialist answers without a click, in a named silent group', () => {
+    render(
+      <ConversationGroup title="Research specialist">
+        <ConversationMessage from="specialist" author="Research specialist" badge={<span className="pill">Answered</span>}>two</ConversationMessage>
+      </ConversationGroup>,
+    );
+    const group = screen.getByRole('group', { name: 'Research specialist' });
+    expect([group.tagName, group.getAttribute('aria-live'), document.querySelector('details')]).toEqual(['DIV', 'off', null]);
+    expect(group.querySelector('.msg-head .pill')!.textContent).toBe('Answered');
+  });
+
+  it('is a log only with a composer, and history has no status', () => {
+    const { rerender } = render(<Conversation />);
+    expect([screen.queryByRole('log'), screen.queryByRole('status')]).toEqual([null, null]);
+    rerender(<Conversation composer={composer} />);
+    expect(screen.getByRole('log', { name: 'Conversation' })).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toBe('');
+  });
+
+  it('announces a streamed answer once, when it ends, and keeps the log quiet about it', () => {
+    const view = (text: string, streaming: boolean) => (
+      <Conversation composer={composer}>
+        <ConversationMessage from="agent" author="Agent" streaming={streaming} footer="Took 2 s">{text}</ConversationMessage>
+      </Conversation>
+    );
+    const { rerender } = render(view('He', true));
+    const status = screen.getByRole('status');
+    expect([articles()[0].getAttribute('aria-live'), status.textContent]).toEqual(['off', '']);
+    rerender(view('Hello', true));
+    expect(status.textContent).toBe('');
+    rerender(view('Hello there', false));
+    expect(status.textContent).toBe('Hello there');
+    expect(articles()[0].getAttribute('aria-live')).toBe('off');
+    expect(document.querySelector('.msg-foot')!.getAttribute('aria-live')).toBe('off');
+  });
+
+  it('accepts block content in a message', () => {
+    const error = jest.spyOn(console, 'error');
+    render(<ConversationMessage from="agent" author="Agent"><ul><li>a</li></ul></ConversationMessage>);
+    expect(error).not.toHaveBeenCalled();
+    expect(articles()[0].hasAttribute('aria-live')).toBe(false);
+    error.mockRestore();
   });
 
   it('grows a streamed answer in place, from empty', () => {
@@ -94,6 +132,7 @@ describe('Concealed text', () => {
     rerender(view(false, onReveal));
     expect(screen.getByText(SECRET)).toBeTruthy();
     expect(screen.getByRole('status').textContent).toBe('Text shown');
+    expect(articles()[0].getAttribute('aria-live')).toBe('off');
     expect(document.activeElement).toBe(articles()[0]);
     rerender(view(true, onReveal));
     expect(document.body.innerHTML).not.toContain(SECRET);
@@ -118,16 +157,18 @@ describe('ConversationComposer', () => {
     };
   }
 
-  it('sends by button and Ctrl/Cmd+Enter, not by plain Enter or during IME composition', () => {
+  it('sends by button, Enter and Ctrl/Cmd+Enter, not by Shift+Enter or during IME composition', () => {
     const { onSubmit, field, button } = setup();
-    fireEvent.keyDown(field, { key: 'Enter' });
-    fireEvent.keyDown(field, { key: 'Enter', shiftKey: true });
-    fireEvent.keyDown(field, { key: 'Enter', ctrlKey: true, isComposing: true });
+    expect(fireEvent.keyDown(field, { key: 'Enter', shiftKey: true })).toBe(true);
+    fireEvent.keyDown(field, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(field, { key: 'Enter', keyCode: 229 });
     expect(onSubmit).not.toHaveBeenCalled();
+    expect(fireEvent.keyDown(field, { key: 'Enter' })).toBe(false);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
     fireEvent.click(button);
     fireEvent.keyDown(field, { key: 'Enter', ctrlKey: true });
     fireEvent.keyDown(field, { key: 'Enter', metaKey: true });
-    expect(onSubmit.mock.calls).toEqual([['hello'], ['hello'], ['hello']]);
+    expect(onSubmit.mock.calls).toEqual(Array(4).fill(['hello']));
   });
 
   it.each([
@@ -136,6 +177,7 @@ describe('ConversationComposer', () => {
     ['disabled', { disabled: true }],
   ])('never sends when %s', (_name, props) => {
     const { onSubmit, field, button } = setup(props);
+    fireEvent.keyDown(field, { key: 'Enter' });
     fireEvent.keyDown(field, { key: 'Enter', ctrlKey: true });
     fireEvent.submit(button.closest('form')!);
     expect(onSubmit).not.toHaveBeenCalled();

@@ -12,17 +12,36 @@ const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean
 
 export const Conversation: React.FC<ConversationProps> = ({
   label = 'Conversation', busy = false, empty, composer, className, children, ...rest
-}) => (
-  <section {...rest} className={cx('conversation', className)}>
-    <div className="conversation-log" role="log" aria-label={label} aria-busy={busy || undefined} tabIndex={0}>
-      {React.Children.toArray(children).length ? children : empty != null && <p className="conversation-empty">{empty}</p>}
-    </div>
-    {composer}
-  </section>
-);
+}) => {
+  // Only a conversation with a composer receives new messages; history must not be announced.
+  const live = composer != null;
+  const log = React.useRef<HTMLDivElement>(null);
+  const streaming = React.useRef<Element[]>([]);
+  const [announcement, setAnnouncement] = React.useState('');
+
+  // A streaming message is aria-live=off: speak its text once, when it stops streaming.
+  React.useEffect(() => {
+    const now = Array.from(log.current!.querySelectorAll('.msg.is-streaming'));
+    const done = streaming.current.find((msg) => msg.isConnected && !now.includes(msg));
+    const started = now.some((msg) => !streaming.current.includes(msg));
+    streaming.current = now;
+    if (done) setAnnouncement(done.querySelector('.msg-error, .msg-text')?.textContent ?? '');
+    else if (started) setAnnouncement('');
+  });
+
+  return (
+    <section {...rest} className={cx('conversation', className)}>
+      <div ref={log} className="conversation-log" role={live ? 'log' : 'region'} aria-label={label} aria-busy={busy || undefined} tabIndex={0}>
+        {React.Children.toArray(children).length ? children : empty != null && <p className="conversation-empty">{empty}</p>}
+      </div>
+      {live && <span className="sr-only" role="status">{announcement}</span>}
+      {composer}
+    </section>
+  );
+};
 
 export const ConversationMessage: React.FC<ConversationMessageProps> = ({
-  from, author, time, streaming = false, error, concealed = false, onReveal,
+  from, author, time, badge, streaming = false, error, concealed = false, onReveal,
   concealedLabel = 'Text hidden', revealLabel = 'Show text', revealedAnnouncement = 'Text shown',
   footer, className, children, ...rest
 }) => {
@@ -32,6 +51,9 @@ export const ConversationMessage: React.FC<ConversationMessageProps> = ({
   // The status region has to exist before its text changes, only where a reveal can happen.
   const announces = React.useRef(concealed);
   announces.current ||= concealed;
+  // Stays true after the answer ends, so the log does not repeat what the status says.
+  const streamed = React.useRef(streaming);
+  streamed.current ||= streaming;
 
   React.useEffect(() => {
     const justRevealed = wasConcealed.current && !concealed;
@@ -46,11 +68,13 @@ export const ConversationMessage: React.FC<ConversationMessageProps> = ({
       tabIndex={-1}
       {...rest}
       ref={ref}
+      aria-live={announces.current || streamed.current ? 'off' : undefined}
       className={cx('msg', `msg-${from}`, streaming && 'is-streaming', concealed && 'is-concealed', error != null && 'is-error', className)}
     >
       <header className="msg-head">
         <span className="msg-author">{author}</span>
         {time != null && <span className="msg-time">{time}</span>}
+        {badge}
         {announces.current && <span className="sr-only" role="status">{revealed && !concealed ? revealedAnnouncement : ''}</span>}
       </header>
       <div className="msg-body">
@@ -60,20 +84,19 @@ export const ConversationMessage: React.FC<ConversationMessageProps> = ({
             {onReveal && <button type="button" className="btn btn-secondary btn-sm" onClick={onReveal}>{revealLabel}</button>}
           </React.Fragment>
         ) : (
-          <p className="msg-text">{children}</p>
+          <div className="msg-text">{children}</div>
         )}
       </div>
       {error != null && <div className="msg-error">{error}</div>}
-      {footer != null && <div className="msg-foot">{footer}</div>}
+      {footer != null && <div className="msg-foot" aria-live="off">{footer}</div>}
     </article>
   );
 };
 
-export const ConversationGroup: React.FC<ConversationGroupProps> = ({ title, defaultOpen = false, className, children, ...rest }) => (
-  <details {...rest} open={defaultOpen || undefined} className={cx('conversation-group', className)}>
-    <summary>{title}</summary>
-    <div className="conversation-group-body">{children}</div>
-  </details>
+export const ConversationGroup: React.FC<ConversationGroupProps> = ({ title, className, children, ...rest }) => (
+  <div {...rest} role="group" aria-label={title} aria-live="off" className={cx('conversation-group', className)}>
+    {children}
+  </div>
 );
 
 export const ConversationComposer: React.FC<ConversationComposerProps> = ({
@@ -102,7 +125,8 @@ export const ConversationComposer: React.FC<ConversationComposerProps> = ({
         aria-describedby={message != null ? `${id}-note` : undefined}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.nativeEvent.isComposing) send(event);
+          // keyCode 229: Safari ends the composition before this keydown.
+          if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) send(event);
         }}
       />
       <button type="submit" className={cx('btn btn-primary', sending && 'is-loading')} disabled={disabled || sending}>
