@@ -1,0 +1,104 @@
+/* ================================================================
+   SPEND LIMIT — components/spend-limit.css
+   A .card that shows spend against a limit, with an alert mark.
+
+     .card.spend-limit.is-below | .is-alert | .is-over | .is-none
+       .spend-limit-head      title + .pill (the state, in words)
+       .spend-limit-bar       role="progressbar"
+         .spend-limit-fill
+         .spend-limit-mark    .is-alert · .is-limit
+       .spend-limit-text      spend, limit and percentage, in words
+       .spend-limit-fields    .field controls; .spend-limit-actions
+
+   The bar takes two unitless numbers, the real ones, also above 100:
+     --spend-pct   spend as % of the limit
+     --alert-pct   alert threshold as % of the limit
+   The scale is the larger of 100 and --spend-pct, so above the limit
+   the limit mark moves inside the bar and the fill runs past it.
+   ================================================================ */
+
+.spend-limit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.spend-limit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.spend-limit-head > :is(h2, h3, h4) {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  overflow-wrap: anywhere;
+}
+
+.spend-limit-bar {
+  --scale: max(100, var(--spend-pct, 0));
+  position: relative;
+  height: var(--space-4);
+  /* room for the marks, which stand above and below the track */
+  margin-block: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+.spend-limit-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--spend-pct, 0) / var(--scale) * 100%);
+  border-radius: var(--radius-pill);
+  background: var(--color-feedback-success-foreground);
+  transition: width var(--transition-base);
+}
+.spend-limit.is-alert .spend-limit-fill { background: var(--color-feedback-warning-foreground); }
+.spend-limit.is-over .spend-limit-fill { background: var(--color-border-danger); }
+
+.spend-limit-mark {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  bottom: calc(-1 * var(--space-2));
+  width: 2px;
+  transform: translateX(-50%);
+}
+.spend-limit-mark.is-alert {
+  left: calc(var(--alert-pct, 0) / var(--scale) * 100%);
+  background: var(--color-foreground-default);
+}
+.spend-limit-mark.is-limit {
+  left: calc(100 / var(--scale) * 100%);
+  width: 4px;
+  background: var(--color-border-danger);
+}
+
+.spend-limit-text {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--color-foreground-default);
+  overflow-wrap: anywhere;
+}
+
+.spend-limit-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+.spend-limit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+@media (max-width: 760px) {
+  .spend-limit-fields :is(.input, .group, .combobox-trigger, .btn) { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spend-limit-fill { transition: none; }
+}

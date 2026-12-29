@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Spend limit" subtitle="Spend against a limit with an alert mark — within, alert, above, no limit" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spend limit · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 760px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"SpendLimit","import":"import { SpendLimit } from \"@attrus-ds/core/react\"","cssClass":".spend-limit","status":"stable","intent":"Spend against a limit, with an alert mark and the limit fields.","variants":["is-below","is-alert","is-over","is-none"],"props":[{"name":"title","type":"ReactNode","required":true},{"name":"spent","type":"number","required":true},{"name":"limit","type":"number | null","note":"absent or not above 0: no limit, no bar"},{"name":"alertAt","type":"number | null","note":"% of the limit, above 0 up to 100"},{"name":"formatAmount","type":"(amount: number) => string","default":"USD, en-US"},{"name":"labels","type":"Partial<SpendLimitLabels>"},{"name":"children","type":"ReactNode","note":"limit fields"}],"useWhen":["A spend has a configurable limit and a warning threshold"],"useInstead":[{"when":"Progress with no limit or threshold","use":".progress"}],"antiPatterns":["Showing the state by colour only","aria-valuenow above aria-valuemax","A progressbar when there is no limit"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Spend limit</h1>
+  <p>Spend against a limit. The bar marks the alert threshold and the limit, and the state is always written in words.</p>
+
+  <h2>Within the limit, with the limit fields</h2>
+<section class="card spend-limit is-below" aria-labelledby="s1">
+  <div class="spend-limit-head">
+    <h3 id="s1">Monthly spending limit</h3>
+    <span class="pill success">Within the limit</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s1"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"
+       aria-valuetext="Within the limit. Spent $8.00 of $20.00 (40%)."
+       style="--spend-pct: 40; --alert-pct: 80">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $8.00 of $20.00 (40%). Alert at 80%.</p>
+  <form class="spend-limit-fields">
+    <div class="field">
+      <label for="s1-limit">Monthly limit (USD)</label>
+      <input class="input" id="s1-limit" name="limit" type="number" min="1" value="20">
+    </div>
+    <div class="field">
+      <label for="s1-alert">Alert at (%)</label>
+      <input class="input" id="s1-alert" name="alert" type="number" min="1" max="100" value="80">
+    </div>
+    <div class="field combobox-field">
+      <label id="s1-action-label">At the limit</label>
+      <div class="combobox">
+        <button type="button" class="combobox-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="s1-action-label s1-action-value">
+          <span class="combobox-value" id="s1-action-value">Warn the owners</span>
+          <svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="spend-limit-actions">
+      <button type="submit" class="btn btn-primary btn-sm">Save limit</button>
+    </div>
+  </form>
+</section>
+
+  <h2>Zero spend</h2>
+<section class="card spend-limit is-below" aria-labelledby="s2">
+  <div class="spend-limit-head">
+    <h3 id="s2">Monthly spending limit</h3>
+    <span class="pill success">Within the limit</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s2"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+       aria-valuetext="Within the limit. Spent $0.00 of $20.00 (0%)."
+       style="--spend-pct: 0; --alert-pct: 80">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $0.00 of $20.00 (0%). Alert at 80%.</p>
+</section>
+
+  <h2>In alert</h2>
+<section class="card spend-limit is-alert" aria-labelledby="s3">
+  <div class="spend-limit-head">
+    <h3 id="s3">Monthly spending limit</h3>
+    <span class="pill warning">Alert threshold passed</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s3"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"
+       aria-valuetext="Alert threshold passed. Spent $17.00 of $20.00 (85%)."
+       style="--spend-pct: 85; --alert-pct: 80">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $17.00 of $20.00 (85%). Alert at 80%.</p>
+</section>
+
+  <h2>Above the limit</h2>
+<section class="card spend-limit is-over" aria-labelledby="s4">
+  <div class="spend-limit-head">
+    <h3 id="s4">Monthly spending limit</h3>
+    <span class="pill danger">Above the limit</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s4"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"
+       aria-valuetext="Above the limit. Spent $26.40 of $20.00 (132%)."
+       style="--spend-pct: 132; --alert-pct: 80">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $26.40 of $20.00 (132%). Alert at 80%.</p>
+</section>
+
+  <h2>Limit reached, alert at 100%</h2>
+<section class="card spend-limit is-over" aria-labelledby="s5">
+  <div class="spend-limit-head">
+    <h3 id="s5">Monthly spending limit</h3>
+    <span class="pill danger">Limit reached</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s5"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"
+       aria-valuetext="Limit reached. Spent $20.00 of $20.00 (100%)."
+       style="--spend-pct: 100; --alert-pct: 100">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $20.00 of $20.00 (100%). Alert at 100%.</p>
+</section>
+
+  <h2>No limit set</h2>
+<section class="card spend-limit is-none" aria-labelledby="s6">
+  <div class="spend-limit-head">
+    <h3 id="s6">Monthly spending limit</h3>
+    <span class="pill">No limit set</span>
+  </div>
+  <p class="spend-limit-text">Spent $8.00. There is no limit.</p>
+</section>
+
+  <h2>Validation error</h2>
+<section class="card spend-limit is-below" aria-labelledby="s7">
+  <div class="spend-limit-head">
+    <h3 id="s7">Monthly spending limit</h3>
+    <span class="pill success">Within the limit</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s7"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"
+       aria-valuetext="Within the limit. Spent $8.00 of $20.00 (40%)."
+       style="--spend-pct: 40; --alert-pct: 80">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $8.00 of $20.00 (40%). Alert at 80%.</p>
+  <form class="spend-limit-fields">
+    <div class="field">
+      <label for="s7-limit">Monthly limit (USD)</label>
+      <input class="input is-error" id="s7-limit" name="limit" type="number" min="1" value="0" aria-invalid="true" aria-describedby="s7-help">
+      <div class="help is-error" id="s7-help">Enter a limit of at least $1.</div>
+    </div>
+    <div class="field">
+      <label for="s7-alert">Alert at (%)</label>
+      <input class="input" id="s7-alert" name="alert" type="number" min="1" max="100" value="80">
+    </div>
+    <div class="field combobox-field">
+      <label id="s7-action-label">At the limit</label>
+      <div class="combobox">
+        <button type="button" class="combobox-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="s7-action-label s7-action-value">
+          <span class="combobox-value" id="s7-action-value">Warn the owners</span>
+          <svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="spend-limit-actions">
+      <button type="submit" class="btn btn-primary btn-sm">Save limit</button>
+    </div>
+  </form>
+</section>
+
+  <h2>Disabled</h2>
+<section class="card spend-limit is-below" aria-labelledby="s8">
+  <div class="spend-limit-head">
+    <h3 id="s8">Monthly spending limit</h3>
+    <span class="pill success">Within the limit</span>
+  </div>
+  <div class="spend-limit-bar" role="progressbar" aria-labelledby="s8"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"
+       aria-valuetext="Within the limit. Spent $8.00 of $20.00 (40%)."
+       style="--spend-pct: 40; --alert-pct: 80">
+    <span class="spend-limit-fill"></span>
+    <span class="spend-limit-mark is-alert" aria-hidden="true"></span>
+    <span class="spend-limit-mark is-limit" aria-hidden="true"></span>
+  </div>
+  <p class="spend-limit-text">Spent $8.00 of $20.00 (40%). Alert at 80%.</p>
+  <form class="spend-limit-fields">
+    <div class="field">
+      <label for="s8-limit">Monthly limit (USD)</label>
+      <input class="input" id="s8-limit" name="limit" type="number" min="1" value="20" disabled>
+    </div>
+    <div class="field">
+      <label for="s8-alert">Alert at (%)</label>
+      <input class="input" id="s8-alert" name="alert" type="number" min="1" max="100" value="80" disabled>
+    </div>
+    <div class="field combobox-field">
+      <label id="s8-action-label">At the limit</label>
+      <div class="combobox is-disabled">
+        <button type="button" class="combobox-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="s8-action-label s8-action-value" disabled>
+          <span class="combobox-value" id="s8-action-value">Warn the owners</span>
+          <svg class="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="spend-limit-actions">
+      <button type="submit" class="btn btn-primary btn-sm" disabled>Save limit</button>
+    </div>
+  </form>
+</section>
+
+  <h2>Markup without React</h2>
+  <pre><code>&lt;section class="card spend-limit is-alert" aria-labelledby="usage">
+  &lt;div class="spend-limit-head">
+    &lt;h3 id="usage">Monthly spending limit&lt;/h3>
+    &lt;span class="pill warning">Alert threshold passed&lt;/span>
+  &lt;/div>
+  &lt;div class="spend-limit-bar" role="progressbar" aria-labelledby="usage"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"
+       aria-valuetext="Alert threshold passed. Spent $17.00 of $20.00 (85%)."
+       style="--spend-pct: 85; --alert-pct: 80">
+    &lt;span class="spend-limit-fill">&lt;/span>
+    &lt;span class="spend-limit-mark is-alert" aria-hidden="true">&lt;/span>
+    &lt;span class="spend-limit-mark is-limit" aria-hidden="true">&lt;/span>
+  &lt;/div>
+  &lt;p class="spend-limit-text">Spent $17.00 of $20.00 (85%). Alert at 80%.&lt;/p>
+&lt;/section></code></pre>
+
+  <h2>Behaviour for a consumer without React</h2>
+  <ul>
+    <li>No script for the card. The server renders the state class, the pill text and the sentence under the bar.</li>
+    <li>State: <code>is-none</code> without a limit; <code>is-over</code> from 100% (pill "Limit reached" at exactly the limit, "Above the limit" past it); <code>is-alert</code> from the alert threshold; otherwise <code>is-below</code>.</li>
+    <li><code>--spend-pct</code> is the real percentage, also above 100. <code>aria-valuenow</code> is that number rounded down and capped at 100; <code>aria-valuetext</code> carries the real one.</li>
+    <li>Round percentages down, so 99.6% never reads as the limit reached.</li>
+    <li>Without a limit, leave the progressbar out. Without an alert threshold, leave the alert mark and its sentence out.</li>
+    <li>Read-only: leave the form out. A native <code>.select</code> may replace the combobox. A combobox needs the open, keyboard and focus behaviour listed in <a href="combobox.html">combobox.html</a>.</li>
+    <li>When the limit is passed but nothing stops, say so in the pill text, for example "Limit reached, still running".</li>
+  </ul>
+</main>
+</body>
+</html>
