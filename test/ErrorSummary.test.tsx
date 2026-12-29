@@ -142,6 +142,19 @@ describe('ErrorSummary', () => {
     expect(document.activeElement?.id).toBe('empty');
   });
 
+  it('focuses a focusable wrapper itself, not the control inside', () => {
+    render(<div id="group" tabIndex={-1}><input type="checkbox" aria-label="One" /></div>);
+    expect(focusErrorField('group')).toBe(true);
+    expect(document.activeElement?.id).toBe('group');
+  });
+
+  it('focuses the wrapper when its only control refuses focus', () => {
+    render(<div id="group"><button type="button">Browse</button></div>);
+    screen.getByRole('button').focus = () => {};
+    expect(focusErrorField('group')).toBe(true);
+    expect(document.activeElement?.id).toBe('group');
+  });
+
   it('leaves the native link alone when the field is missing', () => {
     render(<ErrorSummary errors={[{ fieldId: 'gone', message: 'Gone.' }]} />);
     const link = screen.getByRole('link');
