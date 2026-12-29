@@ -149,6 +149,7 @@ describe('instructions-editor.css', () => {
 
   it('keeps the error border when the field is read-only or disabled', () => {
     expect(css).toContain('.card.instr-card.is-editable:not(.has-error):has(> .input:read-only)');
+    expect(css).toMatch(/\.is-editable\.has-error\s*{[^}]*--color-border-danger/);
   });
 
   it('wraps a long unbroken title or part label', () => {
