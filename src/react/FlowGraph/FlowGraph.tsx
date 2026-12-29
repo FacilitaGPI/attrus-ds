@@ -40,7 +40,7 @@ export interface FlowGraphLabels {
 export interface FlowGraphProps {
   nodes: FlowGraphNode[];
   links: FlowGraphLink[];
-  /** delegations (default): columns by distance from `current`. execution: left to right, numbered links. */
+  /** delegations (default): columns by distance from `current`, callers left, callees right. execution: left to right, numbered links. */
   variant?: 'delegations' | 'execution';
   current?: string;
   /** Selected node, to keep a timeline in step. */
@@ -64,6 +64,17 @@ const LABELS: FlowGraphLabels = {
 
 const PHONE = '(max-width: 760px)';
 const ZOOM_STEP = 1.4;
+const WHEEL_STEP = 1.15;
+
+/** Centred above the link's label, inside the stage; below when there is no room. */
+const placeTip = (tip: HTMLElement, link: Element) => {
+  const stage = tip.parentElement!.getBoundingClientRect();
+  const at = (link.querySelector('.flow-graph-label') || link).getBoundingClientRect();
+  const x = at.left - stage.left + at.width / 2 - tip.offsetWidth / 2;
+  const y = at.top - stage.top - tip.offsetHeight - 8;
+  tip.style.left = `${Math.max(8, Math.min(stage.width - tip.offsetWidth - 8, x))}px`;
+  tip.style.top = `${y < 8 ? at.bottom - stage.top + 8 : y}px`;
+};
 
 export const FlowGraph: React.FC<FlowGraphProps> = ({
   nodes, links, variant = 'delegations', current, selected, onSelect, renderPanel, labels, className, ...rest
@@ -74,7 +85,12 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
   const [view, setView] = React.useState<'list' | 'graph'>();
   const [phone, setPhone] = React.useState(false);
   const [zoom, setZoom] = React.useState(1);
-  const [tip, setTip] = React.useState<string | null>(null);
+  const [tip, setTip] = React.useState<{ text: string; link: Element } | null>(null);
+  const tipRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLDivElement>(null);
+  const pointers = React.useRef(new Map<number, { x: number; y: number }>());
+  const drag = React.useRef<{ x: number; y: number; left: number; top: number } | undefined>(undefined);
+  const pinch = React.useRef<{ distance: number; zoom: number } | undefined>(undefined);
   const [panel, setPanel] = React.useState<{ id: string; open: boolean }>({ id: '', open: false });
 
   React.useEffect(() => {
@@ -89,12 +105,78 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
   const layout = layoutFlowGraph(nodes, links, { variant, current });
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const z = Math.min(zoom, layout.maxZoom);
+  /** Zooms around the centre of the view. */
+  const zoomTo = (next: number) => {
+    const canvas = canvasRef.current!;
+    const before = Number(canvas.style.getPropertyValue('--flow-graph-zoom')) || 1;
+    const after = Math.max(1, Math.min(layout.maxZoom, next));
+    const x = canvas.scrollLeft + canvas.clientWidth / 2;
+    const y = canvas.scrollTop + canvas.clientHeight / 2;
+    canvas.style.setProperty('--flow-graph-zoom', String(after));
+    canvas.scrollLeft = (x * after) / before - canvas.clientWidth / 2;
+    canvas.scrollTop = (y * after) / before - canvas.clientHeight / 2;
+    setZoom(after);
+    setTip(null);
+  };
+  const latestZoomTo = React.useRef(zoomTo);
+  latestZoomTo.current = zoomTo;
+  const drawn = nodes.length > 0;
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    // not onWheel: React's wheel listener is passive and cannot stop the browser zoom
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const now = Number(canvas.style.getPropertyValue('--flow-graph-zoom')) || 1;
+      latestZoomTo.current(e.deltaY < 0 ? now * WHEEL_STEP : now / WHEEL_STEP);
+    };
+    canvas.addEventListener('wheel', wheel, { passive: false });
+    return () => canvas.removeEventListener('wheel', wheel);
+  }, [drawn]);
+  React.useLayoutEffect(() => {
+    if (tip) placeTip(tipRef.current!, tip.link);
+  });
+
+  const spread = () => {
+    const [p, q] = [...pointers.current.values()];
+    return Math.hypot(p.x - q.x, p.y - q.y);
+  };
+  const press = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest('.flow-graph-node, .flow-graph-link')) return;
+    const canvas = e.currentTarget;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.setPointerCapture?.(e.pointerId);
+    pinch.current = pointers.current.size === 2 ? { distance: spread(), zoom: z } : undefined;
+    drag.current = pointers.current.size === 1
+      ? { x: e.clientX, y: e.clientY, left: canvas.scrollLeft, top: canvas.scrollTop }
+      : undefined;
+    setTip(null);
+  };
+  const move = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.current?.distance && pointers.current.size === 2) {
+      zoomTo((pinch.current.zoom * spread()) / pinch.current.distance);
+    } else if (drag.current && z > 1) {
+      e.currentTarget.classList.add('is-dragging');
+      e.currentTarget.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+      e.currentTarget.scrollTop = drag.current.top - (e.clientY - drag.current.y);
+    }
+  };
+  const release = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointers.current.delete(e.pointerId);
+    drag.current = undefined;
+    pinch.current = undefined;
+    e.currentTarget.classList.remove('is-dragging');
+  };
+
   const state = (n: FlowGraphNode) => (n.status ? n.statusLabel ?? text[n.status] : '');
   const detail = (n: FlowGraphNode) =>
     [variant === 'delegations' && n.id === current ? text.current : '', n.external ? text.external : '', n.detail]
       .filter(Boolean).join(' · ');
-  const describe = (l: FlowGraphLink, index: number) =>
-    (variant === 'execution' ? `${text.step} ${index + 1}: ` : '') +
+  const describe = (l: FlowGraphLink, step: string) =>
+    (variant === 'execution' ? `${text.step} ${step}: ` : '') +
     `${byId.get(l.from)!.name} ${text.to} ${byId.get(l.to)!.name}` +
     (l.error ? `, ${text.error}` : '') +
     (l.description || l.label ? `, ${l.description || l.label}` : '');
@@ -130,17 +212,18 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
         />
         <div className="flow-graph-zoom" role="group" aria-label={text.zoom}>
           <button type="button" className="btn btn-secondary btn-sm" aria-label={text.zoomOut} disabled={z <= 1}
-            onClick={() => setZoom(Math.max(1, z / ZOOM_STEP))}>−</button>
+            onClick={() => zoomTo(z / ZOOM_STEP)}>−</button>
           <button type="button" className="btn btn-secondary btn-sm" aria-label={text.zoomIn} disabled={z >= layout.maxZoom}
-            onClick={() => setZoom(Math.min(layout.maxZoom, z * ZOOM_STEP))}>+</button>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setZoom(1)}>{text.fit}</button>
+            onClick={() => zoomTo(z * ZOOM_STEP)}>+</button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => zoomTo(1)}>{text.fit}</button>
         </div>
       </div>
 
       <div className="flow-graph-stage" onKeyDown={(e) => { if (e.key === 'Escape' && tip !== null) { e.stopPropagation(); setTip(null); } }}>
-        <div className="flow-graph-canvas" style={{ '--flow-graph-zoom': z } as React.CSSProperties}>
-          <svg className="flow-graph-svg" viewBox={`0 0 ${layout.width} ${layout.height}`}
-            preserveAspectRatio={z > 1 ? 'xMinYMin meet' : 'xMidYMid meet'} role="group" aria-label={name}>
+        <div className="flow-graph-canvas" ref={canvasRef} style={{ '--flow-graph-zoom': z } as React.CSSProperties}
+          onPointerDown={press} onPointerMove={move} onPointerUp={release} onPointerCancel={release}
+          onScroll={() => { if (tip) placeTip(tipRef.current!, tip.link); }}>
+          <svg className="flow-graph-svg" viewBox={`0 0 ${layout.width} ${layout.height}`} role="group" aria-label={name}>
             <defs>
               <marker id={uid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
                 <path className="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z" />
@@ -148,12 +231,12 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
             </defs>
             {layout.links.map((r) => {
               const link = links[r.index];
-              const said = describe(link, r.index);
+              const said = describe(link, r.label);
               const cls = ['flow-graph-link', link.error ? 'is-error' : '', selected === r.from || selected === r.to ? 'is-active' : ''].filter(Boolean).join(' ');
               return (
                 <g key={r.index} className={cls} tabIndex={0} role="img" aria-label={said}
-                  onFocus={() => setTip(said)} onBlur={() => setTip(null)}
-                  onMouseEnter={() => setTip(said)} onMouseLeave={() => setTip(null)}>
+                  onFocus={(e) => setTip({ text: said, link: e.currentTarget })} onBlur={() => setTip(null)}
+                  onMouseEnter={(e) => setTip({ text: said, link: e.currentTarget })} onMouseLeave={() => setTip(null)}>
                   <path className="flow-graph-line" d={r.d} style={{ strokeWidth: r.strokeWidth }} markerEnd={`url(#${uid})`} />
                   <path className="flow-graph-flow" d={r.d} />
                   <path className="flow-graph-hit" d={r.d} />
@@ -184,7 +267,7 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
             })}
           </svg>
         </div>
-        <div className="flow-graph-tip" role="tooltip" hidden={tip === null}>{tip}</div>
+        <div className="flow-graph-tip" ref={tipRef} role="tooltip" hidden={tip === null}>{tip?.text}</div>
       </div>
 
       {legend.length || links.some((l) => l.weight) ? (
@@ -207,7 +290,7 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
               {state(n) ? <span className={`flow-graph-state is-${n.status}`}>{state(n)}</span> : null}
               {out.length ? (
                 <ul className="flow-graph-links">
-                  {out.map((r) => <li key={r.index}>{describe(links[r.index], r.index)}</li>)}
+                  {out.map((r) => <li key={r.index}>{describe(links[r.index], r.label)}</li>)}
                 </ul>
               ) : null}
             </li>

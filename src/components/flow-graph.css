@@ -1,6 +1,7 @@
 /* FLOW GRAPH — a small directed graph (delegations, execution) with an equivalent list.
    Positions come from react/FlowGraph/flow-graph-layout.js. Zoom is --flow-graph-zoom
-   on the canvas; panning is the canvas's own scroll. Without data-view the graph shows
+   on the canvas; panning is the canvas's own scroll, moved by
+   drag; the script also zooms on Ctrl + wheel and pinch. Without data-view the graph shows
    on wide screens and the list on phones. */
 .flow-graph { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; font-family: var(--font-sans); }
 .flow-graph-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
@@ -11,7 +12,8 @@
   border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--shape-container);
   background: var(--color-background-subtle) radial-gradient(var(--color-border-strong) 1px, transparent 1px) 0 0 / 18px 18px;
 }
-.flow-graph-svg { display: block; width: calc(var(--flow-graph-zoom, 1) * 100%); height: calc(var(--flow-graph-zoom, 1) * 100%); }
+.flow-graph-svg { display: block; width: calc(var(--flow-graph-zoom, 1) * 100%); height: calc(var(--flow-graph-zoom, 1) * 100%); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.flow-graph-canvas.is-dragging .flow-graph-svg { cursor: grabbing; }
 
 .flow-graph-link { outline: none; }
 .flow-graph-line { fill: none; stroke: var(--color-foreground-muted); stroke-width: 1.5; stroke-linejoin: round; }
@@ -30,17 +32,18 @@
 .flow-graph-node {
   display: flex; flex-direction: column; justify-content: center; gap: 2px;
   box-sizing: border-box; width: 100%; height: 100%; padding: var(--space-2) var(--space-3);
-  border: 2px solid var(--color-border-strong); border-radius: var(--shape-container);
+  border: 2px solid var(--color-foreground-muted); border-radius: var(--shape-container);
   background: var(--color-background-surface); color: var(--color-foreground-default);
   font: inherit; text-align: left; cursor: pointer;
 }
 .flow-graph-node:hover { border-color: var(--color-foreground-brand); }
+/* before the states, so a dashed node takes their colour */
+.flow-graph-node.is-external { border-style: dashed; border-color: var(--color-foreground-accent); }
 /* inset: a foreignObject clips anything drawn outside the box */
 .flow-graph-node:focus-visible { outline: 3px solid var(--color-foreground-accent); outline-offset: -6px; }
 .flow-graph-node.is-current,
 .flow-graph-node[aria-pressed="true"] { background: var(--color-background-selected); border-color: var(--color-foreground-brand); }
 .flow-graph-node.is-error { border-color: var(--color-feedback-danger-foreground); }
-.flow-graph-node.is-external { border-style: dashed; border-color: var(--color-foreground-accent); }
 .flow-graph-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; flex-shrink: 0; font-size: var(--fs-md); font-weight: var(--w-bold); line-height: var(--lh-tight); }
 .flow-graph-detail, .flow-graph-state { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex-shrink: 0; font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--color-foreground-secondary); }
 .flow-graph-state { font-weight: var(--w-bold); }
@@ -48,12 +51,12 @@
 .is-running > .flow-graph-state, .flow-graph-state.is-running { color: var(--color-feedback-info-foreground); }
 .is-error > .flow-graph-state, .flow-graph-state.is-error { color: var(--color-feedback-danger-foreground); }
 
-.flow-graph-tip { position: absolute; top: var(--space-2); left: var(--space-2); max-width: calc(100% - 2 * var(--space-4)); box-sizing: border-box; padding: var(--space-2) var(--space-3); overflow-wrap: anywhere; border: var(--border-hairline) solid var(--color-border-strong); border-radius: var(--shape-control); background: var(--color-background-surface); color: var(--color-foreground-default); box-shadow: var(--shadow-lg); font-size: var(--fs-sm); pointer-events: none; }
+.flow-graph-tip { position: absolute; z-index: 1; top: 0; left: 0; width: max-content; max-width: calc(100% - 2 * var(--space-4)); box-sizing: border-box; padding: var(--space-2) var(--space-3); overflow-wrap: anywhere; border: var(--border-hairline) solid var(--color-border-strong); border-radius: var(--shape-control); background: var(--color-background-surface); color: var(--color-foreground-default); box-shadow: var(--shadow-lg); font-size: var(--fs-sm); pointer-events: none; }
 .flow-graph-tip[hidden] { display: none; }
 
 .flow-graph-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; color: var(--color-foreground-secondary); font-size: var(--fs-sm); }
 .flow-graph-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
-.flow-graph-key { width: 14px; height: 12px; box-sizing: border-box; border: 2px solid var(--color-border-strong); border-radius: var(--radius-xs); background: var(--color-background-surface); }
+.flow-graph-key { width: 14px; height: 12px; box-sizing: border-box; border: 2px solid var(--color-foreground-muted); border-radius: var(--radius-xs); background: var(--color-background-surface); }
 .flow-graph-key.is-current { border-color: var(--color-foreground-brand); background: var(--color-background-selected); }
 .flow-graph-key.is-external { border-style: dashed; border-color: var(--color-foreground-accent); }
 .flow-graph-key.is-done { border-color: var(--color-feedback-success-foreground); }
@@ -86,6 +89,7 @@ dialog.flow-graph-panel::backdrop { background: var(--color-scrim); }
   .flow-graph:not([data-view]) > .flow-graph-legend,
   .flow-graph:not([data-view]) .flow-graph-zoom { display: none; }
   .flow-graph-canvas { height: 320px; }
+  .flow-graph-svg { touch-action: none; }
   .flow-graph .seg { height: auto; }
   .flow-graph .seg-item, .flow-graph-zoom > .btn, .flow-graph-item { min-height: 44px; min-width: 44px; }
 }

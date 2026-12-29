@@ -60,7 +60,7 @@
 
   <section class="doc-section">
     <h2>Variants and states</h2>
-    <div class="spec"><div class="spec-head"><h3>Delegations</h3><p>Columns by distance from the current node. Line thickness is the volume, a dashed red line has errors. “Billing lookup” opens the side panel; a dashed node has its own runtime.</p></div><div class="spec-canvas">
+    <div class="spec"><div class="spec-head"><h3>Delegations</h3><p>Columns by distance from the current node, callers on its left and callees on its right. Line thickness is the volume, a dashed red line has errors. “Billing lookup” opens the side panel; a dashed node has its own runtime.</p></div><div class="spec-canvas">
 <section class="flow-graph" id="demo-delegations" data-variant="delegations" data-current="a" aria-label="Delegations of Help desk">
   <div class="flow-graph-bar">
     <div class="seg" role="radiogroup" aria-label="View">
@@ -75,36 +75,36 @@
   </div>
   <div class="flow-graph-stage">
     <div class="flow-graph-canvas">
-      <svg class="flow-graph-svg" role="group" aria-label="Delegations of Help desk" viewBox="0 0 888 378" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
+      <svg class="flow-graph-svg" role="group" aria-label="Delegations of Help desk" viewBox="0 0 720 352" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
         <defs><marker id="demo-delegations-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
         <g class="flow-graph-link" data-from="a" data-to="b" data-label="36" data-weight="36" tabindex="0" role="img" aria-label="Help desk to Billing lookup, 36 requests, 0% errors, US$ 0.43">
-          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M248 176 C296 176 296 100 344 100" style="stroke-width: 6;"></path><path class="flow-graph-flow" d="M248 176 C296 176 296 100 344 100"></path><path class="flow-graph-hit" d="M248 176 C296 176 296 100 344 100"></path>
-          <g class="flow-graph-label" transform="translate(296 138)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>36</text></g>
+          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M312 100 C360 100 360 100 408 100" style="stroke-width: 6;"></path><path class="flow-graph-flow" d="M312 100 C360 100 360 100 408 100"></path><path class="flow-graph-hit" d="M312 100 C360 100 360 100 408 100"></path>
+          <g class="flow-graph-label" transform="translate(360 100)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>36</text></g>
         </g>
         <g class="flow-graph-link" data-from="c" data-to="b" data-label="18" data-weight="18" tabindex="0" role="img" aria-label="Partner support to Billing lookup, 18 requests, 0% errors, US$ 0.18">
-          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M840 176 H856 V323.5 H328 V100 H344" style="stroke-width: 3.75;"></path><path class="flow-graph-flow" d="M840 176 H856 V323.5 H328 V100 H344"></path><path class="flow-graph-hit" d="M840 176 H856 V323.5 H328 V100 H344"></path>
-          <g class="flow-graph-label" transform="translate(592 323.5)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>18</text></g>
+          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M312 252 C360 252 360 100 408 100" style="stroke-width: 3.75;"></path><path class="flow-graph-flow" d="M312 252 C360 252 360 100 408 100"></path><path class="flow-graph-hit" d="M312 252 C360 252 360 100 408 100"></path>
+          <g class="flow-graph-label" transform="translate(360 176)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>18</text></g>
         </g>
         <g class="flow-graph-link is-error" data-from="a" data-to="d" data-label="4" data-weight="4" tabindex="0" role="img" aria-label="Help desk to Incident triage, Error, 4 requests, 25% errors">
-          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M248 176 C296 176 296 252 344 252" style="stroke-width: 2;"></path><path class="flow-graph-flow" d="M248 176 C296 176 296 252 344 252"></path><path class="flow-graph-hit" d="M248 176 C296 176 296 252 344 252"></path>
-          <g class="flow-graph-label" transform="translate(296 214)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>4</text></g>
+          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M312 100 C360 100 360 252 408 252" style="stroke-width: 2;"></path><path class="flow-graph-flow" d="M312 100 C360 100 360 252 408 252"></path><path class="flow-graph-hit" d="M312 100 C360 100 360 252 408 252"></path>
+          <g class="flow-graph-label" transform="translate(360 200)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>4</text></g>
         </g>
-        <foreignObject data-node="a" x="48" y="124" width="200" height="104">
+        <foreignObject data-node="a" x="112" y="48" width="200" height="104">
           <button type="button" class="flow-graph-node is-current" title="Help desk" aria-current="true">
             <span class="flow-graph-name">Help desk</span><span class="flow-graph-detail">Current · Managed</span>
           </button>
         </foreignObject>
-        <foreignObject data-node="b" x="344" y="48" width="200" height="104">
+        <foreignObject data-node="b" x="408" y="48" width="200" height="104">
           <button type="button" class="flow-graph-node" title="Billing lookup" data-flow-open="demo-delegations-panel" aria-haspopup="dialog">
             <span class="flow-graph-name">Billing lookup</span><span class="flow-graph-detail">Specialist</span>
           </button>
         </foreignObject>
-        <foreignObject data-node="c" x="640" y="124" width="200" height="104">
+        <foreignObject data-node="c" x="112" y="200" width="200" height="104">
           <button type="button" class="flow-graph-node is-external" title="Partner support">
             <span class="flow-graph-name">Partner support</span><span class="flow-graph-detail">Own runtime</span>
           </button>
         </foreignObject>
-        <foreignObject data-node="d" x="344" y="200" width="200" height="104">
+        <foreignObject data-node="d" x="408" y="200" width="200" height="104">
           <button type="button" class="flow-graph-node is-error" title="Incident triage">
             <span class="flow-graph-name">Incident triage</span><span class="flow-graph-detail">Managed</span><span class="flow-graph-state is-error">Error</span>
           </button>
@@ -241,31 +241,31 @@
   </div>
   <div class="flow-graph-stage">
     <div class="flow-graph-canvas">
-      <svg class="flow-graph-svg" role="group" aria-label="Cycle, self link and a long name" viewBox="0 0 720 404" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
+      <svg class="flow-graph-svg" role="group" aria-label="Cycle, self link and a long name" viewBox="0 0 888 320" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
         <defs><marker id="demo-edge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
         <g class="flow-graph-link" data-from="a" data-to="b" tabindex="0" role="img" aria-label="Coordinator to Specialist with a very long descriptive name that does not fit in two lines">
-          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M312 176 C360 176 360 100 408 100" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M312 176 C360 176 360 100 408 100"></path><path class="flow-graph-hit" d="M312 176 C360 176 360 100 408 100"></path>
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M544 147 C592 147 592 147 640 147" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M544 147 C592 147 592 147 640 147"></path><path class="flow-graph-hit" d="M544 147 C592 147 592 147 640 147"></path>
         </g>
         <g class="flow-graph-link" data-from="b" data-to="c" tabindex="0" role="img" aria-label="Specialist with a very long descriptive name that does not fit in two lines to Reviewer">
-          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M608 100 H624 V323.5 H392 V252 H408" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M608 100 H624 V323.5 H392 V252 H408"></path><path class="flow-graph-hit" d="M608 100 H624 V323.5 H392 V252 H408"></path>
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M840 147 H856 V218.5 H32 V147 H48" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M840 147 H856 V218.5 H32 V147 H48"></path><path class="flow-graph-hit" d="M840 147 H856 V218.5 H32 V147 H48"></path>
         </g>
         <g class="flow-graph-link" data-from="c" data-to="a" tabindex="0" role="img" aria-label="Reviewer to Coordinator, returns the result">
-          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M608 252 H632 V349.5 H88 V176 H112" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M608 252 H632 V349.5 H88 V176 H112"></path><path class="flow-graph-hit" d="M608 252 H632 V349.5 H88 V176 H112"></path>
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M248 147 C296 147 296 147 344 147" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M248 147 C296 147 296 147 344 147"></path><path class="flow-graph-hit" d="M248 147 C296 147 296 147 344 147"></path>
         </g>
         <g class="flow-graph-link" data-from="a" data-to="a" tabindex="0" role="img" aria-label="Coordinator to Coordinator, retries itself">
-          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M242 124 C242 90 182 90 182 124" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M242 124 C242 90 182 90 182 124"></path><path class="flow-graph-hit" d="M242 124 C242 90 182 90 182 124"></path>
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M474 95 C474 61 414 61 414 95" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M474 95 C474 61 414 61 414 95"></path><path class="flow-graph-hit" d="M474 95 C474 61 414 61 414 95"></path>
         </g>
-        <foreignObject data-node="a" x="112" y="124" width="200" height="104">
+        <foreignObject data-node="a" x="344" y="95" width="200" height="104">
           <button type="button" class="flow-graph-node is-current" title="Coordinator" aria-current="true">
             <span class="flow-graph-name">Coordinator</span><span class="flow-graph-detail">Current</span>
           </button>
         </foreignObject>
-        <foreignObject data-node="b" x="408" y="48" width="200" height="104">
+        <foreignObject data-node="b" x="640" y="95" width="200" height="104">
           <button type="button" class="flow-graph-node" title="Specialist with a very long descriptive name that does not fit in two lines">
             <span class="flow-graph-name">Specialist with a very long descriptive name that does not fit in two lines</span>
           </button>
         </foreignObject>
-        <foreignObject data-node="c" x="408" y="200" width="200" height="104">
+        <foreignObject data-node="c" x="48" y="95" width="200" height="104">
           <button type="button" class="flow-graph-node" title="Reviewer">
             <span class="flow-graph-name">Reviewer</span>
           </button>
@@ -351,11 +351,11 @@
     <table class="token-table">
       <tr><th>What</th><th>React (ships)</th><th>Other consumers</th></tr>
       <tr><td>Coordinates</td><td>layoutFlowGraph on render</td><td>Same function, from the hook below, or server-rendered</td></tr>
-      <tr><td>Zoom, fit, pan</td><td>--flow-graph-zoom on the canvas, from 1 to maxZoom; pan is native scroll</td><td>Same, in the hook</td></tr>
+      <tr><td>Zoom, fit, pan</td><td>--flow-graph-zoom on the canvas, from 1 to maxZoom, around the centre of the view (buttons, Ctrl or Cmd + wheel, pinch); pan is the canvas scroll, or drag on the background when zoomed</td><td>Same, in the hook, which also disables a zoom button at its limit</td></tr>
       <tr><td>List or graph</td><td>data-view after a choice; CSS decides before</td><td>Same, in the hook, with arrow keys on the radio group</td></tr>
       <tr><td>Nodes</td><td colspan="2">Native buttons: Tab, Enter and Space work with no script</td></tr>
       <tr><td>Links</td><td colspan="2">tabindex="0", role="img", aria-label with the full sentence; the tooltip shows it on hover and focus and Escape closes it (needs script)</td></tr>
-      <tr><td>Side panel</td><td>renderPanel in a Drawer</td><td>&lt;dialog class="drawer drawer-right is-open flow-graph-panel"&gt; and showModal(): focus goes in, Escape closes, focus returns to the node</td></tr>
+      <tr><td>Side panel</td><td>renderPanel in a Drawer</td><td>&lt;dialog class="drawer drawer-right is-open flow-graph-panel"&gt; and showModal(): focus goes in, Escape closes, focus returns to the node. In LiveView, add <code>phx-mounted={JS.ignore_attributes("open")}</code> to the dialog. Without it, any patch while it is open removes <code>open</code>, hides the panel and leaves the page inert</td></tr>
     </table>
   </section>
 
@@ -368,6 +368,8 @@ const FlowGraph = {
   mounted() { mountFlowGraph(this.el, layoutFlowGraph); },
   updated() { mountFlowGraph(this.el, layoutFlowGraph); },
 };</code></pre>
+    <p>In LiveView, add <code>phx-mounted={JS.ignore_attributes("open")}</code> to the dialog. Without it, any patch while it is open removes <code>open</code>, hides the panel and leaves the page inert.</p>
+    <p>In the execution variant, the server numbers the labels and aria-labels over the links whose two ends exist.</p>
     <pre class="code"><code id="hook-source"></code></pre>
   </section>
 
@@ -382,7 +384,7 @@ const FlowGraph = {
       <tr><td><code>.flow-graph-line, -flow, -hit, -arrow, -label</code></td><td>Stroke, moving dashes, pointer target, arrowhead, pill</td></tr>
       <tr><td><code>.flow-graph-node (.is-current .is-external .is-done .is-running .is-error)</code></td><td>Button inside foreignObject[data-node]</td></tr>
       <tr><td><code>.flow-graph-name, -detail, -state</code></td><td>Node and list texts</td></tr>
-      <tr><td><code>.flow-graph-tip</code></td><td>Link tooltip, pinned to the top of the stage</td></tr>
+      <tr><td><code>.flow-graph-tip</code></td><td>Link tooltip, placed by script above the link's label, below when there is no room</td></tr>
       <tr><td><code>.flow-graph-legend, .flow-graph-key</code></td><td>Legend</td></tr>
       <tr><td><code>.flow-graph-list, .flow-graph-item, .flow-graph-links</code></td><td>Equivalent list</td></tr>
       <tr><td><code>.flow-graph-panel</code></td><td>Reset for a dialog wearing .drawer</td></tr>
@@ -393,9 +395,29 @@ const FlowGraph = {
 </div>
 <script id="flow-graph-hook">
 function mountFlowGraph(root, layoutFlowGraph) {
-  var state = root.flowGraph || (root.flowGraph = { zoom: 1, view: null, bound: false });
+  var state = root.flowGraph || (root.flowGraph = { zoom: 1, view: null, tip: null, bound: false });
   var find = function (s) { return root.querySelector(s); };
   var all = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+  var maxZoom = function () { return Number(find('.flow-graph-svg').getAttribute('data-max-zoom')) || 4; };
+  // above the link's label, inside the stage; below when there is no room
+  var placeTip = function () {
+    var el = find('.flow-graph-tip');
+    if (!el || !state.tip) return;
+    var stage = el.parentElement.getBoundingClientRect();
+    var at = (state.tip.querySelector('.flow-graph-label') || state.tip).getBoundingClientRect();
+    var x = at.left - stage.left + at.width / 2 - el.offsetWidth / 2;
+    var y = at.top - stage.top - el.offsetHeight - 8;
+    el.style.left = Math.max(8, Math.min(stage.width - el.offsetWidth - 8, x)) + 'px';
+    el.style.top = (y < 8 ? at.bottom - stage.top + 8 : y) + 'px';
+  };
+  var tip = function (link) {
+    var el = find('.flow-graph-tip');
+    state.tip = link;
+    if (!el) return;
+    el.textContent = link ? link.getAttribute('aria-label') : '';
+    el.hidden = !link;
+    placeTip();
+  };
 
   // 1. coordinates, only when the server rendered none
   if (layoutFlowGraph && find('.flow-graph-svg')) {
@@ -435,20 +457,30 @@ function mountFlowGraph(root, layoutFlowGraph) {
     });
     var svg = find('.flow-graph-svg');
     if (!svg) return;
+    state.zoom = Math.min(state.zoom, maxZoom());
     find('.flow-graph-canvas').style.setProperty('--flow-graph-zoom', state.zoom);
-    svg.setAttribute('preserveAspectRatio', state.zoom > 1 ? 'xMinYMin meet' : 'xMidYMid meet');
+    all('[data-flow-zoom="out"]').forEach(function (b) { b.disabled = state.zoom <= 1; });
+    all('[data-flow-zoom="in"]').forEach(function (b) { b.disabled = state.zoom >= maxZoom(); });
+    // a patch hides the tooltip; its link may still hold focus
+    tip(state.tip && root.contains(state.tip) ? state.tip : null);
+  };
+  // zooms around the centre of the view
+  var zoomTo = function (next) {
+    var canvas = find('.flow-graph-canvas');
+    var before = state.zoom;
+    var x = canvas.scrollLeft + canvas.clientWidth / 2;
+    var y = canvas.scrollTop + canvas.clientHeight / 2;
+    state.zoom = Math.max(1, Math.min(maxZoom(), next));
+    state.tip = null;
+    apply();
+    canvas.scrollLeft = x * state.zoom / before - canvas.clientWidth / 2;
+    canvas.scrollTop = y * state.zoom / before - canvas.clientHeight / 2;
   };
   apply();
   if (state.bound) return;
   state.bound = true;
 
   // 3. events, delegated so they survive patches
-  var tip = function (text) {
-    var el = find('.flow-graph-tip');
-    if (!el) return;
-    el.textContent = text || '';
-    el.hidden = !text;
-  };
   root.addEventListener('click', function (e) {
     var view = e.target.closest('[data-flow-view]');
     var zoom = e.target.closest('[data-flow-zoom]');
@@ -456,17 +488,16 @@ function mountFlowGraph(root, layoutFlowGraph) {
     var close = e.target.closest('[data-flow-close]');
     if (view) state.view = view.getAttribute('data-flow-view');
     if (zoom) {
-      var max = Number(find('.flow-graph-svg').getAttribute('data-max-zoom')) || 4;
       var way = zoom.getAttribute('data-flow-zoom');
-      state.zoom = way === 'fit' ? 1 : Math.min(max, Math.max(1, way === 'in' ? state.zoom * 1.4 : state.zoom / 1.4));
+      zoomTo(way === 'fit' ? 1 : way === 'in' ? state.zoom * 1.4 : state.zoom / 1.4);
     }
     // a native dialog traps focus, closes on Escape and gives focus back
     if (open) document.getElementById(open.getAttribute('data-flow-open')).showModal();
     if (close) close.closest('dialog').close();
-    if (view || zoom) apply();
+    if (view) apply();
   });
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { tip(''); return; }
+    if (e.key === 'Escape') { tip(null); return; }
     var from = e.target.closest('[data-flow-view]');
     if (!from || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
     e.preventDefault();
@@ -476,13 +507,56 @@ function mountFlowGraph(root, layoutFlowGraph) {
   });
   var show = function (e) {
     var link = e.target.closest('.flow-graph-link');
-    if (link) tip(link.getAttribute('aria-label'));
+    if (link) tip(link);
   };
-  var hide = function (e) { if (e.target.closest('.flow-graph-link')) tip(''); };
+  var hide = function (e) { if (e.target.closest('.flow-graph-link')) tip(null); };
   root.addEventListener('focusin', show);
   root.addEventListener('mouseover', show);
   root.addEventListener('focusout', hide);
   root.addEventListener('mouseout', hide);
+  root.addEventListener('scroll', placeTip, true); // scroll does not bubble
+
+  // drag to pan, Ctrl or Cmd + wheel and pinch to zoom
+  var pointers = {}, drag = null, pinch = null;
+  var spread = function () {
+    var ids = Object.keys(pointers), p = pointers[ids[0]], q = pointers[ids[1]];
+    return Math.hypot(p.x - q.x, p.y - q.y);
+  };
+  root.addEventListener('wheel', function (e) {
+    if ((!e.ctrlKey && !e.metaKey) || !e.target.closest('.flow-graph-canvas')) return;
+    e.preventDefault();
+    zoomTo(e.deltaY < 0 ? state.zoom * 1.15 : state.zoom / 1.15);
+  }, { passive: false });
+  root.addEventListener('pointerdown', function (e) {
+    var canvas = e.target.closest('.flow-graph-canvas');
+    if (!canvas || e.target.closest('.flow-graph-node, .flow-graph-link')) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+    var count = Object.keys(pointers).length;
+    pinch = count === 2 ? { distance: spread(), zoom: state.zoom } : null;
+    drag = count === 1 ? { x: e.clientX, y: e.clientY, left: canvas.scrollLeft, top: canvas.scrollTop } : null;
+    tip(null);
+  });
+  root.addEventListener('pointermove', function (e) {
+    if (!pointers[e.pointerId]) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var canvas = find('.flow-graph-canvas');
+    if (pinch && pinch.distance && Object.keys(pointers).length === 2) {
+      zoomTo(pinch.zoom * spread() / pinch.distance);
+    } else if (drag && state.zoom > 1) {
+      canvas.classList.add('is-dragging');
+      canvas.scrollLeft = drag.left - (e.clientX - drag.x);
+      canvas.scrollTop = drag.top - (e.clientY - drag.y);
+    }
+  });
+  var release = function (e) {
+    delete pointers[e.pointerId];
+    drag = pinch = null;
+    var canvas = find('.flow-graph-canvas');
+    if (canvas) canvas.classList.remove('is-dragging');
+  };
+  root.addEventListener('pointerup', release);
+  root.addEventListener('pointercancel', release);
 }
 </script>
 <script>

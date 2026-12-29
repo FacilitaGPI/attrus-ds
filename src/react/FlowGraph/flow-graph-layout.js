@@ -3,7 +3,8 @@
  * DOM, so the React wrapper and a non-React consumer (a LiveView hook) share it:
  * `@attrus-ds/core/react/FlowGraph/flow-graph-layout.js`.
  *
- * delegations: columns by distance (either direction) from the current node.
+ * delegations: columns by distance from the current node, callers to its left and
+ *              callees to its right.
  * execution:   columns by longest path, left to right; links numbered in order.
  *
  * Links to the next column are curves in the gap. Every other link (backwards,
@@ -29,10 +30,12 @@ function distances(ids, links, start) {
     for (const link of links) {
       const other = link.from === id ? link.to : link.to === id ? link.from : null;
       if (other === null || column.has(other)) continue;
-      column.set(other, column.get(id) + 1);
+      column.set(other, column.get(id) + (link.from === id ? 1 : -1));
       queue.push(other);
     }
   }
+  const first = Math.min(...column.values());
+  for (const [id, c] of column) column.set(id, c - first);
   const apart = Math.max(...column.values()) + 1;
   for (const id of ids) if (!column.has(id)) column.set(id, apart);
   return column;
@@ -89,7 +92,7 @@ export function layoutFlowGraph(nodes, links, { variant = 'delegations', current
   const usedW = MARGIN * 2 + columns.length * NODE_W + (columns.length - 1) * GAP_X;
   const usedH = MARGIN * 2 + tallest + lanes * LANE;
   const width = Math.max(MIN_W, usedW);
-  const height = Math.max(MIN_H, usedH);
+  let height = Math.max(MIN_H, usedH);
   const left = (width - usedW) / 2 + MARGIN;
   const top = (height - usedH) / 2 + MARGIN;
 
@@ -111,10 +114,10 @@ export function layoutFlowGraph(nodes, links, { variant = 'delegations', current
   const placed = [];
   let lane = 0;
 
-  const routed = valid.map((link) => {
+  const routed = valid.map((link, step) => {
     const a = boxes.get(link.from);
     const b = boxes.get(link.to);
-    const full = variant === 'execution' ? String(link.index + 1) : String(link.label ?? '');
+    const full = variant === 'execution' ? String(step + 1) : String(link.label ?? '');
     const label = full.length > LABEL_CHARS ? `${full.slice(0, LABEL_CHARS - 1)}…` : full;
     const labelWidth = label ? Math.max(24, label.length * 7 + 10) : 0;
     const y1 = a.y + NODE_H / 2;
@@ -161,6 +164,9 @@ export function layoutFlowGraph(nodes, links, { variant = 'delegations', current
       strokeWidth: 1.5 + (4.5 * weight) / heaviest,
     };
   });
+
+  // labels pushed down in a dense graph must stay on the canvas
+  height = Math.max(height, ...placed.map((p) => p.y + MARGIN / 2));
 
   // At the largest zoom a phone shows the drawing at about its natural size.
   const maxZoom = Math.max(4, Math.ceil(Math.max(width, height) / 320));

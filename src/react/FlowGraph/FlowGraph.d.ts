@@ -31,7 +31,7 @@ export interface FlowGraphLabels {
 export interface FlowGraphProps {
   nodes: FlowGraphNode[];
   links: FlowGraphLink[];
-  /** delegations (default): columns by distance from `current`. execution: left to right, numbered links. */
+  /** delegations (default): columns by distance from `current`, callers left, callees right. execution: left to right, numbered links. */
   variant?: 'delegations' | 'execution';
   current?: string;
   /** Selected node, to keep a timeline in step. */

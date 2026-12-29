@@ -108,9 +108,28 @@ describe('layoutFlowGraph columns', () => {
   const columns = (links: { from: string; to: string }[], options: object) =>
     layoutFlowGraph(nodes, links, options).nodes.map((n) => n.column);
 
-  it('puts the current node on the left and the rest by distance, callers included', () => {
-    expect(columns([{ from: 'a', to: 'b' }, { from: 'c', to: 'a' }], { current: 'a' })).toEqual([0, 1, 1, 2]);
-    expect(columns([{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }], { current: 'c' })).toEqual([2, 1, 0, 3]);
+  it('puts callers left of the current node and callees right, by distance', () => {
+    expect(columns([{ from: 'a', to: 'b' }, { from: 'c', to: 'a' }], { current: 'a' })).toEqual([1, 2, 0, 3]);
+    expect(columns([{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }], { current: 'c' })).toEqual([0, 1, 2, 3]);
+    const calls = [{ from: 'a', to: 'c' }, { from: 'b', to: 'c' }, { from: 'c', to: 'd' }];
+    expect(columns(calls, { current: 'c' })).toEqual([0, 0, 1, 2]);
+    // adjacent columns: three direct curves, no lane under the nodes
+    layoutFlowGraph(nodes, calls, { current: 'c' }).links.forEach((l) => expect(l.d).not.toMatch(/[HV]/));
+  });
+
+  it('draws a thicker line for more volume', () => {
+    const out = layoutFlowGraph(nodes, [{ from: 'a', to: 'b', weight: 9 }, { from: 'a', to: 'c', weight: 3 }, { from: 'a', to: 'd' }]);
+    expect(out.links.map((l) => l.strokeWidth)).toEqual([6, 3, 1.5]);
+  });
+
+  it('moves the labels of crossing links apart and grows the canvas to keep them', () => {
+    const many = Array.from({ length: 14 }, () => ({ from: 'a', to: 'b', label: 'x' }));
+    const out = layoutFlowGraph(nodes.slice(0, 2), many);
+    const ys = out.links.map((l) => l.y);
+    expect(new Set(ys).size).toBe(14);
+    expect(Math.max(...ys) + 10).toBeLessThanOrEqual(out.height);
+    const pair = layoutFlowGraph(nodes, [{ from: 'a', to: 'c', label: '1' }, { from: 'a', to: 'c', label: '2' }]).links;
+    expect(Math.abs(pair[0].y - pair[1].y)).toBeGreaterThanOrEqual(22);
   });
 
   it('runs an execution left to right by the longest path, even with a cycle', () => {
@@ -118,6 +137,8 @@ describe('layoutFlowGraph columns', () => {
     expect(columns(links, { variant: 'execution' })).toEqual([0, 1, 2, 3]);
     const out = layoutFlowGraph(nodes, links, { variant: 'execution' });
     expect(out.links.map((l) => l.label)).toEqual(['1', '2', '3', '4', '5']);
+    const unknown = [{ from: 'a', to: 'zz' }, { from: 'a', to: 'b' }, { from: 'zz', to: 'b' }, { from: 'b', to: 'c' }];
+    expect(layoutFlowGraph(nodes, unknown, { variant: 'execution' }).links.map((l) => l.label)).toEqual(['1', '2']);
   });
 
   it('allows enough zoom for a phone to read a large graph', () => {
@@ -127,6 +148,67 @@ describe('layoutFlowGraph columns', () => {
     expect(out.width / out.maxZoom).toBeLessThanOrEqual(320);
   });
 });
+
+const box = (left: number, top: number, width: number, height: number) =>
+  ({ left, top, width, height, right: left + width, bottom: top + height }) as DOMRect;
+
+/** jsdom has no layout: a 600px stage, a label at its middle and a 200 x 40 tooltip. */
+const place = (stage: Element, label: Element, tip: HTMLElement) => {
+  stage.getBoundingClientRect = () => box(0, 0, 600, 390);
+  label.getBoundingClientRect = () => box(320, 200, 40, 20);
+  Object.defineProperties(tip, { offsetWidth: { value: 200 }, offsetHeight: { value: 40 } });
+};
+
+/** A 400 x 200 canvas. */
+const view = (root: Element) => {
+  const canvas = root.querySelector<HTMLElement>('.flow-graph-canvas')!;
+  Object.defineProperties(canvas, { clientWidth: { value: 400 }, clientHeight: { value: 200 } });
+  return canvas;
+};
+
+const pointer = (el: Element, type: string, pointerId: number, clientX: number, clientY: number) => {
+  const event = new MouseEvent(type, { bubbles: true, clientX, clientY });
+  Object.defineProperty(event, 'pointerId', { value: pointerId });
+  fireEvent(el, event);
+};
+
+/** The same gestures for the React component and the markup hook. */
+const gestures = (canvas: HTMLElement) => {
+  const zoom = () => Number(canvas.style.getPropertyValue('--flow-graph-zoom'));
+  const svg = canvas.querySelector('.flow-graph-svg')!;
+  const wheel = (init: object) => fireEvent.wheel(svg, { deltaY: -1, ...init });
+  expect(wheel({})).toBe(true); // a plain wheel is left to the page
+  expect(zoom()).toBe(1);
+  expect(wheel({ ctrlKey: true })).toBe(false);
+  expect(zoom()).toBeCloseTo(1.15);
+  wheel({ metaKey: true, deltaY: 1 });
+  expect(zoom()).toBeCloseTo(1);
+  wheel({ ctrlKey: true });
+
+  canvas.scrollLeft = 100;
+  canvas.scrollTop = 50;
+  pointer(svg, 'pointerdown', 1, 200, 100);
+  pointer(svg, 'pointermove', 1, 170, 90);
+  expect([canvas.scrollLeft, canvas.scrollTop]).toEqual([130, 60]);
+  expect(canvas.classList.contains('is-dragging')).toBe(true);
+  pointer(svg, 'pointerup', 1, 170, 90);
+  pointer(svg, 'pointermove', 1, 0, 0);
+  expect(canvas.scrollLeft).toBe(130);
+  expect(canvas.classList.contains('is-dragging')).toBe(false);
+
+  // a press on a node is a click, not a drag
+  pointer(svg.querySelector('.flow-graph-node')!, 'pointerdown', 2, 0, 0);
+  pointer(svg, 'pointermove', 2, 50, 50);
+  expect(canvas.scrollLeft).toBe(130);
+
+  const before = zoom();
+  pointer(svg, 'pointerdown', 3, 100, 100);
+  pointer(svg, 'pointerdown', 4, 200, 100);
+  pointer(svg, 'pointermove', 4, 300, 100);
+  expect(zoom()).toBeCloseTo(before * 2);
+  pointer(svg, 'pointercancel', 3, 100, 100);
+  pointer(svg, 'pointercancel', 4, 300, 100);
+};
 
 const nodes: FlowGraphNode[] = [
   { id: 'a', name: 'Intake', detail: '12 s', status: 'done' },
@@ -178,6 +260,42 @@ describe('FlowGraph', () => {
     expect(tip.hidden).toBe(false);
     fireEvent.mouseLeave(link);
     expect(tip.hidden).toBe(true);
+    fireEvent.focus(link);
+    fireEvent.blur(link);
+    expect(tip.hidden).toBe(true);
+  });
+
+  it('puts the tooltip above the label, inside the stage, below when there is no room', () => {
+    const { container } = draw();
+    const link = container.querySelector('.flow-graph-link')!;
+    const tip = container.querySelector<HTMLElement>('.flow-graph-tip')!;
+    place(container.querySelector('.flow-graph-stage')!, link.querySelector('.flow-graph-label')!, tip);
+    fireEvent.focus(link);
+    expect([tip.style.left, tip.style.top]).toEqual(['240px', '152px']);
+    fireEvent.blur(link);
+    link.querySelector('.flow-graph-label')!.getBoundingClientRect = () => box(580, 20, 40, 20);
+    fireEvent.focus(link);
+    expect([tip.style.left, tip.style.top]).toEqual(['392px', '48px']);
+  });
+
+  it('draws an arrow at the end of every link', () => {
+    const { container } = draw();
+    const id = container.querySelector('marker')!.id;
+    container.querySelectorAll('.flow-graph-line').forEach((l) => expect(l.getAttribute('marker-end')).toBe(`url(#${id})`));
+  });
+
+  it('keeps the centre of the view when zooming', () => {
+    const { container } = draw();
+    const canvas = view(container);
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    expect([canvas.scrollLeft, canvas.scrollTop]).toEqual([80, 40].map((v) => expect.closeTo(v)));
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+    expect([canvas.scrollLeft, canvas.scrollTop]).toEqual([0, 0].map((v) => expect.closeTo(v)));
+  });
+
+  it('pans by drag, zooms by Ctrl + wheel and pinch', () => {
+    const { container } = draw();
+    gestures(view(container));
   });
 
   it('zooms between fit and the maximum of the layout', () => {
@@ -261,6 +379,23 @@ describe('FlowGraph', () => {
   });
 });
 
+describe('flow-graph.css', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../src/components/flow-graph.css'), 'utf8');
+
+  it('shows the list on a phone before any choice', () => {
+    const phone = css.split('@media (max-width: 760px)')[1];
+    expect(phone).toContain('.flow-graph:not([data-view]) > .flow-graph-list { display: block; }');
+    expect(phone).toMatch(/:not\(\[data-view\]\) > \.flow-graph-stage,[^{]*\{ display: none; \}/);
+  });
+
+  it('keeps the node border visible, and a dashed node takes the colour of its state', () => {
+    expect(css).toMatch(/\.flow-graph-node \{[^}]*border: 2px solid var\(--color-foreground-muted\)/);
+    const at = (rule: string) => css.indexOf(rule);
+    expect(at('.flow-graph-node.is-external')).toBeLessThan(at('.flow-graph-node.is-current'));
+    expect(at('.flow-graph-node.is-external')).toBeLessThan(at('.flow-graph-node.is-error'));
+  });
+});
+
 /** The plain-markup contract: the hook printed on the preview page, run on that page. */
 describe('preview/flow-graph.html hook', () => {
   const html = fs.readFileSync(path.join(__dirname, '../preview/flow-graph.html'), 'utf8');
@@ -284,6 +419,40 @@ describe('preview/flow-graph.html hook', () => {
       mount(root, layoutFlowGraph);
       expect(geometry(root)).toEqual(baked);
     });
+
+  it('keeps the centre when zooming, disables zoom at its limits, pans and pinches', () => {
+    const root = load('demo-delegations');
+    mount(root);
+    const canvas = view(root);
+    const button = (way: string) => root.querySelector<HTMLButtonElement>(`[data-flow-zoom="${way}"]`)!;
+    expect([button('out').disabled, button('in').disabled]).toEqual([true, false]);
+    fireEvent.click(button('in'));
+    expect([canvas.scrollLeft, canvas.scrollTop]).toEqual([80, 40].map((v) => expect.closeTo(v)));
+    for (let i = 0; i < 20; i += 1) fireEvent.click(button('in'));
+    expect([button('out').disabled, button('in').disabled]).toEqual([false, true]);
+    fireEvent.click(button('fit'));
+    expect([button('out').disabled, button('in').disabled]).toEqual([true, false]);
+    canvas.scrollLeft = 0;
+    canvas.scrollTop = 0;
+    gestures(canvas);
+  });
+
+  it('places the tooltip by the label and keeps it through a patch while the link has it', () => {
+    const root = load('demo-delegations');
+    mount(root);
+    const link = root.querySelector('.flow-graph-link')!;
+    const tip = root.querySelector<HTMLElement>('.flow-graph-tip')!;
+    place(root.querySelector('.flow-graph-stage')!, link.querySelector('.flow-graph-label')!, tip);
+    fireEvent.focusIn(link);
+    expect([tip.style.left, tip.style.top]).toEqual(['240px', '152px']);
+    tip.hidden = true;
+    tip.removeAttribute('style');
+    mount(root);
+    expect([tip.hidden, tip.style.top]).toEqual([false, '152px']);
+    fireEvent.keyDown(link, { key: 'Escape' });
+    mount(root);
+    expect(tip.hidden).toBe(true);
+  });
 
   it('switches view by click and arrow key, and keeps it after a patch', () => {
     const root = load('demo-delegations');
