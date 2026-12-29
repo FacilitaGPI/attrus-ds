@@ -78,9 +78,17 @@ import "@attrus-ds/core/components/table.css";
 
 Available component stylesheets:
 
-`buttons` · `callout` · `cards` · `combobox` · `conversation` · `empty-states` · `inputs` ·
-`number-input` · `overlays` · `primitives` · `sidebar` · `smart-search` ·
-`status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar`
+`buttons` · `callout` · `cards` · `combobox` · `conversation` · `empty-states` ·
+`error-summary` · `inputs` · `number-input` · `overlays` · `primitives` ·
+`secret` · `sidebar` · `smart-search` · `status-pills` · `stepper` · `table` ·
+`tabs` · `toast` · `tooltip` · `topbar` · `version-compare` · `wizard`
+
+### Transactional email
+
+`@attrus-ds/core/email/{information,alert,error,success}.html` — static,
+table-based layout with inline styles and the token values already resolved (no
+CSS needed). Fill the `{{placeholder}}` slots with any engine, **escaping every
+value**; the contract is in `preview/email.html`.
 
 ### React components
 
@@ -111,7 +119,9 @@ Component roster: `Button` · `Pill` · `Callout` · `Tabs` · `Input` ·
 `SearchPill` · `Card` · `DataTable` · `Atoms` (Money/Metric/Avatar/Eyebrow/Flag/
 Divider…) · `Stepper` · `NumberInput` · `Combobox` · `SmartSearch` · `Toast` ·
 `Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar` ·
-`NumberedSection` · `Disclosure` · `Conversation`.
+`NumberedSection` · `Disclosure` · `SpendLimit` · `Wizard` · `ErrorSummary` ·
+`InstructionsEditor` · `SecretForm` · `CredentialOnce` · `AdminLayout` ·
+`VersionCompare` · `Conversation`.
 
 ### Fonts
 

@@ -16,6 +16,8 @@ export interface StepItem {
   label: React.ReactNode;
   help?: React.ReactNode;
   state?: StepState;
+  /** Keeps aria-current="step" when the current step shows another state (error). */
+  current?: boolean;
 }
 
 export interface StepperProps extends React.OlHTMLAttributes<HTMLOListElement> {
@@ -85,7 +87,7 @@ export const Stepper: React.FC<StepperProps> = ({
         const stepCls = ['step', state !== 'todo' ? `is-${state}` : ''].filter(Boolean).join(' ');
         const marker =
           state === 'done' ? <CheckGlyph /> : state === 'error' ? <XGlyph /> : <span>{i + 1}</span>;
-        const clickable = !!onStepClick && (clickMode === 'all' || state === 'done' || state === 'error');
+        const clickable = !!onStepClick && (clickMode === 'all' || state === 'done' || (state === 'error' && !s.current));
         const selected = selectedKey != null && s.key === selectedKey;
         const inner = (
           <React.Fragment>
@@ -97,7 +99,7 @@ export const Stepper: React.FC<StepperProps> = ({
           </React.Fragment>
         );
         return (
-          <li key={s.key} className={[stepCls, selected ? 'is-selected' : ''].filter(Boolean).join(' ')} aria-current={state === 'current' ? 'step' : undefined}>
+          <li key={s.key} className={[stepCls, selected ? 'is-selected' : ''].filter(Boolean).join(' ')} aria-current={state === 'current' || s.current ? 'step' : undefined}>
             {clickable ? (
               <button type="button" className="step-hit" aria-current={selected ? 'true' : undefined} onClick={() => onStepClick!(s.key)}>{inner}</button>
             ) : inner}
