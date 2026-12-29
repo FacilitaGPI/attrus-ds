@@ -45,4 +45,5 @@ export * from "./Toast/Toast";
 export * from "./ToggleChip/ToggleChip";
 export * from "./Tooltip/Tooltip";
 export * from "./TrackBadge/TrackBadge";
+export * from "./Wizard/Wizard";
 export * from "./ZeroState/ZeroState";
