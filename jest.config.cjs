@@ -4,7 +4,7 @@ module.exports = {
   roots: ['<rootDir>/test'],
   testMatch: ['**/*.test.tsx'],
   transform: {
-    '^.+\\.tsx?$': [
+    '^.+\\.[tj]sx?$': [
       'ts-jest',
       {
         tsconfig: {
@@ -13,6 +13,7 @@ module.exports = {
           esModuleInterop: true,
           jsx: 'react-jsx',
           strict: true,
+          allowJs: true,
           skipLibCheck: true,
         },
       },

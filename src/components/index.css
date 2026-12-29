@@ -13,6 +13,7 @@
 @import "./empty-states.css";
 @import "./error-summary.css";
 @import "./filters.css";
+@import "./flow-graph.css";
 @import "./inputs.css";
 @import "./instructions-editor.css";
 @import "./number-input.css";
