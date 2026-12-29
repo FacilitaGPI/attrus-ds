@@ -20,6 +20,8 @@ export * from "./DateTiles/DateTiles";
 export * from "./DistributionBar/DistributionBar";
 export * from "./Drawer/Drawer";
 export * from "./DropdownMenu/DropdownMenu";
+export * from "./FlowGraph/FlowGraph";
+export * from "./FlowGraph/flow-graph-layout.js";
 export * from "./DTFilters/DTFilters";
 export * from "./Hero/Hero";
 export * from "./Input/Input";

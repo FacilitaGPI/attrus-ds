@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Flow graph — docs page" subtitle="Delegations and execution graph with an equivalent list" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow graph · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="../theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 1180px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-16); }
+
+  .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-7); border-bottom: 1px solid var(--color-border-default); margin-bottom: var(--space-10); }
+  .doc-header h1 { font-size: var(--fs-6xl); font-weight: var(--w-bold); letter-spacing: var(--ls-display); margin: 0 0 var(--space-3); }
+  .doc-header p { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 64ch; }
+  .doc-header p code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: 0.85em; background: color-mix(in srgb, var(--color-brand-secondary-500) 12%, transparent); color: var(--color-foreground-accent); padding: 1px var(--space-2); border-radius: var(--radius-xs); }
+  .doc-meta-pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); border: 1px solid var(--color-feedback-success-border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap; }
+  .doc-meta-pill i, .doc-meta-pill svg { width: var(--icon-xs); height: var(--icon-xs); stroke-width: var(--icon-stroke); }
+
+  .doc-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-4); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--space-10); box-shadow: var(--shadow-xs); }
+  .doc-nav a { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); color: var(--color-foreground-secondary); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--w-regular); transition: var(--transition-fast); }
+  .doc-nav a:hover { background: var(--color-background-hover); color: var(--color-foreground-default); }
+
+  .doc-section { margin-bottom: var(--space-12); scroll-margin-top: var(--space-8); }
+  .doc-section h2 { font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .doc-section h2 .num { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-muted); letter-spacing: var(--ls-caps); margin-right: var(--space-3); vertical-align: 0.25em; }
+  .doc-section > p.lead { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); max-width: 72ch; margin: 0 0 var(--space-7); }
+
+  .spec { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-6); box-shadow: var(--shadow-xs); }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-head h3 { font-size: var(--fs-xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .spec-head h3 code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-accent); background: color-mix(in srgb, var(--color-brand-secondary-500) 12%, transparent); padding: var(--space-1) var(--space-3); border-radius: var(--radius-xs); margin-left: var(--space-3); vertical-align: 2px; }
+  .spec-head p { font-size: var(--fs-md); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 56ch; }
+  .spec-tag { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; border-radius: var(--radius-pill); flex-shrink: 0; white-space: nowrap; }
+  .spec-tag.ok { color: var(--color-feedback-success-foreground); background: var(--color-feedback-success-background); border: 1px solid var(--color-feedback-success-border); }
+  .spec-tag.avoid { color: var(--color-feedback-warning-foreground); background: var(--color-feedback-warning-background); border: 1px solid var(--color-feedback-warning-border); }
+
+  .spec-canvas { padding: var(--space-6); background: var(--color-background-canvas); background-image: linear-gradient(var(--color-border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--color-border-subtle) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
+
+  .spec-canvas { background-image: none; }
+  pre.code { padding: var(--space-5); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); overflow: auto; max-height: 420px; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  @media (max-width: 760px) { .doc { padding: var(--space-5) var(--space-4); } .spec-head { display: block; } .spec-canvas { padding: var(--space-3); } .token-table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<a class="doc-back" href="index.html">← Design system</a>
+<div class="doc">
+
+  <header class="doc-header">
+    <div>
+      <h1>Flow graph</h1>
+      <p>A small directed graph of who asked whom, and of the steps of one execution, always with a list that says the same. No graph library: SVG, HTML nodes and a layered layout in one plain JS file.</p>
+    </div>
+    <span class="doc-meta-pill">Ready</span>
+  </header>
+
+  <script type="application/json" id="ds-api">{"component":"FlowGraph","import":"import { FlowGraph, layoutFlowGraph } from \"@attrus-ds/core/react\"","class":".flow-graph","status":"ready","prefer":"A small directed graph (up to about 30 nodes) with an equivalent list. For ordered steps without branching use TaskList or Stepper.","variants":["delegations","execution"],"props":[{"name":"nodes","type":"FlowGraphNode[]","required":true},{"name":"links","type":"FlowGraphLink[]","required":true},{"name":"variant","type":"'delegations' | 'execution'","required":false},{"name":"current","type":"string","required":false},{"name":"selected","type":"string","required":false},{"name":"onSelect","type":"(id: string) => void","required":false},{"name":"renderPanel","type":"(node: FlowGraphNode) => React.ReactNode","required":false},{"name":"labels","type":"Partial<FlowGraphLabels>","required":false},{"name":"aria-label","type":"string","required":true},{"name":"className","type":"string","required":false}]}</script>
+
+  <section class="doc-section">
+    <h2>Variants and states</h2>
+    <div class="spec"><div class="spec-head"><h3>Delegations</h3><p>Columns by distance from the current node. Line thickness is the volume, a dashed red line has errors. “Billing lookup” opens the side panel; a dashed node has its own runtime.</p></div><div class="spec-canvas">
+<section class="flow-graph" id="demo-delegations" data-variant="delegations" data-current="a" aria-label="Delegations of Help desk">
+  <div class="flow-graph-bar">
+    <div class="seg" role="radiogroup" aria-label="View">
+      <button type="button" class="seg-item" role="radio" aria-checked="false" data-flow-view="list" tabindex="-1">List</button>
+      <button type="button" class="seg-item" role="radio" aria-checked="true" data-flow-view="graph" tabindex="0">Graph</button>
+    </div>
+    <div class="flow-graph-zoom" role="group" aria-label="Zoom">
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="fit">Fit</button>
+    </div>
+  </div>
+  <div class="flow-graph-stage">
+    <div class="flow-graph-canvas">
+      <svg class="flow-graph-svg" role="group" aria-label="Delegations of Help desk" viewBox="0 0 888 378" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
+        <defs><marker id="demo-delegations-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
+        <g class="flow-graph-link" data-from="a" data-to="b" data-label="36" data-weight="36" tabindex="0" role="img" aria-label="Help desk to Billing lookup, 36 requests, 0% errors, US$ 0.43">
+          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M248 176 C296 176 296 100 344 100" style="stroke-width: 6;"></path><path class="flow-graph-flow" d="M248 176 C296 176 296 100 344 100"></path><path class="flow-graph-hit" d="M248 176 C296 176 296 100 344 100"></path>
+          <g class="flow-graph-label" transform="translate(296 138)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>36</text></g>
+        </g>
+        <g class="flow-graph-link" data-from="c" data-to="b" data-label="18" data-weight="18" tabindex="0" role="img" aria-label="Partner support to Billing lookup, 18 requests, 0% errors, US$ 0.18">
+          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M840 176 H856 V323.5 H328 V100 H344" style="stroke-width: 3.75;"></path><path class="flow-graph-flow" d="M840 176 H856 V323.5 H328 V100 H344"></path><path class="flow-graph-hit" d="M840 176 H856 V323.5 H328 V100 H344"></path>
+          <g class="flow-graph-label" transform="translate(592 323.5)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>18</text></g>
+        </g>
+        <g class="flow-graph-link is-error" data-from="a" data-to="d" data-label="4" data-weight="4" tabindex="0" role="img" aria-label="Help desk to Incident triage, Error, 4 requests, 25% errors">
+          <path class="flow-graph-line" marker-end="url(#demo-delegations-arrow)" d="M248 176 C296 176 296 252 344 252" style="stroke-width: 2;"></path><path class="flow-graph-flow" d="M248 176 C296 176 296 252 344 252"></path><path class="flow-graph-hit" d="M248 176 C296 176 296 252 344 252"></path>
+          <g class="flow-graph-label" transform="translate(296 214)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>4</text></g>
+        </g>
+        <foreignObject data-node="a" x="48" y="124" width="200" height="104">
+          <button type="button" class="flow-graph-node is-current" title="Help desk" aria-current="true">
+            <span class="flow-graph-name">Help desk</span><span class="flow-graph-detail">Current · Managed</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="b" x="344" y="48" width="200" height="104">
+          <button type="button" class="flow-graph-node" title="Billing lookup" data-flow-open="demo-delegations-panel" aria-haspopup="dialog">
+            <span class="flow-graph-name">Billing lookup</span><span class="flow-graph-detail">Specialist</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="c" x="640" y="124" width="200" height="104">
+          <button type="button" class="flow-graph-node is-external" title="Partner support">
+            <span class="flow-graph-name">Partner support</span><span class="flow-graph-detail">Own runtime</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="d" x="344" y="200" width="200" height="104">
+          <button type="button" class="flow-graph-node is-error" title="Incident triage">
+            <span class="flow-graph-name">Incident triage</span><span class="flow-graph-detail">Managed</span><span class="flow-graph-state is-error">Error</span>
+          </button>
+        </foreignObject>
+      </svg>
+    </div>
+    <div class="flow-graph-tip" role="tooltip" hidden=""></div>
+  </div>
+  <ul class="flow-graph-legend">
+    <li><span class="flow-graph-key is-current" aria-hidden="true"></span>Current</li>
+    <li><span class="flow-graph-key is-external" aria-hidden="true"></span>Own runtime</li>
+    <li><span class="flow-graph-key is-error" aria-hidden="true"></span>Error</li>
+    <li>Thicker line means more volume</li>
+  </ul>
+  <ul class="flow-graph-list">
+    <li>
+      <button type="button" class="flow-graph-item">Help desk</button><span class="flow-graph-detail">Current · Managed</span>
+      <ul class="flow-graph-links"><li>Help desk to Billing lookup, 36 requests, 0% errors, US$ 0.43</li><li>Help desk to Incident triage, Error, 4 requests, 25% errors</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item" data-flow-open="demo-delegations-panel" aria-haspopup="dialog">Billing lookup</button><span class="flow-graph-detail">Specialist</span>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Partner support</button><span class="flow-graph-detail">Own runtime</span>
+      <ul class="flow-graph-links"><li>Partner support to Billing lookup, 18 requests, 0% errors, US$ 0.18</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Incident triage</button><span class="flow-graph-detail">Managed</span><span class="flow-graph-state is-error">Error</span>
+    </li>
+  </ul>
+  <dialog class="drawer drawer-right drawer-md is-open flow-graph-panel" id="demo-delegations-panel" aria-labelledby="demo-delegations-panel-title">
+    <div class="drawer-header">
+      <div class="drawer-header-text"><h2 class="drawer-title" id="demo-delegations-panel-title">Billing lookup</h2></div>
+      <button type="button" class="drawer-close" data-flow-close="" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body"><p>Summary of the node: 36 requests in 7 days, no errors, US$ 0.43.</p><p><a href="#delegations">Open the node</a></p></div>
+  </dialog>
+</section>
+    </div></div>
+    <div class="spec"><div class="spec-head"><h3>Execution</h3><p>Left to right, numbered links. Done, in progress and error are colour and text. Set aria-pressed on a node to select it and .is-active on its links, to follow a timeline.</p></div><div class="spec-canvas">
+<section class="flow-graph" id="demo-execution" data-variant="execution" aria-label="Execution of run 815">
+  <div class="flow-graph-bar">
+    <div class="seg" role="radiogroup" aria-label="View">
+      <button type="button" class="seg-item" role="radio" aria-checked="false" data-flow-view="list" tabindex="-1">List</button>
+      <button type="button" class="seg-item" role="radio" aria-checked="true" data-flow-view="graph" tabindex="0">Graph</button>
+    </div>
+    <div class="flow-graph-zoom" role="group" aria-label="Zoom">
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="fit">Fit</button>
+    </div>
+  </div>
+  <div class="flow-graph-stage">
+    <div class="flow-graph-canvas">
+      <svg class="flow-graph-svg" role="group" aria-label="Execution of run 815" viewBox="0 0 888 352" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
+        <defs><marker id="demo-execution-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
+        <g class="flow-graph-link" data-from="s1" data-to="s2" tabindex="0" role="img" aria-label="Step 1: Help desk to Billing lookup">
+          <path class="flow-graph-line" marker-end="url(#demo-execution-arrow)" d="M248 176 C296 176 296 100 344 100" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M248 176 C296 176 296 100 344 100"></path><path class="flow-graph-hit" d="M248 176 C296 176 296 100 344 100"></path>
+          <g class="flow-graph-label" transform="translate(296 138)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>1</text></g>
+        </g>
+        <g class="flow-graph-link" data-from="s1" data-to="s3" tabindex="0" role="img" aria-label="Step 2: Help desk to Code review">
+          <path class="flow-graph-line" marker-end="url(#demo-execution-arrow)" d="M248 176 C296 176 296 252 344 252" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M248 176 C296 176 296 252 344 252"></path><path class="flow-graph-hit" d="M248 176 C296 176 296 252 344 252"></path>
+          <g class="flow-graph-label" transform="translate(296 214)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>2</text></g>
+        </g>
+        <g class="flow-graph-link" data-from="s2" data-to="s4" tabindex="0" role="img" aria-label="Step 3: Billing lookup to Help desk">
+          <path class="flow-graph-line" marker-end="url(#demo-execution-arrow)" d="M544 100 C592 100 592 176 640 176" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M544 100 C592 100 592 176 640 176"></path><path class="flow-graph-hit" d="M544 100 C592 100 592 176 640 176"></path>
+          <g class="flow-graph-label" transform="translate(592 138)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>3</text></g>
+        </g>
+        <g class="flow-graph-link" data-from="s3" data-to="s4" tabindex="0" role="img" aria-label="Step 4: Code review to Help desk">
+          <path class="flow-graph-line" marker-end="url(#demo-execution-arrow)" d="M544 252 C592 252 592 176 640 176" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M544 252 C592 252 592 176 640 176"></path><path class="flow-graph-hit" d="M544 252 C592 252 592 176 640 176"></path>
+          <g class="flow-graph-label" transform="translate(592 214)"><rect x="-12" y="-10" width="24" height="20" rx="10"></rect><text>4</text></g>
+        </g>
+        <foreignObject data-node="s1" x="48" y="124" width="200" height="104">
+          <button type="button" class="flow-graph-node is-done" title="Help desk">
+            <span class="flow-graph-name">Help desk</span><span class="flow-graph-detail">Read the ticket · 12 s</span><span class="flow-graph-state is-done">Done</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="s2" x="344" y="48" width="200" height="104">
+          <button type="button" class="flow-graph-node is-done" title="Billing lookup">
+            <span class="flow-graph-name">Billing lookup</span><span class="flow-graph-detail">Checked the payment · 14 s</span><span class="flow-graph-state is-done">Done</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="s3" x="344" y="200" width="200" height="104">
+          <button type="button" class="flow-graph-node is-external is-running" title="Code review">
+            <span class="flow-graph-name">Code review</span><span class="flow-graph-detail">Own runtime · Reviewing the change · 6 s</span><span class="flow-graph-state is-running">In progress</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="s4" x="640" y="124" width="200" height="104">
+          <button type="button" class="flow-graph-node is-error" title="Help desk">
+            <span class="flow-graph-name">Help desk</span><span class="flow-graph-detail">Wrap up</span><span class="flow-graph-state is-error">Error</span>
+          </button>
+        </foreignObject>
+      </svg>
+    </div>
+    <div class="flow-graph-tip" role="tooltip" hidden=""></div>
+  </div>
+  <ul class="flow-graph-legend">
+    <li><span class="flow-graph-key is-external" aria-hidden="true"></span>Own runtime</li>
+    <li><span class="flow-graph-key is-done" aria-hidden="true"></span>Done</li>
+    <li><span class="flow-graph-key is-running" aria-hidden="true"></span>In progress</li>
+    <li><span class="flow-graph-key is-error" aria-hidden="true"></span>Error</li>
+  </ul>
+  <ul class="flow-graph-list">
+    <li>
+      <button type="button" class="flow-graph-item">Help desk</button><span class="flow-graph-detail">Read the ticket · 12 s</span><span class="flow-graph-state is-done">Done</span>
+      <ul class="flow-graph-links"><li>Step 1: Help desk to Billing lookup</li><li>Step 2: Help desk to Code review</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Billing lookup</button><span class="flow-graph-detail">Checked the payment · 14 s</span><span class="flow-graph-state is-done">Done</span>
+      <ul class="flow-graph-links"><li>Step 3: Billing lookup to Help desk</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Code review</button><span class="flow-graph-detail">Own runtime · Reviewing the change · 6 s</span><span class="flow-graph-state is-running">In progress</span>
+      <ul class="flow-graph-links"><li>Step 4: Code review to Help desk</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Help desk</button><span class="flow-graph-detail">Wrap up</span><span class="flow-graph-state is-error">Error</span>
+    </li>
+  </ul>
+</section>
+    </div></div>
+    <div class="spec"><div class="spec-head"><h3>Cycle, self link, long name</h3><p>A link that does not go to the next column runs in a lane under the nodes; a self link loops over its node. The name stops at two lines; the full text is in title and in the list.</p></div><div class="spec-canvas">
+<section class="flow-graph" id="demo-edge" data-variant="delegations" data-current="a" aria-label="Cycle, self link and a long name">
+  <div class="flow-graph-bar">
+    <div class="seg" role="radiogroup" aria-label="View">
+      <button type="button" class="seg-item" role="radio" aria-checked="false" data-flow-view="list" tabindex="-1">List</button>
+      <button type="button" class="seg-item" role="radio" aria-checked="true" data-flow-view="graph" tabindex="0">Graph</button>
+    </div>
+    <div class="flow-graph-zoom" role="group" aria-label="Zoom">
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="fit">Fit</button>
+    </div>
+  </div>
+  <div class="flow-graph-stage">
+    <div class="flow-graph-canvas">
+      <svg class="flow-graph-svg" role="group" aria-label="Cycle, self link and a long name" viewBox="0 0 720 404" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
+        <defs><marker id="demo-edge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
+        <g class="flow-graph-link" data-from="a" data-to="b" tabindex="0" role="img" aria-label="Coordinator to Specialist with a very long descriptive name that does not fit in two lines">
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M312 176 C360 176 360 100 408 100" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M312 176 C360 176 360 100 408 100"></path><path class="flow-graph-hit" d="M312 176 C360 176 360 100 408 100"></path>
+        </g>
+        <g class="flow-graph-link" data-from="b" data-to="c" tabindex="0" role="img" aria-label="Specialist with a very long descriptive name that does not fit in two lines to Reviewer">
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M608 100 H624 V323.5 H392 V252 H408" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M608 100 H624 V323.5 H392 V252 H408"></path><path class="flow-graph-hit" d="M608 100 H624 V323.5 H392 V252 H408"></path>
+        </g>
+        <g class="flow-graph-link" data-from="c" data-to="a" tabindex="0" role="img" aria-label="Reviewer to Coordinator, returns the result">
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M608 252 H632 V349.5 H88 V176 H112" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M608 252 H632 V349.5 H88 V176 H112"></path><path class="flow-graph-hit" d="M608 252 H632 V349.5 H88 V176 H112"></path>
+        </g>
+        <g class="flow-graph-link" data-from="a" data-to="a" tabindex="0" role="img" aria-label="Coordinator to Coordinator, retries itself">
+          <path class="flow-graph-line" marker-end="url(#demo-edge-arrow)" d="M242 124 C242 90 182 90 182 124" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M242 124 C242 90 182 90 182 124"></path><path class="flow-graph-hit" d="M242 124 C242 90 182 90 182 124"></path>
+        </g>
+        <foreignObject data-node="a" x="112" y="124" width="200" height="104">
+          <button type="button" class="flow-graph-node is-current" title="Coordinator" aria-current="true">
+            <span class="flow-graph-name">Coordinator</span><span class="flow-graph-detail">Current</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="b" x="408" y="48" width="200" height="104">
+          <button type="button" class="flow-graph-node" title="Specialist with a very long descriptive name that does not fit in two lines">
+            <span class="flow-graph-name">Specialist with a very long descriptive name that does not fit in two lines</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="c" x="408" y="200" width="200" height="104">
+          <button type="button" class="flow-graph-node" title="Reviewer">
+            <span class="flow-graph-name">Reviewer</span>
+          </button>
+        </foreignObject>
+      </svg>
+    </div>
+    <div class="flow-graph-tip" role="tooltip" hidden=""></div>
+  </div>
+  <ul class="flow-graph-legend">
+    <li><span class="flow-graph-key is-current" aria-hidden="true"></span>Current</li>
+  </ul>
+  <ul class="flow-graph-list">
+    <li>
+      <button type="button" class="flow-graph-item">Coordinator</button><span class="flow-graph-detail">Current</span>
+      <ul class="flow-graph-links"><li>Coordinator to Specialist with a very long descriptive name that does not fit in two lines</li><li>Coordinator to Coordinator, retries itself</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Specialist with a very long descriptive name that does not fit in two lines</button>
+      <ul class="flow-graph-links"><li>Specialist with a very long descriptive name that does not fit in two lines to Reviewer</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Reviewer</button>
+      <ul class="flow-graph-links"><li>Reviewer to Coordinator, returns the result</li></ul>
+    </li>
+  </ul>
+</section>
+    </div></div>
+    <div class="spec"><div class="spec-head"><h3>List view</h3><p>data-view="list". Without data-view the page shows the graph on wide screens and this list at 760px and below.</p></div><div class="spec-canvas">
+<section class="flow-graph" id="demo-list" data-variant="delegations" data-current="a" data-view="list" aria-label="Delegations as a list">
+  <div class="flow-graph-bar">
+    <div class="seg" role="radiogroup" aria-label="View">
+      <button type="button" class="seg-item" role="radio" aria-checked="true" data-flow-view="list" tabindex="0">List</button>
+      <button type="button" class="seg-item" role="radio" aria-checked="false" data-flow-view="graph" tabindex="-1">Graph</button>
+    </div>
+    <div class="flow-graph-zoom" role="group" aria-label="Zoom">
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-flow-zoom="fit">Fit</button>
+    </div>
+  </div>
+  <div class="flow-graph-stage">
+    <div class="flow-graph-canvas">
+      <svg class="flow-graph-svg" role="group" aria-label="Delegations as a list" viewBox="0 0 720 320" data-max-zoom="4" preserveAspectRatio="xMidYMid meet">
+        <defs><marker id="demo-list-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z"></path></marker></defs>
+        <g class="flow-graph-link" data-from="a" data-to="b" tabindex="0" role="img" aria-label="Help desk to Billing lookup, 36 requests, 0% errors, US$ 0.43">
+          <path class="flow-graph-line" marker-end="url(#demo-list-arrow)" d="M312 160 C360 160 360 160 408 160" style="stroke-width: 1.5;"></path><path class="flow-graph-flow" d="M312 160 C360 160 360 160 408 160"></path><path class="flow-graph-hit" d="M312 160 C360 160 360 160 408 160"></path>
+        </g>
+        <foreignObject data-node="a" x="112" y="108" width="200" height="104">
+          <button type="button" class="flow-graph-node is-current" title="Help desk" aria-current="true">
+            <span class="flow-graph-name">Help desk</span><span class="flow-graph-detail">Current</span>
+          </button>
+        </foreignObject>
+        <foreignObject data-node="b" x="408" y="108" width="200" height="104">
+          <button type="button" class="flow-graph-node" title="Billing lookup">
+            <span class="flow-graph-name">Billing lookup</span>
+          </button>
+        </foreignObject>
+      </svg>
+    </div>
+    <div class="flow-graph-tip" role="tooltip" hidden=""></div>
+  </div>
+  <ul class="flow-graph-legend">
+    <li><span class="flow-graph-key is-current" aria-hidden="true"></span>Current</li>
+  </ul>
+  <ul class="flow-graph-list">
+    <li>
+      <button type="button" class="flow-graph-item">Help desk</button><span class="flow-graph-detail">Current</span>
+      <ul class="flow-graph-links"><li>Help desk to Billing lookup, 36 requests, 0% errors, US$ 0.43</li></ul>
+    </li>
+    <li>
+      <button type="button" class="flow-graph-item">Billing lookup</button>
+    </li>
+  </ul>
+</section>
+    </div></div>
+    <div class="spec"><div class="spec-head"><h3>Empty</h3><p>No nodes: an Empty state, no controls.</p></div><div class="spec-canvas">
+<section class="flow-graph" aria-label="Delegations"><div class="empty empty-compact">Nothing to show in the graph.</div></section>
+    </div></div>
+  </section>
+
+  <section class="doc-section">
+    <h2>Behaviour</h2>
+    <table class="token-table">
+      <tr><th>What</th><th>React (ships)</th><th>Other consumers</th></tr>
+      <tr><td>Coordinates</td><td>layoutFlowGraph on render</td><td>Same function, from the hook below, or server-rendered</td></tr>
+      <tr><td>Zoom, fit, pan</td><td>--flow-graph-zoom on the canvas, from 1 to maxZoom; pan is native scroll</td><td>Same, in the hook</td></tr>
+      <tr><td>List or graph</td><td>data-view after a choice; CSS decides before</td><td>Same, in the hook, with arrow keys on the radio group</td></tr>
+      <tr><td>Nodes</td><td colspan="2">Native buttons: Tab, Enter and Space work with no script</td></tr>
+      <tr><td>Links</td><td colspan="2">tabindex="0", role="img", aria-label with the full sentence; the tooltip shows it on hover and focus and Escape closes it (needs script)</td></tr>
+      <tr><td>Side panel</td><td>renderPanel in a Drawer</td><td>&lt;dialog class="drawer drawer-right is-open flow-graph-panel"&gt; and showModal(): focus goes in, Escape closes, focus returns to the node</td></tr>
+    </table>
+  </section>
+
+  <section class="doc-section">
+    <h2>LiveView hook</h2>
+    <p class="lead">The layout is published as <code>@attrus-ds/core/react/FlowGraph/flow-graph-layout.js</code>: an ES module with no import, no React and no DOM. The server renders the markup of this page without coordinates (no viewBox, x, y, width, height or d); the function below, which runs the demos above, fills them in.</p>
+    <pre class="code"><code>import { layoutFlowGraph } from "@attrus-ds/core/react/FlowGraph/flow-graph-layout.js";
+
+const FlowGraph = {
+  mounted() { mountFlowGraph(this.el, layoutFlowGraph); },
+  updated() { mountFlowGraph(this.el, layoutFlowGraph); },
+};</code></pre>
+    <pre class="code"><code id="hook-source"></code></pre>
+  </section>
+
+  <section class="doc-section">
+    <h2>Class map</h2>
+    <table class="token-table">
+      <tr><th>Class or attribute</th><th>Role</th></tr>
+      <tr><td><code>.flow-graph [data-variant] [data-current] [data-view]</code></td><td>Root; variant, current node id, chosen view</td></tr>
+      <tr><td><code>.flow-graph-bar, .flow-graph-zoom</code></td><td>SegmentedControl (.seg) and the zoom buttons (.btn)</td></tr>
+      <tr><td><code>.flow-graph-stage, .flow-graph-canvas, .flow-graph-svg</code></td><td>Positioning, scroll area with dot grid, drawing</td></tr>
+      <tr><td><code>.flow-graph-link (.is-error, .is-active)</code></td><td>Link group with data-from, data-to, data-label, data-weight</td></tr>
+      <tr><td><code>.flow-graph-line, -flow, -hit, -arrow, -label</code></td><td>Stroke, moving dashes, pointer target, arrowhead, pill</td></tr>
+      <tr><td><code>.flow-graph-node (.is-current .is-external .is-done .is-running .is-error)</code></td><td>Button inside foreignObject[data-node]</td></tr>
+      <tr><td><code>.flow-graph-name, -detail, -state</code></td><td>Node and list texts</td></tr>
+      <tr><td><code>.flow-graph-tip</code></td><td>Link tooltip, pinned to the top of the stage</td></tr>
+      <tr><td><code>.flow-graph-legend, .flow-graph-key</code></td><td>Legend</td></tr>
+      <tr><td><code>.flow-graph-list, .flow-graph-item, .flow-graph-links</code></td><td>Equivalent list</td></tr>
+      <tr><td><code>.flow-graph-panel</code></td><td>Reset for a dialog wearing .drawer</td></tr>
+    </table>
+  </section>
+
+  <div class="doc-foot"><span>Flow graph</span><a href="index.html">Design system</a></div>
+</div>
+<script id="flow-graph-hook">
+function mountFlowGraph(root, layoutFlowGraph) {
+  var state = root.flowGraph || (root.flowGraph = { zoom: 1, view: null, bound: false });
+  var find = function (s) { return root.querySelector(s); };
+  var all = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+
+  // 1. coordinates, only when the server rendered none
+  if (layoutFlowGraph && find('.flow-graph-svg')) {
+    var boxes = all('foreignObject[data-node]');
+    var links = all('.flow-graph-link');
+    var out = layoutFlowGraph(
+      boxes.map(function (b) { return { id: b.getAttribute('data-node') }; }),
+      links.map(function (l) {
+        return { from: l.getAttribute('data-from'), to: l.getAttribute('data-to'), label: l.getAttribute('data-label') || '', weight: Number(l.getAttribute('data-weight')) };
+      }),
+      { variant: root.getAttribute('data-variant'), current: root.getAttribute('data-current') });
+    var set = function (el, attrs) { for (var k in attrs) el.setAttribute(k, attrs[k]); };
+    set(find('.flow-graph-svg'), { viewBox: '0 0 ' + out.width + ' ' + out.height, 'data-max-zoom': out.maxZoom });
+    out.nodes.forEach(function (n) {
+      set(boxes.filter(function (b) { return b.getAttribute('data-node') === n.id; })[0], { x: n.x, y: n.y, width: n.width, height: n.height });
+    });
+    out.links.forEach(function (r) {
+      var el = links[r.index];
+      Array.prototype.forEach.call(el.querySelectorAll('path'), function (p) { p.setAttribute('d', r.d); });
+      el.querySelector('.flow-graph-line').style.strokeWidth = r.strokeWidth;
+      var label = el.querySelector('.flow-graph-label');
+      if (!label) return;
+      set(label, { transform: 'translate(' + r.x + ' ' + r.y + ')' });
+      set(label.querySelector('rect'), { x: -r.labelWidth / 2, y: -10, width: r.labelWidth, height: 20, rx: 10 });
+      label.querySelector('text').textContent = r.label;
+    });
+  }
+
+  // 2. view and zoom; re-applied after a LiveView patch
+  var apply = function () {
+    var view = state.view || root.getAttribute('data-view') || (window.matchMedia && window.matchMedia('(max-width: 760px)').matches ? 'list' : 'graph');
+    if (state.view) root.setAttribute('data-view', state.view);
+    all('[data-flow-view]').forEach(function (b) {
+      var on = b.getAttribute('data-flow-view') === view;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    var svg = find('.flow-graph-svg');
+    if (!svg) return;
+    find('.flow-graph-canvas').style.setProperty('--flow-graph-zoom', state.zoom);
+    svg.setAttribute('preserveAspectRatio', state.zoom > 1 ? 'xMinYMin meet' : 'xMidYMid meet');
+  };
+  apply();
+  if (state.bound) return;
+  state.bound = true;
+
+  // 3. events, delegated so they survive patches
+  var tip = function (text) {
+    var el = find('.flow-graph-tip');
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+  };
+  root.addEventListener('click', function (e) {
+    var view = e.target.closest('[data-flow-view]');
+    var zoom = e.target.closest('[data-flow-zoom]');
+    var open = e.target.closest('[data-flow-open]');
+    var close = e.target.closest('[data-flow-close]');
+    if (view) state.view = view.getAttribute('data-flow-view');
+    if (zoom) {
+      var max = Number(find('.flow-graph-svg').getAttribute('data-max-zoom')) || 4;
+      var way = zoom.getAttribute('data-flow-zoom');
+      state.zoom = way === 'fit' ? 1 : Math.min(max, Math.max(1, way === 'in' ? state.zoom * 1.4 : state.zoom / 1.4));
+    }
+    // a native dialog traps focus, closes on Escape and gives focus back
+    if (open) document.getElementById(open.getAttribute('data-flow-open')).showModal();
+    if (close) close.closest('dialog').close();
+    if (view || zoom) apply();
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { tip(''); return; }
+    var from = e.target.closest('[data-flow-view]');
+    if (!from || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault();
+    var other = all('[data-flow-view]').filter(function (b) { return b !== from; })[0];
+    other.focus();
+    other.click();
+  });
+  var show = function (e) {
+    var link = e.target.closest('.flow-graph-link');
+    if (link) tip(link.getAttribute('aria-label'));
+  };
+  var hide = function (e) { if (e.target.closest('.flow-graph-link')) tip(''); };
+  root.addEventListener('focusin', show);
+  root.addEventListener('mouseover', show);
+  root.addEventListener('focusout', hide);
+  root.addEventListener('mouseout', hide);
+}
+</script>
+<script>
+  Array.prototype.forEach.call(document.querySelectorAll('.flow-graph'), function (el) { mountFlowGraph(el); });
+  document.getElementById('hook-source').textContent = document.getElementById('flow-graph-hook').textContent.trim();
+</script>
+</body>
+</html>
