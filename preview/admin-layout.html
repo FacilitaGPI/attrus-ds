@@ -1,0 +1,302 @@
+<!-- @dsCard group="Components" name="AdminLayout" subtitle="Admin page shell: sidebar, top bar, page header, drawer on phones" viewport="1280x900" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdminLayout · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<link rel="stylesheet" href="components/tokens-doc.css?v=3">
+<link rel="stylesheet" href="components/demo-card.css?v=5">
+<script src="../theme-toggle.js"></script>
+<script src="../version.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 1080px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-16); }
+  .page-theme { position: fixed; top: var(--space-5); right: var(--space-5); z-index: 100; display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); background: var(--color-background-surface); color: var(--color-foreground-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .page-theme [data-theme-icon] { font-size: var(--fs-md); line-height: 1; }
+  .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border-default); margin-bottom: var(--space-6); }
+  .doc-header h1 { font-size: var(--fs-6xl); font-weight: var(--w-bold); letter-spacing: var(--ls-display); margin: 0 0 var(--space-3); }
+  .doc-header p { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 62ch; }
+  .doc-meta-pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); border: 1px solid var(--color-feedback-success-border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap; }
+  .api { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-4) var(--space-6); padding: var(--space-5) var(--space-6); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); margin-bottom: var(--space-10); box-shadow: var(--shadow-xs); }
+  .api-k { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-2); }
+  .api-v { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .api ul { margin: 0; padding-left: var(--space-4); font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .api code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .api .prefer { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--color-foreground-default); padding-top: var(--space-3); border-top: 1px solid var(--color-border-subtle); line-height: var(--lh-relaxed); }
+  .api .prefer b { color: var(--color-foreground-brand); }
+  .doc-section { margin-bottom: var(--space-12); scroll-margin-top: var(--space-8); }
+  .doc-section h2 { font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .doc-section h2 .num { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-muted); letter-spacing: var(--ls-caps); margin-right: var(--space-3); vertical-align: 0.25em; }
+  .doc-section > p.lead { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); max-width: 70ch; margin: 0 0 var(--space-6); }
+  .spec { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-5); box-shadow: var(--shadow-xs); }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-head h3 { font-size: var(--fs-lg); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .spec-head h3 code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-sm); font-weight: var(--w-regular); color: var(--color-foreground-brand); background: var(--color-brand-subtle); padding: var(--space-1) var(--space-2); border-radius: var(--radius-xs); margin-left: var(--space-2); }
+  .spec-head p { font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 62ch; }
+  .spec-tag { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); white-space: nowrap; flex-shrink: 0; }
+  .spec-canvas { padding: var(--space-6); background: var(--color-background-canvas); }
+  .spec-canvas.inverse { background: var(--color-background-inverse); }
+  .spec-canvas.pad0 { padding: 0; }
+  .tk { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .tk th, .tk td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .tk thead th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); background: var(--color-background-subtle); }
+  .tk tr:last-child td { border-bottom: 0; }
+  .tk td code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .frame { border: 1px solid var(--color-border-default); border-radius: var(--shape-container); overflow: hidden; background: var(--color-background-surface); }
+  .frame > .fbody { padding: var(--space-6); font-size: var(--fs-sm); color: var(--color-foreground-secondary); }
+  .doc-foot { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); font-size: var(--fs-sm); color: var(--color-foreground-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+  .doc-foot a { color: var(--color-foreground-accent); text-decoration: none; font-weight: var(--w-regular); }
+</style>
+<style>
+  .demo .admin { height: 460px; }
+  .phone { display: block; width: 390px; max-width: 100%; height: 640px; margin: 0 auto; border: 0; }
+</style>
+</head>
+<body>
+<a class="doc-back" href="index.html">Design system</a>
+<button class="page-theme" data-theme-toggle aria-label="Toggle theme">
+  <span data-theme-icon aria-hidden="true">☾</span>
+  <span data-theme-label>Dark</span>
+</button>
+<main class="doc">
+  <header class="doc-header">
+    <div><h1>AdminLayout</h1><p>The shell of an admin screen: <code>.sb</code> menu, <code>.topbar</code> and a content area with a page header. Plain HTML works with no script.</p></div>
+    <span class="doc-meta-pill">Beta</span>
+  </header>
+  <section class="api" aria-label="API summary">
+    <div><div class="api-k">Import</div><code class="api-v">import { AdminLayout } from '@attrus-ds/core/react'</code></div>
+    <div><div class="api-k">CSS class</div><code class="api-v">.admin</code></div>
+    <div><div class="api-k">Variants</div><ul><li>expanded, 216px</li><li>collapsed, 60px</li><li>drawer at 760px and below</li></ul></div>
+    <div><div class="api-k">Key props</div><ul><li><code>sidebar</code>, <code>topbar</code></li><li><code>title</code>, <code>description</code>, <code>actions</code></li><li><code>status</code>, <code>onRetry</code></li><li><code>labels</code></li></ul></div>
+    <div class="prefer"><b>Prefer:</b> one per page. Compose <code>AppSidebar</code> and <code>AppTopbar</code>; do not rebuild them. <b>Not for</b> public or marketing pages.</div>
+  </section>
+  <script type="application/json" id="ds-api">{"component": "AdminLayout", "import": "import { AdminLayout } from '@attrus-ds/core/react'", "cssClass": ".admin", "variants": ["expanded", "collapsed", "drawer"], "props": ["sidebar", "topbar", "title", "description", "actions", "status", "onRetry", "labels", "children"], "states": ["ready", "loading", "error", "disabled item", "focus-visible"], "prefer": "One per page, for admin screens. Compose AppSidebar and AppTopbar; do not rebuild them.", "status": "beta"}</script>
+  <section class="doc-section">
+    <h2><span class="num">01</span>States</h2>
+  <div class="spec" id="expanded">
+    <div class="spec-head"><div><h3>Expanded</h3><p>Menu at 216px. Below 760px of window width it becomes the drawer.</p></div></div>
+    <div class="spec-canvas pad0 demo"><div class="admin">
+  <a class="admin-skip" href="#content-a">Skip to content</a>
+  <nav class="sb sb-app admin-nav" id="menu-a" popover aria-label="Main">
+    <div class="sb-head">
+      <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
+      <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="toggle admin-close" popovertarget="menu-a" popovertargetaction="hide" aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section">Work</div>
+      <a class="sb-item active" href="#" aria-current="page" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span class="label">Overview</span></a>
+      <a class="sb-item" href="#" title="Records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Records</span><span class="sb-count">12</span></a>
+      <div class="sb-section">Platform</div>
+      <a class="sb-item" href="#" title="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="label">Settings</span></a>
+      <a class="sb-item disabled" aria-disabled="true" title="Reports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Reports</span></a>
+    </div>
+    <div class="sb-foot"><span class="avatar" aria-hidden="true">JD</span><div class="meta"><div class="name">Jane Doe</div><div class="role">Admin</div></div></div>
+  </nav>
+  <div class="admin-body">
+    <header class="admin-header">
+      <div class="topbar">
+        <button type="button" class="tb-control icon admin-menu-btn" popovertarget="menu-a" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <span class="tb-lead"><b>Overview</b></span>
+      </div>
+    </header>
+    <main class="admin-main" id="content-a" tabindex="-1">
+      <div class="admin-page">
+        <div class="admin-page-head">
+          <div class="admin-page-titles"><h1 class="admin-page-title">Overview</h1><p class="admin-page-desc">Everything that changed since your last visit.</p></div>
+          <div class="admin-page-actions"><button type="button" class="btn btn-secondary">Export</button><button type="button" class="btn btn-primary">New record</button></div>
+        </div>
+        <p>Page content.</p>
+      </div>
+    </main>
+  </div>
+</div></div>
+  </div>
+  <div class="spec" id="collapsed">
+    <div class="spec-head"><div><h3>Collapsed to icons</h3><p><code>.sb.collapsed</code>: 60px rail. Labels stay as accessible names; <code>title</code> shows them on hover.</p></div></div>
+    <div class="spec-canvas pad0 demo"><div class="admin">
+  <a class="admin-skip" href="#content-b">Skip to content</a>
+  <nav class="sb sb-app admin-nav collapsed" id="menu-b" popover aria-label="Main">
+    <div class="sb-head">
+      <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
+      <button type="button" class="toggle admin-collapse" aria-label="Expand menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="toggle admin-close" popovertarget="menu-b" popovertargetaction="hide" aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section">Work</div>
+      <a class="sb-item active" href="#" aria-current="page" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span class="label">Overview</span></a>
+      <a class="sb-item" href="#" title="Records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Records</span><span class="sb-count">12</span></a>
+      <div class="sb-section">Platform</div>
+      <a class="sb-item" href="#" title="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="label">Settings</span></a>
+      <a class="sb-item disabled" aria-disabled="true" title="Reports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Reports</span></a>
+    </div>
+    <div class="sb-foot"><span class="avatar" aria-hidden="true">JD</span><div class="meta"><div class="name">Jane Doe</div><div class="role">Admin</div></div></div>
+  </nav>
+  <div class="admin-body">
+    <header class="admin-header">
+      <div class="topbar">
+        <button type="button" class="tb-control icon admin-menu-btn" popovertarget="menu-b" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <span class="tb-lead"><b>Overview</b></span>
+      </div>
+    </header>
+    <main class="admin-main" id="content-b" tabindex="-1">
+      <div class="admin-page">
+        <div class="admin-page-head">
+          <div class="admin-page-titles"><h1 class="admin-page-title">Overview</h1><p class="admin-page-desc">Everything that changed since your last visit.</p></div>
+          <div class="admin-page-actions"><button type="button" class="btn btn-secondary">Export</button><button type="button" class="btn btn-primary">New record</button></div>
+        </div>
+        <p>Page content.</p>
+      </div>
+    </main>
+  </div>
+</div></div>
+  </div>
+  <div class="spec" id="loading">
+    <div class="spec-head"><div><h3>Loading</h3><p>Existing <code>.skeleton-group</code>. The header stays, the actions wait.</p></div></div>
+    <div class="spec-canvas pad0 demo"><div class="admin">
+  <a class="admin-skip" href="#content-c">Skip to content</a>
+  <nav class="sb sb-app admin-nav" id="menu-c" popover aria-label="Main">
+    <div class="sb-head">
+      <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
+      <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="toggle admin-close" popovertarget="menu-c" popovertargetaction="hide" aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section">Work</div>
+      <a class="sb-item active" href="#" aria-current="page" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span class="label">Overview</span></a>
+      <a class="sb-item" href="#" title="Records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Records</span><span class="sb-count">12</span></a>
+      <div class="sb-section">Platform</div>
+      <a class="sb-item" href="#" title="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="label">Settings</span></a>
+      <a class="sb-item disabled" aria-disabled="true" title="Reports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Reports</span></a>
+    </div>
+    <div class="sb-foot"><span class="avatar" aria-hidden="true">JD</span><div class="meta"><div class="name">Jane Doe</div><div class="role">Admin</div></div></div>
+  </nav>
+  <div class="admin-body">
+    <header class="admin-header">
+      <div class="topbar">
+        <button type="button" class="tb-control icon admin-menu-btn" popovertarget="menu-c" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <span class="tb-lead"><b>Overview</b></span>
+      </div>
+    </header>
+    <main class="admin-main" id="content-c" tabindex="-1">
+      <div class="admin-page">
+        <div class="admin-page-head">
+          <div class="admin-page-titles"><h1 class="admin-page-title">Overview</h1><p class="admin-page-desc">Everything that changed since your last visit.</p></div>
+        </div>
+        <div class="skeleton-group" role="status" aria-busy="true"><span class="sr-only">Loading</span><span class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></span></div>
+      </div>
+    </main>
+  </div>
+</div></div>
+  </div>
+  <div class="spec" id="error">
+    <div class="spec-head"><div><h3>Error with try again</h3><p>Existing <code>.empty.empty-warning</code> with <code>role="alert"</code>.</p></div></div>
+    <div class="spec-canvas pad0 demo"><div class="admin">
+  <a class="admin-skip" href="#content-d">Skip to content</a>
+  <nav class="sb sb-app admin-nav" id="menu-d" popover aria-label="Main">
+    <div class="sb-head">
+      <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
+      <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="toggle admin-close" popovertarget="menu-d" popovertargetaction="hide" aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section">Work</div>
+      <a class="sb-item active" href="#" aria-current="page" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span class="label">Overview</span></a>
+      <a class="sb-item" href="#" title="Records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Records</span><span class="sb-count">12</span></a>
+      <div class="sb-section">Platform</div>
+      <a class="sb-item" href="#" title="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="label">Settings</span></a>
+      <a class="sb-item disabled" aria-disabled="true" title="Reports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Reports</span></a>
+    </div>
+    <div class="sb-foot"><span class="avatar" aria-hidden="true">JD</span><div class="meta"><div class="name">Jane Doe</div><div class="role">Admin</div></div></div>
+  </nav>
+  <div class="admin-body">
+    <header class="admin-header">
+      <div class="topbar">
+        <button type="button" class="tb-control icon admin-menu-btn" popovertarget="menu-d" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <span class="tb-lead"><b>Overview</b></span>
+      </div>
+    </header>
+    <main class="admin-main" id="content-d" tabindex="-1">
+      <div class="admin-page">
+        <div class="admin-page-head">
+          <div class="admin-page-titles"><h1 class="admin-page-title">Overview</h1><p class="admin-page-desc">Everything that changed since your last visit.</p></div>
+        </div>
+        <div class="empty empty-default empty-warning" role="alert"><h4>This page did not load</h4><div class="empty-desc">Check your connection and try again.</div><div class="empty-actions"><button type="button" class="btn btn-secondary">Try again</button></div></div>
+      </div>
+    </main>
+  </div>
+</div></div>
+  </div>
+  <div class="spec" id="long">
+    <div class="spec-head"><div><h3>Long and empty content</h3><p>Long titles wrap; the breadcrumb truncates; no actions, no empty box.</p></div></div>
+    <div class="spec-canvas pad0 demo"><div class="admin">
+  <a class="admin-skip" href="#content-e">Skip to content</a>
+  <nav class="sb sb-app admin-nav" id="menu-e" popover aria-label="Main">
+    <div class="sb-head">
+      <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
+      <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="toggle admin-close" popovertarget="menu-e" popovertargetaction="hide" aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section">Work</div>
+      <a class="sb-item active" href="#" aria-current="page" title="Overview"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span class="label">Overview</span></a>
+      <a class="sb-item" href="#" title="Records"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Records</span><span class="sb-count">12</span></a>
+      <div class="sb-section">Platform</div>
+      <a class="sb-item" href="#" title="Settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="label">Settings</span></a>
+      <a class="sb-item disabled" aria-disabled="true" title="Reports"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="label">Reports</span></a>
+    </div>
+    <div class="sb-foot"><span class="avatar" aria-hidden="true">JD</span><div class="meta"><div class="name">Jane Doe</div><div class="role">Admin</div></div></div>
+  </nav>
+  <div class="admin-body">
+    <header class="admin-header">
+      <div class="topbar">
+        <button type="button" class="tb-control icon admin-menu-btn" popovertarget="menu-e" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <span class="tb-lead"><b>Overview</b></span>
+      </div>
+    </header>
+    <main class="admin-main" id="content-e" tabindex="-1">
+      <div class="admin-page">
+        <div class="admin-page-head">
+          <div class="admin-page-titles"><h1 class="admin-page-title">A very long page title that has to wrap onto a second line without pushing anything out of the frame</h1><p class="admin-page-desc">Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongsinglewordinthedescription</p></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div></div>
+  </div>
+  </section>
+  <section class="doc-section" id="drawer">
+    <h2><span class="num">02</span>Drawer, 390px</h2>
+    <p class="lead">Open it with the menu button. The frame holds the same markup as the first state.</p>
+    <iframe class="phone" title="Drawer demo"></iframe>
+  </section>
+  <section class="doc-section" id="behaviour">
+    <h2><span class="num">03</span>Behaviour without React</h2>
+    <ul>
+      <li><b>Drawer:</b> native popover. <code>popovertarget</code> opens; Esc, a tap outside and the close button close; the browser returns focus to the menu button. <code>autofocus</code> on the close button moves focus in. It is not modal: Tab can leave it.</li>
+      <li><b>Navigation that keeps the page</b> (LiveView patch): call <code>hidePopover()</code> on the nav, or <code>JS.dispatch</code> to a listener that does, after choosing an item. A full page load closes it by itself.</li>
+      <li><b>Collapse:</b> the consumer toggles <code>.collapsed</code> on the nav and swaps the button's <code>aria-label</code> between "Collapse menu" and "Expand menu", and stores the choice. In LiveView, keep it in an assign so a patch does not undo it.</li>
+      <li><b>Current page:</b> <code>.active</code> with <code>aria-current="page"</code>. <b>Disabled item:</b> no <code>href</code>, <code>.disabled</code>, <code>aria-disabled="true"</code>.</li>
+      <li><b>Icons:</b> every item needs one, or the collapsed rail shows an empty row.</li>
+      <li><b>Loading and error:</b> replace the content under the page header; "Try again" is a link or a button the consumer wires.</li>
+    </ul>
+  </section>
+  <section class="doc-section">
+    <h2><span class="num">04</span>Class map</h2>
+    <div class="spec"><div class="spec-canvas pad0"><table class="tk"><thead><tr><th>Class</th><th>Role</th></tr></thead><tbody><tr><td><code>.admin</code></td><td>Root, fills the viewport.</td></tr><tr><td><code>.admin-skip</code></td><td>First focusable element; href points to the id of the main.</td></tr><tr><td><code>.sb.sb-app.admin-nav</code></td><td><code>&lt;nav popover aria-label&gt;</code>. Add <code>.collapsed</code> for the icon rail.</td></tr><tr><td><code>.admin-collapse</code></td><td>Collapse button, hidden on phones.</td></tr><tr><td><code>.admin-close</code></td><td>Drawer close button: <code>popovertargetaction="hide"</code> and <code>autofocus</code>.</td></tr><tr><td><code>.admin-body</code></td><td>Column with header and main. Must follow the nav as a sibling.</td></tr><tr><td><code>.admin-header</code></td><td><code>&lt;header&gt;</code> around <code>.topbar</code>.</td></tr><tr><td><code>.admin-menu-btn</code></td><td><code>popovertarget</code> = the id of the nav.</td></tr><tr><td><code>.admin-main</code></td><td><code>&lt;main id tabindex="-1"&gt;</code>.</td></tr><tr><td><code>.admin-page</code></td><td>Centred column.</td></tr><tr><td><code>.admin-page-head · -titles · -title · -desc · -actions</code></td><td>Page header with actions.</td></tr></tbody></table></div></div>
+  </section>
+  <footer class="doc-foot">
+    <span>ATTRUS Design System · AdminLayout · <span data-ds-version></span></span>
+    <a href="index.html">← Back to catalog</a>
+  </footer>
+</main>
+<script>
+  // Demo only: a narrow frame so the phone layout shows on any screen.
+  var links = [].map.call(document.querySelectorAll('link[rel=stylesheet], style'), function (n) { return n.outerHTML; }).join('');
+  document.querySelector('.phone').srcdoc = '<!DOCTYPE html><html data-theme="' + (document.documentElement.dataset.theme || 'light') + '"><head><meta charset="utf-8">' + links + '<style>body{margin:0}</style></head><body>' + document.querySelector('#expanded .admin').outerHTML + '</body></html>';
+</script>
+</body>
+</html>

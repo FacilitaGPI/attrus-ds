@@ -1,0 +1,94 @@
+/* ============================================================
+   ADMIN LAYOUT — page shell over .sb (sidebar.css) and .topbar (topbar.css)
+
+     .admin                 root, fills the viewport
+     .admin-skip            skip link to the content, visible on focus
+     .admin-nav             <nav class="sb sb-app admin-nav" popover> (plain HTML)
+     .admin-rail            <nav> around AppSidebar (React)
+     .admin-collapse        collapse button in .sb-head, hidden on phones
+     .admin-close           drawer close button, phones only
+     .admin-body            column: header + main
+     .admin-header          <header> around .topbar
+     .admin-menu-btn        drawer trigger (.tb-control.icon), phones only
+     .admin-main            <main>, the scroll area
+     .admin-page            centred column
+     .admin-page-head / -titles / -title / -desc / -actions
+
+   At 760px and below the menu is a drawer. The barrel is alphabetical, so this
+   file loads BEFORE sidebar.css and topbar.css: overrides win by specificity.
+   ============================================================ */
+
+.admin { position: relative; display: flex; height: 100vh; height: 100dvh; overflow: hidden; background: var(--color-background-canvas); color: var(--color-foreground-default); }
+
+.admin-skip { position: absolute; top: var(--space-3); left: var(--space-3); z-index: var(--z-modal); padding: var(--space-3) var(--space-4); border-radius: var(--shape-control); background: var(--color-background-surface); color: var(--color-foreground-accent); transform: translateY(-200%); }
+.admin-skip:focus { transform: none; box-shadow: var(--shadow-focus); }
+
+.admin-rail { display: flex; flex: none; min-height: 0; }
+.admin .admin-nav.sb { position: static; flex: none; height: 100%; margin: 0; padding: 0; color: var(--color-foreground-default); }
+.admin a.sb-item { text-decoration: none; }
+.admin .sb-item:focus-visible, .admin .sb-subitem:focus-visible, .admin .sb-head .toggle:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+/* Icon rail: the label leaves the screen but stays the item's accessible name */
+.admin .sb.collapsed .sb-item .label { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.admin .sb.collapsed .sb-head img { display: none; }
+.admin .sb-head .admin-close { display: none; }
+.admin .admin-menu-btn { display: none; }
+
+.admin-body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.admin-header { flex: none; }
+.admin .tb-lead { min-width: 0; overflow: hidden; white-space: nowrap; }
+.admin .tb-lead b { overflow: hidden; text-overflow: ellipsis; }
+.admin-main { flex: 1; min-height: 0; overflow-y: auto; }
+.admin-main:focus { outline: none; }
+.admin-main:focus-visible { box-shadow: inset var(--shadow-focus); }
+.admin-page { max-width: 1200px; margin: 0 auto; padding: var(--space-8); }
+.admin-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-6); }
+.admin-page-titles { min-width: 0; overflow-wrap: anywhere; }
+.admin-page-title { margin: 0; font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); }
+.admin-page-desc { max-width: 72ch; margin: var(--space-2) 0 0; color: var(--color-foreground-muted); }
+.admin-page-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* A drawer left open while the window grows stays where the rail was */
+@media (min-width: 761px) {
+  .admin .admin-nav.sb:popover-open { position: fixed; inset: 0 auto 0 0; }
+  .admin .admin-nav.sb:popover-open ~ .admin-body { margin-left: 216px; }
+  .admin .admin-nav.sb.collapsed:popover-open ~ .admin-body { margin-left: 60px; }
+}
+
+@media (max-width: 760px) {
+  .admin .admin-nav.sb {
+    position: fixed; inset: 0 auto 0 0; width: 280px; max-width: 85vw; height: auto;
+    box-shadow: var(--shadow-xl); transform: translateX(-100%);
+    transition: transform var(--duration-base) var(--ease-standard), display var(--duration-base) allow-discrete, overlay var(--duration-base) allow-discrete;
+  }
+  .admin .admin-nav.sb:not(:popover-open) { display: none; }
+  .admin .admin-nav.sb:popover-open { transform: none; }
+  @starting-style { .admin .admin-nav.sb:popover-open { transform: translateX(-100%); } }
+  .admin .admin-nav.sb::backdrop { background: var(--color-scrim); }
+  /* AppSidebar before it knows the viewport: never paint the desktop rail */
+  .admin .admin-rail > .sb:not(.is-drawer) { display: none; }
+
+  .admin .admin-menu-btn { display: inline-flex; }
+  .admin .sb-head .admin-collapse { display: none; }
+  .admin .sb-head .admin-close { display: inline-flex; width: 44px; height: 44px; margin-left: auto; }
+  .admin .topbar { --tb-control-h: 44px; }
+  .admin .sb-item, .admin .sb-subitem { min-height: 44px; }
+  .admin .sb-foot button.logout, .admin .tb-crumbs-back { min-width: 44px; min-height: 44px; justify-content: center; }
+  .admin-page { padding: var(--space-5); }
+  .admin-page-actions .btn { min-height: 44px; }
+
+  /* The drawer always shows the full menu, even if the rail was collapsed */
+  .admin .admin-nav.sb.collapsed .sb-head { justify-content: space-between; padding: 0 var(--space-2-5) 0 18px; }
+  .admin .admin-nav.sb.collapsed .sb-head img { display: inline; }
+  .admin .admin-nav.sb.collapsed .sb-section { height: auto; margin: 0; padding: var(--space-5) var(--space-5) var(--space-2); background: transparent; font-size: var(--fs-xxs); color: var(--color-foreground-muted); }
+  .admin .admin-nav.sb.collapsed .sb-item { justify-content: flex-start; gap: var(--space-4); padding: 6px 10px; }
+  .admin .admin-nav.sb.collapsed .sb-item .label { position: static; width: auto; height: auto; clip-path: none; }
+  .admin .admin-nav.sb.collapsed .sb-item.active::before { display: block; }
+  .admin .admin-nav.sb.collapsed .sb-count, .admin .admin-nav.sb.collapsed .sb-badge { display: inline-flex; }
+  .admin .admin-nav.sb.collapsed .sb-foot { justify-content: flex-start; padding: var(--space-3); }
+  .admin .admin-nav.sb.collapsed .sb-foot .meta, .admin .admin-nav.sb.collapsed .sb-product { display: block; }
+  .admin .admin-nav.sb.collapsed .sb-foot .logout { display: inline-flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin .admin-nav.sb, .admin .sb.sb-app { transition: none; }
+}
