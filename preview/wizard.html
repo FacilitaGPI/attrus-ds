@@ -1,0 +1,239 @@
+<!-- @dsCard group="Components" name="Wizard" subtitle="Fluxo guiado com resumo lateral" viewport="1280x900" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizard · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<link rel="stylesheet" href="components/tokens-doc.css?v=3">
+<link rel="stylesheet" href="components/demo-card.css?v=5">
+<script src="../theme-toggle.js"></script>
+<script src="../version.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 1080px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-16); }
+  .page-theme { position: fixed; top: var(--space-5); right: var(--space-5); z-index: 100; display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); background: var(--color-background-surface); color: var(--color-foreground-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .page-theme [data-theme-icon] { font-size: var(--fs-md); line-height: 1; }
+  .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border-default); margin-bottom: var(--space-6); }
+  .doc-header h1 { font-size: var(--fs-6xl); font-weight: var(--w-bold); letter-spacing: var(--ls-display); margin: 0 0 var(--space-3); }
+  .doc-header p { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 62ch; }
+  .doc-meta-pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); border: 1px solid var(--color-feedback-success-border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap; }
+  .api { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-4) var(--space-6); padding: var(--space-5) var(--space-6); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); margin-bottom: var(--space-10); box-shadow: var(--shadow-xs); }
+  .api-k { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-2); }
+  .api-v { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .api ul { margin: 0; padding-left: var(--space-4); font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .api code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .api .prefer { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--color-foreground-default); padding-top: var(--space-3); border-top: 1px solid var(--color-border-subtle); line-height: var(--lh-relaxed); }
+  .api .prefer b { color: var(--color-foreground-brand); }
+  .doc-section { margin-bottom: var(--space-12); scroll-margin-top: var(--space-8); }
+  .doc-section h2 { font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .doc-section h2 .num { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-muted); letter-spacing: var(--ls-caps); margin-right: var(--space-3); vertical-align: 0.25em; }
+  .doc-section > p.lead { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); max-width: 70ch; margin: 0 0 var(--space-6); }
+  .spec { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-5); box-shadow: var(--shadow-xs); }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-head h3 { font-size: var(--fs-lg); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .spec-head h3 code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-sm); font-weight: var(--w-regular); color: var(--color-foreground-brand); background: var(--color-brand-subtle); padding: var(--space-1) var(--space-2); border-radius: var(--radius-xs); margin-left: var(--space-2); }
+  .spec-head p { font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 62ch; }
+  .spec-tag { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); white-space: nowrap; flex-shrink: 0; }
+  .spec-canvas { padding: var(--space-6); background: var(--color-background-canvas); }
+  .spec-canvas.inverse { background: var(--color-background-inverse); }
+  .spec-canvas.pad0 { padding: 0; }
+  .tk { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .tk th, .tk td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .tk thead th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); background: var(--color-background-subtle); }
+  .tk tr:last-child td { border-bottom: 0; }
+  .tk td code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .frame { border: 1px solid var(--color-border-default); border-radius: var(--shape-container); overflow: hidden; background: var(--color-background-surface); }
+  .frame > .fbody { padding: var(--space-6); font-size: var(--fs-sm); color: var(--color-foreground-secondary); }
+  .doc-foot { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); font-size: var(--fs-sm); color: var(--color-foreground-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+  .doc-foot a { color: var(--color-foreground-accent); text-decoration: none; font-weight: var(--w-regular); }
+</style>
+</head>
+<body>
+<a class="doc-back" href="index.html"><i data-lucide="arrow-left"></i>Design system</a>
+<button class="page-theme" data-theme-toggle aria-label="Toggle theme">
+  <span data-theme-icon aria-hidden="true">☾</span>
+  <span data-theme-label>Dark</span>
+</button>
+<main class="doc">
+  <header class="doc-header">
+    <div>
+      <h1>Wizard</h1>
+      <p>Etapas no topo, uma etapa por vez, resumo ao lado e Voltar / Continuar no rodapé. Até 960px o resumo vai para baixo.</p>
+    </div>
+    <span class="doc-meta-pill">Stable</span>
+  </header>
+  <section class="api" aria-label="API summary">
+    <div><div class="api-k">CSS class</div><code class="api-v">.wizard</code></div>
+    <div><div class="api-k">Compõe</div><ul><li><code>.stepper.is-wrap</code></li><li><code>.card</code> + <code>.card-body</code></li><li><code>.action-bar</code></li></ul></div>
+    <div class="prefer"><b>Prefer:</b> um único <code>form</code> por etapa; Voltar é <code>type="button"</code> e Continuar é <code>type="submit"</code>, assim Enter avança.</div>
+  </section>
+  <script type="application/json" id="ds-api">{"component":"Wizard","import":"const { Wizard } = ATTRUS","cssClass":".wizard","variants":["default","sent"],"props":["steps","stepsLabel","onStepClick","title","summary","summaryTitle","summaryNote","error","sending","sent","onContinue","onBack","backLabel","continueLabel"],"slots":["wizard-main","wizard-body","wizard-title","wizard-summary","wizard-summary-title","wizard-summary-list","wizard-summary-note"],"prefer":"Compose .stepper, .card and .action-bar; one .wizard per page.","status":"stable"}</script>
+  <section class="doc-section">
+    <h2><span class="num">01</span>Comportamento sem React</h2>
+    <ul>
+      <li>Ao trocar de etapa, mova o foco para <code>.wizard-title</code> (<code>tabindex="-1"</code>). Em LiveView: dê ao título um <code>id</code> por etapa e use <code>phx-mounted={JS.focus()}</code>. Isso também foca o título no primeiro carregamento; aplique só depois da primeira troca de etapa se não quiser isso.</li>
+      <li>Erro: marque a etapa com <code>.is-error</code> mantendo <code>aria-current="step"</code>, marque os campos com <code>aria-invalid="true"</code> e foque o primeiro, a cada envio que falhar.</li>
+      <li>Só etapas concluídas ganham <code>button.step-hit</code>.</li>
+      <li>Enviando: <code>aria-busy="true"</code> no form, botões <code>disabled</code> e <code>.is-loading</code> no primário (rótulo dentro de um <code>span</code>). Em LiveView, <code>phx-disable-with</code> evita o envio duplo até o servidor responder.</li>
+      <li>Enviado: remova stepper, resumo e rodapé, e foque o título.</li>
+      <li>O resumo é re-renderizado pelo servidor e não usa <code>aria-live</code>, para não interromper a digitação.</li>
+    </ul>
+  </section>
+  <section class="doc-section">
+    <h2><span class="num">02</span>Estados</h2>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Em andamento</h3><p>Primeira etapa, resumo vazio e Cancelar no lugar de Voltar.</p></div><span class="spec-tag">wizard</span></div>
+    <div class="spec-canvas"><div class="wizard">
+<ol class="stepper is-wrap is-clickable" aria-label="Etapas da criação">
+  <li class="step is-current" aria-current="step"><span class="step-marker">1</span><span class="step-body"><span class="step-label">Time e ponto de partida</span></span></li>
+  <li class="step"><span class="step-marker">2</span><span class="step-body"><span class="step-label">Como entra em ação</span></span></li>
+  <li class="step"><span class="step-marker">3</span><span class="step-body"><span class="step-label">Comportamento e acessos</span></span></li>
+  <li class="step"><span class="step-marker">4</span><span class="step-body"><span class="step-label">Revisão e aprovação</span></span></li>
+</ol>
+<form class="wizard-main card" aria-labelledby="a-title" onsubmit="return false">
+  <div class="wizard-body card-body">
+    <h2 class="wizard-title" id="a-title" tabindex="-1">Para qual time é este fluxo?</h2>
+    <div class="field">
+      <label for="a-name">Nome</label>
+      <input class="input" id="a-name" value="">
+    </div>
+  </div>
+  <div class="action-bar">
+    <div class="action-bar-lead"><button type="button" class="btn btn-tertiary">Cancelar</button></div>
+    <div class="action-bar-actions"><button type="submit" class="btn btn-primary"><span>Continuar</span></button></div>
+  </div>
+</form>
+<aside class="wizard-summary card" aria-labelledby="a-sum">
+  <h2 class="wizard-summary-title" id="a-sum">Resumo</h2>
+  <dl class="wizard-summary-list">
+    <div><dt>Time</dt><dd class="is-empty">A escolher</dd></div>
+    <div><dt>Ponto de partida</dt><dd class="is-empty">A escolher</dd></div>
+    <div><dt>Nome</dt><dd class="is-empty">Sem nome</dd></div>
+    <div><dt>Acessos</dt><dd class="is-empty">Nenhum</dd></div>
+  </dl>
+  <p class="wizard-summary-note">Rascunho salvo automaticamente.</p>
+</aside>
+</div></div>
+  </div>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Etapa com erro</h3><p>A etapa fica marcada, o aviso explica e o foco vai ao primeiro campo inválido.</p></div><span class="spec-tag">is-error</span></div>
+    <div class="spec-canvas"><div class="wizard">
+<ol class="stepper is-wrap is-clickable" aria-label="Etapas da criação">
+  <li class="step is-done"><button type="button" class="step-hit"><span class="step-marker"><i data-lucide="check"></i></span><span class="step-body"><span class="step-label">Time e ponto de partida</span></span></button></li>
+  <li class="step is-error" aria-current="step"><span class="step-marker"><i data-lucide="x"></i></span><span class="step-body"><span class="step-label">Como entra em ação</span></span></li>
+  <li class="step"><span class="step-marker">3</span><span class="step-body"><span class="step-label">Comportamento e acessos</span></span></li>
+  <li class="step"><span class="step-marker">4</span><span class="step-body"><span class="step-label">Revisão e aprovação</span></span></li>
+</ol>
+<form class="wizard-main card" aria-labelledby="b-title" onsubmit="return false">
+  <div class="wizard-body card-body">
+    <h2 class="wizard-title" id="b-title" tabindex="-1">Como ele entra em ação?</h2>
+    <div class="callout callout-danger" role="alert"><i data-lucide="alert-triangle"></i><div class="callout-body">Corrija o campo abaixo para continuar.</div></div>
+    <div class="field">
+      <label for="b-name">Nome</label>
+      <input class="input is-error" id="b-name" value="" aria-invalid="true" aria-describedby="b-err">
+      <span class="help is-error" id="b-err">Informe um nome.</span>
+    </div>
+  </div>
+  <div class="action-bar">
+    <div class="action-bar-lead"><button type="button" class="btn btn-tertiary">Voltar</button></div>
+    <div class="action-bar-actions"><button type="submit" class="btn btn-primary"><span>Continuar</span></button></div>
+  </div>
+</form>
+<aside class="wizard-summary card" aria-labelledby="b-sum">
+  <h2 class="wizard-summary-title" id="b-sum">Resumo</h2>
+  <dl class="wizard-summary-list">
+    <div><dt>Time</dt><dd>Operações</dd></div>
+    <div><dt>Ponto de partida</dt><dd>Começar do zero</dd></div>
+    <div><dt>Nome</dt><dd>Relatório diário de exemplo</dd></div>
+    <div><dt>Acessos</dt><dd class="is-empty">A escolher</dd></div>
+  </dl>
+  <p class="wizard-summary-note">Rascunho salvo automaticamente.</p>
+</aside>
+</div></div>
+  </div>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Enviando</h3><p>Voltar e enviar desabilitados, etapas sem clique, form com aria-busy.</p></div><span class="spec-tag">aria-busy</span></div>
+    <div class="spec-canvas"><div class="wizard">
+<ol class="stepper is-wrap" aria-label="Etapas da criação">
+  <li class="step is-done"><span class="step-marker"><i data-lucide="check"></i></span><span class="step-body"><span class="step-label">Time e ponto de partida</span></span></li>
+  <li class="step is-done"><span class="step-marker"><i data-lucide="check"></i></span><span class="step-body"><span class="step-label">Como entra em ação</span></span></li>
+  <li class="step is-done"><span class="step-marker"><i data-lucide="check"></i></span><span class="step-body"><span class="step-label">Comportamento e acessos</span></span></li>
+  <li class="step is-current" aria-current="step"><span class="step-marker">4</span><span class="step-body"><span class="step-label">Revisão e aprovação</span></span></li>
+</ol>
+<form class="wizard-main card" aria-labelledby="c-title" aria-busy="true" onsubmit="return false">
+  <div class="wizard-body card-body">
+    <h2 class="wizard-title" id="c-title" tabindex="-1">Revise antes de enviar</h2>
+    <p>Confira o resumo. Depois do envio, um administrador aprova.</p>
+  </div>
+  <div class="action-bar">
+    <div class="action-bar-lead"><button type="button" class="btn btn-tertiary" disabled>Voltar</button></div>
+    <div class="action-bar-actions"><button type="submit" class="btn btn-primary is-loading" disabled><span>Enviar para aprovação</span></button></div>
+  </div>
+</form>
+<aside class="wizard-summary card" aria-labelledby="c-sum">
+  <h2 class="wizard-summary-title" id="c-sum">Resumo</h2>
+  <dl class="wizard-summary-list">
+    <div><dt>Time</dt><dd>Operações</dd></div>
+    <div><dt>Ponto de partida</dt><dd>Começar do zero</dd></div>
+    <div><dt>Nome</dt><dd>Relatório diário de exemplo</dd></div>
+    <div><dt>Acessos</dt><dd class="is-empty">A escolher</dd></div>
+  </dl>
+  <p class="wizard-summary-note">Rascunho salvo automaticamente.</p>
+</aside>
+</div></div>
+  </div>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Enviado</h3><p>Só o cartão, em largura total.</p></div><span class="spec-tag">sent</span></div>
+    <div class="spec-canvas"><div class="wizard">
+<form class="wizard-main card" aria-labelledby="d-title" onsubmit="return false">
+  <div class="wizard-body card-body">
+    <h2 class="wizard-title" id="d-title" tabindex="-1">Enviado para aprovação</h2>
+    <div class="callout callout-success" role="status"><i data-lucide="check"></i><div class="callout-body">Você recebe um aviso quando houver resposta.</div></div>
+  </div>
+</form>
+</div></div>
+  </div>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Cadastro próprio</h3><p>Mesma estrutura; muda o rótulo da ação. Valor longo sem espaços quebra no resumo.</p></div><span class="spec-tag">variant</span></div>
+    <div class="spec-canvas"><div class="wizard">
+<ol class="stepper is-wrap is-clickable" aria-label="Etapas da criação">
+  <li class="step is-current" aria-current="step"><span class="step-marker">1</span><span class="step-body"><span class="step-label">Time e ponto de partida</span></span></li>
+  <li class="step"><span class="step-marker">2</span><span class="step-body"><span class="step-label">Como entra em ação</span></span></li>
+  <li class="step"><span class="step-marker">3</span><span class="step-body"><span class="step-label">Comportamento e acessos</span></span></li>
+  <li class="step"><span class="step-marker">4</span><span class="step-body"><span class="step-label">Revisão e aprovação</span></span></li>
+</ol>
+<form class="wizard-main card" aria-labelledby="e-title" onsubmit="return false">
+  <div class="wizard-body card-body">
+    <h2 class="wizard-title" id="e-title" tabindex="-1">Registrar um serviço próprio</h2>
+    <div class="field">
+      <label for="e-name">Nome</label>
+      <input class="input" id="e-name" value="servico-de-exemplo">
+    </div>
+  </div>
+  <div class="action-bar">
+    <div class="action-bar-lead"><button type="button" class="btn btn-tertiary">Cancelar</button></div>
+    <div class="action-bar-actions"><button type="submit" class="btn btn-primary"><span>Registrar para revisão</span></button></div>
+  </div>
+</form>
+<aside class="wizard-summary card" aria-labelledby="e-sum">
+  <h2 class="wizard-summary-title" id="e-sum">Resumo</h2>
+  <dl class="wizard-summary-list">
+    <div><dt>Endereço</dt><dd>https://exemplo.invalid/caminho-muito-longo-caminho-muito-longo-caminho-muito-longo-caminho-muito-longo-caminho-muito-longo-</dd></div>
+  </dl>
+  <p class="wizard-summary-note">Rascunho salvo automaticamente.</p>
+</aside>
+</div></div>
+  </div>
+  </section>
+  <footer class="doc-foot">
+    <span>ATTRUS Design System · Wizard · <span data-ds-version></span></span>
+    <a href="index.html">← Back to catalog</a>
+  </footer>
+</main>
+<script>lucide.createIcons();</script>
+</body>
+</html>

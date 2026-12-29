@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbered sections and disclosure · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  main { max-width: 760px; margin: 0 auto; padding: var(--space-8) var(--space-5); }
+  .demo { display: flex; flex-direction: column; gap: var(--space-4); }
+  .demo p { margin: 0; }
+  pre { overflow-x: auto; padding: var(--space-4); background: var(--color-background-subtle); border-radius: var(--shape-container); font-family: var(--font-mono); font-size: var(--fs-xs); }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← Design system</a>
+  <button class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Numbered sections and disclosure</h1>
+  <p>Plain HTML and CSS. No script is needed to open or close.</p>
+  <script type="application/json" id="ds-api">{"component": "NumberedSection", "import": "const { NumberedSection, Disclosure } = ATTRUS", "cssClass": ".num-section, .disclosure", "status": "stable", "intent": "Split a long form or settings panel into numbered steps, and hide advanced content behind a native disclosure.", "classes": ["num-section", "num-section-head", "num-section-num", "num-section-title", "num-section-body", "disclosure", "disclosure-title", "disclosure-body", "has-error", "is-disabled"], "props": {"NumberedSection": ["number", "title", "badge?", "error?"], "Disclosure": ["title", "badge?", "error?", "defaultOpen?", "disabled?"]}}</script>
+
+  <h2>Numbered sections</h2>
+  <p>Always open. Use for the ordered steps of one form.</p>
+  <div class="demo">
+<section class="num-section" aria-labelledby="sec-1">
+  <header class="num-section-head">
+    <span class="num-section-num">1</span>
+    <h3 class="num-section-title" id="sec-1">When it runs</h3>
+  </header>
+  <div class="num-section-body"><p>Every weekday at 08:00.</p></div>
+</section>
+<section class="num-section" aria-labelledby="sec-2">
+  <header class="num-section-head">
+    <span class="num-section-num">2</span>
+    <h3 class="num-section-title" id="sec-2">What it does</h3>
+    <span class="pill neutral">Optional</span>
+  </header>
+  <div class="num-section-body"><p>Summarise the previous day.</p></div>
+</section>
+<section class="num-section" aria-labelledby="sec-3">
+  <header class="num-section-head">
+    <span class="num-section-num">3</span>
+    <h3 class="num-section-title" id="sec-3">Where the result goes</h3>
+  </header>
+  <div class="num-section-body"><p>A long title wraps and the marker keeps its size.</p></div>
+</section>
+  </div>
+  <pre><code>&lt;section class=&quot;num-section&quot; aria-labelledby=&quot;sec-1&quot;&gt;
+  &lt;header class=&quot;num-section-head&quot;&gt;
+    &lt;span class=&quot;num-section-num&quot;&gt;1&lt;/span&gt;
+    &lt;h3 class=&quot;num-section-title&quot; id=&quot;sec-1&quot;&gt;When it runs&lt;/h3&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;num-section-body&quot;&gt;&lt;p&gt;Every weekday at 08:00.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;num-section&quot; aria-labelledby=&quot;sec-2&quot;&gt;
+  &lt;header class=&quot;num-section-head&quot;&gt;
+    &lt;span class=&quot;num-section-num&quot;&gt;2&lt;/span&gt;
+    &lt;h3 class=&quot;num-section-title&quot; id=&quot;sec-2&quot;&gt;What it does&lt;/h3&gt;
+    &lt;span class=&quot;pill neutral&quot;&gt;Optional&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;num-section-body&quot;&gt;&lt;p&gt;Summarise the previous day.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;num-section&quot; aria-labelledby=&quot;sec-3&quot;&gt;
+  &lt;header class=&quot;num-section-head&quot;&gt;
+    &lt;span class=&quot;num-section-num&quot;&gt;3&lt;/span&gt;
+    &lt;h3 class=&quot;num-section-title&quot; id=&quot;sec-3&quot;&gt;Where the result goes&lt;/h3&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;num-section-body&quot;&gt;&lt;p&gt;A long title wraps and the marker keeps its size.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+  <h2>Section with an error</h2>
+  <p>Border plus a text pill, never colour alone.</p>
+  <div class="demo">
+<section class="num-section has-error" aria-labelledby="sec-4">
+  <header class="num-section-head">
+    <span class="num-section-num">4</span>
+    <h3 class="num-section-title" id="sec-4">Delivery</h3>
+    <span class="pill danger">1 error</span>
+  </header>
+  <div class="num-section-body"><p>Choose a destination.</p></div>
+</section>
+  </div>
+  <pre><code>&lt;section class=&quot;num-section has-error&quot; aria-labelledby=&quot;sec-4&quot;&gt;
+  &lt;header class=&quot;num-section-head&quot;&gt;
+    &lt;span class=&quot;num-section-num&quot;&gt;4&lt;/span&gt;
+    &lt;h3 class=&quot;num-section-title&quot; id=&quot;sec-4&quot;&gt;Delivery&lt;/h3&gt;
+    &lt;span class=&quot;pill danger&quot;&gt;1 error&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;num-section-body&quot;&gt;&lt;p&gt;Choose a destination.&lt;/p&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+  <h2>Closed and open</h2>
+  <p>Click the header, or focus it and press Enter or Space.</p>
+  <div class="demo">
+<details class="disclosure">
+  <summary><span class="disclosure-title">Advanced settings</span></summary>
+  <div class="disclosure-body"><p>Hidden until asked for.</p></div>
+</details>
+<details class="disclosure" open>
+  <summary><span class="disclosure-title">Plugin list</span>
+  <span class="pill neutral">1 plugin</span></summary>
+  <div class="disclosure-body"><p>One item.</p></div>
+</details>
+<details class="disclosure">
+  <summary><span class="disclosure-title">A very long title that has to wrap on a narrow screen without pushing the chevron out of the panel, including anunbrokenwordthatisfartoolongforasingleline</span></summary>
+  <div class="disclosure-body"><p></p></div>
+</details>
+  </div>
+  <pre><code>&lt;details class=&quot;disclosure&quot;&gt;
+  &lt;summary&gt;&lt;span class=&quot;disclosure-title&quot;&gt;Advanced settings&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class=&quot;disclosure-body&quot;&gt;&lt;p&gt;Hidden until asked for.&lt;/p&gt;&lt;/div&gt;
+&lt;/details&gt;
+&lt;details class=&quot;disclosure&quot; open&gt;
+  &lt;summary&gt;&lt;span class=&quot;disclosure-title&quot;&gt;Plugin list&lt;/span&gt;
+  &lt;span class=&quot;pill neutral&quot;&gt;1 plugin&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class=&quot;disclosure-body&quot;&gt;&lt;p&gt;One item.&lt;/p&gt;&lt;/div&gt;
+&lt;/details&gt;
+&lt;details class=&quot;disclosure&quot;&gt;
+  &lt;summary&gt;&lt;span class=&quot;disclosure-title&quot;&gt;A very long title that has to wrap on a narrow screen without pushing the chevron out of the panel, including anunbrokenwordthatisfartoolongforasingleline&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class=&quot;disclosure-body&quot;&gt;&lt;p&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+
+  <h2>Error</h2>
+  <p>Rendered with <code>open</code>, so the field is visible.</p>
+  <div class="demo">
+<details class="disclosure has-error" open>
+  <summary><span class="disclosure-title">Advanced settings</span>
+  <span class="pill danger">1 error</span></summary>
+  <div class="disclosure-body"><p>The timeout must be a positive number.</p></div>
+</details>
+  </div>
+  <pre><code>&lt;details class=&quot;disclosure has-error&quot; open&gt;
+  &lt;summary&gt;&lt;span class=&quot;disclosure-title&quot;&gt;Advanced settings&lt;/span&gt;
+  &lt;span class=&quot;pill danger&quot;&gt;1 error&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class=&quot;disclosure-body&quot;&gt;&lt;p&gt;The timeout must be a positive number.&lt;/p&gt;&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+
+  <h2>Disabled</h2>
+  <p>Not focusable, not clickable.</p>
+  <div class="demo">
+<details class="disclosure is-disabled">
+  <summary tabindex="-1" aria-disabled="true"><span class="disclosure-title">Unavailable settings</span></summary>
+  <div class="disclosure-body"><p>Not reachable.</p></div>
+</details>
+  </div>
+  <pre><code>&lt;details class=&quot;disclosure is-disabled&quot;&gt;
+  &lt;summary tabindex=&quot;-1&quot; aria-disabled=&quot;true&quot;&gt;&lt;span class=&quot;disclosure-title&quot;&gt;Unavailable settings&lt;/span&gt;&lt;/summary&gt;
+  &lt;div class=&quot;disclosure-body&quot;&gt;&lt;p&gt;Not reachable.&lt;/p&gt;&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+
+  <h2>Behaviour without React</h2>
+  <ul>
+    <li>Use <code>&lt;details&gt;</code>: the browser handles Enter, Space, click and the expanded state. Do not add <code>aria-expanded</code> or <code>role</code>.</li>
+    <li>Do not put headings, links or buttons inside <code>&lt;summary&gt;</code>.</li>
+    <li>Error: the server renders <code>open</code>, <code>.has-error</code> and the danger pill. With client-side validation, set <code>details.open = true</code> before focusing the invalid field.</li>
+    <li>Disabled: <code>.is-disabled</code> blocks the pointer, <code>tabindex="-1"</code> blocks the keyboard. A screen reader may still activate it, so never rely on it to protect content.</li>
+    <li>LiveView: a patch restores the server's <code>open</code> value. Either keep that value in the server state, or call <code>JS.ignore_attributes(["open"])</code> on mount, and then open on error from the client.</li>
+  </ul>
+</main>
+</body>
+</html>
