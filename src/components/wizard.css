@@ -1,0 +1,86 @@
+/* ============================================================
+   WIZARD — guided flow with a side summary
+   Steps on top, one step at a time, a summary that the server
+   re-renders, and Back / Continue at the foot. Composes .stepper,
+   .card and .action-bar; this file only places them.
+
+   Markup contract:
+     <div class="wizard">
+       <ol class="stepper is-wrap" aria-label="…">…</ol>
+       <form class="wizard-main card" aria-labelledby="wz-title">
+         <div class="wizard-body card-body">
+           <h2 class="wizard-title" id="wz-title" tabindex="-1">…</h2>
+           …
+         </div>
+         <div class="action-bar">…</div>
+       </form>
+       <aside class="wizard-summary card" aria-labelledby="wz-sum">
+         <h2 class="wizard-summary-title" id="wz-sum">…</h2>
+         <dl class="wizard-summary-list">
+           <div><dt>…</dt><dd class="is-empty">…</dd></div>
+         </dl>
+         <p class="wizard-summary-note">…</p>
+       </aside>
+     </div>
+
+   Sent: render only .wizard-main (no stepper, summary or action
+   bar); it takes the full width.
+   ============================================================ */
+.wizard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-6);
+  align-items: start;
+  font-family: var(--font-sans);
+  color: var(--color-foreground-default);
+}
+.wizard > .stepper { grid-column: 1 / -1; min-width: 0; }
+.wizard > .wizard-main { min-width: 0; margin: 0; }
+.wizard:not(:has(> .wizard-summary)) > .wizard-main { grid-column: 1 / -1; }
+
+.wizard-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wizard-body > .wizard-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--ls-title);
+  border-radius: var(--shape-control);
+}
+.wizard-body > .wizard-title:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* The action bar is the card's footer, not a glass strip over content. */
+.wizard-main > .action-bar {
+  background: transparent;
+  color: inherit;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-radius: 0 0 var(--shape-container) var(--shape-container);
+}
+
+.wizard > .wizard-summary {
+  position: sticky;
+  top: var(--space-5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wizard-summary > .wizard-summary-title { margin: 0 0 var(--space-4); font-size: var(--fs-md); font-weight: var(--w-bold); }
+.wizard-summary-list { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; }
+.wizard-summary-list dt { font-size: var(--fs-xs); font-weight: var(--w-bold); color: var(--color-foreground-muted); }
+.wizard-summary-list dd { margin: 0; font-size: var(--fs-md); }
+.wizard-summary-list dd.is-empty { color: var(--color-foreground-muted); }
+.wizard-summary-note { margin: var(--space-5) 0 0; font-size: var(--fs-sm); color: var(--color-foreground-muted); }
+
+/* One column: DOM order puts the summary below the step. */
+@media (max-width: 960px) {
+  .wizard { grid-template-columns: minmax(0, 1fr); }
+  .wizard > .wizard-summary { position: static; }
+}
+@media (max-width: 760px) {
+  .wizard-main .btn { min-height: 44px; }
+}
