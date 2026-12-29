@@ -76,6 +76,50 @@ describe('ErrorSummary', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 
+  it('counts fields, not messages', () => {
+    render(<ErrorSummary errors={[errors[0], { fieldId: 'name', message: 'Too short.' }]} />);
+    expect(titleText()).toBe('Fix 1 field before continuing');
+  });
+
+  it('keeps title markup in one flex item', () => {
+    render(<ErrorSummary errors={errors} title={<>Fix <b>2</b> fields</>} />);
+    const items = document.querySelectorAll('.error-summary-title > :not(svg)');
+    expect(items).toHaveLength(1);
+    expect(items[0].textContent).toBe('Fix 2 fields');
+  });
+
+  it('keeps the native link when nothing can take focus', () => {
+    render(<><ErrorSummary errors={[{ fieldId: 'off', message: 'Off.' }]} /><input id="off" disabled /></>);
+    const link = screen.getByRole('link');
+    const click = createEvent.click(link);
+    fireEvent(link, click);
+    expect(click.defaultPrevented).toBe(false);
+    expect(focusErrorField('off')).toBe(false);
+  });
+
+  it('skips a control that does not accept focus', () => {
+    render(<div id="file"><input type="file" aria-label="File" /><button type="button">Browse</button></div>);
+    screen.getByLabelText('File').focus = () => {}; // jsdom would focus a hidden input; browsers do not
+    expect(focusErrorField('file')).toBe(true);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Browse' }));
+  });
+
+  it('opens every closed details around the field and scrolls it into view', () => {
+    render(<details><details><input id="deep" /></details></details>);
+    const scroll = jest.fn();
+    document.getElementById('deep')!.scrollIntoView = scroll;
+    focusErrorField('deep');
+    expect(Array.from(document.querySelectorAll('details'), (d) => d.open)).toEqual([true, true]);
+    expect(scroll).toHaveBeenCalledWith({ block: 'center' });
+  });
+
+  it('gives links a 44px block target on phones and a ring in the text color', () => {
+    const css = fs.readFileSync(path.join(__dirname, '../src/components/error-summary.css'), 'utf8');
+    const phone = css.slice(css.indexOf('@media (max-width: 760px)'));
+    expect(phone).toContain('.error-summary a { display: block; padding-block: calc((44px - 1em * var(--lh-snug)) / 2); }');
+    expect(css).toContain('outline: 2px solid currentColor;');
+  });
+
   it('focuses the field on link click without changing the URL', () => {
     render(<Form />);
     const link = screen.getByRole('link', { name: 'Enter a name.' });

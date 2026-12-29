@@ -3,7 +3,7 @@
    ------------------------------------------------------------
      <div class="error-summary" role="alert" aria-labelledby="signup-errors">
        <p class="error-summary-title" id="signup-errors">
-         <svg aria-hidden="true">…</svg>Fix 2 fields before continuing
+         <svg aria-hidden="true">…</svg><span>Fix 2 fields before continuing</span>
        </p>
        <ul>
          <li><a href="#name">Enter a name.</a></li>
@@ -13,6 +13,9 @@
 
    No errors: remove the block (or set `hidden`). The field keeps its
    own message (.field > .help.is-error); this block does not replace it.
+   Keep the title text in one <span>. Count fields, not messages. Link
+   to the control's own id; a wrapper id (with tabindex="-1") is only
+   for a radio or checkbox group.
    ============================================================ */
 .error-summary {
   margin-bottom: var(--space-4);
@@ -41,12 +44,12 @@
 .error-summary li + li { margin-top: var(--space-1); }
 .error-summary a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .error-summary a:focus-visible {
-  outline: 2px solid var(--color-border-danger);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
   border-radius: var(--radius-xs);
 }
 
 @media (max-width: 760px) {
-  /* 44px touch target; a wrapped message still reads as one link. */
-  .error-summary a { display: flex; align-items: center; min-height: 44px; }
+  /* 44px touch target. Block, not flex: inline markup in a message stays in the text flow. */
+  .error-summary a { display: block; padding-block: calc((44px - 1em * var(--lh-snug)) / 2); }
 }

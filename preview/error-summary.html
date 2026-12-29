@@ -88,7 +88,7 @@
     </div>
   </header>
 
-  <script type="application/json" id="ds-api">{"component":"ErrorSummary","import":"const { ErrorSummary, focusErrorField } = ATTRUS","cssClass":".error-summary","status":"ready","intent":"Lists all invalid fields of a form after a submit attempt, with links to each.","variants":["one error","several errors"],"props":[{"name":"errors","type":"FieldError[]","required":true,"note":"{ fieldId, message }; empty renders nothing"},{"name":"title","type":"React.ReactNode","required":false,"note":"Default 'Fix N field(s) before continuing'"}],"useWhen":["A form with more than one field was submitted and failed"],"useInstead":[{"when":"A single field is checked while typing","use":"Input error/hint"},{"when":"The failure is not tied to a field","use":"Callout danger"}],"antiPatterns":["Showing it before the first submit","Removing the message under the field","Items that are not links"],"constraints":["One per form, first child of the form or dialog body","Item order follows field order"],"behaviour":{"shippedInTsx":["role=alert and aria-labelledby","Renders nothing with no errors","Link click opens closed details, focuses the field or the first control inside it","focusErrorField(id) for the submit handler"],"cssOnlyMustImplement":["role=alert and aria-labelledby","Remove or hide the block with no errors","On failed submit, focus the first invalid field","Update title count and list as errors are fixed","aria-invalid and aria-describedby on each field","A field id that is a group wrapper needs tabindex=-1","Open a closed details that holds an invalid field"],"presentationalOnly":["The icon; meaning comes from the title text"]}}</script>
+  <script type="application/json" id="ds-api">{"component":"ErrorSummary","import":"const { ErrorSummary, focusErrorField } = ATTRUS","cssClass":".error-summary","status":"ready","intent":"Lists all invalid fields of a form after a submit attempt, with links to each.","variants":["one error","several errors"],"props":[{"name":"errors","type":"FieldError[]","required":true,"note":"{ fieldId, message }; empty renders nothing"},{"name":"title","type":"React.ReactNode","required":false,"note":"Default 'Fix N field(s) before continuing'"}],"useWhen":["A form with more than one field was submitted and failed"],"useInstead":[{"when":"A single field is checked while typing","use":"Input error/hint"},{"when":"The failure is not tied to a field","use":"Callout danger"}],"antiPatterns":["Showing it before the first submit","Removing the message under the field","Items that are not links"],"constraints":["One per form, first child of the form or dialog body","Item order follows field order"],"behaviour":{"shippedInTsx":["role=alert and aria-labelledby","Renders nothing with no errors","Link click opens closed details, focuses the field or the first control inside it that accepts focus","Title counts distinct fields","focusErrorField(id) for the submit handler"],"cssOnlyMustImplement":["role=alert and aria-labelledby","Remove or hide the block with no errors","On failed submit, focus the first invalid field","Update title count and list as errors are fixed","aria-invalid and aria-describedby on each field","Link to the control id; a wrapper id, with tabindex=-1, only for a radio or checkbox group","Title text in one span; count fields, not messages","Open a closed details that holds an invalid field"],"presentationalOnly":["The icon; meaning comes from the title text"]}}</script>
 
   <section class="doc-section" id="variants">
     <h2><span class="num">01</span>Variants</h2>
@@ -96,17 +96,17 @@
 
     <div class="demo-label">One error</div>
     <div class="error-summary" role="alert" aria-labelledby="es-one">
-      <p class="error-summary-title" id="es-one"><i data-lucide="circle-alert" aria-hidden="true"></i>Fix 1 field before continuing</p>
+      <p class="error-summary-title" id="es-one"><i data-lucide="circle-alert" aria-hidden="true"></i><span>Fix 1 field before continuing</span></p>
       <ul><li><a href="#f-name">Enter a name.</a></li></ul>
     </div>
 
     <div class="demo-label">Several errors, long message</div>
     <div class="error-summary" role="alert" aria-labelledby="es-many">
-      <p class="error-summary-title" id="es-many"><i data-lucide="circle-alert" aria-hidden="true"></i>Fix 3 fields before continuing</p>
+      <p class="error-summary-title" id="es-many"><i data-lucide="circle-alert" aria-hidden="true"></i><span>Fix 3 fields before continuing</span></p>
       <ul>
         <li><a href="#f-name">Enter a name.</a></li>
         <li><a href="#f-limit">Enter a monthly limit greater than zero, using only digits, with no currency symbol, separators or spaces.</a></li>
-        <li><a href="#f-channels">Choose at least one channel.</a></li>
+        <li><a href="#f-note">Enter a note.</a></li>
       </ul>
     </div>
   </section>
@@ -139,7 +139,7 @@
     <h2><span class="num">03</span>Markup</h2>
 <pre class="code">&lt;div class="error-summary" role="alert" aria-labelledby="signup-errors"&gt;
   &lt;p class="error-summary-title" id="signup-errors"&gt;
-    &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;Fix 2 fields before continuing
+    &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;&lt;span&gt;Fix 2 fields before continuing&lt;/span&gt;
   &lt;/p&gt;
   &lt;ul&gt;
     &lt;li&gt;&lt;a href="#name"&gt;Enter a name.&lt;/a&gt;&lt;/li&gt;
@@ -150,9 +150,9 @@
 &lt;input class="input is-error" id="name" aria-invalid="true" aria-describedby="name-error"&gt;
 &lt;span class="help is-error" id="name-error"&gt;Enter a name.&lt;/span&gt;
 
-&lt;!-- A group of controls: the link targets the wrapper --&gt;
+&lt;!-- Radio or checkbox group only: the link targets the wrapper --&gt;
 &lt;div id="team" role="group" aria-label="Team" tabindex="-1"&gt;…&lt;/div&gt;</pre>
-    <p class="lead">The link is a plain <code>href="#field-id"</code>: the browser focuses a focusable target without script. A group wrapper needs <code>tabindex="-1"</code>. Keep a <code>&lt;details&gt;</code> with an invalid field <code>open</code>, because not every browser opens it on navigation. A client router that owns the URL hash must handle the click and call <code>focus()</code>.</p>
+    <p class="lead">The link is a plain <code>href="#field-id"</code>: the browser focuses a focusable target without script. Link to the control's own id. Use a wrapper id only for a radio or checkbox group, and give that wrapper <code>tabindex="-1"</code>. The title counts fields, not messages; keep its text in one <code>&lt;span&gt;</code>. Keep a <code>&lt;details&gt;</code> with an invalid field <code>open</code>, because not every browser opens it on navigation. A client router that owns the URL hash must handle the click and call <code>focus()</code>.</p>
   </section>
 
 </main>
@@ -176,7 +176,7 @@
       box.className = 'error-summary';
       box.setAttribute('role', 'alert');
       box.setAttribute('aria-labelledby', 'es-demo');
-      var html = '<p class="error-summary-title" id="es-demo">Fix ' + invalid.length + (invalid.length === 1 ? ' field' : ' fields') + ' before continuing</p><ul>' +
+      var html = '<p class="error-summary-title" id="es-demo"><span>Fix ' + invalid.length + (invalid.length === 1 ? ' field' : ' fields') + ' before continuing</span></p><ul>' +
         invalid.map(function (f) { return '<li><a href="#' + f.id + '">' + f.dataset.msg + '</a></li>'; }).join('') + '</ul>';
       if (box.innerHTML !== html) box.innerHTML = html;
       if (!old) form.prepend(box);

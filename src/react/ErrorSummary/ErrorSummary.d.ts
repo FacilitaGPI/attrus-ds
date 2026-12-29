@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 export interface FieldError {
-  /** `id` of the field, or of the element wrapping a group of controls. */
+  /** `id` of the control itself; of the wrapper only for a radio or checkbox group. */
   fieldId: string;
   message: React.ReactNode;
 }
@@ -12,8 +12,8 @@ export interface ErrorSummaryProps extends Omit<React.HTMLAttributes<HTMLDivElem
   title?: React.ReactNode;
 }
 
-/** Opens any closed <details> around the field, then focuses it (or the first
-    control inside it). Returns false when no element has that id. */
+/** Focuses the field, or the first control inside it that accepts focus, opening
+    any closed <details> around it. Returns false when nothing could take focus. */
 export declare function focusErrorField(fieldId: string): boolean;
 
 export declare const ErrorSummary: React.FC<ErrorSummaryProps>;
