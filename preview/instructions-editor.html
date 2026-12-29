@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructions editor · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  main { max-width: 900px; margin: 0 auto; padding: var(--space-8) var(--space-5); }
+  pre { overflow-x: auto; padding: var(--space-4); background: var(--color-background-subtle); border-radius: var(--shape-container); font-family: var(--font-mono); font-size: var(--fs-xs); }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← Design system</a>
+  <button class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Instructions editor</h1>
+  <p>A fixed instruction next to an editable one, and a preview of the combined text. Side by side, stacked up to 760px.</p>
+  <script type="application/json" id="ds-api">{"component": "InstructionsEditor", "import": "const { InstructionsEditor } = ATTRUS", "cssClass": ".instr-editor", "status": "stable", "intent": "Edit one instruction next to a fixed one and preview the combined text.", "classes": ["instr-editor", "instr-split", "instr-card", "instr-title", "instr-text", "instr-parts", "instr-part", "instr-part-label", "is-editable", "has-error", "is-empty", "is-request", "is-context"], "props": {"InstructionsEditor": ["fixedTitle", "fixedText", "fixedHelp?", "fixedAction?", "label", "value?", "defaultValue?", "help?", "error?", "previewTitle", "context?", "emptyText?", "...textarea"]}}</script>
+
+  <h2>Filled</h2>
+  <p>The task is editable and the preview follows it while typing.</p>
+<div class="instr-editor" data-editor>
+  <div class="instr-split">
+    <section class="card subtle instr-card" aria-labelledby="a-fixed">
+      <h4 class="instr-title" id="a-fixed">General instructions · read only</h4>
+      <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+      <p class="help">These apply to every run.</p>
+      <button type="button" class="btn btn-tertiary btn-sm">Edit general instructions</button>
+    </section>
+    <div class="card instr-card is-editable field">
+      <label class="instr-title" for="a-request">Task of this routine</label>
+      <textarea class="input" id="a-request" name="request" rows="6" aria-describedby="a-note">List the items created since yesterday.</textarea>
+      <p class="help" id="a-note">Write only the task of this routine.</p>
+    </div>
+  </div>
+  <details class="disclosure">
+    <summary><span class="disclosure-title">See what the agent receives</span></summary>
+    <div class="disclosure-body">
+      <ol class="instr-parts">
+        <li class="instr-part">
+          <span class="instr-part-label">1. General instructions</span>
+          <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+        </li>
+        <li class="instr-part is-request">
+          <span class="instr-part-label">2. Task of this routine</span>
+          <div class="instr-text">List the items created since yesterday.</div>
+        </li>
+        <li class="instr-part is-context">
+          <span class="instr-part-label">3. Date and time</span>
+          <div class="instr-text">Scheduled run, Monday 08:00.</div>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+  <h2>Empty</h2>
+  <p>The preview says so instead of leaving a blank part.</p>
+<div class="instr-editor" data-editor>
+  <div class="instr-split">
+    <section class="card subtle instr-card" aria-labelledby="b-fixed">
+      <h4 class="instr-title" id="b-fixed">General instructions · read only</h4>
+      <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+      <p class="help">These apply to every run.</p>
+    </section>
+    <div class="card instr-card is-editable field">
+      <label class="instr-title" for="b-request">Task of this routine</label>
+      <textarea class="input" id="b-request" name="request" rows="6" aria-describedby="b-note"></textarea>
+      <p class="help" id="b-note">Write only the task of this routine.</p>
+    </div>
+  </div>
+  <details class="disclosure">
+    <summary><span class="disclosure-title">See what the agent receives</span></summary>
+    <div class="disclosure-body">
+      <ol class="instr-parts">
+        <li class="instr-part">
+          <span class="instr-part-label">1. General instructions</span>
+          <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+        </li>
+        <li class="instr-part is-request">
+          <span class="instr-part-label">2. Task of this routine</span>
+          <div class="instr-text is-empty">(empty)</div>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+  <h2>Error</h2>
+  <p>Border and message; the message is tied to the field.</p>
+<div class="instr-editor" data-editor>
+  <div class="instr-split">
+    <section class="card subtle instr-card" aria-labelledby="c-fixed">
+      <h4 class="instr-title" id="c-fixed">General instructions · read only</h4>
+      <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+      <p class="help">These apply to every run.</p>
+    </section>
+    <div class="card instr-card is-editable field has-error">
+      <label class="instr-title" for="c-request">Task of this routine</label>
+      <textarea class="input is-error" id="c-request" name="request" rows="6" aria-describedby="c-note" aria-invalid="true"></textarea>
+      <p class="help is-error" id="c-note">Write the task before saving.</p>
+    </div>
+  </div>
+  <details class="disclosure">
+    <summary><span class="disclosure-title">See what the agent receives</span></summary>
+    <div class="disclosure-body">
+      <ol class="instr-parts">
+        <li class="instr-part">
+          <span class="instr-part-label">1. General instructions</span>
+          <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+        </li>
+        <li class="instr-part is-request">
+          <span class="instr-part-label">2. Task of this routine</span>
+          <div class="instr-text is-empty">(empty)</div>
+        </li>
+        <li class="instr-part is-context">
+          <span class="instr-part-label">3. Date and time</span>
+          <div class="instr-text">Scheduled run, Monday 08:00.</div>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+  <h2>Read only</h2>
+  <p>The native <code>readonly</code> attribute.</p>
+<div class="instr-editor" data-editor>
+  <div class="instr-split">
+    <section class="card subtle instr-card" aria-labelledby="d-fixed">
+      <h4 class="instr-title" id="d-fixed">General instructions · read only</h4>
+      <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+      <p class="help">These apply to every run.</p>
+    </section>
+    <div class="card instr-card is-editable field">
+      <label class="instr-title" for="d-request">Task of this routine</label>
+      <textarea class="input" id="d-request" name="request" rows="6" aria-describedby="d-note" readonly>List the items created since yesterday.</textarea>
+      <p class="help" id="d-note">You can view this routine but not change it.</p>
+    </div>
+  </div>
+  <details class="disclosure">
+    <summary><span class="disclosure-title">See what the agent receives</span></summary>
+    <div class="disclosure-body">
+      <ol class="instr-parts">
+        <li class="instr-part">
+          <span class="instr-part-label">1. General instructions</span>
+          <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+        </li>
+        <li class="instr-part is-request">
+          <span class="instr-part-label">2. Task of this routine</span>
+          <div class="instr-text">List the items created since yesterday.</div>
+        </li>
+        <li class="instr-part is-context">
+          <span class="instr-part-label">3. Date and time</span>
+          <div class="instr-text">Scheduled run, Monday 08:00.</div>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+  <h2>Disabled</h2>
+  <p>The native <code>disabled</code> attribute.</p>
+<div class="instr-editor" data-editor>
+  <div class="instr-split">
+    <section class="card subtle instr-card" aria-labelledby="e-fixed">
+      <h4 class="instr-title" id="e-fixed">General instructions · read only</h4>
+      <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+      <p class="help">These apply to every run.</p>
+    </section>
+    <div class="card instr-card is-editable field">
+      <label class="instr-title" for="e-request">Task of this routine</label>
+      <textarea class="input" id="e-request" name="request" rows="6" aria-describedby="e-note" disabled>List the items created since yesterday.</textarea>
+      <p class="help" id="e-note">Paused routines cannot be edited.</p>
+    </div>
+  </div>
+  <details class="disclosure">
+    <summary><span class="disclosure-title">See what the agent receives</span></summary>
+    <div class="disclosure-body">
+      <ol class="instr-parts">
+        <li class="instr-part">
+          <span class="instr-part-label">1. General instructions</span>
+          <div class="instr-text">Summarise what changed and flag anything unusual.
+
+Rules: keep it short.</div>
+        </li>
+        <li class="instr-part is-request">
+          <span class="instr-part-label">2. Task of this routine</span>
+          <div class="instr-text">List the items created since yesterday.</div>
+        </li>
+        <li class="instr-part is-context">
+          <span class="instr-part-label">3. Date and time</span>
+          <div class="instr-text">Scheduled run, Monday 08:00.</div>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+  <h2>Long content</h2>
+  <p>Line breaks are kept and long words break.</p>
+<div class="instr-editor" data-editor>
+  <div class="instr-split">
+    <section class="card subtle instr-card" aria-labelledby="f-fixed">
+      <h4 class="instr-title" id="f-fixed">General instructions · read only</h4>
+      <div class="instr-text">A long instruction keeps wrapping inside its card, including anunbrokenwordthatisfartoolongtofitinonelineofanarrowphonescreenandmustbreakanyway.
+
+A long instruction keeps wrapping inside its card, including anunbrokenwordthatisfartoolongtofitinonelineofanarrowphonescreenandmustbreakanyway.</div>
+      <p class="help">These apply to every run.</p>
+    </section>
+    <div class="card instr-card is-editable field">
+      <label class="instr-title" for="f-request">Task of this routine</label>
+      <textarea class="input" id="f-request" name="request" rows="6" aria-describedby="f-note">A long instruction keeps wrapping inside its card, including anunbrokenwordthatisfartoolongtofitinonelineofanarrowphonescreenandmustbreakanyway.</textarea>
+      <p class="help" id="f-note">Write only the task of this routine.</p>
+    </div>
+  </div>
+  <details class="disclosure">
+    <summary><span class="disclosure-title">See what the agent receives</span></summary>
+    <div class="disclosure-body">
+      <ol class="instr-parts">
+        <li class="instr-part">
+          <span class="instr-part-label">1. General instructions</span>
+          <div class="instr-text">A long instruction keeps wrapping inside its card, including anunbrokenwordthatisfartoolongtofitinonelineofanarrowphonescreenandmustbreakanyway.
+
+A long instruction keeps wrapping inside its card, including anunbrokenwordthatisfartoolongtofitinonelineofanarrowphonescreenandmustbreakanyway.</div>
+        </li>
+        <li class="instr-part is-request">
+          <span class="instr-part-label">2. Task of this routine</span>
+          <div class="instr-text">A long instruction keeps wrapping inside its card, including anunbrokenwordthatisfartoolongtofitinonelineofanarrowphonescreenandmustbreakanyway.</div>
+        </li>
+        <li class="instr-part is-context">
+          <span class="instr-part-label">3. Date and time</span>
+          <div class="instr-text">Scheduled run, Monday 08:00.</div>
+        </li>
+      </ol>
+    </div>
+  </details>
+</div>
+
+  <h2>Markup</h2>
+  <pre><code>&lt;div class=&quot;instr-editor&quot; data-editor&gt;
+  &lt;div class=&quot;instr-split&quot;&gt;
+    &lt;section class=&quot;card subtle instr-card&quot; aria-labelledby=&quot;a-fixed&quot;&gt;
+      &lt;h4 class=&quot;instr-title&quot; id=&quot;a-fixed&quot;&gt;General instructions · read only&lt;/h4&gt;
+      &lt;div class=&quot;instr-text&quot;&gt;Summarise what changed and flag anything unusual.
+
+Rules: keep it short.&lt;/div&gt;
+      &lt;p class=&quot;help&quot;&gt;These apply to every run.&lt;/p&gt;
+      &lt;button type=&quot;button&quot; class=&quot;btn btn-tertiary btn-sm&quot;&gt;Edit general instructions&lt;/button&gt;
+    &lt;/section&gt;
+    &lt;div class=&quot;card instr-card is-editable field&quot;&gt;
+      &lt;label class=&quot;instr-title&quot; for=&quot;a-request&quot;&gt;Task of this routine&lt;/label&gt;
+      &lt;textarea class=&quot;input&quot; id=&quot;a-request&quot; name=&quot;request&quot; rows=&quot;6&quot; aria-describedby=&quot;a-note&quot;&gt;List the items created since yesterday.&lt;/textarea&gt;
+      &lt;p class=&quot;help&quot; id=&quot;a-note&quot;&gt;Write only the task of this routine.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;details class=&quot;disclosure&quot;&gt;
+    &lt;summary&gt;&lt;span class=&quot;disclosure-title&quot;&gt;See what the agent receives&lt;/span&gt;&lt;/summary&gt;
+    &lt;div class=&quot;disclosure-body&quot;&gt;
+      &lt;ol class=&quot;instr-parts&quot;&gt;
+        &lt;li class=&quot;instr-part&quot;&gt;
+          &lt;span class=&quot;instr-part-label&quot;&gt;1. General instructions&lt;/span&gt;
+          &lt;div class=&quot;instr-text&quot;&gt;Summarise what changed and flag anything unusual.
+
+Rules: keep it short.&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;instr-part is-request&quot;&gt;
+          &lt;span class=&quot;instr-part-label&quot;&gt;2. Task of this routine&lt;/span&gt;
+          &lt;div class=&quot;instr-text&quot;&gt;List the items created since yesterday.&lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;instr-part is-context&quot;&gt;
+          &lt;span class=&quot;instr-part-label&quot;&gt;3. Date and time&lt;/span&gt;
+          &lt;div class=&quot;instr-text&quot;&gt;Scheduled run, Monday 08:00.&lt;/div&gt;
+        &lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>Behaviour without React</h2>
+  <ul>
+    <li>The preview is a native <code>&lt;details&gt;</code> with the <code>.disclosure</code> markup: the browser handles Enter, Space, click and the expanded state.</li>
+    <li>The consumer renders the combined text. In LiveView, put the textarea in a form with <code>phx-change</code> and render the <code>.is-request</code> part from the same assign.</li>
+    <li>LiveView: a patch restores the server's <code>open</code> value, which would close the preview while typing. Add <code>phx-mounted={JS.ignore_attributes(["open"])}</code> to the <code>&lt;details&gt;</code>, or keep the open state on the server.</li>
+    <li><code>.instr-text</code> keeps line breaks: no space between its tags and the text.</li>
+    <li>Blank instruction: add <code>.is-empty</code> and a short notice.</li>
+    <li>Error: <code>.has-error</code> on the editable card, <code>.is-error</code> and <code>aria-invalid="true"</code> on the textarea, and <code>aria-describedby</code> pointing to the message.</li>
+  </ul>
+</main>
+<script>
+  // Stand-in for the server: only this preview page needs it.
+  document.querySelectorAll('[data-editor]').forEach(function (root) {
+    var field = root.querySelector('textarea');
+    var out = root.querySelector('.is-request .instr-text');
+    field.addEventListener('input', function () {
+      var blank = !field.value.trim();
+      out.textContent = blank ? '(empty)' : field.value;
+      out.classList.toggle('is-empty', blank);
+    });
+  });
+</script>
+</body>
+</html>

@@ -45,6 +45,7 @@
     "./react": "./dist/react/index.ts",
     "./react/*": "./dist/react/*",
     "./assets/*": "./dist/assets/*",
+    "./email/*": "./dist/email/*",
     "./fonts/*": "./dist/fonts/*",
     "./package.json": "./package.json"
   },

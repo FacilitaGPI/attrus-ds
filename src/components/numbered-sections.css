@@ -1,0 +1,121 @@
+/* ============================================================
+   NUMBERED SECTION + DISCLOSURE (PAY-2140)
+   ------------------------------------------------------------
+   Numbered section (always open):
+
+     <section class="num-section" aria-labelledby="s1">
+       <header class="num-section-head">
+         <span class="num-section-num">1</span>
+         <h3 class="num-section-title" id="s1">Title</h3>
+         <span class="pill neutral">Optional badge</span>
+       </header>
+       <div class="num-section-body">…</div>
+     </section>
+
+   Disclosure (native <details>, no script; the chevron is CSS):
+
+     <details class="disclosure">
+       <summary><span class="disclosure-title">Title</span></summary>
+       <div class="disclosure-body">…</div>
+     </details>
+
+   With an error: add .has-error, put a `.pill danger` in the header and,
+   on <details>, render the `open` attribute.
+   Disabled: .is-disabled on <details>, plus tabindex="-1" and
+   aria-disabled="true" on <summary>.
+   ============================================================ */
+.num-section,
+.disclosure {
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--shape-container);
+  background: var(--color-background-surface);
+  color: var(--color-foreground-default);
+}
+.num-section.has-error,
+.disclosure.has-error { border-color: var(--color-border-danger); }
+
+.num-section-head,
+.disclosure > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+}
+.num-section-head { border-bottom: 1px solid var(--color-border-subtle); }
+.num-section-num {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-solid);
+  color: var(--color-foreground-on-solid);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-bold);
+}
+.num-section-title,
+.disclosure-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-md);
+  font-weight: var(--w-bold);
+}
+.num-section-title { margin: 0; }
+.num-section-body,
+.disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.disclosure > summary {
+  position: relative; /* anchors the chevron, so long titles never push it down */
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--shape-container);
+}
+.disclosure > summary { padding-right: var(--space-10); }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - var(--space-2));
+  right: var(--space-5);
+  width: var(--space-3);
+  height: var(--space-3);
+  border: solid var(--color-foreground-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.disclosure[open] > summary::after { transform: rotate(225deg); }
+.disclosure > summary:focus-visible {
+  outline: 2px solid transparent; /* stays visible in forced-colors */
+  box-shadow: var(--shadow-focus);
+}
+.disclosure-body { border-top: 1px solid var(--color-border-subtle); }
+
+.disclosure.is-disabled > summary {
+  pointer-events: none;
+  cursor: default;
+  color: var(--color-foreground-disabled);
+}
+.disclosure.is-disabled > summary::after { border-color: var(--color-foreground-disabled); }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .disclosure > summary { min-height: 44px; }
+}
+@media (max-width: 760px) {
+  .num-section-head { padding: var(--space-3) var(--space-4); }
+  .disclosure > summary { padding: var(--space-3) var(--space-10) var(--space-3) var(--space-4); }
+  .disclosure > summary::after { right: var(--space-4); }
+  .num-section-body,
+  .disclosure-body { padding: var(--space-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure > summary::after { transition: none; }
+}

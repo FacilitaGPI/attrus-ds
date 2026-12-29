@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactional email · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<script src="../theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 720px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  iframe { display: block; width: 100%; height: 820px; border: var(--border-hairline) solid var(--color-border-strong); border-radius: var(--radius-md); }
+  iframe.phone { max-width: 360px; }
+  code, pre { font-family: var(--font-mono); font-size: var(--fs-sm); }
+  pre { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <a href="index.html">Design system</a>
+  <h1>Transactional email</h1>
+  <p>A 600px, table-based layout with inline styles, for mail clients. It is not a CSS component and has no React wrapper. Run <code>npm run build</code> first; the example data states need this page served over HTTP.</p>
+
+  <script type="application/json" id="ds-api">{"component":"EmailLayout","import":"@attrus-ds/core/email/<variant>.html","cssClass":null,"status":"ready","intent":"One-message, one-action transactional email.","variants":["information","alert","error","success"],"props":[{"name":"lang","type":"string"},{"name":"subject","type":"string"},{"name":"preheader","type":"string"},{"name":"sender_name","type":"string"},{"name":"badge_label","type":"string"},{"name":"title","type":"string"},{"name":"greeting","type":"string"},{"name":"intro","type":"string"},{"name":"row_label","type":"string","note":"Inside the row block, repeated once per row"},{"name":"row_value","type":"string","note":"Inside the row block"},{"name":"note_title","type":"string","note":"Inside the optional note block"},{"name":"note_body","type":"string","note":"Inside the optional note block; line breaks are kept where the client supports it"},{"name":"closing","type":"string"},{"name":"action_url","type":"URL","note":"https only"},{"name":"action_label","type":"string","note":"Names the action"},{"name":"footer_reason","type":"string","note":"Why the reader got this email"},{"name":"footer_notice","type":"string"}],"antiPatterns":["Inserting a value without HTML escaping","Passwords, keys, tokens or signed links in any slot","Conversation or message content in any slot","Two actions in one email"]}</script>
+
+  <h2>Contract</h2>
+  <ul>
+    <li><strong>Escape every value</strong> (text and attribute escaping, including quotes) before inserting it. The template does no escaping.</li>
+    <li>Escaping does not make a URL safe: build <code>{{action_url}}</code> yourself and accept only <code>https:</code>.</li>
+    <li>Replace all placeholders in one pass, so that a value containing braces is never expanded again.</li>
+    <li><code>&lt;!-- begin:row --&gt; … &lt;!-- end:row --&gt;</code>: repeat once per data row. Remove it for no rows.</li>
+    <li><code>&lt;!-- begin:note --&gt; … &lt;!-- end:note --&gt;</code>: optional highlighted block (a comment, a summary of changes). Remove it, markers included, when there is nothing to say.</li>
+    <li>Set the subject and sender in the mail headers too. Send a plain-text part with the same content.</li>
+    <li>Never put a secret or conversation content in the message; link to the page that shows it after sign-in.</li>
+  </ul>
+
+  <h2>Accessibility</h2>
+  <ul>
+    <li>Set <code>{{lang}}</code> to the language of the text. Every table is <code>role="presentation"</code>, and the title is the only <code>h1</code>.</li>
+    <li>The badge always carries a word: its colour is never the only signal.</li>
+    <li>The link uses the focus style of the mail client.</li>
+  </ul>
+
+  <h2>Template with placeholders</h2>
+  <iframe title="Information layout with placeholders" src="../dist/email/information.html"></iframe>
+
+  <h2>Information, with note</h2>
+  <iframe title="Information example" data-variant="information" data-badge="Waiting for review" data-note></iframe>
+  <h2>Alert</h2>
+  <iframe title="Alert example" data-variant="alert" data-badge="Usage alert"></iframe>
+  <h2>Error</h2>
+  <iframe title="Error example" data-variant="error" data-badge="Task failed"></iframe>
+  <h2>Success, on a phone, with long content</h2>
+  <iframe class="phone" title="Success example on a phone" data-variant="success" data-badge="Approved" data-note data-long></iframe>
+</main>
+<script>
+  for (const frame of document.querySelectorAll("iframe[data-variant]")) {
+    const long = "long" in frame.dataset ? "Averyveryverylongidentifierwithoutanyspaces".repeat(3) : "Monthly report";
+    const data = {
+      lang: "en", subject: "Example subject", preheader: "Example preheader.",
+      sender_name: "Example app", badge_label: frame.dataset.badge, title: "Example title",
+      greeting: "Hello, Alex.", intro: "This is an example message about one item.",
+      note_title: "Reviewer comment", note_body: "First line.\nSecond line.",
+      closing: "Open the item to see the details.", action_url: "https://example.com/items/1",
+      action_label: "View item", footer_reason: "You got this email because you own the item.",
+      footer_notice: "This is an automatic email."
+    };
+    const rows = [["Item", long], ["Date", "1 January 2026"]];
+    fetch("../dist/email/" + frame.dataset.variant + ".html").then((r) => r.text()).then((html) => {
+      html = html.replace(/<!-- begin:row -->([\s\S]*?)<!-- end:row -->/, (_, row) =>
+        rows.map(([l, v]) => row.replace("{{row_label}}", l).replace("{{row_value}}", v)).join(""));
+      if (!("note" in frame.dataset)) html = html.replace(/<!-- begin:note -->[\s\S]*?<!-- end:note -->/, "");
+      // Fixed example strings only; a real consumer must escape every value.
+      frame.srcdoc = html.replace(/\{\{(\w+)\}\}/g, (slot, key) => data[key] ?? slot);
+    });
+  }
+</script>
+</body>
+</html>

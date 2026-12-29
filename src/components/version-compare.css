@@ -1,0 +1,112 @@
+/* ============================================================
+   VERSION COMPARE — two versions of the same parts, side by side
+   Composes .card, .field/.select, .dt + .dt-responsive, .pill,
+   .callout, .skeleton and .btn. The parts arrive already compared:
+   each row says what changed in data-change (changed · added ·
+   removed · same).
+
+     section.card.version-compare[.is-differences-only]
+       .card-header > .card-header-title + .version-compare-controls
+                                      the two .field selects · close button
+       .version-compare-state         loading · error · no differences
+       .dt-responsive > table.dt > tbody > tr[data-change]
+         td.version-compare-cell > .version-compare-value > del | ins
+       .card-footer.version-compare-restore
+   ============================================================ */
+
+.version-compare > .card-header { flex-wrap: wrap; align-items: center; }
+.version-compare-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: 0; }
+.version-compare-controls > .field { flex: 0 1 auto; flex-direction: row; align-items: center; gap: var(--space-3); }
+
+.version-compare-state {
+  padding: var(--space-5) var(--space-6);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  font-size: var(--fs-sm);
+  color: var(--color-foreground-secondary);
+}
+
+/* Fixed layout: a long value wraps inside its column instead of widening it. */
+.version-compare .dt { table-layout: fixed; border-top: var(--border-hairline) solid var(--color-border-default); }
+.version-compare .dt thead th { white-space: normal; }
+.version-compare .dt thead th:first-child { width: 18%; }
+.version-compare .dt thead th:last-child { width: 16%; }
+.version-compare .dt tbody th {
+  padding: var(--space-4) var(--space-5);
+  font-weight: var(--w-bold);
+  font-size: var(--fs-sm);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.version-compare .dt tbody td { vertical-align: top; }
+
+.version-compare-value {
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-mono-adjust);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.version-compare-value :is(del, ins) {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-2xs);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Strike stays: the change must not depend on colour (the pill and the hidden words say it too). */
+.version-compare-value del {
+  background: var(--color-feedback-danger-background);
+  color: var(--color-feedback-danger-foreground);
+}
+.version-compare-value ins {
+  text-decoration: none;
+  background: var(--color-feedback-success-background);
+  color: var(--color-feedback-success-foreground);
+}
+
+/* Side by side the whole cell is tinted; stacked rows tint only the text. */
+@container (min-width: 560.02px) {
+  .version-compare-cell:has(del) { background: var(--color-feedback-danger-background); }
+  .version-compare-cell:has(ins) { background: var(--color-feedback-success-background); }
+}
+
+/* !important: the stacked .dt-responsive row is display:flex with a very high specificity. */
+.version-compare.is-differences-only .dt tbody tr[data-change="same"] { display: none !important; }
+
+/* .card-footer is a row; the confirmation needs a column. */
+.version-compare .version-compare-restore {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-foreground-secondary);
+}
+.version-compare-restore p { margin: 0; }
+.version-compare-restore summary { list-style: none; box-sizing: border-box; }
+.version-compare-restore summary::-webkit-details-marker { display: none; }
+.version-compare-restore details > p { margin: var(--space-3) 0; }
+
+/* Same threshold as .dt-responsive: rows are stacked, so label sits above value. */
+@container (max-width: 560px) {
+  /* .dt-responsive reads stacked rows right to left; a comparison must read
+     part, older, newer. */
+  .version-compare .dt-responsive .dt tbody tr[data-change] { flex-direction: column !important; }
+  .version-compare .dt-responsive .dt tbody th { display: block; padding: var(--space-3) 0 0; }
+  .version-compare .dt-responsive .dt tbody td {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    text-align: left;
+  }
+  .version-compare .dt-responsive .dt tbody td .pill { align-self: flex-start; }
+}
+
+/* Touch targets on phones (48px token, above the 44px minimum). */
+@media (max-width: 760px) {
+  .version-compare-controls { width: 100%; }
+  .version-compare-controls > .field { flex: 1 1 100%; }
+  .version-compare-controls .select { flex: 1; }
+  .version-compare .btn,
+  .version-compare select.input { height: var(--control-h-lg); }
+}

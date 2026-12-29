@@ -78,9 +78,18 @@ import "@attrus-ds/core/components/table.css";
 
 Available component stylesheets:
 
-`buttons` · `callout` · `cards` · `combobox` · `empty-states` · `inputs` ·
-`number-input` · `overlays` · `primitives` · `sidebar` · `smart-search` ·
-`status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` · `flow-graph`
+`buttons` · `callout` · `cards` · `combobox` · `conversation` · `empty-states` ·
+`error-summary` · `flow-graph` · `inputs` · `number-input` · `overlays` ·
+`primitives` · `secret` · `sidebar` · `smart-search` · `status-pills` ·
+`stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` ·
+`version-compare` · `wizard`
+
+### Transactional email
+
+`@attrus-ds/core/email/{information,alert,error,success}.html` — static,
+table-based layout with inline styles and the token values already resolved (no
+CSS needed). Fill the `{{placeholder}}` slots with any engine, **escaping every
+value**; the contract is in `preview/email.html`.
 
 ### React components
 
@@ -110,7 +119,10 @@ so plain HTML consumers and React consumers render identically.
 Component roster: `Button` · `Pill` · `Callout` · `Tabs` · `Input` ·
 `SearchPill` · `Card` · `DataTable` · `Atoms` (Money/Metric/Avatar/Eyebrow/Flag/
 Divider…) · `Stepper` · `NumberInput` · `Combobox` · `SmartSearch` · `Toast` ·
-`Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar` · `FlowGraph`
+`Tooltip` · `ZeroState` · `Modal` · `Drawer` · `AppSidebar` · `AppTopbar` ·
+`NumberedSection` · `Disclosure` · `SpendLimit` · `Wizard` · `ErrorSummary` ·
+`InstructionsEditor` · `SecretForm` · `CredentialOnce` · `AdminLayout` ·
+`VersionCompare` · `Conversation` · `FlowGraph`
 (its layout is also a plain module: `react/FlowGraph/flow-graph-layout.js`).
 
 ### Fonts
