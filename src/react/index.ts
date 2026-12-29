@@ -23,6 +23,7 @@ export * from "./DropdownMenu/DropdownMenu";
 export * from "./DTFilters/DTFilters";
 export * from "./Hero/Hero";
 export * from "./Input/Input";
+export * from "./InstructionsEditor/InstructionsEditor";
 export * from "./LineChart/LineChart";
 export * from "./Modal/Modal";
 export * from "./NumberInput/NumberInput";
