@@ -35,6 +35,8 @@ describe('VersionCompare parts', () => {
   ])('%s shows both sides and the change', (name, before, after, change) => {
     render(element());
     expect(cells(name).map((c) => c.textContent)).toEqual([before, after, change]);
+    const tone = { Changed: 'warning', Added: 'success', Removed: 'danger', Same: 'neutral' }[change]!;
+    expect(cells(name)[2].querySelector('.pill')).toHaveClass(tone);
   });
 
   it('marks with del and ins only what changed', () => {
@@ -70,6 +72,22 @@ describe('VersionCompare parts', () => {
     expect(row('Model').dataset.change).toBe('same');
     const css = fs.readFileSync(path.join(__dirname, '../src/components/version-compare.css'), 'utf8');
     expect(css).toMatch(/\.is-differences-only .*tr\[data-change="same"\] \{ display: none !important; \}/);
+  });
+});
+
+describe('VersionCompare header', () => {
+  it('holds the selects and a close button only when asked', () => {
+    const onClose = jest.fn();
+    const { container, rerender } = render(element());
+    expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+    rerender(element({ onClose, loading: true }));
+    const header = container.querySelector('.card-header')!;
+    expect(header).toContainElement(screen.getByLabelText('From'));
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(header).toContainElement(close);
+    expect(close).toHaveClass('btn-tertiary');
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -144,7 +162,10 @@ describe('VersionCompare restore', () => {
     expect(onRestore).not.toHaveBeenCalled();
     open();
     expect(details).toHaveTextContent('needs approval');
-    fireEvent.click(screen.getByRole('button', { name: 'Confirm restore' }));
+    const confirm = screen.getByRole('button', { name: 'Confirm restore' });
+    confirm.focus();
+    fireEvent.click(confirm);
+    expect(details.querySelector('summary')).toHaveFocus();
     expect(onRestore).toHaveBeenCalledTimes(1);
     expect(details.open).toBe(false);
   });
@@ -162,6 +183,16 @@ describe('VersionCompare restore', () => {
     expect(button).toBeDisabled();
     expect(button).toHaveAccessibleDescription('A change is waiting for approval.');
     expect(document.querySelector('details')).toBeNull();
+  });
+
+  it.each([
+    ['all same', [{ name: 'Model', after: 'default', change: 'same' }] as VersionPart[]],
+    ['no parts', [] as VersionPart[]],
+  ])('offers nothing without differences: %s', (_case, given) => {
+    const { rerender } = render(element({ parts: given, onRestore: () => {} }));
+    expect(screen.queryByText(/Restore/)).toBeNull();
+    rerender(element({ parts: given, restoreDisabledReason: 'A change is waiting for approval.' }));
+    expect(screen.queryByText(/Restore|waiting/)).toBeNull();
   });
 
   it('is absent without onRestore', () => {

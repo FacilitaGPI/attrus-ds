@@ -28,6 +28,7 @@ export interface VersionPart {
 const LABELS = {
   from: 'From',
   to: 'To',
+  close: 'Close',
   part: 'Part',
   change: 'Change',
   changed: 'Changed',
@@ -60,7 +61,9 @@ export interface VersionCompareProps extends Omit<React.HTMLAttributes<HTMLEleme
   /** Message shown instead of the comparison. */
   error?: React.ReactNode;
   onRetry?: () => void;
-  /** Called after the user confirms. Without it (and without a reason) there is no restore. */
+  /** Shows a close button beside the selects. */
+  onClose?: () => void;
+  /** Called after the user confirms. Without it (and without a reason), or without differences, there is no restore. */
   onRestore?: () => void;
   /** Disables restore and says why. */
   restoreDisabledReason?: string;
@@ -71,7 +74,7 @@ const TONES: Record<VersionChange, PillTone> = { changed: 'warning', added: 'suc
 
 export const VersionCompare: React.FC<VersionCompareProps> = ({
   title, versions, from, to, onFromChange, onToChange, parts, onlyDifferences = false, loading = false,
-  error, onRetry, onRestore, restoreDisabledReason, labels, className, ...rest
+  error, onRetry, onClose, onRestore, restoreDisabledReason, labels, className, ...rest
 }) => {
   const t = { ...LABELS, ...labels };
   const id = React.useId();
@@ -80,6 +83,7 @@ export const VersionCompare: React.FC<VersionCompareProps> = ({
   const labelOf = (value: string) => versions.find((v) => v.value === value)?.label ?? value;
   const ready = !loading && error == null;
   const differs = parts.some((p) => p.change !== 'same');
+  const restorable = ready && differs;
   const showTable = ready && parts.length > 0 && (differs || !onlyDifferences);
 
   const value = (node: React.ReactNode, mark?: 'del' | 'ins') => {
@@ -113,10 +117,11 @@ export const VersionCompare: React.FC<VersionCompareProps> = ({
     >
       <div className="card-header">
         <h3 className="card-header-title" id={titleId}>{title}</h3>
-      </div>
-      <div className="version-compare-controls">
-        {select(t.from, from, onFromChange)}
-        {select(t.to, to, onToChange)}
+        <div className="version-compare-controls">
+          {select(t.from, from, onFromChange)}
+          {select(t.to, to, onToChange)}
+          {onClose ? <Button variant="tertiary" size="sm" onClick={onClose}>{t.close}</Button> : null}
+        </div>
       </div>
 
       {loading ? (
@@ -164,12 +169,12 @@ export const VersionCompare: React.FC<VersionCompareProps> = ({
         </div>
       ) : null}
 
-      {ready && restoreDisabledReason != null ? (
+      {restorable && restoreDisabledReason != null ? (
         <div className="card-footer version-compare-restore">
           <Button variant="secondary" size="sm" disabled aria-describedby={reasonId}>{t.restore} {labelOf(from)}</Button>
           <p id={reasonId}>{restoreDisabledReason}</p>
         </div>
-      ) : ready && onRestore ? (
+      ) : restorable && onRestore ? (
         <div className="card-footer version-compare-restore">
           {/* key: an open confirmation must not carry over to another version */}
           <details key={from}>
@@ -179,7 +184,9 @@ export const VersionCompare: React.FC<VersionCompareProps> = ({
               size="sm"
               onClick={(e) => {
                 // Closing first makes a second click impossible.
-                e.currentTarget.closest('details')!.open = false;
+                const details = e.currentTarget.closest('details')!;
+                details.open = false;
+                details.querySelector('summary')!.focus();
                 onRestore();
               }}
             >

@@ -6,21 +6,17 @@
    removed · same).
 
      section.card.version-compare[.is-differences-only]
-       .card-header > .card-header-title
-       .version-compare-controls      the two .field selects
+       .card-header > .card-header-title + .version-compare-controls
+                                      the two .field selects · close button
        .version-compare-state         loading · error · no differences
        .dt-responsive > table.dt > tbody > tr[data-change]
          td.version-compare-cell > .version-compare-value > del | ins
        .card-footer.version-compare-restore
    ============================================================ */
 
-.version-compare-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-6);
-}
-.version-compare-controls > .field { flex: 0 1 240px; }
+.version-compare > .card-header { flex-wrap: wrap; align-items: center; }
+.version-compare-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: 0; }
+.version-compare-controls > .field { flex: 0 1 auto; flex-direction: row; align-items: center; gap: var(--space-3); }
 
 .version-compare-state {
   padding: var(--space-5) var(--space-6);
@@ -58,14 +54,21 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* Strike and underline stay: the change must not depend on colour. */
+/* Strike stays: the change must not depend on colour (the pill and the hidden words say it too). */
 .version-compare-value del {
   background: var(--color-feedback-danger-background);
   color: var(--color-feedback-danger-foreground);
 }
 .version-compare-value ins {
+  text-decoration: none;
   background: var(--color-feedback-success-background);
   color: var(--color-feedback-success-foreground);
+}
+
+/* Side by side the whole cell is tinted; stacked rows tint only the text. */
+@container (min-width: 560.02px) {
+  .version-compare-cell:has(del) { background: var(--color-feedback-danger-background); }
+  .version-compare-cell:has(ins) { background: var(--color-feedback-success-background); }
 }
 
 /* !important: the stacked .dt-responsive row is display:flex with a very high specificity. */
@@ -80,7 +83,7 @@
   color: var(--color-foreground-secondary);
 }
 .version-compare-restore p { margin: 0; }
-.version-compare-restore summary { list-style: none; }
+.version-compare-restore summary { list-style: none; box-sizing: border-box; }
 .version-compare-restore summary::-webkit-details-marker { display: none; }
 .version-compare-restore details > p { margin: var(--space-3) 0; }
 
@@ -101,7 +104,9 @@
 
 /* Touch targets on phones (48px token, above the 44px minimum). */
 @media (max-width: 760px) {
-  .version-compare-controls > .field { flex-basis: 100%; }
+  .version-compare-controls { width: 100%; }
+  .version-compare-controls > .field { flex: 1 1 100%; }
+  .version-compare-controls .select { flex: 1; }
   .version-compare .btn,
   .version-compare select.input { height: var(--control-h-lg); }
 }

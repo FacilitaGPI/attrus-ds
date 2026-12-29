@@ -79,15 +79,17 @@
       <p>Two versions of a configuration side by side, part by part, with removed and added marked in text and a confirmed restore.</p>
     </div>
   </header>
-  <script type="application/json" id="ds-api">{"component": "VersionCompare", "import": "const { VersionCompare } = ATTRUS", "cssClass": ".version-compare", "status": "stable", "intent": "Two versions of a configuration, part by part. Receives parts already compared; never computes a diff.", "variants": ["full", "onlyDifferences"], "props": [{"name": "title", "type": "React.ReactNode", "required": true}, {"name": "versions", "type": "Array<{ value: string; label: string }>", "required": true}, {"name": "from", "type": "string", "required": true}, {"name": "to", "type": "string", "required": true}, {"name": "onFromChange", "type": "(value: string) => void", "required": true}, {"name": "onToChange", "type": "(value: string) => void", "required": true}, {"name": "parts", "type": "VersionPart[]", "required": true}, {"name": "onlyDifferences", "type": "boolean", "required": false}, {"name": "loading", "type": "boolean", "required": false}, {"name": "error", "type": "React.ReactNode", "required": false}, {"name": "onRetry", "type": "() => void", "required": false}, {"name": "onRestore", "type": "() => void", "required": false}, {"name": "restoreDisabledReason", "type": "string", "required": false}, {"name": "labels", "type": "Partial<VersionCompareLabels>", "required": false}]}</script>
+  <script type="application/json" id="ds-api">{"component": "VersionCompare", "import": "const { VersionCompare } = ATTRUS", "cssClass": ".version-compare", "status": "stable", "intent": "Two versions of a configuration, part by part. Receives parts already compared; never computes a diff.", "variants": ["full", "onlyDifferences"], "props": [{"name": "title", "type": "React.ReactNode", "required": true}, {"name": "versions", "type": "Array<{ value: string; label: string }>", "required": true}, {"name": "from", "type": "string", "required": true}, {"name": "to", "type": "string", "required": true}, {"name": "onFromChange", "type": "(value: string) => void", "required": true}, {"name": "onToChange", "type": "(value: string) => void", "required": true}, {"name": "parts", "type": "VersionPart[]", "required": true}, {"name": "onlyDifferences", "type": "boolean", "required": false}, {"name": "loading", "type": "boolean", "required": false}, {"name": "error", "type": "React.ReactNode", "required": false}, {"name": "onRetry", "type": "() => void", "required": false}, {"name": "onClose", "type": "() => void", "required": false}, {"name": "onRestore", "type": "() => void", "required": false}, {"name": "restoreDisabledReason", "type": "string", "required": false}, {"name": "labels", "type": "Partial<VersionCompareLabels>", "required": false}]}</script>
   <section class="doc-section" id="full">
     <h2><span class="num">01</span>Full content</h2>
     <p class="lead">Every part, with the unchanged ones. Open the restore button to see the confirmation.</p>
     <section class="card version-compare" aria-labelledby="vc1-title">
-      <div class="card-header"><h3 class="card-header-title" id="vc1-title">Compare versions</h3></div>
-      <div class="version-compare-controls">
-        <div class="field"><label for="vc1-from">From</label><div class="select"><select class="input input-sm" id="vc1-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
-        <div class="field"><label for="vc1-to">To</label><div class="select"><select class="input input-sm" id="vc1-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      <div class="card-header"><h3 class="card-header-title" id="vc1-title">Compare versions</h3>
+        <div class="version-compare-controls">
+          <div class="field"><label for="vc1-from">From</label><div class="select"><select class="input input-sm" id="vc1-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <div class="field"><label for="vc1-to">To</label><div class="select"><select class="input input-sm" id="vc1-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <button type="button" class="btn btn-tertiary btn-sm">Close</button>
+        </div>
       </div>
       <div class="dt-responsive">
         <table class="dt" aria-labelledby="vc1-title">
@@ -134,10 +136,12 @@ Never answer the customer.</ins></div></td>
     <h2><span class="num">02</span>Only differences</h2>
     <p class="lead">Same markup plus <code>.is-differences-only</code>.</p>
     <section class="card version-compare is-differences-only" aria-labelledby="vc2-title">
-      <div class="card-header"><h3 class="card-header-title" id="vc2-title">Compare versions</h3></div>
-      <div class="version-compare-controls">
-        <div class="field"><label for="vc2-from">From</label><div class="select"><select class="input input-sm" id="vc2-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
-        <div class="field"><label for="vc2-to">To</label><div class="select"><select class="input input-sm" id="vc2-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      <div class="card-header"><h3 class="card-header-title" id="vc2-title">Compare versions</h3>
+        <div class="version-compare-controls">
+          <div class="field"><label for="vc2-from">From</label><div class="select"><select class="input input-sm" id="vc2-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <div class="field"><label for="vc2-to">To</label><div class="select"><select class="input input-sm" id="vc2-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <button type="button" class="btn btn-tertiary btn-sm">Close</button>
+        </div>
       </div>
       <div class="dt-responsive">
         <table class="dt" aria-labelledby="vc2-title">
@@ -184,10 +188,12 @@ Never answer the customer.</ins></div></td>
     <h2><span class="num">03</span>No differences</h2>
     <p class="lead">Every part is the same. With only differences, leave the table out.</p>
     <section class="card version-compare is-differences-only" aria-labelledby="vc3-title">
-      <div class="card-header"><h3 class="card-header-title" id="vc3-title">Compare versions</h3></div>
-      <div class="version-compare-controls">
-        <div class="field"><label for="vc3-from">From</label><div class="select"><select class="input input-sm" id="vc3-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
-        <div class="field"><label for="vc3-to">To</label><div class="select"><select class="input input-sm" id="vc3-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      <div class="card-header"><h3 class="card-header-title" id="vc3-title">Compare versions</h3>
+        <div class="version-compare-controls">
+          <div class="field"><label for="vc3-from">From</label><div class="select"><select class="input input-sm" id="vc3-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <div class="field"><label for="vc3-to">To</label><div class="select"><select class="input input-sm" id="vc3-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <button type="button" class="btn btn-tertiary btn-sm">Close</button>
+        </div>
       </div>
       <div class="version-compare-state" role="status">No differences between these versions.</div>
     </section>
@@ -196,10 +202,12 @@ Never answer the customer.</ins></div></td>
     <h2><span class="num">04</span>Loading</h2>
     <p class="lead">No rows and no restore while the comparison loads.</p>
     <section class="card version-compare" aria-labelledby="vc4-title">
-      <div class="card-header"><h3 class="card-header-title" id="vc4-title">Compare versions</h3></div>
-      <div class="version-compare-controls">
-        <div class="field"><label for="vc4-from">From</label><div class="select"><select class="input input-sm" id="vc4-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
-        <div class="field"><label for="vc4-to">To</label><div class="select"><select class="input input-sm" id="vc4-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      <div class="card-header"><h3 class="card-header-title" id="vc4-title">Compare versions</h3>
+        <div class="version-compare-controls">
+          <div class="field"><label for="vc4-from">From</label><div class="select"><select class="input input-sm" id="vc4-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <div class="field"><label for="vc4-to">To</label><div class="select"><select class="input input-sm" id="vc4-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <button type="button" class="btn btn-tertiary btn-sm">Close</button>
+        </div>
       </div>
       <div class="skeleton-group version-compare-state" role="status" aria-busy="true"><span class="sr-only">Loading comparison</span><span class="skeleton-lines" aria-hidden="true"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></span></div>
     </section>
@@ -208,10 +216,12 @@ Never answer the customer.</ins></div></td>
     <h2><span class="num">05</span>Error</h2>
     <p class="lead">A danger callout with a retry button. No rows and no restore.</p>
     <section class="card version-compare" aria-labelledby="vc5-title">
-      <div class="card-header"><h3 class="card-header-title" id="vc5-title">Compare versions</h3></div>
-      <div class="version-compare-controls">
-        <div class="field"><label for="vc5-from">From</label><div class="select"><select class="input input-sm" id="vc5-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
-        <div class="field"><label for="vc5-to">To</label><div class="select"><select class="input input-sm" id="vc5-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      <div class="card-header"><h3 class="card-header-title" id="vc5-title">Compare versions</h3>
+        <div class="version-compare-controls">
+          <div class="field"><label for="vc5-from">From</label><div class="select"><select class="input input-sm" id="vc5-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <div class="field"><label for="vc5-to">To</label><div class="select"><select class="input input-sm" id="vc5-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <button type="button" class="btn btn-tertiary btn-sm">Close</button>
+        </div>
       </div>
       <div class="version-compare-state">
         <div class="callout callout-danger" role="alert"><div class="callout-content"><div class="callout-body">Could not load the comparison.</div><div class="callout-actions"><button type="button" class="btn btn-secondary btn-sm">Try again</button></div></div></div>
@@ -222,10 +232,12 @@ Never answer the customer.</ins></div></td>
     <h2><span class="num">06</span>Restore disabled</h2>
     <p class="lead">A disabled button and the reason in visible text, tied by <code>aria-describedby</code>. No <code>details</code>.</p>
     <section class="card version-compare" aria-labelledby="vc6-title">
-      <div class="card-header"><h3 class="card-header-title" id="vc6-title">Compare versions</h3></div>
-      <div class="version-compare-controls">
-        <div class="field"><label for="vc6-from">From</label><div class="select"><select class="input input-sm" id="vc6-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
-        <div class="field"><label for="vc6-to">To</label><div class="select"><select class="input input-sm" id="vc6-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+      <div class="card-header"><h3 class="card-header-title" id="vc6-title">Compare versions</h3>
+        <div class="version-compare-controls">
+          <div class="field"><label for="vc6-from">From</label><div class="select"><select class="input input-sm" id="vc6-from"><option value="4">Version 4</option><option value="3" selected>Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <div class="field"><label for="vc6-to">To</label><div class="select"><select class="input input-sm" id="vc6-to"><option value="4" selected>Version 4</option><option value="3">Version 3</option><option value="2">Version 2</option><option value="1">Version 1</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div></div>
+          <button type="button" class="btn btn-tertiary btn-sm">Close</button>
+        </div>
       </div>
       <div class="dt-responsive">
         <table class="dt" aria-labelledby="vc6-title">
@@ -253,7 +265,9 @@ Never answer the customer.</ins></div></td>
       <tr><td>Compare</td><td>The server compares. Each <code>tr</code> takes <code>data-change="changed|added|removed|same"</code>, and the pill says it in words.</td></tr>
       <tr><td>Marks</td><td>Old value in <code>del</code>, new value in <code>ins</code>, each starting with a <code>.sr-only</code> "Removed: " or "Added: ". The missing side shows a dash hidden from screen readers and a <code>.sr-only</code> "Not present".</td></tr>
       <tr><td>Selects</td><td>On <code>change</code> (in LiveView, a form with <code>phx-change</code> around <code>.version-compare-controls</code>), render the new rows, column headers, <code>data-label</code>s and the restore text.</td></tr>
-      <tr><td>Confirmation</td><td>A native <code>details</code>: the summary opens it with Enter or Space, no script. The confirm button does the restore; disable or remove the block on submit (<code>phx-disable-with</code>) and render it closed afterwards. In LiveView keep it open across patches with <code>JS.ignore_attributes(["open"])</code>, and give it an <code>id</code> with the older version so another version starts closed.</td></tr>
+      <tr><td>Confirmation</td><td>A native <code>details</code>: the summary opens it with Enter or Space, no script. The confirm button does the restore. Disable the confirm button on submit (<code>phx-disable-with</code>). In LiveView keep the block open across patches with <code>JS.ignore_attributes(["open"])</code>; the server can then no longer close it, so change its <code>id</code> (older version plus a counter) after a restore, or replace the block with the disabled state.</td></tr>
+      <tr><td>No differences</td><td>There is nothing to restore: leave the <code>.card-footer</code> out.</td></tr>
+      <tr><td>Close</td><td>Optional. The server removes the comparison and returns focus to what opened it.</td></tr>
       <tr><td>Narrow screens</td><td>Below 560px of container width, <code>.dt-responsive</code> stacks each row. Every <code>td</code> needs its <code>data-label</code>.</td></tr>
     </tbody></table>
   </section>

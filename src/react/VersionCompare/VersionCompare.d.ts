@@ -17,6 +17,7 @@ export interface VersionPart {
 export interface VersionCompareLabels {
   from: string;
   to: string;
+  close: string;
   part: string;
   change: string;
   changed: string;
@@ -47,7 +48,9 @@ export interface VersionCompareProps extends Omit<React.HTMLAttributes<HTMLEleme
   /** Message shown instead of the comparison. */
   error?: React.ReactNode;
   onRetry?: () => void;
-  /** Called after the user confirms. Without it (and without a reason) there is no restore. */
+  /** Shows a close button beside the selects. */
+  onClose?: () => void;
+  /** Called after the user confirms. Without it (and without a reason), or without differences, there is no restore. */
   onRestore?: () => void;
   /** Disables restore and says why. */
   restoreDisabledReason?: string;
