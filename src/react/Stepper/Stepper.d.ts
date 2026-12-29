@@ -7,6 +7,8 @@ export interface StepItem {
   label: React.ReactNode;
   help?: React.ReactNode;
   state?: StepState;
+  /** Keeps aria-current="step" when the current step shows another state (error). */
+  current?: boolean;
 }
 
 export interface StepperProps extends React.OlHTMLAttributes<HTMLOListElement> {
