@@ -59,7 +59,7 @@
   border-color: var(--color-brand-border);
   box-shadow: 0 0 0 1px var(--color-brand-border);
 }
-.card.instr-card.is-editable:has(> .input:read-only) {
+.card.instr-card.is-editable:not(.has-error):has(> .input:read-only) {
   border-color: var(--color-border-default);
   box-shadow: none;
 }
@@ -72,6 +72,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--w-bold);
   color: var(--color-foreground-muted);
+  overflow-wrap: anywhere;
 }
 .instr-card > p { margin: 0; }
 .instr-card > .help { font-size: var(--fs-xs); color: var(--color-foreground-muted); }
@@ -103,6 +104,7 @@
 .instr-part.is-context { border-left-color: var(--color-accent-solid); }
 .instr-part-label {
   display: block;
+  overflow-wrap: anywhere;
   font-size: var(--fs-xs);
   font-weight: var(--w-bold);
   color: var(--color-foreground-muted);

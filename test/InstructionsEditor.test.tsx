@@ -147,6 +147,15 @@ describe('instructions-editor.css', () => {
     expect(css).toMatch(/\.instr-text\s*{[^}]*white-space: pre-wrap/);
   });
 
+  it('keeps the error border when the field is read-only or disabled', () => {
+    expect(css).toContain('.card.instr-card.is-editable:not(.has-error):has(> .input:read-only)');
+  });
+
+  it('wraps a long unbroken title or part label', () => {
+    expect(css).toMatch(/\.instr-card > \.instr-title\s*{[^}]*overflow-wrap: anywhere/);
+    expect(css).toMatch(/\.instr-part-label\s*{[^}]*overflow-wrap: anywhere/);
+  });
+
   it('has a preview page whose markup uses every documented class', () => {
     const page = read('preview/instructions-editor.html');
     const api = JSON.parse(page.match(/id="ds-api">(.*?)<\/script>/)![1]);
