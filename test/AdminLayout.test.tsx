@@ -96,7 +96,7 @@ describe('AdminLayout menu', () => {
     const drawer = openDrawer();
     expect(drawer.classList.contains('is-open')).toBe(true);
     expect(drawer.classList.contains('collapsed')).toBe(false);
-    expect(container.querySelector('.admin-collapse, [aria-label="Expand sidebar"]')).toBeNull();
+    expect(container.querySelector('.admin-collapse, [aria-label$="sidebar"]')).toBeNull();
     expect(menuButton().getAttribute('aria-expanded')).toBe('true');
     expect(drawer.contains(document.activeElement)).toBe(true);
   });
@@ -200,6 +200,25 @@ describe('admin-layout.css', () => {
     expect(css).toContain('prefers-reduced-motion: reduce');
   });
 
+  it('takes the taps on the dimmed page with the scrim button, on phones only', () => {
+    expect(css).toContain('.admin-scrim { display: none; }');
+    expect(phone).toContain('.admin .admin-nav.sb:popover-open .admin-scrim { display: block; position: fixed; inset: 0 0 0 min(280px, 85vw);');
+  });
+
+  it('gives the breadcrumb focus ring room inside the clipped lead', () => {
+    expect(css.match(/\.admin \.tb-lead \{([^}]*)\}/)![1]).toContain('padding: var(--space-2); margin: calc(var(--space-2) * -1);');
+  });
+
+  it('shows in the phone drawer everything the collapsed rail hides', () => {
+    ['.sb-context', '.sb-item .chev', '.sb-section-action', '.sb-section-link', '.sb-pin'].forEach((part) => {
+      expect(phone).toContain('.admin .admin-nav.sb.collapsed ' + part);
+    });
+  });
+
+  it('exports the prop types from the component module', () => {
+    expect(read('src/react/AdminLayout/AdminLayout.tsx')).toContain("export type { AdminLayoutLabels, AdminLayoutProps } from './AdminLayout.d';");
+  });
+
   it('uses no raw colour and is exported by both barrels', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b(?![-\w])|rgba?\(|hsl/i);
     expect(read('src/components/index.css')).toContain('./admin-layout.css');
@@ -212,6 +231,9 @@ describe('admin-layout.css', () => {
     expect(shells.length).toBe(5);
     shells.forEach((shell) => {
       const nav = shell.querySelector('nav[popover]')!;
+      const scrim = nav.firstElementChild!;
+      expect(scrim.matches('button.admin-scrim[type="button"][popovertargetaction="hide"][tabindex="-1"][aria-hidden="true"]')).toBe(true);
+      expect(scrim.getAttribute('popovertarget')).toBe(nav.id);
       shell.querySelectorAll('[popovertarget]').forEach((b) => expect(b.getAttribute('popovertarget')).toBe(nav.id));
       expect(shell.querySelector('.admin-skip')!.getAttribute('href')).toBe('#' + shell.querySelector('main')!.id);
       expect(shell.querySelector('header .topbar')).toBeTruthy();

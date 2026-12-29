@@ -81,6 +81,7 @@
     <div class="spec-canvas pad0 demo"><div class="admin">
   <a class="admin-skip" href="#content-a">Skip to content</a>
   <nav class="sb sb-app admin-nav" id="menu-a" popover aria-label="Main">
+    <button type="button" class="admin-scrim" popovertarget="menu-a" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
     <div class="sb-head">
       <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
       <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -120,6 +121,7 @@
     <div class="spec-canvas pad0 demo"><div class="admin">
   <a class="admin-skip" href="#content-b">Skip to content</a>
   <nav class="sb sb-app admin-nav collapsed" id="menu-b" popover aria-label="Main">
+    <button type="button" class="admin-scrim" popovertarget="menu-b" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
     <div class="sb-head">
       <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
       <button type="button" class="toggle admin-collapse" aria-label="Expand menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -159,6 +161,7 @@
     <div class="spec-canvas pad0 demo"><div class="admin">
   <a class="admin-skip" href="#content-c">Skip to content</a>
   <nav class="sb sb-app admin-nav" id="menu-c" popover aria-label="Main">
+    <button type="button" class="admin-scrim" popovertarget="menu-c" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
     <div class="sb-head">
       <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
       <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -197,6 +200,7 @@
     <div class="spec-canvas pad0 demo"><div class="admin">
   <a class="admin-skip" href="#content-d">Skip to content</a>
   <nav class="sb sb-app admin-nav" id="menu-d" popover aria-label="Main">
+    <button type="button" class="admin-scrim" popovertarget="menu-d" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
     <div class="sb-head">
       <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
       <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -235,6 +239,7 @@
     <div class="spec-canvas pad0 demo"><div class="admin">
   <a class="admin-skip" href="#content-e">Skip to content</a>
   <nav class="sb sb-app admin-nav" id="menu-e" popover aria-label="Main">
+    <button type="button" class="admin-scrim" popovertarget="menu-e" popovertargetaction="hide" tabindex="-1" aria-hidden="true"></button>
     <div class="sb-head">
       <img src="../assets/logo-attrus-dark.svg" alt="Attrus">
       <button type="button" class="toggle admin-collapse" aria-label="Collapse menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -276,7 +281,7 @@
   <section class="doc-section" id="behaviour">
     <h2><span class="num">03</span>Behaviour without React</h2>
     <ul>
-      <li><b>Drawer:</b> native popover. <code>popovertarget</code> opens; Esc, a tap outside and the close button close; the browser returns focus to the menu button. <code>autofocus</code> on the close button moves focus in. It is not modal: Tab can leave it.</li>
+      <li><b>Drawer:</b> native popover. <code>popovertarget</code> opens; Esc, the close button and the scrim button close the drawer, and the browser gives focus back to the menu button. The <code>.admin-scrim</code> button must be the first child of the nav: <code>::backdrop</code> alone lets a tap reach the page. <code>autofocus</code> on the close button moves focus in. It is not modal: Tab can leave it.</li>
       <li><b>Navigation that keeps the page</b> (LiveView patch): call <code>hidePopover()</code> on the nav, or <code>JS.dispatch</code> to a listener that does, after choosing an item. A full page load closes it by itself.</li>
       <li><b>Collapse:</b> the consumer toggles <code>.collapsed</code> on the nav and swaps the button's <code>aria-label</code> between "Collapse menu" and "Expand menu", and stores the choice. In LiveView, keep it in an assign so a patch does not undo it.</li>
       <li><b>Current page:</b> <code>.active</code> with <code>aria-current="page"</code>. <b>Disabled item:</b> no <code>href</code>, <code>.disabled</code>, <code>aria-disabled="true"</code>.</li>
@@ -286,7 +291,7 @@
   </section>
   <section class="doc-section">
     <h2><span class="num">04</span>Class map</h2>
-    <div class="spec"><div class="spec-canvas pad0"><table class="tk"><thead><tr><th>Class</th><th>Role</th></tr></thead><tbody><tr><td><code>.admin</code></td><td>Root, fills the viewport.</td></tr><tr><td><code>.admin-skip</code></td><td>First focusable element; href points to the id of the main.</td></tr><tr><td><code>.sb.sb-app.admin-nav</code></td><td><code>&lt;nav popover aria-label&gt;</code>. Add <code>.collapsed</code> for the icon rail.</td></tr><tr><td><code>.admin-collapse</code></td><td>Collapse button, hidden on phones.</td></tr><tr><td><code>.admin-close</code></td><td>Drawer close button: <code>popovertargetaction="hide"</code> and <code>autofocus</code>.</td></tr><tr><td><code>.admin-body</code></td><td>Column with header and main. Must follow the nav as a sibling.</td></tr><tr><td><code>.admin-header</code></td><td><code>&lt;header&gt;</code> around <code>.topbar</code>.</td></tr><tr><td><code>.admin-menu-btn</code></td><td><code>popovertarget</code> = the id of the nav.</td></tr><tr><td><code>.admin-main</code></td><td><code>&lt;main id tabindex="-1"&gt;</code>.</td></tr><tr><td><code>.admin-page</code></td><td>Centred column.</td></tr><tr><td><code>.admin-page-head · -titles · -title · -desc · -actions</code></td><td>Page header with actions.</td></tr></tbody></table></div></div>
+    <div class="spec"><div class="spec-canvas pad0"><table class="tk"><thead><tr><th>Class</th><th>Role</th></tr></thead><tbody><tr><td><code>.admin</code></td><td>Root, fills the viewport.</td></tr><tr><td><code>.admin-skip</code></td><td>First focusable element; href points to the id of the main.</td></tr><tr><td><code>.sb.sb-app.admin-nav</code></td><td><code>&lt;nav popover aria-label&gt;</code>. Add <code>.collapsed</code> for the icon rail.</td></tr><tr><td><code>.admin-collapse</code></td><td>Collapse button, hidden on phones.</td></tr><tr><td><code>.admin-close</code></td><td>Drawer close button: <code>popovertargetaction="hide"</code> and <code>autofocus</code>.</td></tr><tr><td><code>.admin-scrim</code></td><td>First child of the nav: <code>&lt;button popovertargetaction="hide" tabindex="-1" aria-hidden="true"&gt;</code>. Covers the dimmed page on phones.</td></tr><tr><td><code>.admin-body</code></td><td>Column with header and main. Must follow the nav as a sibling.</td></tr><tr><td><code>.admin-header</code></td><td><code>&lt;header&gt;</code> around <code>.topbar</code>.</td></tr><tr><td><code>.admin-menu-btn</code></td><td><code>popovertarget</code> = the id of the nav.</td></tr><tr><td><code>.admin-main</code></td><td><code>&lt;main id tabindex="-1"&gt;</code>.</td></tr><tr><td><code>.admin-page</code></td><td>Centred column.</td></tr><tr><td><code>.admin-page-head · -titles · -title · -desc · -actions</code></td><td>Page header with actions.</td></tr></tbody></table></div></div>
   </section>
   <footer class="doc-foot">
     <span>ATTRUS Design System · AdminLayout · <span data-ds-version></span></span>

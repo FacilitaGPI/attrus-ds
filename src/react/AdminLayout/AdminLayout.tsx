@@ -6,6 +6,8 @@ import { Skeleton, SkeletonGroup } from '../Skeleton/Skeleton';
 import { ZeroState } from '../ZeroState/ZeroState';
 import type { AdminLayoutLabels, AdminLayoutProps } from './AdminLayout.d';
 
+export type { AdminLayoutLabels, AdminLayoutProps } from './AdminLayout.d';
+
 /**
  * ATTRUS AdminLayout — page shell over AppSidebar and AppTopbar
  * (preview/admin-layout.html). At 760px and below the menu is AppSidebar's
