@@ -166,10 +166,25 @@ const view = (root: Element) => {
   return canvas;
 };
 
-const pointer = (el: Element, type: string, pointerId: number, clientX: number, clientY: number) => {
-  const event = new MouseEvent(type, { bubbles: true, clientX, clientY });
+const pointer = (el: Element, type: string, pointerId: number, clientX: number, clientY: number, button = 0) => {
+  const event = new MouseEvent(type, { bubbles: true, clientX, clientY, button });
   Object.defineProperty(event, 'pointerId', { value: pointerId });
   fireEvent(el, event);
+};
+
+/** Every line and its moving dashes are masked, with one hole per label, where the label is. */
+const holes = (root: Element) => {
+  const mask = root.querySelector('mask')!;
+  const strokes = [...root.querySelectorAll('.flow-graph-line, .flow-graph-flow')];
+  expect(strokes.length).toBeGreaterThan(0);
+  strokes.forEach((p) => expect(p.getAttribute('mask')).toBe(`url(#${mask.id})`));
+  const labels = [...root.querySelectorAll('.flow-graph-label')].map((label) => {
+    const [x, y] = label.getAttribute('transform')!.match(/-?[\d.]+/g)!.map(Number);
+    const r = label.querySelector('rect')!;
+    return [x + Number(r.getAttribute('x')), y - 10, Number(r.getAttribute('width'))];
+  });
+  expect(labels.length).toBeGreaterThan(0);
+  expect([...mask.querySelectorAll('rect[fill="black"]')].map((r) => ['x', 'y', 'width'].map((a) => Number(r.getAttribute(a))))).toEqual(labels);
 };
 
 /** The same gestures for the React component and the markup hook. */
@@ -195,6 +210,14 @@ const gestures = (canvas: HTMLElement) => {
   pointer(svg, 'pointermove', 1, 0, 0);
   expect(canvas.scrollLeft).toBe(130);
   expect(canvas.classList.contains('is-dragging')).toBe(false);
+
+  // only the main button pans
+  [1, 2].forEach((button) => {
+    pointer(svg, 'pointerdown', 9, 200, 100, button);
+    pointer(svg, 'pointermove', 9, 150, 60);
+    pointer(svg, 'pointerup', 9, 150, 60, button);
+    expect([canvas.scrollLeft, canvas.scrollTop]).toEqual([130, 60]);
+  });
 
   // a press on a node is a click, not a drag
   pointer(svg.querySelector('.flow-graph-node')!, 'pointerdown', 2, 0, 0);
@@ -276,6 +299,46 @@ describe('FlowGraph', () => {
     link.querySelector('.flow-graph-label')!.getBoundingClientRect = () => box(580, 20, 40, 20);
     fireEvent.focus(link);
     expect([tip.style.left, tip.style.top]).toEqual(['392px', '48px']);
+  });
+
+  it('drops the tooltip when its link or the whole graph goes away', () => {
+    const { container, rerender } = draw();
+    const tip = () => container.querySelector<HTMLElement>('.flow-graph-tip')!;
+    const show = () => fireEvent.focus(container.querySelector('.flow-graph-link')!);
+    const redraw = (n: FlowGraphNode[], l: FlowGraphLink[]) =>
+      rerender(<FlowGraph aria-label="Relations" nodes={n} links={l} current="a" />);
+    show();
+    redraw(nodes, []);
+    expect(tip().hidden).toBe(true);
+    redraw(nodes, links);
+    show();
+    redraw([], []);
+    expect(screen.getByText('Nothing to show in the graph.')).toBeTruthy();
+    redraw(nodes, links);
+    expect(tip().hidden).toBe(true);
+  });
+
+  it('keeps the tooltip by its label while the canvas scrolls', () => {
+    const { container } = draw();
+    const link = container.querySelector('.flow-graph-link')!;
+    const tip = container.querySelector<HTMLElement>('.flow-graph-tip')!;
+    const label = link.querySelector('.flow-graph-label')!;
+    place(container.querySelector('.flow-graph-stage')!, label, tip);
+    fireEvent.focus(link);
+    label.getBoundingClientRect = () => box(300, 150, 40, 20);
+    fireEvent.scroll(container.querySelector('.flow-graph-canvas')!);
+    expect([tip.style.left, tip.style.top]).toEqual(['220px', '102px']);
+  });
+
+  it('removes its wheel listener on unmount', () => {
+    const { container, unmount } = draw();
+    const canvas = container.querySelector('.flow-graph-canvas')!;
+    unmount();
+    expect(fireEvent.wheel(canvas, { ctrlKey: true, deltaY: -1 })).toBe(true);
+  });
+
+  it('cuts the lines under every label, so no later line crosses one', () => {
+    holes(draw().container);
   });
 
   it('draws an arrow at the end of every link', () => {
@@ -388,6 +451,10 @@ describe('flow-graph.css', () => {
     expect(phone).toMatch(/:not\(\[data-view\]\) > \.flow-graph-stage,[^{]*\{ display: none; \}/);
   });
 
+  it('leaves a vertical swipe on the graph to the page, on every width', () => {
+    expect(css.match(/touch-action: [^;]+;/g)).toEqual(['touch-action: pan-y;']);
+  });
+
   it('keeps the node border visible, and a dashed node takes the colour of its state', () => {
     expect(css).toMatch(/\.flow-graph-node \{[^}]*border: 2px solid var\(--color-foreground-muted\)/);
     const at = (rule: string) => css.indexOf(rule);
@@ -406,19 +473,24 @@ describe('preview/flow-graph.html hook', () => {
     return document.getElementById(id)!;
   };
   const geometry = (el: Element) =>
-    [...el.querySelectorAll('svg, svg foreignObject, svg path, .flow-graph-label')].map((n) =>
+    [...el.querySelectorAll('svg, svg foreignObject, svg path, .flow-graph-label, mask, mask rect')].map((n) =>
       ['viewBox', 'x', 'y', 'width', 'height', 'd', 'transform'].map((a) => n.getAttribute(a)).join('|'));
 
   it.each(['demo-delegations', 'demo-execution', 'demo-edge', 'demo-list'])(
     'rebuilds the coordinates of %s from markup without any', (id) => {
       const root = load(id);
       const baked = geometry(root);
-      root.querySelectorAll('svg, foreignObject, path:not(.flow-graph-arrow), .flow-graph-label').forEach((n) =>
+      root.querySelectorAll('mask rect[fill="black"]').forEach((n) => n.remove());
+      root.querySelectorAll('svg, foreignObject, path:not(.flow-graph-arrow), .flow-graph-label, mask, mask rect').forEach((n) =>
         ['viewBox', 'x', 'y', 'width', 'height', 'd', 'transform'].forEach((a) => n.matches('marker path') || n.removeAttribute(a)));
       expect(geometry(root)).not.toEqual(baked);
       mount(root, layoutFlowGraph);
       expect(geometry(root)).toEqual(baked);
     });
+
+  it.each(['demo-delegations', 'demo-execution'])('cuts the lines under the labels of %s', (id) => {
+    holes(load(id));
+  });
 
   it('keeps the centre when zooming, disables zoom at its limits, pans and pinches', () => {
     const root = load('demo-delegations');

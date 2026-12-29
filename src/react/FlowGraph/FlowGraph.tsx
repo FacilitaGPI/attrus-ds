@@ -135,7 +135,10 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
     return () => canvas.removeEventListener('wheel', wheel);
   }, [drawn]);
   React.useLayoutEffect(() => {
-    if (tip) placeTip(tipRef.current!, tip.link);
+    if (!tip) return;
+    // new data can take the described link, or the whole graph, away
+    if (tipRef.current && tip.link.isConnected) placeTip(tipRef.current, tip.link);
+    else setTip(null);
   });
 
   const spread = () => {
@@ -143,7 +146,7 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
     return Math.hypot(p.x - q.x, p.y - q.y);
   };
   const press = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as Element).closest('.flow-graph-node, .flow-graph-link')) return;
+    if (e.button !== 0 || (e.target as Element).closest('.flow-graph-node, .flow-graph-link')) return;
     const canvas = e.currentTarget;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     canvas.setPointerCapture?.(e.pointerId);
@@ -228,6 +231,13 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
               <marker id={uid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
                 <path className="flow-graph-arrow" d="M0 0 L10 5 L0 10 Z" />
               </marker>
+              {/* lines stop under every label, so a later line never crosses an earlier one */}
+              <mask id={`${uid}-cut`} maskUnits="userSpaceOnUse" x={0} y={0} width={layout.width} height={layout.height}>
+                <rect width={layout.width} height={layout.height} fill="white" />
+                {layout.links.filter((r) => r.label).map((r) => (
+                  <rect key={r.index} x={r.x - r.labelWidth / 2} y={r.y - 10} width={r.labelWidth} height={20} rx={10} fill="black" />
+                ))}
+              </mask>
             </defs>
             {layout.links.map((r) => {
               const link = links[r.index];
@@ -237,8 +247,8 @@ export const FlowGraph: React.FC<FlowGraphProps> = ({
                 <g key={r.index} className={cls} tabIndex={0} role="img" aria-label={said}
                   onFocus={(e) => setTip({ text: said, link: e.currentTarget })} onBlur={() => setTip(null)}
                   onMouseEnter={(e) => setTip({ text: said, link: e.currentTarget })} onMouseLeave={() => setTip(null)}>
-                  <path className="flow-graph-line" d={r.d} style={{ strokeWidth: r.strokeWidth }} markerEnd={`url(#${uid})`} />
-                  <path className="flow-graph-flow" d={r.d} />
+                  <path className="flow-graph-line" d={r.d} style={{ strokeWidth: r.strokeWidth }} markerEnd={`url(#${uid})`} mask={`url(#${uid}-cut)`} />
+                  <path className="flow-graph-flow" d={r.d} mask={`url(#${uid}-cut)`} />
                   <path className="flow-graph-hit" d={r.d} />
                   {r.label ? (
                     <g className="flow-graph-label" transform={`translate(${r.x} ${r.y})`}>
