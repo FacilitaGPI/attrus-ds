@@ -1,0 +1,188 @@
+<!-- @dsCard group="Components" name="Account details" subtitle="Números da conta para copiar" viewport="1280x900" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account details · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<link rel="stylesheet" href="components/tokens-doc.css?v=3">
+<link rel="stylesheet" href="components/demo-card.css?v=5">
+<script src="../theme-toggle.js"></script>
+<script src="../version.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); line-height: var(--lh-normal); }
+  .doc { max-width: 1080px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-16); }
+  .page-theme { position: fixed; top: var(--space-5); right: var(--space-5); z-index: 100; display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 var(--space-4); background: var(--color-background-surface); color: var(--color-foreground-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .page-theme [data-theme-icon] { font-size: var(--fs-md); line-height: 1; }
+  .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border-default); margin-bottom: var(--space-6); }
+  .doc-header h1 { font-size: var(--fs-6xl); font-weight: var(--w-bold); letter-spacing: var(--ls-display); margin: 0 0 var(--space-3); }
+  .doc-header p { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 62ch; }
+  .doc-meta-pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); border: 1px solid var(--color-feedback-success-border); border-radius: var(--radius-pill); font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; white-space: nowrap; }
+  .api { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-4) var(--space-6); padding: var(--space-5) var(--space-6); background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); margin-bottom: var(--space-10); box-shadow: var(--shadow-xs); }
+  .api-k { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); margin-bottom: var(--space-2); }
+  .api-v { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .api ul { margin: 0; padding-left: var(--space-4); font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); }
+  .api code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .api .prefer { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--color-foreground-default); padding-top: var(--space-3); border-top: 1px solid var(--color-border-subtle); line-height: var(--lh-relaxed); }
+  .api .prefer b { color: var(--color-foreground-brand); }
+  .doc-section { margin-bottom: var(--space-12); scroll-margin-top: var(--space-8); }
+  .doc-section h2 { font-size: var(--fs-3xl); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .doc-section h2 .num { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-md); font-weight: var(--w-regular); color: var(--color-foreground-muted); letter-spacing: var(--ls-caps); margin-right: var(--space-3); vertical-align: 0.25em; }
+  .doc-section > p.lead { font-size: var(--fs-lg); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); max-width: 70ch; margin: 0 0 var(--space-6); }
+  .spec { background: var(--color-background-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-5); box-shadow: var(--shadow-xs); }
+  .spec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-subtle); }
+  .spec-head h3 { font-size: var(--fs-lg); font-weight: var(--w-bold); letter-spacing: var(--ls-title); margin: 0 0 var(--space-2); }
+  .spec-head h3 code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-sm); font-weight: var(--w-regular); color: var(--color-foreground-brand); background: var(--color-brand-subtle); padding: var(--space-1) var(--space-2); border-radius: var(--radius-xs); margin-left: var(--space-2); }
+  .spec-head p { font-size: var(--fs-sm); color: var(--color-foreground-secondary); line-height: var(--lh-relaxed); margin: 0; max-width: 62ch; }
+  .spec-tag { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); white-space: nowrap; flex-shrink: 0; }
+  .spec-canvas { padding: var(--space-6); background: var(--color-background-canvas); }
+  .spec-canvas.inverse { background: var(--color-background-inverse); }
+  .spec-canvas.pad0 { padding: 0; }
+  .tk { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .tk th, .tk td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border-subtle); vertical-align: top; }
+  .tk thead th { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); font-weight: var(--w-regular); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); background: var(--color-background-subtle); }
+  .tk tr:last-child td { border-bottom: 0; }
+  .tk td code { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); color: var(--color-foreground-accent); }
+  .frame { border: 1px solid var(--color-border-default); border-radius: var(--shape-container); overflow: hidden; background: var(--color-background-surface); }
+  .frame > .fbody { padding: var(--space-6); font-size: var(--fs-sm); color: var(--color-foreground-secondary); }
+  .doc-foot { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); font-size: var(--fs-sm); color: var(--color-foreground-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+  .doc-foot a { color: var(--color-foreground-accent); text-decoration: none; font-weight: var(--w-regular); }
+</style>
+</head>
+<body>
+<a class="doc-back" href="index.html"><i data-lucide="arrow-left"></i>Design system</a>
+<button class="page-theme" data-theme-toggle aria-label="Toggle theme">
+  <span data-theme-icon aria-hidden="true">☾</span>
+  <span data-theme-label>Dark</span>
+</button>
+<main class="doc">
+  <header class="doc-header">
+    <div>
+      <h1>Account details</h1>
+      <p>Os números que quem paga precisa, cada um com o seu botão de copiar, e "Copy all details" no fim. É o corpo do cartão de conta; a faixa de estado do cartão é o <code>Card tone</code> + <code>CardBand</code> (L-183). <code>L-459</code></p>
+    </div>
+    <span class="doc-meta-pill">New</span>
+  </header>
+  <section class="api" aria-label="API summary">
+    <div><div class="api-k">CSS class</div><code class="api-v">.account-details</code></div>
+    <div><div class="api-k">React</div><ul><li><code>&lt;AccountDetails items copyAll onCopy/&gt;</code></li></ul></div>
+    <div><div class="api-k">Compõe</div><ul><li><code>.desc-term</code></li><li><code>.btn-ghost.btn-xs.btn-icon</code></li><li><code>.divider-vertical</code></li></ul></div>
+    <div class="prefer"><b>Prefer:</b> mostre o número mascarado (<code>value</code>) e copie o completo (<code>copyValue</code>). Valor que o banco ainda não mandou fica "——", sem cópia, e o "Copy all" espera.</div>
+  </section>
+  <script type="application/json" id="ds-api">{"component":"AccountDetails","import":"const { AccountDetails } = ATTRUS","cssClass":".account-details","variants":["default","pending"],"props":["items","pendingText","copyLabel","copiedLabel","copyAll","onCopy"],"slots":["account-detail","account-detail-value","account-detail-copy","account-details-rule","account-details-all"],"prefer":"Body of an account card; the band is Card tone + CardBand.","status":"new"}</script>
+  <!-- L-459 · AccountDetails -->
+  <section class="doc-section" id="l459-details">
+    <h2><span class="num">01</span>Estados</h2>
+    <p class="lead">Valor em mono 13px; o botão de copiar vira ✓ verde por 1,6s e o "Copied" é anunciado. No celular os pares curtos dividem a linha, um valor longo ocupa a sua e o "Copy all" ocupa a largura.</p>
+  <div class="spec" id="l459-us">
+    <div class="spec-head"><div><h3>Conta nos EUA</h3><p>Número da conta, routing e SWIFT.</p></div><span class="spec-tag">default</span></div>
+    <div class="spec-canvas"><div class="card"><div class="card-body">
+<div class="account-details">
+  <div class="desc-term account-detail"><span class="desc-term-label">Account number</span><span class="desc-term-value account-detail-value"><span class="mono">••••4821</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Account number"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Routing</span><span class="desc-term-value account-detail-value"><span class="mono">026073150</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Routing"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">SWIFT</span><span class="desc-term-value account-detail-value"><span class="mono">CHASUS33</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy SWIFT"><i data-lucide="copy"></i></button></span></div>
+  <span class="divider divider-vertical account-details-rule" aria-hidden="true"></span>
+  <button type="button" class="btn btn-secondary btn-sm account-details-all"><i data-lucide="copy"></i>Copy all details</button>
+  <span class="sr-only" role="status"></span>
+</div>
+    </div></div></div>
+  </div>
+  <div class="spec" id="l459-br">
+    <div class="spec-head"><div><h3>Conta no Brasil</h3><p>Banco, agência, conta e chave Pix.</p></div><span class="spec-tag">default</span></div>
+    <div class="spec-canvas"><div class="card"><div class="card-body">
+<div class="account-details">
+  <div class="desc-term account-detail"><span class="desc-term-label">Bank</span><span class="desc-term-value account-detail-value"><span class="mono">341 · Itaú Unibanco</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Bank"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Branch</span><span class="desc-term-value account-detail-value"><span class="mono">0001</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Branch"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Account</span><span class="desc-term-value account-detail-value"><span class="mono">••••567-8</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Account"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Pix key</span><span class="desc-term-value account-detail-value"><span class="mono">financeiro@acme.com.br</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Pix key"><i data-lucide="copy"></i></button></span></div>
+  <span class="divider divider-vertical account-details-rule" aria-hidden="true"></span>
+  <button type="button" class="btn btn-secondary btn-sm account-details-all"><i data-lucide="copy"></i>Copy all details</button>
+  <span class="sr-only" role="status"></span>
+</div>
+    </div></div></div>
+  </div>
+  <div class="spec" id="l459-pending">
+    <div class="spec-head"><div><h3>Aguardando os números</h3><p>"——" sem cópia; "Copy all details" desabilitado até chegar tudo.</p></div><span class="spec-tag">pending</span></div>
+    <div class="spec-canvas"><div class="card"><div class="card-body">
+<div class="account-details">
+  <div class="desc-term account-detail"><span class="desc-term-label">Account number</span><span class="desc-term-value account-detail-value"><span class="mono">••••4821</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Account number"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Routing</span><span class="desc-term-value account-detail-value is-pending">——</span></div>
+  <span class="divider divider-vertical account-details-rule" aria-hidden="true"></span>
+  <button type="button" class="btn btn-secondary btn-sm account-details-all" disabled><i data-lucide="copy"></i>Copy all details</button>
+  <span class="sr-only" role="status"></span>
+</div>
+    </div></div></div>
+  </div>
+  </section>
+  <!-- L-459 · cartão de conta = Card tone + CardBand (L-183, PR #70) + AccountDetails -->
+  <section class="doc-section" id="l459-card">
+    <h2><span class="num">02</span>Cartão de conta</h2>
+    <p class="lead">Composição, sem componente próprio: <code>&lt;Card tone="live"&gt;</code> com <code>&lt;CardBand lead title meta actions&gt;</code> (saldo como segunda linha) e o <code>AccountDetails</code> no <code>CardBody</code>. A faixa vem da L-183; até ela entrar, a faixa aparece sem cor nesta página.</p>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Conta ativa</h3><p>Faixa navy; botões secundários com <code>onInverse</code>.</p></div><span class="spec-tag">tone-live</span></div>
+    <div class="spec-canvas"><div class="card tone-live">
+      <div class="card-band">
+        <div class="card-band-top">
+          <span class="card-band-lead"><img src="../assets/flags/EUA-rounded.svg" width="20" height="20" alt="" ></span>
+          <div class="card-band-text">
+            <h3 class="card-band-title">Operating account <span class="pill success on-inverse sm"><span class="dot"></span><span class="pill-label">Active</span></span></h3>
+            <p class="card-band-meta">Dedicated checking · ••4821 · Last activity Dec 12</p>
+          </div>
+          <div class="card-band-actions">
+            <button type="button" class="btn btn-inverse btn-sm"><i data-lucide="send"></i>Send money</button>
+            <button type="button" class="btn btn-secondary btn-sm on-inverse"><i data-lucide="arrow-down-left"></i>Receive</button>
+            <button type="button" class="btn btn-secondary btn-sm on-inverse"><i data-lucide="file-text"></i>Statement</button>
+          </div>
+        </div>
+        <div class="desc-term"><span class="desc-term-label">Available balance</span><span class="desc-term-value"><span class="metric"><span class="metric-cur">USD</span>48,210<span class="metric-frac">.35</span></span></span></div>
+      </div>
+      <div class="card-body">
+<div class="account-details">
+  <div class="desc-term account-detail"><span class="desc-term-label">Account number</span><span class="desc-term-value account-detail-value"><span class="mono">••••4821</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Account number"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Routing</span><span class="desc-term-value account-detail-value"><span class="mono">026073150</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Routing"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">SWIFT</span><span class="desc-term-value account-detail-value"><span class="mono">CHASUS33</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy SWIFT"><i data-lucide="copy"></i></button></span></div>
+  <span class="divider divider-vertical account-details-rule" aria-hidden="true"></span>
+  <button type="button" class="btn btn-secondary btn-sm account-details-all"><i data-lucide="copy"></i>Copy all details</button>
+  <span class="sr-only" role="status"></span>
+</div>
+      </div>
+    </div></div>
+  </div>
+  <div class="spec">
+    <div class="spec-head"><div><h3>Conta restrita</h3><p>Faixa âmbar; sem "Send money".</p></div><span class="spec-tag">tone-warn</span></div>
+    <div class="spec-canvas"><div class="card tone-warn">
+      <div class="card-band">
+        <div class="card-band-top">
+          <span class="card-band-lead"><img src="../assets/flags/EUA-rounded.svg" width="20" height="20" alt="" ></span>
+          <div class="card-band-text">
+            <h3 class="card-band-title">Payroll account <span class="pill warning sm"><span class="dot"></span><span class="pill-label">Restricted</span></span></h3>
+            <p class="card-band-meta">Dedicated checking · ••7730 · Last activity Dec 3</p>
+          </div>
+          <div class="card-band-actions">
+            <button type="button" class="btn btn-secondary btn-sm"><i data-lucide="file-text"></i>Statement</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+<div class="account-details">
+  <div class="desc-term account-detail"><span class="desc-term-label">Account number</span><span class="desc-term-value account-detail-value"><span class="mono">••••7730</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Account number"><i data-lucide="copy"></i></button></span></div>
+  <div class="desc-term account-detail"><span class="desc-term-label">Routing</span><span class="desc-term-value account-detail-value"><span class="mono">026073150</span><button type="button" class="btn btn-ghost btn-xs btn-icon account-detail-copy" aria-label="Copy Routing"><i data-lucide="copy"></i></button></span></div>
+  <span class="divider divider-vertical account-details-rule" aria-hidden="true"></span>
+  <button type="button" class="btn btn-secondary btn-sm account-details-all"><i data-lucide="copy"></i>Copy all details</button>
+  <span class="sr-only" role="status"></span>
+</div>
+      </div>
+    </div></div>
+  </div>
+  </section>
+  <footer class="doc-foot">
+    <span>ATTRUS Design System · Account details · <span data-ds-version></span></span>
+    <a href="index.html">← Back to catalog</a>
+  </footer>
+</main>
+<script>lucide.createIcons();</script>
+</body>
+</html>

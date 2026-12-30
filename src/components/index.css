@@ -45,4 +45,6 @@
 @import "./version-compare.css";
 @import "./admin-layout.css";
 @import "./wizard.css";
+@import "./app-footer.css";
+@import "./account-details.css";
 @import "./spend-limit.css";

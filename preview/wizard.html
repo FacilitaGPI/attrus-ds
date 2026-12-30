@@ -68,10 +68,11 @@
   </header>
   <section class="api" aria-label="API summary">
     <div><div class="api-k">CSS class</div><code class="api-v">.wizard</code></div>
+    <div><div class="api-k">Peças (L-452)</div><ul><li><code>WizardSummary</code> · <code>.wizard-summary</code></li><li><code>DraftStatus</code> · <code>.draft-status</code></li></ul></div>
     <div><div class="api-k">Compõe</div><ul><li><code>.stepper.is-wrap</code></li><li><code>.card</code> + <code>.card-body</code></li><li><code>.action-bar</code></li></ul></div>
     <div class="prefer"><b>Prefer:</b> um único <code>form</code> por etapa; Voltar é <code>type="button"</code> e Continuar é <code>type="submit"</code>, assim Enter avança.</div>
   </section>
-  <script type="application/json" id="ds-api">{"component":"Wizard","import":"const { Wizard } = ATTRUS","cssClass":".wizard","variants":["default","sent"],"props":["steps","stepsLabel","onStepClick","title","summary","summaryTitle","summaryNote","error","sending","sent","onContinue","onBack","backLabel","continueLabel"],"slots":["wizard-main","wizard-body","wizard-title","wizard-summary","wizard-summary-title","wizard-summary-list","wizard-summary-note"],"prefer":"Compose .stepper, .card and .action-bar; one .wizard per page.","status":"stable"}</script>
+  <script type="application/json" id="ds-api">{"component":"Wizard","import":"const { Wizard } = ATTRUS","cssClass":".wizard","variants":["default","sent"],"props":["steps","stepsLabel","onStepClick","title","summary","summaryTitle","summaryNote","summaryDock","aside","status","error","sending","sent","onContinue","onBack","backLabel","continueLabel"],"slots":["wizard-main","wizard-body","wizard-title","wizard-summary","wizard-summary-title","wizard-summary-list","wizard-summary-note","wizard-summary-head","wizard-summary-meta","wizard-summary-progress","wizard-summary-progress-label","wizard-summary-steps","wizard-summary-actions","wizard-summary-fab","wizard-summary-scrim","draft-status"],"parts":["WizardSummary","DraftStatus"],"prefer":"Compose .stepper, .card and .action-bar; one .wizard per page.","status":"stable"}</script>
   <section class="doc-section">
     <h2><span class="num">01</span>Comportamento sem React</h2>
     <ul>
@@ -229,11 +230,97 @@
 </div></div>
   </div>
   </section>
+  <!-- L-452 · peças de fluxo -->
+  <section class="doc-section" id="flow-pieces">
+    <h2><span class="num">03</span>Peças de fluxo <code>L-452</code></h2>
+    <p class="lead">O resumo lateral também existe sozinho (<code>WizardSummary</code>): título com a etapa ao lado, barra de progresso, lista vertical das etapas e ações no pé. <code>DraftStatus</code> é a linha "Draft · saved automatically" acima do título. No celular, <code>dock</code> guarda o resumo num botão flutuante que o abre como folha sobre o formulário.</p>
+  <div class="spec" id="l452-summary">
+    <div class="spec-head"><div><h3>Resumo com progresso e etapas</h3><p><code>&lt;Wizard status={&lt;DraftStatus/&gt;} aside={&lt;WizardSummary meta progress steps actions dock/&gt;}&gt;</code>. As etapas concluídas são botões que voltam a elas.</p></div><span class="spec-tag">WizardSummary</span></div>
+    <div class="spec-canvas"><div class="wizard">
+<ol class="stepper is-wrap is-clickable" aria-label="Steps">
+  <li class="step is-done"><button type="button" class="step-hit"><span class="step-marker"><i data-lucide="check"></i></span><span class="step-body"><span class="step-label">Company</span></span></button></li>
+  <li class="step is-current" aria-current="step"><span class="step-marker">2</span><span class="step-body"><span class="step-label">People</span></span></li>
+  <li class="step"><span class="step-marker">3</span><span class="step-body"><span class="step-label">Review</span></span></li>
+</ol>
+<form class="wizard-main card" aria-labelledby="f-title" onsubmit="return false">
+  <div class="wizard-body card-body">
+    <span class="draft-status" role="status"><i data-lucide="cloud-check"></i><span>Draft · saved automatically</span></span>
+    <h2 class="wizard-title" id="f-title" tabindex="-1">Who owns the company?</h2>
+    <div class="field">
+      <label for="f-name">Legal name</label>
+      <input class="input" id="f-name" value="">
+    </div>
+  </div>
+  <div class="action-bar">
+    <div class="action-bar-lead"><button type="button" class="btn btn-tertiary">Back</button></div>
+    <div class="action-bar-actions"><button type="submit" class="btn btn-primary"><span>Continue</span></button></div>
+  </div>
+</form>
+<aside class="wizard-summary card is-docked" id="f-aside" aria-labelledby="f-sum" tabindex="-1">
+  <div class="wizard-summary-head"><h2 class="wizard-summary-title" id="f-sum">Your application</h2><span class="wizard-summary-meta">Step 2 of 3</span></div>
+  <div class="wizard-summary-progress">
+    <div class="progress" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-labelledby="f-prog"><span class="progress-fill" style="width:33%"></span></div>
+    <span class="wizard-summary-progress-label" id="f-prog">33% complete</span>
+  </div>
+  <ol class="stepper is-vertical is-compact is-wrap is-clickable wizard-summary-steps" aria-label="Steps">
+    <li class="step is-done"><button type="button" class="step-hit"><span class="step-marker"><i data-lucide="check"></i></span><span class="step-body"><span class="step-label">Company</span><span class="step-help">Completed</span></span></button></li>
+    <li class="step is-current" aria-current="step"><span class="step-marker">2</span><span class="step-body"><span class="step-label">People</span><span class="step-help">Owners with 25% or more, and who controls the company.</span></span></li>
+    <li class="step"><span class="step-marker">3</span><span class="step-body"><span class="step-label">Review</span><span class="step-help">Not started</span></span></li>
+  </ol>
+  <div class="wizard-summary-actions"><button type="button" class="btn btn-ghost btn-sm"><i data-lucide="arrow-left"></i>Save and finish later</button></div>
+</aside>
+<button type="button" class="wizard-summary-fab" id="f-fab" aria-expanded="false" aria-controls="f-aside" aria-label="Show summary"><i data-lucide="receipt-text"></i></button>
+</div></div>
+  </div>
+  <div class="spec" id="l452-draft">
+    <div class="spec-head"><div><h3>DraftStatus</h3><p>Três estados. <code>role="status"</code>: a troca é anunciada sem tirar o foco. "Salvando" gira (parado com movimento reduzido).</p></div><span class="spec-tag">.draft-status</span></div>
+    <div class="spec-canvas" style="display:flex;flex-wrap:wrap;gap:var(--space-8)">
+      <span class="draft-status" role="status"><i data-lucide="cloud-check"></i><span>Draft · saved automatically</span></span>
+      <span class="draft-status is-saving" role="status"><i data-lucide="loader-circle"></i><span>Saving draft…</span></span>
+      <span class="draft-status is-error" role="status"><i data-lucide="cloud-alert"></i><span>Draft not saved</span></span>
+    </div>
+  </div>
+  <div class="spec" id="l452-dock">
+    <div class="spec-head"><div><h3>No celular: resumo no botão flutuante</h3><p>Até 760px, <code>.is-docked</code> some e o botão de 52px fica no canto. Tocar abre a folha (<code>.is-open</code>) com véu; o botão, o véu ou Esc fecham, e o foco volta ao botão. Abra esta página em 390px e toque no botão do exemplo acima.</p></div><span class="spec-tag">dock</span></div>
+    <div class="spec-canvas"><ul style="margin:0;padding-left:var(--space-5);font-size:var(--fs-sm);color:var(--color-foreground-secondary);line-height:var(--lh-relaxed)">
+      <li>O botão tem <code>aria-expanded</code> e <code>aria-controls</code>; o nome troca entre "Show summary" e "Hide summary".</li>
+      <li>Aberta, a folha recebe o foco (<code>tabindex="-1"</code>).</li>
+      <li>Acima de 760px nada muda: o resumo é a coluna da direita (ou vai para baixo até 960px).</li>
+    </ul></div>
+  </div>
+  </section>
   <footer class="doc-foot">
     <span>ATTRUS Design System · Wizard · <span data-ds-version></span></span>
     <a href="index.html">← Back to catalog</a>
   </footer>
 </main>
-<script>lucide.createIcons();</script>
+<script>lucide.createIcons();
+/* L-452 · dock demo: the same behaviour as WizardSummary dock. */
+(function () {
+  var fab = document.getElementById('f-fab'), aside = document.getElementById('f-aside'), scrim = null;
+  function set(open) {
+    aside.classList.toggle('is-open', open);
+    fab.classList.toggle('is-open', open);
+    fab.setAttribute('aria-expanded', String(open));
+    fab.setAttribute('aria-label', open ? 'Hide summary' : 'Show summary');
+    fab.innerHTML = '<i data-lucide="' + (open ? 'x' : 'receipt-text') + '"></i>';
+    lucide.createIcons();
+    if (open) {
+      scrim = document.createElement('div');
+      scrim.className = 'wizard-summary-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+      scrim.onclick = function () { set(false); };
+      fab.parentNode.insertBefore(scrim, fab);
+      aside.focus();
+    } else {
+      if (scrim) scrim.remove();
+      scrim = null;
+      fab.focus();
+    }
+  }
+  fab.addEventListener('click', function () { set(!aside.classList.contains('is-open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aside.classList.contains('is-open')) set(false); });
+})();
+</script>
 </body>
 </html>
