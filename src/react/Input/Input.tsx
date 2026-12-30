@@ -91,6 +91,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   readOnlyQuiet?: boolean;
   /** Quiet / ghost input — bottom hairline only (`.input.underline`). */
   underline?: boolean;
+  /** Native required + aria-required; with `label`, the `.req` mark (*) after it (L-441c). */
+  required?: boolean;
 }
 
 function renderAddon(a: InputAddon, side: 'l' | 'r'): React.ReactNode {
@@ -158,6 +160,7 @@ export const Input: React.FC<InputProps> = ({
   const helpId = help != null ? (inputId || autoId) + '-help' : undefined;
   const a11y = {
     'aria-invalid': status === 'error' ? true : undefined,
+    'aria-required': rest.required ? true : rest['aria-required'],
     'aria-describedby': [rest['aria-describedby'], helpId].filter(Boolean).join(' ') || undefined,
   } as const;
 
@@ -226,7 +229,7 @@ export const Input: React.FC<InputProps> = ({
 
   return (
     <div className={onInverse ? 'field on-inverse' : 'field'}>
-      {label != null ? <label htmlFor={inputId}>{label}</label> : null}
+      {label != null ? <label htmlFor={inputId}>{label}{rest.required ? REQ : null}</label> : null}
       {control}
       {help != null ? <div className={helpCls} id={helpId}>{help}</div> : null}
     </div>
@@ -239,6 +242,10 @@ export default Input;
    Companion form controls — same inputs.css, same .field anatomy.
    ---------------------------------------------------------------- */
 
+/* L-441c — the same required mark as Combobox (L-130). The native `required` attribute
+   (already passed through) plus aria-required carry it to assistive tech; the * is visual. */
+const REQ = <span className="req" aria-hidden="true">*</span>;
+
 const fieldWrap = (
   label: React.ReactNode,
   help: React.ReactNode,
@@ -247,12 +254,13 @@ const fieldWrap = (
   control: React.ReactNode,
   helpId?: string,
   onInverse?: boolean,
+  required?: boolean,
 ) => {
   if (label == null && help == null) return <React.Fragment>{control}</React.Fragment>;
   const helpCls = ['help', status === 'error' ? 'is-error' : '', status === 'success' ? 'is-success' : '', status === 'warning' ? 'is-warning' : ''].filter(Boolean).join(' ');
   return (
     <div className={onInverse ? 'field on-inverse' : 'field'}>
-      {label != null ? <label htmlFor={id}>{label}</label> : null}
+      {label != null ? <label htmlFor={id}>{label}{required ? REQ : null}</label> : null}
       {control}
       {help != null ? <div className={helpCls} id={helpId}>{help}</div> : null}
     </div>
@@ -274,7 +282,7 @@ export const Textarea: React.FC<TextareaProps> = ({ label, help, status = 'defau
   const tid = id || (label || help != null ? autoId : undefined);
   const helpId = help != null ? tid + '-help' : undefined;
   const cls = ['input', inputSize !== 'md' ? `input-${inputSize}` : '', status === 'error' ? 'is-error' : '', status === 'success' ? 'is-success' : '', status === 'warning' ? 'is-warning' : '', onInverse ? 'on-inverse' : '', className || ''].filter(Boolean).join(' ');
-  return fieldWrap(label, help, status, tid, <textarea id={tid} className={cls} aria-invalid={status === 'error' || undefined} aria-describedby={helpId} {...rest} />, helpId, onInverse);
+  return fieldWrap(label, help, status, tid, <textarea id={tid} className={cls} aria-invalid={status === 'error' || undefined} aria-required={rest.required || undefined} aria-describedby={helpId} {...rest} />, helpId, onInverse, rest.required);
 };
 
 export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
@@ -286,6 +294,8 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
   onInverse?: boolean;
   /** Badge, icon or flag before the value (.select-lead). The native <select> takes no markup in its options, so the lead shows the chosen item; the option text stays the accessible name. */
   lead?: React.ReactNode;
+  /** Native required + aria-required; with `label`, the `.req` mark (*) after it (L-441c). */
+  required?: boolean;
 }
 /** Native select — `.select` wrapper + chevron glyph. Children = <option>s. */
 export const Select: React.FC<SelectProps> = ({ label, help, status = 'default', inputSize = 'md', onInverse = false, lead, className, id, children, ...rest }) => {
@@ -296,13 +306,13 @@ export const Select: React.FC<SelectProps> = ({ label, help, status = 'default',
   const control = (
     <div className="select">
       {lead != null ? <span className="select-lead" aria-hidden="true">{lead}</span> : null}
-      <select id={sid} className={cls} aria-invalid={status === 'error' || undefined} aria-describedby={helpId} {...rest}>{children}</select>
+      <select id={sid} className={cls} aria-invalid={status === 'error' || undefined} aria-required={rest.required || undefined} aria-describedby={helpId} {...rest}>{children}</select>
       <span className="chev" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </span>
     </div>
   );
-  return fieldWrap(label, help, status, sid, control, helpId, onInverse);
+  return fieldWrap(label, help, status, sid, control, helpId, onInverse, rest.required);
 };
 
 export interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
@@ -436,16 +446,20 @@ export interface OtpProps {
   /** Error ring on every cell (`.is-error`). */
   error?: boolean;
   disabled?: boolean;
+  /** md (default) = 40×48 cells. lg (L-430) = `.otp-lg`, for when the code IS the screen's
+      action (e-mail confirmation, 2FA): bigger cells and gap, border-strong while empty;
+      six cells still fit in 310px. */
+  size?: 'md' | 'lg';
   'aria-label'?: string;
   className?: string;
   style?: React.CSSProperties;
 }
 /** One-time-password cells — `.otp`. Auto-advances focus; paste fills all cells. */
-export const Otp: React.FC<OtpProps> = ({ length = 6, value, onChange, error = false, disabled = false, className, style, ...rest }) => {
+export const Otp: React.FC<OtpProps> = ({ length = 6, value, onChange, error = false, disabled = false, size = 'md', className, style, ...rest }) => {
   const refs = React.useRef<Array<HTMLInputElement | null>>([]);
   const set = (code: string) => { if (onChange) onChange(code.slice(0, length)); };
   return (
-    <div className={['otp', className || ''].filter(Boolean).join(' ')} style={style} role="group" aria-label={rest['aria-label'] || 'Verification code'}>
+    <div className={['otp', size === 'lg' ? 'otp-lg' : '', className || ''].filter(Boolean).join(' ')} style={style} role="group" aria-label={rest['aria-label'] || 'Verification code'}>
       {Array.from({ length }, (_, i) => (
         <input
           key={i}
@@ -453,7 +467,7 @@ export const Otp: React.FC<OtpProps> = ({ length = 6, value, onChange, error = f
           maxLength={1}
           inputMode="numeric"
           autoComplete={i === 0 ? 'one-time-code' : 'off'}
-          className={error ? 'is-error' : undefined}
+          className={[error ? 'is-error' : '', value[i] ? 'is-filled' : ''].filter(Boolean).join(' ') || undefined}
           value={value[i] || ''}
           disabled={disabled}
           onChange={(e) => {
@@ -559,6 +573,13 @@ export interface FileRowProps extends React.HTMLAttributes<HTMLLIElement> {
   trailing?: React.ReactNode;
   /** Error line under the sub line, in danger ink (e.g. "Over 10 MB"). */
   error?: React.ReactNode;
+  /** Actions at the end of the row (L-158) — `.file-actions`, e.g. download and delete as
+      `Button variant="ghost" size="xs" iconOnly`. Replaces the built-in × (`onRemove` is ignored). */
+  actions?: React.ReactNode;
+  /** In-row confirmation (L-158) — `.file-confirm`, a full-width danger strip under the row:
+      the message first, a group of buttons last (pushed right; wraps under the text on narrow
+      screens), e.g. <><span>Delete photo.png?</span><span>…Cancel · Delete</span></>. */
+  confirm?: React.ReactNode;
 }
 const FILE_KINDS: Record<string, [string, string]> = { pdf: ['pdf', 'PDF'], xls: ['csv', 'XLS'], xlsx: ['csv', 'XLSX'], csv: ['csv', 'CSV'], doc: ['doc', 'DOC'], docx: ['doc', 'DOCX'], png: ['img', 'PNG'], jpg: ['img', 'JPG'], jpeg: ['img', 'JPG'], webp: ['img', 'IMG'], heic: ['img', 'IMG'] };
 /** kind + tag from a file name's extension; used by FileRow when kind/tag are not given. */
@@ -574,7 +595,7 @@ export function formatFileSize(bytes: number, locale = 'pt-BR'): string {
 }
 const FILE_GLYPH = <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg>;
 /** Uploaded-file row — `.file-row` (icon tile · meta · status · remove). Wrap rows in <FileListBox>. */
-export const FileRow: React.FC<FileRowProps> = ({ kind, icon, tag, name, sub, status, statusLabel, progress, onRemove, removeLabel = 'Remove file', trailing, error, className, ...rest }) => {
+export const FileRow: React.FC<FileRowProps> = ({ kind, icon, tag, name, sub, status, statusLabel, progress, onRemove, removeLabel = 'Remove file', trailing, error, actions, confirm, className, ...rest }) => {
   const auto = typeof name === 'string' ? fileKind(name) : {};
   const k = kind ?? auto.kind, tg = tag ?? auto.tag;
   return (
@@ -593,13 +614,14 @@ export const FileRow: React.FC<FileRowProps> = ({ kind, icon, tag, name, sub, st
     </span>
     {trailing != null ? <span className="file-trailing">{trailing}</span>
       : status != null ? <span className={`file-status ${status}`}>{statusLabel != null ? statusLabel : status === 'ok' ? 'Uploaded' : status === 'pending' ? 'Uploading…' : 'Retry'}</span> : <span />}
-    {onRemove ? (
+    {actions != null ? <span className="file-actions">{actions}</span> : onRemove ? (
       <button type="button" className="file-remove" aria-label={removeLabel} onClick={onRemove}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       </button>
     ) : null}
+    {confirm != null ? <div className="file-confirm" role="group">{confirm}</div> : null}
   </li>
   );
 };

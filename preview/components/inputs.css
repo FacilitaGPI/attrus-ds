@@ -788,6 +788,26 @@ select.input.on-inverse { background-image: url("data:image/svg+xml,%3Csvg xmlns
 }
 .otp > input:focus { border-color: var(--color-border-focus); box-shadow: var(--shadow-focus); }
 .otp > input.is-error { border-color: var(--color-border-danger); }
+.otp > input:disabled { background: var(--color-background-subtle); color: var(--color-foreground-disabled); cursor: not-allowed; }
+/* L-430 — large OTP, for when the code IS the screen's action (e-mail confirmation, 2FA).
+   52×60 cells, 10px gap, border-strong while empty (React sets .is-filled on a typed cell).
+   Under 480px: 44×56 with an 8px gap, so six cells fit in 310px (6×44 + 5×8 = 304). */
+.otp.otp-lg { gap: var(--space-3-5); }
+.otp.otp-lg > input {
+  box-sizing: border-box;
+  padding: 0;
+  width: calc(var(--control-h-lg) + var(--space-2));
+  height: calc(var(--control-h-lg) + var(--space-4));
+  font-size: var(--fs-2xl);
+  border-color: var(--color-border-strong);
+}
+.otp.otp-lg > input.is-filled { border-color: var(--color-border-default); }
+.otp.otp-lg > input:focus { border-color: var(--color-border-focus); }
+.otp.otp-lg > input.is-error { border-color: var(--color-border-danger); }
+@media (max-width: 480px) {
+  .otp.otp-lg { gap: var(--space-3); }
+  .otp.otp-lg > input { width: calc(var(--control-h-md) + var(--space-2)); height: calc(var(--control-h-lg) + var(--space-3)); }
+}
 
 
 /* ----------------------------------------------------------------
@@ -1248,6 +1268,43 @@ select.input.on-inverse { background-image: url("data:image/svg+xml,%3Csvg xmlns
 .file-drop.is-compact .sub { margin-left: auto; }
 @media (max-width: 480px) { .file-drop.is-compact { flex-wrap: wrap; } .file-drop.is-compact .sub { margin-left: 0; flex-basis: 100%; } }
 .file-remove > svg, .file-remove > i { width: var(--icon-xs); height: var(--icon-xs); }
+
+/* L-157 — disabled dropzone (`aria-disabled="true"`, set by <FileDrop disabled>): no action
+   colour, no hover, not-allowed cursor — the same quiet look as a disabled field. Compact too. */
+.file-drop[aria-disabled="true"],
+.file-drop[aria-disabled="true"]:hover {
+  cursor: not-allowed;
+  border-color: var(--color-border-default);
+  background: var(--color-background-subtle);
+  color: var(--color-foreground-disabled);
+}
+.file-drop[aria-disabled="true"] > svg,
+.file-drop[aria-disabled="true"] > i,
+.file-drop[aria-disabled="true"] .ttl,
+.file-drop[aria-disabled="true"] .sub,
+.file-drop[aria-disabled="true"] .anchor { color: var(--color-foreground-disabled); }
+.dark .file-drop[aria-disabled="true"],
+.dark .file-drop[aria-disabled="true"]:hover { background: transparent; border-color: var(--color-border-inverse); }
+.dark .file-drop[aria-disabled="true"] .ttl,
+.dark .file-drop[aria-disabled="true"] > svg,
+.dark .file-drop[aria-disabled="true"] .sub,
+.dark .file-drop[aria-disabled="true"] .anchor { color: var(--color-foreground-inverse-muted); opacity: 0.6; }
+
+/* L-158 — row actions (download, delete…) and the in-row confirmation strip */
+.file-actions { display: inline-flex; align-items: center; gap: var(--space-1); }
+.file-confirm {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-feedback-danger-background);
+  color: var(--color-feedback-danger-foreground);
+  font-size: var(--fs-md);
+}
+.file-confirm > :last-child:not(:first-child) { display: inline-flex; align-items: center; gap: var(--space-3); margin-left: auto; }
 
 
 /* ----------------------------------------------------------------

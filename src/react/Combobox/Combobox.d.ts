@@ -18,16 +18,8 @@ export interface ComboOption {
 
 export type ComboboxStatus = 'default' | 'error';
 
-export interface ComboboxProps {
+export interface ComboboxBaseProps {
   options: ComboOption[];
-  /** Selected value. With `multiple`, an array of values. */
-  value?: string | string[] | null;
-  /** Single: the chosen value. With `multiple`: the whole new array of values. */
-  onChange?(value: string | string[]): void;
-  /** Several values (L-120): checkbox per option, the list stays open after a pick, the
-      picks show as removable chips in the trigger. Backspace with an empty search removes
-      the last one. `value` and `onChange` work with string[]. */
-  multiple?: boolean;
   /** multiple: above this many picks the trigger shows selectedLabel(n) instead of chips. */
   maxChips?: number;
   /** multiple: "N selected" text (trigger summary and list footer). Default n + " selected". */
@@ -69,9 +61,12 @@ export interface ComboboxProps {
   align?: 'start' | 'end';
   size?: 'sm' | 'md';
   iconOnly?: boolean;
+  /** Without `label`/`help`: on the `.combobox` wrapper. With them (L-442c): on the
+      `.field` that wraps label + control + help, like Input. The portaled popover keeps both. */
   className?: string;
   style?: React.CSSProperties;
-  /** Field label (L-130): wraps the control in .field; the trigger is named by label + value. */
+  /** Field label (L-130): wraps the control in .field; the trigger is named by label + value.
+      As a form field the trigger text is --fs-md, like Input and Select (L-440); size="sm" keeps --fs-sm. */
   label?: React.ReactNode;
   /** Helper line under the control; error tone with status="error", tied to the trigger (aria-describedby). */
   help?: React.ReactNode;
@@ -81,6 +76,23 @@ export interface ComboboxProps {
   valueIcon?: boolean;
   'aria-label'?: string;
 }
+
+/** Single value (default). `onChange` receives a string (L-201). */
+export interface ComboboxSingleProps extends ComboboxBaseProps {
+  multiple?: false;
+  value?: string | null;
+  onChange?(value: string): void;
+}
+
+/** Several values (L-120): checkbox per option, chips in the trigger. `value` and `onChange` work with string[] (L-201). */
+export interface ComboboxMultipleProps extends ComboboxBaseProps {
+  multiple: true;
+  value?: string[] | null;
+  onChange?(value: string[]): void;
+}
+
+/** Discriminated by `multiple` (L-201). */
+export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 
 export declare const Combobox: React.FC<ComboboxProps>;
 export default Combobox;
