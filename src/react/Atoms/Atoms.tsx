@@ -73,8 +73,8 @@ export const Metric: React.FC<MetricProps> = ({ cur, amount, frac, size = 'md', 
 /* ---------- Avatar ---------- */
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-/** 'self' marks the current user (teal, never a status colour); 'unassigned' is an empty owner slot (dashed ring, pass "–" as the content). */
-export type AvatarTone = 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'self' | 'unassigned';
+/** 'self' marks the current user (teal, never a status colour); 'unassigned' is an empty owner slot (dashed ring, pass "–" as the content); 'brand-solid' is the solid navy of the app topbar (L-443t). */
+export type AvatarTone = 'brand' | 'brand-solid' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'self' | 'unassigned';
 export type AvatarDot = boolean | 'busy' | 'away' | 'off';
 
 export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {

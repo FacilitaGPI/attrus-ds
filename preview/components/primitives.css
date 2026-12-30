@@ -32,6 +32,10 @@
   box-sizing: border-box;
 }
 .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* L-408 · The left padding only centres initials; with an image it shrank the
+   image by --ls-caps and pushed it right (a logo showed cut on one side and a
+   sliver of background on the other). */
+.av:has(> img) { padding-left: 0; }
 
 .av-xs { --av-size: 20px; --av-fs: 9px; }
 .av-sm { --av-size: 28px; --av-fs: var(--fs-xxs); }
@@ -44,6 +48,8 @@
 /* Brand tint mixed from the theme's brand colour — the old light-only fill
    (brand-subtle-solid) stayed light in dark mode and read as a hole. */
 .av-brand   { background: color-mix(in srgb, var(--color-brand-solid) 14%, var(--color-background-surface)); color: var(--color-foreground-brand); }
+/* L-443t · Solid navy — the avatar in the app topbar. Follows the product's brand solid. */
+.av-brand-solid { background: var(--color-brand-solid); color: var(--color-brand-on-solid); }
 .av-success { background: var(--color-feedback-success-background); color: var(--color-feedback-success-foreground); }
 .av-warning { background: var(--color-feedback-warning-background); color: var(--color-feedback-warning-foreground); }
 .av-danger  { background: var(--color-feedback-danger-background);  color: var(--color-feedback-danger-foreground); }

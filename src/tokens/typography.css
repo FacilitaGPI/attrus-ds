@@ -42,9 +42,12 @@
      BOLD everywhere, which is why the UI read heavier than the scale implied.
      Kept as deprecated aliases so a consuming project does not break; new code
      must use one of the four real weights above.
-     Removed in 2.0. Do not use. */
-  --w-medium: var(--w-regular);     /* DEPRECATED → 400 */
-  --w-semibold: var(--w-regular);   /* DEPRECATED → 400 */
+     Removed in 2.0. Do not use.
+     L-202 · "semibold" / "medium" in a spec means emphasis: use --w-bold (700).
+     These aliases render REGULAR (400), so a title on --w-semibold comes out
+     with the weight of body text, with no warning. */
+  --w-medium: var(--w-regular);     /* DEPRECATED → 400 · use --w-bold for emphasis */
+  --w-semibold: var(--w-regular);   /* DEPRECATED → 400 · use --w-bold for emphasis */
   --w-extrabold: var(--w-black);    /* DEPRECATED → 900 */
 
   /* Type scale  (px) */

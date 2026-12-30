@@ -135,6 +135,20 @@ references the bundled `.woff2`. To wire fonts up on their own:
 @import "@attrus-ds/core/fonts.css";
 ```
 
+### Font weights — `--w-semibold` and `--w-medium` are deprecated
+
+Lato ships four real weights, and these are the only weight tokens to use:
+`--w-light` (300), `--w-regular` (400), `--w-bold` (700), `--w-black` (900).
+
+`--w-semibold` and `--w-medium` are **deprecated aliases that render 400
+(regular)**, and `--w-extrabold` renders 900. They are still published so
+existing CSS does not break, and will be removed in 2.0. A title set in
+`--w-semibold` comes out with the weight of body text, with no warning.
+
+Rule: emphasis = `--w-bold`. When a spec says "semibold" or "medium", use
+`--w-bold`, or a `-strong` text class (`.body-strong`, `.body-sm-strong`,
+`.caption-strong`).
+
 ### Brand assets
 
 ```js
