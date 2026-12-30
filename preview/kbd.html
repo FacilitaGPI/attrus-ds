@@ -19,7 +19,7 @@
   .demo-grid > * { justify-self: start; }
   .demo-grid .k { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--color-foreground-muted); text-transform: uppercase; letter-spacing: var(--ls-caps); }
   .demo.is-dark { background: var(--color-background-inverse); color: var(--color-foreground-inverse-default); border-color: transparent; }
-  @media (max-width: 720px) { .demo-grid { grid-template-columns: max-content repeat(2, max-content); } .demo-grid .wide { display: none; } }
+  @media (max-width: 720px) { .demo-grid { grid-template-columns: repeat(2, max-content); } .demo-grid .wide, .demo-grid .k, .demo-grid > span:empty { display: none; } }
 </style>
 </head>
 <body>
