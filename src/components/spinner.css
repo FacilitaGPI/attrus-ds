@@ -1,0 +1,72 @@
+/* ================================================================
+   SPINNER — components/spinner.css  (L-199, L-467)
+   An indeterminate wait: a ring that turns. Use it when the wait has
+   no known length and nothing to lay out yet ("Generating your CLABE…",
+   "Taking you to Bancolombia…"). When the shape of the coming content
+   is known, use .skeleton; inside a button, use .btn.is-loading.
+
+     .spinner                 ring, 16px (--icon-md), the accent colour
+       .spinner-sm            14px (--icon-sm) — inline with 12–13px text
+       .spinner-lg            20px (--icon-lg)
+       .spinner-xl            32px — the only thing on a panel or page
+       .is-current            takes the colour of the text around it
+       .on-inverse            on a dark surface
+     .spinner-status          role="status": spinner + the wait in words
+       .spinner-status-text
+       .is-block              centred in its box, spinner above the text
+
+   The ring is drawn with currentColor (track at 20%), so `color` on
+   the element is the only knob. The element is aria-hidden; the words
+   live in .spinner-status (visible) or in an .sr-only label.
+   ================================================================ */
+
+.spinner {
+  --spinner-size: var(--icon-md);
+  --spinner-stroke: 2px;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  border: var(--spinner-stroke) solid color-mix(in srgb, currentColor 20%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-pill);
+  color: var(--color-foreground-accent);
+  vertical-align: middle;
+  animation: spinner-turn 0.7s var(--ease-linear) infinite;
+}
+.spinner-sm { --spinner-size: var(--icon-sm); }
+.spinner-lg { --spinner-size: var(--icon-lg); }
+.spinner-xl { --spinner-size: var(--space-8); --spinner-stroke: 3px; }
+.spinner.is-current { color: currentColor; }
+.spinner.on-inverse { color: var(--color-foreground-inverse-highlight); }
+
+@keyframes spinner-turn { to { transform: rotate(360deg); } }
+
+/* Reduced motion: the ring still turns — it is the only sign that work is
+   going on — but slowly, with no snap. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
+
+/* ---------- with the wait in words ---------- */
+.spinner-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--color-foreground-secondary);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+.spinner-status-text { min-width: 0; overflow-wrap: anywhere; }
+.spinner-status.is-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  font-size: var(--fs-base);
+}
+.spinner-status.on-inverse { color: var(--color-foreground-inverse-secondary); }

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Spinner" subtitle="Indeterminate wait — sizes, with the wait in words, block, on inverse" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 760px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); border: 1px solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-surface); }
+  .demo.is-inverse { background: var(--color-background-inverse); border-color: transparent; }
+  .demo.is-col { flex-direction: column; align-items: stretch; }
+  .legend { color: var(--color-foreground-muted); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"Spinner","import":"import { Spinner } from \"@attrus-ds/core/react\"","cssClass":".spinner","status":"stable","intent":"An indeterminate wait with no known length and nothing to lay out yet.","variants":["spinner-sm","spinner-lg","spinner-xl","is-current","on-inverse","spinner-status","is-block"],"props":[{"name":"size","type":"'sm' | 'md' | 'lg' | 'xl'","default":"md"},{"name":"label","type":"string","default":"Loading","note":"screen readers, when there are no children"},{"name":"children","type":"ReactNode","note":"the wait in words, shown"},{"name":"block","type":"boolean","note":"ring above the text, centred"},{"name":"inverse","type":"boolean"},{"name":"currentColor","type":"boolean","note":"colour of the text around it"}],"useWhen":["A redirect, a generated key, a request with no layout to show yet"],"useInstead":[{"when":"The shape of the coming content is known","use":".skeleton"},{"when":"The wait belongs to a button","use":"Button loading"},{"when":"The progress is measurable","use":".progress"}],"antiPatterns":["A spinner with no words for a wait longer than a second","Several spinners on one screen","A Callout info used as a loader"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Spinner</h1>
+  <p>An indeterminate wait. Use it when the wait has no known length and there is nothing to lay out yet. When the shape of the coming content is known, use a <a href="skeleton.html">skeleton</a>; inside a button, use <code>Button loading</code>.</p>
+
+  <!-- L-199 · L-467 -->
+  <h2>Sizes</h2>
+  <div class="demo" id="sizes">
+    <span class="spinner spinner-sm" aria-hidden="true"></span><span class="legend">sm 14</span>
+    <span class="spinner" aria-hidden="true"></span><span class="legend">md 16</span>
+    <span class="spinner spinner-lg" aria-hidden="true"></span><span class="legend">lg 20</span>
+    <span class="spinner spinner-xl" aria-hidden="true"></span><span class="legend">xl 32</span>
+  </div>
+
+  <h2>With the wait in words</h2>
+  <div class="demo is-col" id="inline">
+    <span class="spinner-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="spinner-status-text">Generating your CLABE…</span></span>
+    <span class="spinner-status" role="status"><span class="spinner" aria-hidden="true"></span><span class="spinner-status-text">Creating your Bre-B key…</span></span>
+    <span class="spinner-status" role="status" style="color: var(--color-foreground-default)"><span class="spinner spinner-sm is-current" aria-hidden="true"></span><span class="spinner-status-text">Text colour (is-current)</span></span>
+  </div>
+
+  <h2>Block — a panel or a page that waits</h2>
+  <div class="demo is-col" id="block" style="padding: 0">
+    <div class="spinner-status is-block" role="status"><span class="spinner spinner-xl" aria-hidden="true"></span><span class="spinner-status-text">Taking you to Bancolombia…</span></div>
+  </div>
+
+  <h2>On inverse</h2>
+  <div class="demo is-inverse" id="inverse">
+    <span class="spinner-status on-inverse" role="status"><span class="spinner spinner-lg on-inverse" aria-hidden="true"></span><span class="spinner-status-text">Sending the transfer…</span></span>
+  </div>
+
+  <h2>React</h2>
+  <pre><code>&lt;Spinner /&gt;                                   // sr-only "Loading"
+&lt;Spinner&gt;Generating your CLABE…&lt;/Spinner&gt;
+&lt;Spinner size="xl" block&gt;Taking you to Bancolombia…&lt;/Spinner&gt;</code></pre>
+
+  <h2>Markup without React</h2>
+  <pre><code>&lt;span class="spinner-status" role="status"&gt;
+  &lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="spinner-status-text"&gt;Generating your CLABE…&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>The ring is always <code>aria-hidden</code>. The words go in a <code>role="status"</code> region: visible text, or an <code>.sr-only</code> label.</li>
+    <li>Say what is happening, ending in "…". Past a few seconds, say what comes next.</li>
+    <li>One spinner per screen. With reduced motion the ring still turns, slowly.</li>
+  </ul>
+</main>
+</body>
+</html>

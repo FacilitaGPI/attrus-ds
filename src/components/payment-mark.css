@@ -1,0 +1,65 @@
+/* ================================================================
+   PAYMENT MARK — components/payment-mark.css  (L-199)
+   The tile that names a payment method or card scheme next to an
+   option, a row or a receipt: Pix, Boleto, Visa, Mastercard, Elo,
+   SPEI, Bre-B, PSE…
+
+     .pay-mark                tile, 24px high, the method name set in type
+       .pay-mark-sm           20px high — in table rows and pills
+       .pay-mark-lg           32px high — on a selectable card
+       .pay-mark-logo         holds an official logo (img/svg) instead
+     .pay-mark-group          a row of marks ("We accept …")
+
+   The DS ships no third-party logos: their artwork and colours belong
+   to each scheme and must come from the brand's own kit. The tile is a
+   neutral wordmark in the system type so the layout never depends on
+   one; drop the official file into .pay-mark-logo when the product has
+   it. A tile is role="img" with aria-label, or aria-hidden when the
+   method name is already written next to it.
+   ================================================================ */
+
+.pay-mark {
+  --pay-mark-h: var(--control-h-xs);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--pay-mark-h);
+  min-width: calc(var(--pay-mark-h) * 1.5);
+  padding-inline: var(--space-2-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-background-surface);
+  color: var(--color-foreground-brand);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--w-black);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.pay-mark-sm { --pay-mark-h: 20px; padding-inline: var(--space-2); font-size: var(--fs-xxs); }
+.pay-mark-lg { --pay-mark-h: var(--control-h-sm); padding-inline: var(--space-3); font-size: var(--fs-sm); }
+
+.pay-mark-logo {
+  display: block;
+  width: auto;
+  max-width: calc(var(--pay-mark-h) * 2.5);
+  height: calc(var(--pay-mark-h) - var(--space-3));
+  object-fit: contain;
+}
+.pay-mark-logo > svg, svg.pay-mark-logo { height: 100%; width: auto; }
+
+[data-theme="dark"] .pay-mark { color: var(--color-foreground-default); }
+
+.pay-mark-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

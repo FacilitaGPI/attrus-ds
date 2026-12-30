@@ -1,0 +1,66 @@
+/* ================================================================
+   BARCODE — components/barcode.css  (L-199)
+   A scannable barcode, Interleaved 2 of 5 (the Boleto code: 44 digits),
+   with the typable line underneath and an optional state on top.
+
+     .barcode                 figure
+       .barcode-code          the box the scanner reads — always dark
+                              bars on white, in both themes, with the
+                              quiet zone inside the padding
+         svg.barcode-bars     bars drawn by React (or any ITF encoder);
+                              shape-rendering crispEdges, stretched to
+                              the box width
+         .barcode-overlay     state on top (Paid, Expired, Cancelled,
+                              Failed): the bars fade so nobody scans a
+                              dead code; put a .pill inside
+       .barcode-caption       figcaption — the typable line, in mono
+
+   The bars stay ink on white on purpose: phone cameras and boleto
+   readers expect it, and a dark-theme inversion stops some of them.
+   ================================================================ */
+
+.barcode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.barcode-code {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-pure-white);
+  color: var(--color-ink-base);
+  overflow: hidden;
+}
+.barcode-bars {
+  display: block;
+  width: 100%;
+  height: var(--barcode-h, var(--space-12));
+  shape-rendering: crispEdges;
+  fill: currentColor;
+}
+.barcode-caption {
+  margin: 0;
+  color: var(--color-foreground-default);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.barcode-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: color-mix(in srgb, var(--color-background-surface) 84%, transparent);
+}
+.barcode.is-void .barcode-caption { color: var(--color-foreground-muted); text-decoration: line-through; }

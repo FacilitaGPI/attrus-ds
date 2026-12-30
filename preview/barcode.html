@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Barcode" subtitle="Scannable ITF (Boleto) barcode — typable line, states on top" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 760px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); border: 1px solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-surface); }
+  .demo.is-inverse { background: var(--color-background-inverse); border-color: transparent; }
+  .demo.is-col { flex-direction: column; align-items: stretch; }
+  .legend { color: var(--color-foreground-muted); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"Barcode","import":"import { Barcode } from \"@attrus-ds/core/react\"","cssClass":".barcode","status":"beta","intent":"A scannable Interleaved 2 of 5 barcode (Boleto) with its typable line and an optional state.","variants":["is-void"],"props":[{"name":"value","type":"string","required":true,"note":"digits; Boleto = the 44-digit barcode number"},{"name":"caption","type":"ReactNode","note":"the typable line"},{"name":"label","type":"string","default":"Barcode"},{"name":"height","type":"number","default":"64"},{"name":"overlay","type":"ReactNode","note":"state on top: Paid, Expired, Cancelled, Failed"}],"useWhen":["Showing a Boleto to pay or a receipt"],"useInstead":[{"when":"A Pix payment","use":"QR code"}],"antiPatterns":["Inverting the bars in dark mode","A code that cannot be paid without a state on top"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Barcode</h1>
+  <p>A scannable barcode in Interleaved 2 of 5, the Boleto code, with the typable line underneath. The bars stay ink on white in both themes so cameras and readers can scan them.</p>
+
+  <!-- L-199 -->
+  <h2>Boleto</h2>
+  <div class="demo is-col" id="default">
+    <figure class="barcode">
+      <div class="barcode-code"><svg class="barcode-bars" data-itf="34191790010104351004791020150008291070026000" preserveAspectRatio="none" role="img" aria-label="Boleto barcode"></svg></div>
+      <figcaption class="barcode-caption">34191.79001 01043.510047 91020.150008 2 91070026000</figcaption>
+    </figure>
+  </div>
+
+  <h2>States on top</h2>
+  <div class="demo is-col" id="states">
+    <figure class="barcode is-void">
+      <div class="barcode-code"><svg class="barcode-bars" data-itf="34191790010104351004791020150008291070026000" preserveAspectRatio="none" role="img" aria-label="Boleto barcode"></svg>
+        <div class="barcode-overlay"><span class="pill success"><span class="pill-label">Paid</span></span></div></div>
+      <figcaption class="barcode-caption">34191.79001 01043.510047 91020.150008 2 91070026000</figcaption>
+    </figure>
+    <figure class="barcode is-void">
+      <div class="barcode-code"><svg class="barcode-bars" data-itf="34191790010104351004791020150008291070026000" preserveAspectRatio="none" role="img" aria-label="Boleto barcode"></svg>
+        <div class="barcode-overlay"><span class="pill neutral"><span class="pill-label">Expired</span></span></div></div>
+      <figcaption class="barcode-caption">34191.79001 01043.510047 91020.150008 2 91070026000</figcaption>
+    </figure>
+    <figure class="barcode is-void">
+      <div class="barcode-code" style="--barcode-h: 40px"><svg class="barcode-bars" data-itf="34191790010104351004791020150008291070026000" preserveAspectRatio="none" role="img" aria-label="Boleto barcode"></svg>
+        <div class="barcode-overlay"><span class="pill danger"><span class="pill-label">Failed</span></span></div></div>
+    </figure>
+  </div>
+
+  <h2>React</h2>
+  <pre><code>&lt;Barcode
+  value="34191790010104351004791020150008291070026000"
+  caption="34191.79001 01043.510047 91020.150008 2 91070026000"
+  label="Boleto barcode"
+  overlay={expired ? &lt;Pill tone="neutral"&gt;Expired&lt;/Pill&gt; : undefined}
+/&gt;</code></pre>
+
+  <h2>Rules</h2>
+  <ul>
+    <li><code>value</code> is the 44-digit barcode number, not the 47-digit typable line; the typable line goes in the caption.</li>
+    <li>Keep the quiet zone: the padding of <code>.barcode-code</code> is part of the code. Do not crop it.</li>
+    <li>A code that can no longer be paid gets a state on top; the bars fade and the typable line is struck through.</li>
+    <li>Without React, draw the bars with any ITF encoder into <code>svg.barcode-bars</code> (viewBox in modules, <code>preserveAspectRatio="none"</code>).</li>
+  </ul>
+</main>
+<script>
+  // Preview only: the same ITF encoding as encodeITF() in Barcode.tsx.
+  (function () {
+    var P = ['nnwwn','wnnnw','nwnnw','wwnnn','nnwnw','wnwnn','nwwnn','nnnww','wnnwn','nwnwn'];
+    document.querySelectorAll('svg[data-itf]').forEach(function (svg) {
+      var d = svg.getAttribute('data-itf').replace(/\D/g, ''); if (d.length % 2) d = '0' + d;
+      var w = [1,1,1,1];
+      for (var i = 0; i < d.length; i += 2) for (var k = 0; k < 5; k++) w.push(P[+d[i]][k] === 'w' ? 3 : 1, P[+d[i+1]][k] === 'w' ? 3 : 1);
+      w.push(3,1,1);
+      var x = 0, html = '';
+      w.forEach(function (v, j) { if (j % 2 === 0) html += '<rect x="' + x + '" y="0" width="' + v + '" height="1"/>'; x += v; });
+      svg.setAttribute('viewBox', '0 0 ' + x + ' 1'); svg.innerHTML = html;
+    });
+  })();
+</script>
+</body>
+</html>
