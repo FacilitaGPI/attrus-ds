@@ -78,14 +78,23 @@
   <script type="application/json" id="ds-api">{"component":"ToggleChip","import":"const { ToggleChip, ToggleChipGroup } = ATTRUS","cssClass":".toggle-chip","variants":["default","toggle-chip-sm","on-inverse"],"props":["children","icon","count","pressed","onToggle","disabled","size","onInverse"],"states":["hover","aria-pressed=true","disabled","focus-visible"],"prefer":"Selection control; not .chip (removable) nor .pill (status).","status":"stable"}</script>
   <section class="doc-section">
     <h2><span class="num">01</span>Anatomia e estados</h2>
-    <p class="lead">Renderiza <code>&lt;button aria-pressed&gt;</code> — o padrão acessível de toggle. O estado ligado usa a superfície selected + texto de marca.</p>
+    <p class="lead">Renderiza <code>&lt;button aria-pressed&gt;</code> — o padrão acessível de toggle. O estado ligado é leve (L-478): fundo <code>--color-chip-selected-bg</code> (background/subtle no claro, accent/subtle no escuro), borda <code>border/strong</code> e texto <code>--color-chip-selected-fg</code> (brand no claro, accent no escuro).</p>
   <div class="spec">
     <div class="spec-head">
       <div><h3>Multi-select com contador <code>.toggle-chip</code></h3><p>O contador usa mono tabular e acompanha a cor do estado.</p></div>
       <span class="spec-tag">filter</span>
     </div>
     <div class="spec-canvas"><div class="toggle-chip-group"><button type="button" class="toggle-chip" aria-pressed="true">Pix<span class="toggle-chip-count">128</span></button><button type="button" class="toggle-chip" aria-pressed="false">TED<span class="toggle-chip-count">42</span></button><button type="button" class="toggle-chip" aria-pressed="true">SWIFT<span class="toggle-chip-count">17</span></button><button type="button" class="toggle-chip" aria-pressed="false">ACH<span class="toggle-chip-count">6</span></button></div></div>
-  </div>  <div class="spec">
+  </div>
+  <!-- L-477 / L-478 · selected light, hover, removable -->
+  <div class="spec">
+    <div class="spec-head">
+      <div><h3>Ligado, hover e removível <code>--color-chip-selected-*</code></h3><p>L-477/L-478: o ligado não usa mais a borda de marca. O hover do desligado usa <code>background/hover</code>. O removível (<code>.is-removable.is-on</code>) segue o ligado, com ícone e ✕ na cor do chip.</p></div>
+      <span class="spec-tag">L-478</span>
+    </div>
+    <div class="spec-canvas"><div class="toggle-chip-group"><button type="button" class="toggle-chip" aria-pressed="false">Desligado</button><button type="button" class="toggle-chip" aria-pressed="true">Ligado<span class="toggle-chip-count">8</span></button><button type="button" class="toggle-chip has-parts is-removable is-on" aria-label="Remove Payment requests"><span class="toggle-chip-icon" aria-hidden="true"><i data-lucide="file-text"></i></span><span class="toggle-chip-text">Payment requests</span><span class="toggle-chip-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button></div></div>
+  </div>
+  <div class="spec">
     <div class="spec-head">
       <div><h3>Disabled <code>:disabled</code></h3><p>Ligado + travado continua distinguível de desligado + travado.</p></div>
       <span class="spec-tag">state</span>

@@ -51,6 +51,11 @@
   /* Accent = interactive / wayfinding (Sky). accent text = --color-foreground-accent. */
   --color-accent-solid:   var(--color-brand-accent-500);     /* tab/active indicator, focus ring */
   --color-accent-subtle:  color-mix(in srgb, var(--color-brand-accent-500) 14%, transparent);  /* counts, pagination, accent chips */
+  /* Selected ToggleChip (L-477): a light neutral ground + brand text, so a selected or
+     removable chip does not read as a heavy brand control. Dark remaps in theme-dark.css.
+     Mirrors Figma color/chip/selected-bg and color/chip/selected-fg. */
+  --color-chip-selected-bg: var(--color-background-subtle);
+  --color-chip-selected-fg: var(--color-foreground-brand);
 
   /* ─────────────────────────────────────────────────────────────────────────
      INVERSE LAYER — contextual contrast surface, NOT dark theme

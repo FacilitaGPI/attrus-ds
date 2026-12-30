@@ -29,6 +29,9 @@
   --color-background-hover:    color-mix(in srgb, var(--color-pure-white) 6%,  var(--color-ink-raised));
   --color-background-press:    color-mix(in srgb, var(--color-pure-white) 10%, var(--color-ink-raised));
   --color-background-selected: var(--color-background-inverse-selected);
+  /* Selected ToggleChip (L-477): background-subtle all but vanishes on ink → translucent accent */
+  --color-chip-selected-bg: var(--color-accent-subtle);
+  --color-chip-selected-fg: var(--color-foreground-accent);
 
   /* Enterprise primary is Navy (#002142) — near-ink, so it vanishes as a solid
      fill on the dark canvas. Lift it to a visible deep-blue in dark (Business,

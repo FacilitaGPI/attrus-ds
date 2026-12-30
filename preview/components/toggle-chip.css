@@ -61,18 +61,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- On ---------- */
+/* ---------- On (L-478) ----------
+   Lighter selected: neutral ground + strong neutral border, brand text (accent ground
+   and text in dark). The brand border weighed too much, and a removable chip used as
+   context looked permanently selected. Label, count, icon and X all take the chip fg. */
 .toggle-chip[aria-pressed="true"],
 .toggle-chip.is-on,
 .toggle-chip:has(input:checked) {
-  background: var(--color-background-selected);
-  border-color: var(--color-brand-border);
-  color: var(--color-foreground-brand);
+  background: var(--color-chip-selected-bg);
+  border-color: var(--color-border-strong);
+  color: var(--color-chip-selected-fg);
   font-weight: var(--w-regular);
 }
 .toggle-chip[aria-pressed="true"] .toggle-chip-count,
 .toggle-chip.is-on .toggle-chip-count,
-.toggle-chip:has(input:checked) .toggle-chip-count { color: var(--color-foreground-brand); }
+.toggle-chip:has(input:checked) .toggle-chip-count { color: var(--color-chip-selected-fg); }
 
 /* ---------- Focus ---------- */
 .toggle-chip:focus-visible,
