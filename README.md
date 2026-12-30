@@ -81,7 +81,7 @@ Available component stylesheets:
 `admin-layout` · `buttons` · `callout` · `cards` · `combobox` · `conversation` ·
 `empty-states` · `error-summary` · `flow-graph` · `inputs` ·
 `instructions-editor` · `number-input` · `numbered-sections` · `overlays` ·
-`primitives` · `secret` · `sidebar` · `smart-search` · `spend-limit` ·
+`primitives` · `secret` · `sidebar` · `smart-search` · `spend-limit` · `spinner` · `payment-mark` · `swatch` · `barcode` ·
 `status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` ·
 `version-compare` · `wizard`
 

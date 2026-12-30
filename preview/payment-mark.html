@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Payment mark" subtitle="Neutral wordmark tile for a payment method or card scheme — sizes, group, logo slot" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment mark · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 760px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); border: 1px solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-surface); }
+  .demo.is-inverse { background: var(--color-background-inverse); border-color: transparent; }
+  .demo.is-col { flex-direction: column; align-items: stretch; }
+  .logo-on-dark { display: none; } [data-theme="dark"] .logo-on-dark { display: block; } [data-theme="dark"] .logo-on-light { display: none; }
+  .legend { color: var(--color-foreground-muted); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"PaymentMark","import":"import { PaymentMark, PaymentMarkGroup } from \"@attrus-ds/core/react\"","cssClass":".pay-mark","status":"beta","intent":"Name a payment method or card scheme with a small tile next to an option, row or receipt.","variants":["pay-mark-sm","pay-mark-lg","pay-mark-group"],"props":[{"name":"method","type":"PaymentMethod | string","required":true,"note":"pix, boleto, visa, mastercard, elo, amex, hipercard, spei, bre-b, pse, ach, wire, swift, sepa"},{"name":"label","type":"string","note":"text and accessible name"},{"name":"size","type":"'sm' | 'md' | 'lg'","default":"md"},{"name":"logo","type":"ReactNode","note":"official file from the scheme's brand kit"},{"name":"decorative","type":"boolean","note":"name already written next to it"}],"useWhen":["A list of accepted methods","The method of a transaction or payment option"],"useInstead":[{"when":"The rail as a status or filter","use":".pill"}],"antiPatterns":["Redrawing a scheme's logo by hand","Brand colours as hex in product CSS"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Payment mark</h1>
+  <p>The tile that names a payment method or card scheme. The DS ships no third-party artwork: the tile is the method name in the system type. When the product has the official file from the scheme's brand kit, it goes in the logo slot.</p>
+
+  <!-- L-199 -->
+  <h2>Methods</h2>
+  <div class="demo" id="methods">
+    <ul class="pay-mark-group" aria-label="Payment methods">
+      <li><span class="pay-mark" role="img" aria-label="Pix"><span aria-hidden="true">Pix</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="Boleto"><span aria-hidden="true">Boleto</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="Visa"><span aria-hidden="true">VISA</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="Mastercard"><span aria-hidden="true">Mastercard</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="Elo"><span aria-hidden="true">Elo</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="American Express"><span aria-hidden="true">Amex</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="SPEI"><span aria-hidden="true">SPEI</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="Bre-B"><span aria-hidden="true">Bre-B</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="PSE"><span aria-hidden="true">PSE</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="ACH"><span aria-hidden="true">ACH</span></span></li>
+      <li><span class="pay-mark" role="img" aria-label="SWIFT"><span aria-hidden="true">SWIFT</span></span></li>
+    </ul>
+  </div>
+
+  <h2>Sizes</h2>
+  <div class="demo" id="sizes">
+    <span class="pay-mark pay-mark-sm" role="img" aria-label="Visa"><span aria-hidden="true">VISA</span></span><span class="legend">sm 20</span>
+    <span class="pay-mark" role="img" aria-label="Visa"><span aria-hidden="true">VISA</span></span><span class="legend">md 24</span>
+    <span class="pay-mark pay-mark-lg" role="img" aria-label="Visa"><span aria-hidden="true">VISA</span></span><span class="legend">lg 32</span>
+  </div>
+
+  <h2>In context</h2>
+  <div class="demo is-col" id="context">
+    <div style="display:flex; align-items:center; gap: var(--space-3)"><span class="pay-mark pay-mark-sm" aria-hidden="true">Pix</span><span>Pix · paid 30 Dec 2026, 14:02</span></div>
+    <div style="display:flex; align-items:center; gap: var(--space-3)"><span class="pay-mark pay-mark-sm" aria-hidden="true">VISA</span><span>Visa ending 4242</span></div>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-3)"><span class="legend">We accept</span>
+      <ul class="pay-mark-group" aria-label="Accepted cards"><li><span class="pay-mark pay-mark-sm" role="img" aria-label="Visa"><span aria-hidden="true">VISA</span></span></li><li><span class="pay-mark pay-mark-sm" role="img" aria-label="Mastercard"><span aria-hidden="true">Mastercard</span></span></li><li><span class="pay-mark pay-mark-sm" role="img" aria-label="Elo"><span aria-hidden="true">Elo</span></span></li></ul></div>
+  </div>
+
+  <h2>Logo slot</h2>
+  <p>The official file replaces the text. The name stays as the accessible label. Shown here with the ATTRUS icon as a stand-in.</p>
+  <div class="demo" id="logo">
+    <span class="pay-mark pay-mark-lg" role="img" aria-label="ATTRUS"><img class="pay-mark-logo logo-on-light" src="../assets/icon-attrus-dark.svg" alt=""><img class="pay-mark-logo logo-on-dark" src="../assets/icon-attrus-light.svg" alt=""></span>
+  </div>
+
+  <h2>React</h2>
+  <pre><code>&lt;PaymentMarkGroup label="Accepted payment methods"&gt;
+  &lt;PaymentMark method="pix" /&gt;
+  &lt;PaymentMark method="visa" /&gt;
+  &lt;PaymentMark method="mastercard" logo={&lt;img src={mcLogo} alt="" /&gt;} /&gt;
+&lt;/PaymentMarkGroup&gt;</code></pre>
+</main>
+</body>
+</html>

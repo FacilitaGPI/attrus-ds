@@ -58,3 +58,7 @@ export * from "./TrackBadge/TrackBadge";
 export * from "./VersionCompare/VersionCompare";
 export * from "./Wizard/Wizard";
 export * from "./ZeroState/ZeroState";
+export * from "./Spinner/Spinner";
+export * from "./PaymentMark/PaymentMark";
+export * from "./ColorSwatch/ColorSwatch";
+export * from "./Barcode/Barcode";

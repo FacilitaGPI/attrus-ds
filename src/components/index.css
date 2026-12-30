@@ -46,3 +46,7 @@
 @import "./admin-layout.css";
 @import "./wizard.css";
 @import "./spend-limit.css";
+@import "./spinner.css";
+@import "./payment-mark.css";
+@import "./swatch.css";
+@import "./barcode.css";

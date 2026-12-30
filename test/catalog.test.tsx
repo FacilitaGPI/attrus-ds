@@ -7,6 +7,7 @@ const read = (file: string) => fs.readFileSync(path.join(__dirname, '..', file),
 const PAGES = [
   'admin-layout', 'conversation', 'email', 'error-summary', 'flow-graph', 'instructions-editor',
   'numbered-sections', 'secret', 'spend-limit', 'version-compare', 'wizard',
+  'spinner', 'payment-mark', 'swatch', 'barcode',
 ];
 
 it.each(['preview/index.html', 'preview/components.html'])('%s has one card per new component', (file) => {

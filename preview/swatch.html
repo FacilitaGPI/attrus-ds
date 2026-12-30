@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Color swatch" subtitle="Pick one colour from a short set — selected, focus, custom, sizes" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color swatch · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 760px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); border: 1px solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-surface); }
+  .demo.is-inverse { background: var(--color-background-inverse); border-color: transparent; }
+  .demo.is-col { flex-direction: column; align-items: stretch; }
+  .legend { color: var(--color-foreground-muted); font-size: var(--fs-sm); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"ColorSwatchGroup","import":"import { ColorSwatchGroup } from \"@attrus-ds/core/react\"","cssClass":".swatch-group","status":"beta","intent":"Pick one colour from a short set, e.g. the main colour of a payment link.","variants":["swatch-sm","is-custom"],"props":[{"name":"options","type":"ColorSwatchOption[]","required":true},{"name":"label","type":"string","required":true},{"name":"value","type":"string"},{"name":"defaultValue","type":"string"},{"name":"onChange","type":"(value: string) => void"},{"name":"name","type":"string"},{"name":"size","type":"'sm' | 'md'","default":"md"},{"name":"allowCustom","type":"boolean","note":"native colour picker as the last swatch"},{"name":"customLabel","type":"string","default":"Custom colour"},{"name":"disabled","type":"boolean"}],"useWhen":["Choosing a brand or theme colour"],"useInstead":[{"when":"Choosing among labelled options","use":"SelectableCard or SegmentedControl"}],"antiPatterns":["Selection shown by colour only","Swatches without accessible names"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Color swatch</h1>
+  <p>Pick one colour from a short set. A native radio group: arrows move between swatches, the form posts the value. Selected is an outer ring and a check, never the colour alone.</p>
+
+  <!-- L-199 -->
+  <h2>Main colour</h2>
+  <div class="demo is-col" id="default">
+    <span id="sw1-label" style="font-size: var(--fs-md)">Main colour</span>
+    <div class="swatch-group" role="radiogroup" aria-labelledby="sw1-label">
+      <label class="swatch" title="Navy"><input type="radio" name="sw1" aria-label="Navy" checked><span class="swatch-chip" style="--swatch:#0B1F4D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch" title="Blue"><input type="radio" name="sw1" aria-label="Blue"><span class="swatch-chip" style="--swatch:#1E6DC4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch" title="Green"><input type="radio" name="sw1" aria-label="Green"><span class="swatch-chip" style="--swatch:#0E8A5F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch" title="Purple"><input type="radio" name="sw1" aria-label="Purple"><span class="swatch-chip" style="--swatch:#6B3FD4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch" title="Yellow"><input type="radio" name="sw1" aria-label="Yellow"><span class="swatch-chip" style="--swatch:#F5C400; --swatch-on: var(--color-ink-base)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch" title="White"><input type="radio" name="sw1" aria-label="White"><span class="swatch-chip" style="--swatch:#FFFFFF; --swatch-on: var(--color-ink-base)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch is-custom" title="Custom colour"><input type="color" aria-label="Custom colour" value="#0B1F4D"><span class="swatch-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></label>
+    </div>
+  </div>
+
+  <h2>States — light colour selected, focus, disabled, small</h2>
+  <div class="demo is-col" id="states">
+    <div class="swatch-group" role="radiogroup" aria-label="Light colour selected">
+      <label class="swatch"><input type="radio" name="sw2" aria-label="Navy"><span class="swatch-chip" style="--swatch:#0B1F4D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch"><input type="radio" name="sw2" aria-label="White" checked><span class="swatch-chip" style="--swatch:#FFFFFF; --swatch-on: var(--color-ink-base)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch"><input type="radio" name="sw2" aria-label="Green" id="sw-focus"><span class="swatch-chip" style="--swatch:#0E8A5F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch"><input type="radio" name="sw2" aria-label="Purple" disabled><span class="swatch-chip" style="--swatch:#6B3FD4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+    </div>
+    <div class="swatch-group swatch-sm" role="radiogroup" aria-label="Small">
+      <label class="swatch"><input type="radio" name="sw3" aria-label="Navy" checked><span class="swatch-chip" style="--swatch:#0B1F4D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch"><input type="radio" name="sw3" aria-label="Blue"><span class="swatch-chip" style="--swatch:#1E6DC4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      <label class="swatch"><input type="radio" name="sw3" aria-label="Green"><span class="swatch-chip" style="--swatch:#0E8A5F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+    </div>
+  </div>
+
+  <h2>React</h2>
+  <pre><code>&lt;ColorSwatchGroup
+  label="Main colour"
+  options={[{ value: '#0B1F4D', label: 'Navy' }, { value: '#1E6DC4', label: 'Blue' }]}
+  value={colour}
+  onChange={setColour}
+  allowCustom
+/&gt;</code></pre>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>The colour is data (the customer's own brand); it is the one value that comes in from outside the tokens, through <code>--swatch</code>.</li>
+    <li>Every swatch has an accessible name. The check is white or ink, whichever reads on the colour (<code>--swatch-on</code>; React picks it).</li>
+    <li>A custom value that is not in the set shows as its own selected swatch before the picker.</li>
+  </ul>
+</main>
+</body>
+</html>
