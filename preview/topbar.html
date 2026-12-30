@@ -293,6 +293,19 @@
         </div>
       </div>
     </div>
+
+    <!-- L-174 · count badge -->
+    <div class="spec">
+      <div class="spec-head">
+        <div><h3>Count <code>.has-count</code> + <code>.btn-count</code></h3><p><code>&lt;TopbarControl count={3}&gt;</code> puts an inverse counter on the top-right corner, the same chip as <code>&lt;Button count&gt;</code>. Icon-only controls name the number in <code>aria-label</code>.</p></div>
+        <span class="spec-tag">L-174</span>
+      </div>
+      <div class="spec-canvas center">
+        <button class="tb-control has-count"><i data-lucide="inbox"></i> Request<span class="btn-count">3</span></button>
+        <button class="tb-control icon has-count" aria-label="Request, 3 items"><i data-lucide="inbox"></i><span class="btn-count">3</span></button>
+        <button class="tb-control icon has-count" aria-label="Request, 12 items"><i data-lucide="inbox"></i><span class="btn-count">12</span></button>
+      </div>
+    </div>
   </section>
 
     <div class="spec">

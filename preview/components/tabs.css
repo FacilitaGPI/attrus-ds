@@ -88,6 +88,18 @@
   color: var(--color-foreground-accent);
 }
 
+/* L-184 · Count tone — feedback fill on every tab, active or not (wins over the
+   brand tint of the selected tab). Same fills as .pill.solid. */
+.tab-count.is-warning,
+.tab[aria-selected="true"] .tab-count.is-warning,
+.tab.is-active .tab-count.is-warning { background: var(--color-warning-500); color: var(--color-ink-base); }
+.tab-count.is-danger,
+.tab[aria-selected="true"] .tab-count.is-danger,
+.tab.is-active .tab-count.is-danger { background: var(--color-danger-500); color: var(--color-foreground-on-solid); }
+.tab-count.is-info,
+.tab[aria-selected="true"] .tab-count.is-info,
+.tab.is-active .tab-count.is-info { background: var(--color-info-500); color: var(--color-foreground-on-solid); }
+
 /* Pill tabs — alternative for compact, segmented contexts */
 .tabs-pill {
   border-bottom: 0;
@@ -341,6 +353,11 @@
 }
 .tabs-pill.tabs-sm.is-count-inline .tab[aria-selected="true"] .tab-count,
 .tabs-pill.tabs-sm.is-count-inline .tab.is-active .tab-count { background: none; color: var(--color-foreground-muted); }
+
+/* L-184 · Inline counts keep no chip: the tone colours the number only. */
+.tabs-pill.tabs-sm.is-count-inline .tab .tab-count.is-warning { background: none; color: var(--color-feedback-warning-foreground); }
+.tabs-pill.tabs-sm.is-count-inline .tab .tab-count.is-danger  { background: none; color: var(--color-feedback-danger-foreground); }
+.tabs-pill.tabs-sm.is-count-inline .tab .tab-count.is-info    { background: none; color: var(--color-feedback-info-foreground); }
 
 /* LEAD (L-126) — an icon, progress ring or Flag before the label. 16px box, centred on the
    tab; the label keeps its bold-width reservation and the sliding indicator still measures

@@ -370,6 +370,29 @@
       </div>
     </div>
 
+    <!-- L-184 · count tone -->
+    <div class="spec">
+      <div class="spec-head">
+        <div><h3>Count tone <code>.tab-count.is-danger</code> · <code>.is-warning</code> · <code>.is-info</code></h3><p><code>TabItem.countTone</code> fills the count with the feedback colour on every tab, active or not — e.g. Frozen with a restricted account. Say why in the label or a tooltip too: colour alone carries no meaning. Inline counts (<code>.is-count-inline</code>) colour only the number.</p></div>
+        <span class="spec-tag">L-184</span>
+      </div>
+      <div class="spec-canvas spec-canvas-stack">
+        <div class="tabs" role="tablist" aria-label="Accounts" style="background: var(--color-background-surface); padding: 0 var(--space-4); border-radius: var(--radius-md) var(--radius-md) 0 0;">
+          <button class="tab" role="tab" aria-selected="true"><span class="tab-label" data-label="Active">Active</span> <span class="tab-count">12</span></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Frozen">Frozen</span> <span class="tab-count is-danger">2</span></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Unidentified">Unidentified</span> <span class="tab-count is-warning">5</span></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Updates">Updates</span> <span class="tab-count is-info">1</span></button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Accounts, Frozen selected" style="background: var(--color-background-surface); padding: 0 var(--space-4); border-radius: var(--radius-md) var(--radius-md) 0 0;">
+          <button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Active">Active</span> <span class="tab-count">12</span></button>
+          <button class="tab" role="tab" aria-selected="true"><span class="tab-label" data-label="Frozen">Frozen</span> <span class="tab-count is-danger">2</span></button>
+          <button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Unidentified">Unidentified</span> <span class="tab-count is-warning">5</span></button>
+        </div>
+        <div class="tabs tabs-pill tabs-sm is-count-inline" role="tablist" aria-label="Accounts inline"><button class="tab" role="tab" aria-selected="true"><span class="tab-label" data-label="Active">Active</span><span class="tab-count">12</span></button><button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Frozen">Frozen</span><span class="tab-count is-danger">2</span></button><button class="tab" role="tab" aria-selected="false"><span class="tab-label" data-label="Unidentified">Unidentified</span><span class="tab-count is-warning">5</span></button></div>
+      </div>
+<pre>items={[{ key: 'active', label: 'Active', count: 12 }, { key: 'frozen', label: 'Frozen', count: 2, countTone: 'danger' }]}</pre>
+    </div>
+
     <div class="spec">
       <div class="spec-head">
         <div><h3>Leading icons</h3><p>Icons sit before the label at 15px to match the type. Best in pill toolbars where labels are short.</p></div>
