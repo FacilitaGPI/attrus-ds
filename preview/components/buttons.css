@@ -464,3 +464,38 @@
 
 /* A link styled as a button (<a class="btn">) never shows the browser's link underline. */
 .btn, .btn:hover, .btn:focus-visible, .btn:active { text-decoration: none; }
+
+
+/* ----------------------------------------------------------------
+   L-174 · COUNT BADGE — .btn-count on the top-right corner
+   Shared by .btn (Button `count`) and .tb-control (TopbarControl `count`).
+   Inverse chip: the default foreground as fill and the surface as text, so
+   it stays the darkest thing on a light bar and the lightest on a dark one.
+   The ring in the surface colour cuts it off the button's border.
+   ---------------------------------------------------------------- */
+.btn.has-count,
+.tb-control.has-count { position: relative; }
+.btn-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(35%, -35%);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-foreground-default);
+  color: var(--color-background-surface);
+  box-shadow: 0 0 0 2px var(--color-background-surface);
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-mono-adjust);
+  font-size: var(--fs-xs);
+  font-weight: var(--w-bold);
+  line-height: 1;
+  letter-spacing: 0;
+  pointer-events: none;
+}

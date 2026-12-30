@@ -26,6 +26,9 @@ export interface TopbarControlProps extends React.ButtonHTMLAttributes<HTMLButto
   iconOnly?: boolean;
   /** Trailing disclosure chevron. */
   chev?: boolean;
+  /** Counter badge on the top-right corner (L-174), same chip as Button `count`. Name the control
+      in full with `aria-label` when it is `iconOnly` (e.g. "Request, 3 items"). */
+  count?: number | string;
 }
 
 export interface TopbarLiveProps {

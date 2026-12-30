@@ -26,10 +26,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   disabledReason?: React.ReactNode;
   /** Side of the disabledReason tooltip. Default 'top'. */
   reasonPlacement?: 'top' | 'bottom';
+  /** Counter badge on the top-right corner (L-174): inverse chip, 18px tall, mono. It is part of
+      the button's text, so the accessible name reads "Request 3"; pass `aria-label` on the button
+      (required with `iconOnly`) to name it in full, e.g. "Request, 3 items". */
+  count?: number | string;
 }
 
 export declare const Button: React.FC<ButtonProps>;
-export declare const ButtonGroup: React.FC<React.HTMLAttributes<HTMLDivElement>>;
 export default Button;
 
 export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {

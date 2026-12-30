@@ -96,6 +96,9 @@ export interface TopbarControlProps extends React.ButtonHTMLAttributes<HTMLButto
   iconOnly?: boolean;
   /** Trailing disclosure chevron. */
   chev?: boolean;
+  /** Counter badge on the top-right corner (L-174), same chip as Button `count`. Name the control
+      in full with `aria-label` when it is `iconOnly` (e.g. "Request, 3 items"). */
+  count?: number | string;
 }
 
 const ChevDown: React.FC = () => (
@@ -106,16 +109,17 @@ const ChevDown: React.FC = () => (
   </span>
 );
 
-export const TopbarControl: React.FC<TopbarControlProps> = ({ icon, iconOnly = false, chev = false, priority, className, children, ...rest }) => (
+export const TopbarControl: React.FC<TopbarControlProps> = ({ icon, iconOnly = false, chev = false, count, priority, className, children, ...rest }) => (
   <button
     type="button"
     data-tb-priority={priority}
-    className={['tb-control', iconOnly ? 'icon' : '', className || ''].filter(Boolean).join(' ')}
+    className={['tb-control', iconOnly ? 'icon' : '', count != null ? 'has-count' : '', className || ''].filter(Boolean).join(' ')}
     {...rest}
   >
     {icon}
     {children}
     {chev ? <ChevDown /> : null}
+    {count != null ? <span className="btn-count">{count}</span> : null}
   </button>
 );
 

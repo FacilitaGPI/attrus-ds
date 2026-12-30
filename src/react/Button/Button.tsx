@@ -45,6 +45,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   disabledReason?: React.ReactNode;
   /** Side of the disabledReason tooltip. Default 'top'. */
   reasonPlacement?: 'top' | 'bottom';
+  /** Counter badge on the top-right corner (L-174): inverse chip, 18px tall, mono. It is part of
+      the button's text, so the accessible name reads "Request 3"; pass `aria-label` on the button
+      (required with `iconOnly`) to name it in full, e.g. "Request, 3 items". */
+  count?: number | string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -57,6 +61,7 @@ export const Button: React.FC<ButtonProps> = ({
   onInverse = false,
   disabledReason,
   reasonPlacement = 'top',
+  count,
   className,
   children,
   disabled,
@@ -64,6 +69,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...rest
 }) => {
   const reasonId = React.useId();
+  const badge = count != null ? <span className="btn-count">{count}</span> : null;
   const cls = [
     'btn',
     `btn-${variant}`,
@@ -72,6 +78,7 @@ export const Button: React.FC<ButtonProps> = ({
     loading ? 'is-loading' : '',
     onInverse ? 'on-inverse' : '',
     disabledReason != null ? 'is-disabled' : '',
+    count != null ? 'has-count' : '',
     className || '',
   ]
     .filter(Boolean)
@@ -93,6 +100,7 @@ export const Button: React.FC<ButtonProps> = ({
           {icon}
           {children}
           {iconRight}
+          {badge}
         </button>
         <span id={reasonId} role="tooltip" className={'tooltip tooltip-' + reasonPlacement}>{disabledReason}</span>
       </span>
@@ -104,6 +112,7 @@ export const Button: React.FC<ButtonProps> = ({
       {icon}
       {children}
       {iconRight}
+      {badge}
     </button>
   );
 };
