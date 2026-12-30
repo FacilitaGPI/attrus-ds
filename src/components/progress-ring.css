@@ -1,0 +1,57 @@
+/* PROGRESS RING (L-186) — how far a task is, as a ring with the count in the middle.
+   Markup: <span class="progress-ring" style="--progress-ring-value: 40">
+             <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/>
+               <circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg>
+             <span class="progress-ring-text">2/5</span></span>
+   --progress-ring-value = 0..100. Tones: (brand) · is-warning (waits on the client) · is-success ·
+   is-pending (someone else's turn: dashed track, nothing filled — no count to show).
+   is-empty hides the fill at 0, so the round cap does not paint a dot. */
+.progress-ring {
+  --progress-ring-value: 0;
+  --progress-ring-size: 52px;
+  --progress-ring-stroke: 5;
+  --progress-ring-color: var(--color-foreground-brand);
+  --progress-ring-track: var(--color-border-default);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--progress-ring-size);
+  height: var(--progress-ring-size);
+  color: var(--color-foreground-default);
+}
+.progress-ring.is-sm { --progress-ring-size: 36px; --progress-ring-stroke: 4; }
+.progress-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.progress-ring-track, .progress-ring-fill { fill: none; stroke-width: var(--progress-ring-stroke); }
+.progress-ring-track { stroke: var(--progress-ring-track); }
+.progress-ring-fill {
+  stroke: var(--progress-ring-color);
+  stroke-linecap: round;
+  stroke-dasharray: var(--progress-ring-value) 100;
+  transition: stroke-dasharray var(--duration-slow) var(--ease-standard), stroke var(--transition-fast);
+}
+.progress-ring.is-empty .progress-ring-fill { display: none; }
+.progress-ring-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-mono-adjust);
+  font-size: var(--fs-xs);
+  font-weight: var(--w-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.progress-ring.is-sm .progress-ring-text { font-size: var(--fs-xxs); }
+.progress-ring-text > svg, .progress-ring-text > i { width: var(--icon-md); height: var(--icon-md); color: var(--color-foreground-muted); }
+.progress-ring.is-warning { --progress-ring-color: var(--color-feedback-warning-foreground); --progress-ring-track: var(--color-feedback-warning-border); }
+.progress-ring.is-success { --progress-ring-color: var(--color-feedback-success-foreground); --progress-ring-track: var(--color-feedback-success-border); }
+.progress-ring.is-pending .progress-ring-track { stroke: var(--color-border-strong); stroke-dasharray: 3 4; stroke-width: calc(var(--progress-ring-stroke) - 2); }
+.progress-ring.is-pending .progress-ring-fill { display: none; }
+/* Inverse context (navy surface, hero card). */
+:is(.surface-navy, .card.inverse, .card.hero) .progress-ring { --progress-ring-color: var(--color-foreground-inverse-default); --progress-ring-track: var(--color-border-inverse); color: var(--color-foreground-inverse-default); }
+@media (prefers-reduced-motion: reduce) {
+  .progress-ring-fill { transition: none; }
+}

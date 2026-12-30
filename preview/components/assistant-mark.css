@@ -1,0 +1,30 @@
+/* ASSISTANT MARK (L-473) — the assistant's avatar: a circular field of dots drawn on a canvas
+   by src/react/AssistantMark/assistant-mark-engine.js. This file sizes the box and carries the
+   colour of each state as custom properties; the engine reads them and repaints when
+   <html data-theme> flips. Decorative: always aria-hidden, the text next to it says the state.
+   Markup: <span class="assistant-mark" data-state="idle" data-size="40" aria-hidden="true"><canvas></canvas></span>
+   States: idle · listening · working (brand) · streaming (accent) · done (success) · error (danger) · disabled. */
+.assistant-mark {
+  /* Brand of the field — royal blue (secondary 400 on light, 300 on dark). Decided in the
+     avatar study of 2026-12-28; there is no semantic role for it yet, so the component owns it
+     (same as animated-bg.css). */
+  --assistant-mark-color: var(--color-brand-secondary-400);
+  --assistant-mark-color-streaming: var(--color-foreground-accent);
+  --assistant-mark-color-done: var(--color-feedback-success-foreground);
+  --assistant-mark-color-error: var(--color-feedback-danger-foreground);
+  --assistant-mark-color-disabled: var(--color-foreground-disabled);
+  --assistant-mark-size: 40px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--assistant-mark-size);
+  height: var(--assistant-mark-size);
+  vertical-align: middle;
+}
+[data-theme="dark"] .assistant-mark { --assistant-mark-color: var(--color-brand-secondary-300); }
+.assistant-mark[data-size="16"] { --assistant-mark-size: 16px; }
+.assistant-mark[data-size="24"] { --assistant-mark-size: 24px; }
+.assistant-mark[data-size="40"] { --assistant-mark-size: 40px; }
+.assistant-mark[data-size="64"] { --assistant-mark-size: 64px; }
+.assistant-mark > canvas { display: block; width: 100%; height: 100%; }
+.assistant-mark[data-state="disabled"] { opacity: 0.6; }

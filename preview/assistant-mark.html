@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Assistant mark" subtitle="The assistant's avatar — a field of dots, one figure per state" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant mark · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 960px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .am-grid { display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); align-items: center; gap: var(--space-5) var(--space-4); padding: var(--space-6); }
+  .am-grid .h { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--color-foreground-muted); text-transform: uppercase; }
+  .am-grid .s { font-size: var(--fs-md); font-weight: var(--w-bold); }
+  .am-grid .s small { display: block; font-weight: 400; color: var(--color-foreground-muted); font-size: var(--fs-xs); }
+  .am-cell { display: flex; justify-content: center; }
+  .am-live { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-7); padding: var(--space-6); }
+  .am-row { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--fs-md); }
+  .am-row .t { color: var(--color-foreground-secondary); }
+  .am-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media (max-width: 640px) {
+    .am-grid { grid-template-columns: 84px repeat(4, minmax(0, 1fr)); padding: var(--space-4); gap: var(--space-4) var(--space-2); }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"AssistantMark","import":"import { AssistantMark } from \"@attrus-ds/core/react\"","cssClass":".assistant-mark","status":"beta","intent":"The assistant's avatar: a circular field of dots that draws one figure per state.","variants":["idle","listening","working","streaming","done","error","disabled"],"props":[{"name":"state","type":"'idle' | 'listening' | 'working' | 'streaming' | 'done' | 'error' | 'disabled'","default":"'idle'"},{"name":"size","type":"16 | 24 | 40 | 64","default":"40"},{"name":"className","type":"string"}],"useWhen":["Wherever the assistant (AI) speaks or acts: composer, panel header, message author"],"useInstead":[{"when":"A person or company","use":".avatar"},{"when":"Loading with no assistant","use":".spinner / Skeleton"}],"antiPatterns":["Showing the state with the mark only — the text next to it says it","Announcing the mark to screen readers (it is aria-hidden)","Several animated marks in one view"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Assistant mark</h1>
+  <p>The assistant's avatar: a circular field of dots in horizontal rows. Each state draws a figure with the field's own dots, revealed by a pulse that leaves the centre. Decided in the avatar study of 2026-12-28 (field of dots, prototype 06); since 2026-12-29 the resting state is a wave of three ribbons. Under <code>prefers-reduced-motion</code> every state is a still pose.</p>
+
+  <!-- L-473 -->
+  <h2>States × sizes</h2>
+  <section class="card" id="am-matrix" style="padding: 0">
+    <div class="am-grid">
+      <span class="h">State</span><span class="h" style="text-align:center">16</span><span class="h" style="text-align:center">24</span><span class="h" style="text-align:center">40</span><span class="h" style="text-align:center">64</span>
+    </div>
+  </section>
+
+  <!-- L-473 -->
+  <h2>With the text that says the state</h2>
+  <section class="card" id="am-live" style="padding: 0">
+    <div class="am-live">
+      <span class="am-row"><span class="assistant-mark" data-state="idle" data-size="40" id="am-demo"><canvas></canvas></span><span class="t" id="am-demo-text" aria-live="polite">Assistant · Ready</span></span>
+      <span class="am-row"><span class="assistant-mark" data-state="working" data-size="24"><canvas></canvas></span><span class="t">Thinking…</span></span>
+      <span class="am-row"><span class="assistant-mark" data-state="idle" data-size="16"><canvas></canvas></span><span class="t">Ask the assistant</span></span>
+    </div>
+    <div class="am-live" style="padding-top: 0">
+      <div class="am-buttons" role="group" aria-label="Change the state of the first mark">
+        <button type="button" class="btn btn-secondary btn-sm" data-set="idle">Idle</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-set="listening">Listening</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-set="working">Working</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-set="streaming">Streaming</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-set="done">Done</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-set="error">Error</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-set="disabled">Disabled</button>
+      </div>
+    </div>
+  </section>
+
+  <h2>States</h2>
+  <div class="dt-wrap"><table class="dt">
+    <thead><tr><th>State</th><th>Figure and motion</th><th>Colour</th></tr></thead>
+    <tbody>
+      <tr><td><code>idle</code></td><td>Three thin ribbons of a wave that cross, high in the middle and almost flat at the tips, 2.4 s per wave</td><td><code>--color-brand-secondary-400</code> (light), <code>-300</code> (dark)</td></tr>
+      <tr><td><code>listening</code></td><td>A microphone, with a strong pulse every 1 s</td><td>as idle</td></tr>
+      <tr><td><code>working</code></td><td>Three dots that stretch vertically, one after the other, 0.8 s cycles</td><td>as idle</td></tr>
+      <tr><td><code>streaming</code></td><td>A continuous radial wave, 0.9 s cycles</td><td><code>--color-foreground-accent</code></td></tr>
+      <tr><td><code>done</code></td><td>A check revealed by one pulse (~0.5 s) with a light pop; then still</td><td><code>--color-feedback-success-foreground</code></td></tr>
+      <tr><td><code>error</code></td><td>An exclamation revealed by one pulse (~0.5 s), no shake; then still</td><td><code>--color-feedback-danger-foreground</code></td></tr>
+      <tr><td><code>disabled</code></td><td>The field still, at 60% opacity</td><td><code>--color-foreground-disabled</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>A state change blends the old and the new figure in 320 ms (<code>--duration-slow</code>). Sizes: 7, 9, 15 and 21 cells per side at 16, 24, 40 and 64 px. Figures read at 40 and 64, just at 24; at 16 the field is the brand and the text next to it says the state.</p>
+
+  <h2>Markup without React</h2>
+  <pre><code>&lt;span class="assistant-mark" data-state="idle" data-size="40" aria-hidden="true">&lt;canvas>&lt;/canvas>&lt;/span>
+
+&lt;script type="module">
+  import { mountAssistantMark } from "@attrus-ds/core/react/AssistantMark/assistant-mark-engine.js";
+  const mark = mountAssistantMark(document.querySelector(".assistant-mark"));
+  mark.setState("working");   // later: "streaming", "done"…
+  // mark.destroy() when the element leaves the page
+&lt;/script></code></pre>
+
+  <h2>Behaviour</h2>
+  <ul>
+    <li>Canvas 2D, one shared <code>requestAnimationFrame</code> loop for every mark on the page. Marks off-screen skip their frame (IntersectionObserver); <code>done</code>, <code>error</code> and <code>disabled</code> leave the loop once they settle.</li>
+    <li>Colours come from the <code>--assistant-mark-*</code> custom properties of <code>.assistant-mark</code>; the mark repaints when <code>&lt;html data-theme&gt;</code> or <code>data-product</code> changes.</li>
+    <li><code>prefers-reduced-motion: reduce</code>: every state is a still pose and nothing is scheduled. The setting is followed live.</li>
+    <li>Decorative: always <code>aria-hidden</code>. Put the state in words next to it (a label, the message author, a live region when it matters).</li>
+    <li>Keep one animated mark per view; the others at rest or <code>disabled</code>.</li>
+  </ul>
+</main>
+<script type="module">
+  import { mountAssistantMark } from '../src/react/AssistantMark/assistant-mark-engine.js';
+  const STATES = [
+    ['idle', 'Resting wave'], ['listening', 'Microphone'], ['working', 'Three dots'], ['streaming', 'Radial wave'],
+    ['done', 'Check'], ['error', 'Exclamation'], ['disabled', 'Still, 60%'],
+  ];
+  const grid = document.querySelector('#am-matrix .am-grid');
+  for (const [s, d] of STATES) {
+    const name = document.createElement('span');
+    name.className = 's';
+    name.innerHTML = `${s}<small>${d}</small>`;
+    grid.appendChild(name);
+    for (const size of [16, 24, 40, 64]) {
+      const cell = document.createElement('span');
+      cell.className = 'am-cell';
+      cell.innerHTML = `<span class="assistant-mark" data-state="${s}" data-size="${size}"><canvas></canvas></span>`;
+      grid.appendChild(cell);
+    }
+  }
+  const marks = new Map();
+  document.querySelectorAll('.assistant-mark').forEach((el) => marks.set(el, mountAssistantMark(el)));
+  const demo = marks.get(document.getElementById('am-demo'));
+  const words = { idle: 'Ready', listening: 'Listening', working: 'Thinking…', streaming: 'Answering…', done: 'Answered', error: 'Could not answer', disabled: 'Off' };
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
+    demo.setState(b.dataset.set);
+    document.getElementById('am-demo-text').textContent = 'Assistant · ' + words[b.dataset.set];
+  }));
+  // Replay the one-shot states of the matrix so the reveal can be seen.
+  window.replayAssistantMarks = () => marks.forEach((m, el) => { const s = el.dataset.state; if (s === 'done' || s === 'error') { m.setState('idle'); setTimeout(() => m.setState(s), 400); } });
+</script>
+</body>
+</html>
