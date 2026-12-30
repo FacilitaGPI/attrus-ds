@@ -113,6 +113,15 @@
       <div class="chip"><div class="swatch-mini" style="background: var(--color-background-canvas); border-color: var(--color-border-info); border-width: 2px;"></div><div class="meta"><span class="key">--color-border-info</span><span class="desc">Informational</span></div></div>
     </div>
 
+    <!-- L-417 · solid twins of the hairlines, for email and print -->
+    <h3 class="sub" id="border-solid">Borders — solid (email, print)</h3>
+    <p class="desc">Mail clients read no <code>color-mix()</code> or transparency, and print flattens it unevenly. These are opaque twins of the three hairlines: the palette step closest to each one laid on the white surface (on dark: the same white alpha laid on the surface, made opaque). The email build resolves the light values to hex. On screen keep the translucent tokens above.</p>
+    <div class="chip-group">
+      <div class="chip"><div class="swatch-mini" style="background: var(--color-background-surface); border-color: var(--color-border-solid-subtle); border-width: 2px;"></div><div class="meta"><span class="key">--color-border-solid-subtle</span><span class="desc">≈ border-subtle · neutral-50</span></div></div>
+      <div class="chip"><div class="swatch-mini" style="background: var(--color-background-surface); border-color: var(--color-border-solid-default); border-width: 2px;"></div><div class="meta"><span class="key">--color-border-solid-default</span><span class="desc">≈ border-default · neutral-100</span></div></div>
+      <div class="chip"><div class="swatch-mini" style="background: var(--color-background-surface); border-color: var(--color-border-solid-strong); border-width: 2px;"></div><div class="meta"><span class="key">--color-border-solid-strong</span><span class="desc">≈ border-strong · neutral-150 · email rules</span></div></div>
+    </div>
+
     <h3 class="sub">Borders · inverse</h3>
     <div class="chip-group on-inverse">
       <div class="chip"><div class="swatch-mini" style="background: var(--color-background-inverse); border-color: var(--color-border-inverse); border-width: 2px;"></div><div class="meta"><span class="key">--color-border-inverse</span><span class="desc">Hairline on dark surfaces</span></div></div>

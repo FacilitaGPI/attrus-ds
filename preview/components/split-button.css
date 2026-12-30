@@ -1,0 +1,24 @@
+/* ATTRUS SplitButton (L-451) — a main action and a menu toggle joined in one control.
+   Markup: .btn-group.split-button > .btn.split-button-main + .btn.btn-icon.split-button-toggle
+   The group already gives the outer pill corners and the seam between the halves
+   (the border on secondary, a currentColor hairline on the borderless fills), and
+   .btn-icon makes the toggle a square of the control height. This file only turns
+   the chevron while the menu is open. */
+.split-button { vertical-align: middle; }
+.split-button .split-button-toggle > svg { transition: transform var(--transition-fast); }
+.split-button .split-button-toggle[aria-expanded="true"] > svg { transform: rotate(180deg); }
+/* Focus ring. Inside a .btn-group the seam rules and the no-glow rule of the
+   filled variants also set box-shadow, and they outrank .btn-*:focus-visible, so a
+   focused half showed no ring. Restore it here, keeping the seam on the toggle. */
+.split-button.btn-group .btn:focus-visible { box-shadow: var(--shadow-focus); }
+.split-button.btn-group .btn-danger:focus-visible { box-shadow: var(--shadow-focus-danger); }
+.split-button.btn-group .btn-primary + .btn-primary:focus-visible,
+.split-button.btn-group .btn-tertiary + .btn-tertiary:focus-visible {
+  box-shadow: var(--shadow-focus), inset var(--border-hairline) 0 0 0 color-mix(in srgb, currentColor 22%, transparent);
+}
+.split-button.btn-group .btn-danger + .btn-danger:focus-visible {
+  box-shadow: var(--shadow-focus-danger), inset var(--border-hairline) 0 0 0 color-mix(in srgb, currentColor 22%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .split-button .split-button-toggle > svg { transition: none; }
+}

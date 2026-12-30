@@ -58,6 +58,10 @@
   --color-border-subtle:  color-mix(in srgb, var(--color-pure-white) 4%,  transparent);
   --color-border-default: color-mix(in srgb, var(--color-pure-white) 6%,  transparent);
   --color-border-strong:  color-mix(in srgb, var(--color-pure-white) 10%, transparent);
+  /* L-417 · solid twins: the same white-alpha laid on the surface, made opaque */
+  --color-border-solid-subtle:  color-mix(in srgb, var(--color-pure-white) 4%,  var(--color-background-surface));
+  --color-border-solid-default: color-mix(in srgb, var(--color-pure-white) 6%,  var(--color-background-surface));
+  --color-border-solid-strong:  color-mix(in srgb, var(--color-pure-white) 10%, var(--color-background-surface));
   /* focus / accent borders stay Sky-500 — reads well on dark */
 
   /* Feedback pairs flip: light foreground + dark-tinted background */
