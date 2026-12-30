@@ -189,6 +189,27 @@ npm run build      # writes dist/
 npm pack           # inspect the tarball before publishing
 ```
 
+### Export tokens for Figma
+
+`export/attrus-tokens.json` and `export/attrus-tokens.flat.json` (shipped as
+`@attrus-ds/core/tokens.json` / `tokens.flat.json`, and imported into the Figma
+library) are generated from `src/tokens/` + `src/themes/business.css`. After
+changing a token, regenerate them in the same PR:
+
+```bash
+npm run tokens:export                    # rewrites export/attrus-tokens{,.flat}.json
+npm run tokens:export -- --type-styles   # also export/attrus-type-styles.json (Figma text styles)
+```
+
+Every token is resolved in the four modes (Enterprise/Business × light/dark),
+in plain Node with no dependencies. The output is byte-identical to the old
+browser page `Cabiros/tools/export-figma.html`, which is retired. Options:
+`--version` (default: `package.json`), `--date` (default: today), `--out <dir>`.
+
+This repo is the single source of truth since 2026-12-30. The Cabiros sync
+(`tools/sync-to-ds.cjs`) is retired. Do not run it: it would overwrite files
+edited here.
+
 ### Components showcase
 
 `preview/components.html` is the design-system home — a navigable index of foundations, components, brand assets and package entry points (same structure as the Cabiros `design-system.html`).

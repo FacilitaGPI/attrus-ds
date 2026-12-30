@@ -38,4 +38,4 @@ Machine-readable export of the **Cabiros · ATTRUS Design System** tokens.
 
 ## Regenerating
 
-Re-run the export routine against the `src/tokens/` partials whenever tokens are added, removed, or re-valued. The token count in the catalog hero stat should match `tokenCount` here.
+Run `npm run tokens:export` (`scripts/export-tokens.mjs`) whenever tokens are added, removed, or re-valued, and commit the result in the same change. Add `-- --type-styles` to also write `attrus-type-styles.json` for Figma text styles. The token count in the catalog hero stat should match `tokenCount` here.
