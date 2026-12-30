@@ -158,7 +158,7 @@
 
   <section class="doc-section" id="figma">
     <h2><span class="num">—</span>Figma export</h2>
-    <p class="lead">Three files feed the Figma library, so every name there is identical to the code. Values that Figma cannot compute (<code>color-mix()</code>, <code>var()</code> chains, <code>font-size-adjust</code>) are resolved in the browser by <a href="../tools/export-figma.html">tools/export-figma.html</a> — rerun it on each release.</p>
+    <p class="lead">Three files feed the Figma library, so every name there is identical to the code. Values that Figma cannot compute (<code>color-mix()</code>, <code>var()</code> chains, <code>font-size-adjust</code>) are resolved per mode by <code>npm run tokens:export</code> (<code>scripts/export-tokens.mjs</code>; the <code>--type-styles</code> flag adds the type styles) — rerun it whenever a token changes.</p>
     <div class="demo-card"><div class="demo-card-head"><div><h3>Downloads</h3><p>Tokens per mode, type styles, and the component API read from the <code>.d.ts</code> files.</p></div><span class="demo-card-tag">1.3.0</span></div>
       <div class="demo-card-canvas" style="gap:var(--space-2);flex-wrap:wrap">
         <a class="btn btn-secondary btn-sm" href="../export/attrus-tokens.json" download>attrus-tokens.json</a>
