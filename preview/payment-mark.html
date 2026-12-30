@@ -16,6 +16,7 @@
   .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); border: 1px solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-surface); }
   .demo.is-inverse { background: var(--color-background-inverse); border-color: transparent; }
   .demo.is-col { flex-direction: column; align-items: stretch; }
+  .logo-on-dark { display: none; } [data-theme="dark"] .logo-on-dark { display: block; } [data-theme="dark"] .logo-on-light { display: none; }
   .legend { color: var(--color-foreground-muted); font-size: var(--fs-sm); }
 </style>
 </head>
@@ -62,7 +63,7 @@
   <h2>Logo slot</h2>
   <p>The official file replaces the text. The name stays as the accessible label. Shown here with the ATTRUS icon as a stand-in.</p>
   <div class="demo" id="logo">
-    <span class="pay-mark pay-mark-lg" role="img" aria-label="ATTRUS"><img class="pay-mark-logo" src="../assets/icon-attrus-light.svg" alt=""></span>
+    <span class="pay-mark pay-mark-lg" role="img" aria-label="ATTRUS"><img class="pay-mark-logo logo-on-light" src="../assets/icon-attrus-dark.svg" alt=""><img class="pay-mark-logo logo-on-dark" src="../assets/icon-attrus-light.svg" alt=""></span>
   </div>
 
   <h2>React</h2>
