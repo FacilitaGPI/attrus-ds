@@ -1,0 +1,39 @@
+/* ============================================================
+   APP FOOTER — L-452 · closes the scrolling content of an app page
+   A note on the left (copyright), legal links on the right; wraps
+   to two lines on a phone. Sits after the page, not pinned. To
+   reach the bottom of a short page, make the scroll area a flex
+   column and add .is-end (margin-top:auto).
+
+   Markup contract:
+     <footer class="app-footer">
+       <span class="app-footer-note">© 2026 ATTRUS</span>
+       <nav class="app-footer-links" aria-label="Legal">
+         <a class="app-footer-link" href="…">Terms</a>
+       </nav>
+     </footer>
+   ============================================================ */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  color: var(--color-foreground-secondary);
+}
+.app-footer.is-end { margin-top: auto; }
+.app-footer-note { min-width: 0; }
+.app-footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.app-footer-link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-xs);
+}
+.app-footer-link:hover { color: var(--color-foreground-default); text-decoration: underline; text-underline-offset: 2px; }
+.app-footer-link:focus-visible { outline: none; box-shadow: var(--shadow-focus); }

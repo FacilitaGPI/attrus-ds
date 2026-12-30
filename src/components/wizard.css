@@ -25,6 +25,16 @@
 
    Sent: render only .wizard-main (no stepper, summary or action
    bar); it takes the full width.
+
+   L-452 · flow pieces (also usable outside .wizard):
+     .wizard-summary-head    title + .wizard-summary-meta ("Step 2 of 4")
+     .wizard-summary-progress  .progress + .wizard-summary-progress-label
+     .stepper.is-vertical.is-compact.is-wrap.wizard-summary-steps
+     .wizard-summary-actions   foot ("Save and finish later")
+     .wizard-summary.is-docked ≤760px: hidden; .is-open shows it as a
+                               sheet, opened by .wizard-summary-fab,
+                               closed by the button, the scrim or Esc
+     .draft-status[.is-saving|.is-error]  "Draft · saved automatically"
    ============================================================ */
 .wizard {
   display: grid;
@@ -76,6 +86,44 @@
 .wizard-summary-list dd.is-empty { color: var(--color-foreground-muted); }
 .wizard-summary-note { margin: var(--space-5) 0 0; font-size: var(--fs-sm); color: var(--color-foreground-muted); }
 
+/* ---------- L-452 · summary with progress, steps and actions ---------- */
+.wizard-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+.wizard-summary-head > .wizard-summary-title { margin: 0; font-size: var(--fs-md); font-weight: var(--w-bold); }
+.wizard-summary-meta { font-size: var(--fs-xs); color: var(--color-foreground-muted); white-space: nowrap; }
+.wizard-summary-progress { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 0 var(--space-5); }
+.wizard-summary-progress-label { font-size: var(--fs-xs); color: var(--color-foreground-muted); }
+.wizard-summary-steps { margin: 0 0 var(--space-5); }
+.wizard-summary-steps:last-child { margin-bottom: 0; }
+.wizard-summary-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* ---------- L-452 · DraftStatus ---------- */
+.draft-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  color: var(--color-foreground-muted);
+}
+.draft-status > svg { flex-shrink: 0; width: var(--icon-sm); height: var(--icon-sm); }
+.draft-status.is-error { color: var(--color-feedback-danger-foreground); }
+.draft-status.is-saving > svg { animation: draft-status-spin 0.9s var(--ease-linear) infinite; }
+@keyframes draft-status-spin { to { transform: rotate(360deg); } }
+/* Right above the step title, closer than the body's gap. */
+.wizard-body > .draft-status { align-self: flex-start; }
+.wizard-body > .draft-status + .wizard-title { margin-top: calc(var(--space-3) - var(--space-5)); }
+
+/* ---------- L-452 · phone dock — the summary behind a floating button ---------- */
+.wizard-summary-fab,
+.wizard-summary-scrim { display: none; }
+
 /* One column: DOM order puts the summary below the step. */
 @media (max-width: 960px) {
   .wizard { grid-template-columns: minmax(0, 1fr); }
@@ -83,4 +131,64 @@
 }
 @media (max-width: 760px) {
   .wizard-main .btn { min-height: 44px; }
+
+  .wizard-summary.is-docked { display: none; }
+  .wizard-summary.is-docked.is-open {
+    display: block;
+    position: fixed;
+    top: auto;
+    left: var(--space-5);
+    right: var(--space-5);
+    bottom: calc(var(--space-5) + 52px + var(--space-4) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-sheet);
+    max-height: 65vh;
+    overflow-y: auto;
+    margin: 0;
+    box-shadow: var(--shadow-lg);
+    animation: wizard-sheet-in var(--duration-base) var(--ease-entrance) both;
+  }
+  /* Focus lands on the sheet so the reader starts there; it is not a control, so no ring. */
+  .wizard-summary.is-docked:focus { outline: none; }
+  .wizard-summary-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-scrim);
+    background: var(--color-scrim);
+    animation: wizard-fade-in var(--duration-fast) var(--ease-standard) both;
+  }
+  .wizard-summary-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: var(--space-5);
+    bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-sheet);
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: var(--border-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-pill);
+    background: var(--color-background-surface);
+    color: var(--color-foreground-default);
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+  .wizard-summary-fab > svg { width: var(--icon-lg); height: var(--icon-lg); }
+  .wizard-summary-fab:hover { background: var(--color-background-hover); }
+  .wizard-summary-fab.is-open {
+    background: var(--color-background-inverse);
+    border-color: var(--color-background-inverse);
+    color: var(--color-foreground-inverse-default);
+  }
+  .wizard-summary-fab:focus-visible { outline: none; box-shadow: var(--shadow-focus), var(--shadow-lg); }
+}
+@keyframes wizard-sheet-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes wizard-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .draft-status.is-saving > svg,
+  .wizard-summary.is-docked.is-open,
+  .wizard-summary-scrim { animation: none; }
 }

@@ -1,0 +1,68 @@
+/* ============================================================
+   ACCOUNT DETAILS — L-459 · the numbers a payer needs, to copy
+   One row of label / value pairs (account, routing, SWIFT; or bank,
+   branch, account, Pix key), each value in mono with its own copy
+   button, then a rule and "Copy all details". A value the bank has
+   not sent yet shows "——" with nothing to copy. Wraps on a phone.
+
+   Goes in the body of an account card. The card's state band (live /
+   restricted / closed) is the Card's `tone` + CardBand (L-183); this
+   block does not draw a band.
+
+   Markup contract:
+     <div class="account-details">
+       <div class="desc-term account-detail">
+         <span class="desc-term-label">Account number</span>
+         <span class="desc-term-value account-detail-value">
+           <span class="mono">••••4821</span>
+           <button class="btn btn-ghost btn-xs btn-icon account-detail-copy"
+                   aria-label="Copy Account number">…</button>
+         </span>
+       </div>
+       <div class="desc-term account-detail">
+         <span class="desc-term-label">Routing</span>
+         <span class="desc-term-value account-detail-value is-pending">——</span>
+       </div>
+       <span class="divider divider-vertical account-details-rule"></span>
+       <button class="btn btn-secondary btn-sm account-details-all">Copy all details</button>
+       <span class="sr-only" role="status">Copied</span>
+     </div>
+   ============================================================ */
+.account-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4) var(--space-6);
+  min-width: 0;
+}
+.account-detail { min-width: 150px; }
+.account-detail-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  /* The height of the copy button, so a pending "——" lines up with its neighbours. */
+  min-height: var(--control-h-xs);
+}
+.account-detail-value > .mono {
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.account-detail-value.is-pending { color: var(--color-foreground-placeholder); }
+.account-details-all > svg { width: var(--icon-sm); height: var(--icon-sm); }
+.account-detail-copy.is-copied { color: var(--color-feedback-success-foreground); }
+.account-details-all { align-self: flex-end; }
+.account-details-rule {
+  align-self: flex-end;
+  height: var(--control-h-sm);
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .account-details { gap: var(--space-4); }
+  /* Short pairs share a row; a long value (Pix key, bank name) takes its own. */
+  .account-detail { flex: 1 1 auto; min-width: 40%; }
+  .account-details-rule { display: none; }
+  .account-details-all { width: 100%; justify-content: center; }
+}
