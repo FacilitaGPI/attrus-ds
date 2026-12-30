@@ -45,3 +45,9 @@
   border-right: 0; border-bottom: var(--border-hairline) solid var(--color-border-subtle);
 }
 .date-picker-presets.is-row > .date-range-preset { white-space: nowrap; flex-shrink: 0; }
+
+/* ≤640px the component opens the Sheet; if a panel is shown anyway (static
+   markup), it stacks: presets in a row above the grid (filters.css). */
+@media (max-width: 640px) {
+  .date-picker-body { flex-direction: column; }
+}
