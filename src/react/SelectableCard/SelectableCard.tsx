@@ -22,6 +22,15 @@ export interface SelectableCardProps {
   icon?: React.ReactNode;
   /** Above the title (L-96): e.g. <Pill tone="brand" size="sm">Recommended</Pill>. */
   badge?: React.ReactNode;
+  /** Where the badge sits (L-198): "top" above the title (default) · "trailing" at the
+      right edge, next to the mark. */
+  badgePosition?: 'top' | 'trailing';
+  /** Leading slot with no tile of its own (L-198): a Flag, a country tile, a logo, an
+      icon you style yourself. Top-aligned like the index and icon. */
+  lead?: React.ReactNode;
+  /** Media across the top of the card (L-198): an illustration or image, full width,
+      above the row. Steps and a footer go in children. Decorative: keep alt="" on images. */
+  media?: React.ReactNode;
   /** Rich content under the description, after a divider (L-96): a feature list, terms.
       The whole card is a <label>: no links or buttons inside — keep "Learn more" outside. */
   children?: React.ReactNode;
@@ -35,6 +44,12 @@ export interface SelectableCardProps {
   disabled?: boolean;
   /** Dense padding + smaller type. */
   size?: 'md' | 'sm';
+  /** Radio/checkbox mark position (L-462): "trailing" at the right (default) · "leading"
+      at the left, before the index/icon/lead. */
+  markPosition?: 'trailing' | 'leading';
+  /** Selected treatment (L-462): "tint" brand-tinted ground (default) · "border" the card
+      stays on the surface and only the border turns accent. */
+  selectedStyle?: 'tint' | 'border';
   /** Dark-surface treatment (hero, permanently-dark onboarding). */
   onInverse?: boolean;
   className?: string;
@@ -47,6 +62,9 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
   index,
   icon,
   badge,
+  badgePosition = 'top',
+  lead,
+  media,
   children,
   selected = false,
   onSelect,
@@ -55,6 +73,8 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
   multi = false,
   disabled = false,
   size = 'md',
+  markPosition = 'trailing',
+  selectedStyle = 'tint',
   onInverse = false,
   className,
   style,
@@ -64,10 +84,25 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
     size === 'sm' ? 'sel-card-sm' : '',
     multi ? 'sel-card-multi' : '',
     icon != null ? 'has-icon' : '',
+    media != null ? 'has-media' : '',
+    markPosition === 'leading' ? 'sel-card-mark-leading' : '',
+    selectedStyle === 'border' ? 'sel-card-select-border' : '',
     selected ? 'is-selected' : '',
     onInverse ? 'on-inverse' : '',
     className || '',
   ].filter(Boolean).join(' ');
+
+  const trailingBadge = badge != null && badgePosition === 'trailing';
+  // The form's own controls (L-20): the hidden input drives them through the same rules
+  // as Radio and Checkbox (input:checked ~ mark), so the mark is identical to a form's in
+  // every state and theme — whichever side it sits on (L-462).
+  const mark = multi ? (
+    <span className="check-box" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+    </span>
+  ) : (
+    <span className="radio-dot" aria-hidden="true" />
+  );
 
   return (
     <label className={cls} style={style} aria-disabled={disabled || undefined}>
@@ -79,24 +114,19 @@ export const SelectableCard: React.FC<SelectableCardProps> = ({
         disabled={disabled}
         onChange={(e) => onSelect?.(e.target.checked)}
       />
+      {media != null ? <span className="sel-card-media" aria-hidden="true">{media}</span> : null}
+      {markPosition === 'leading' ? mark : null}
       {index != null ? <span className="sel-card-index">{index}</span> : null}
       {icon != null ? <span className="sel-card-icon" aria-hidden="true">{icon}</span> : null}
+      {lead != null ? <span className="sel-card-lead">{lead}</span> : null}
       <span className="sel-card-body">
-        {badge != null ? <span className="sel-card-badge">{badge}</span> : null}
+        {badge != null && !trailingBadge ? <span className="sel-card-badge">{badge}</span> : null}
         <span className="sel-card-title">{title}</span>
         {desc != null ? <span className="sel-card-desc">{desc}</span> : null}
         {children != null ? <span className="sel-card-extra">{children}</span> : null}
       </span>
-      {/* The form's own controls (L-20): the hidden input above drives them
-          through the same rules as Radio and Checkbox, so the mark is
-          identical to a form's in every state and theme. */}
-      {multi ? (
-        <span className="check-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-        </span>
-      ) : (
-        <span className="radio-dot" aria-hidden="true" />
-      )}
+      {trailingBadge ? <span className="sel-card-badge is-trailing">{badge}</span> : null}
+      {markPosition === 'leading' ? null : mark}
     </label>
   );
 };

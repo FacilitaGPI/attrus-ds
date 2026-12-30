@@ -209,3 +209,39 @@
 /* TITLE-ONLY CARD (L-16) — with no description the title is one line, so the
    card centres it against the mark; with a description the mark stays on top. */
 .sel-card:not(:has(.sel-card-desc)) { align-items: center; }
+
+/* ---------- Trailing badge, lead, media (L-198) ----------
+   .sel-card-badge.is-trailing sits at the right edge, before the mark, top-aligned with
+   the title (centred on a title-only card, like the mark). .sel-card-lead is a bare
+   leading slot (Flag, country tile, logo) — no tile of its own, unlike .sel-card-icon.
+   .sel-card-media spans the full width above the row: the card wraps, the media takes
+   the first line and the usual row (mark · lead · body · badge · mark) the second. */
+.sel-card-badge.is-trailing { flex-shrink: 0; margin-bottom: 0; align-self: flex-start; }
+.sel-card:not(:has(.sel-card-desc)) > .sel-card-badge.is-trailing { align-self: center; }
+.sel-card-lead { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.sel-card-lead > img { display: block; }
+.sel-card.has-media { flex-wrap: wrap; }
+.sel-card-media {
+  flex: 0 0 100%;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-sm-md);
+  line-height: 0;
+}
+.sel-card-media > img, .sel-card-media > svg { display: block; width: 100%; height: auto; }
+
+/* ---------- Leading mark + border-only selection (L-462) ----------
+   .sel-card-mark-leading: the radio/checkbox is rendered first (left); nothing else moves.
+   .sel-card-select-border: the selected card stays on the surface and only the border
+   turns accent (1px border + 1px inset = a 2px line without shifting the content). The
+   mark already carries the state. On-inverse keeps its own selected treatment. */
+.sel-card.sel-card-select-border.is-selected:not(.on-inverse) {
+  background: var(--color-background-surface);
+  border-color: var(--color-border-accent);
+  box-shadow: inset 0 0 0 1px var(--color-border-accent);
+}
+.sel-card.sel-card-select-border.is-selected:not(.on-inverse) .sel-card-title { color: var(--color-foreground-default); }
+.sel-card.sel-card-select-border.is-selected:not(.on-inverse):focus-visible,
+.sel-card.sel-card-select-border.is-selected:not(.on-inverse):has(input:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--color-border-accent), var(--shadow-focus);
+}
