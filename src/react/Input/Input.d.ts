@@ -49,6 +49,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   readOnlyQuiet?: boolean;
   /** Quiet / ghost input — bottom hairline only (`.input.underline`). */
   underline?: boolean;
+  /** Native required + aria-required; with `label`, the `.req` mark (*) after it (L-441c). */
+  required?: boolean;
 }
 
 export declare const Input: React.FC<InputProps>;
@@ -73,6 +75,8 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
   onInverse?: boolean;
   /** Badge, icon or flag before the value (.select-lead). The native <select> takes no markup in its options, so the lead shows the chosen item; the option text stays the accessible name. */
   lead?: React.ReactNode;
+  /** Native required + aria-required; with `label`, the `.req` mark (*) after it (L-441c). */
+  required?: boolean;
 }
 export declare const Select: React.FC<SelectProps>;
 
@@ -130,6 +134,8 @@ export interface OtpProps {
   /** Error ring on every cell. */
   error?: boolean;
   disabled?: boolean;
+  /** md (default) = 40×48 cells. lg (L-430) = `.otp-lg`: bigger cells and gap, border-strong while empty; six cells fit in 310px. */
+  size?: 'md' | 'lg';
   'aria-label'?: string;
   className?: string;
   style?: React.CSSProperties;
@@ -180,6 +186,10 @@ export interface FileRowProps extends React.HTMLAttributes<HTMLLIElement> {
   trailing?: React.ReactNode;
   /** Error line under the sub line, in danger ink (e.g. "Over 10 MB"). */
   error?: React.ReactNode;
+  /** Actions at the end of the row (L-158) — `.file-actions` (e.g. ghost xs iconOnly Buttons). Replaces the built-in × (`onRemove` is ignored). */
+  actions?: React.ReactNode;
+  /** In-row confirmation (L-158) — `.file-confirm`, full-width danger strip: message first, button group last (right-aligned, wraps on narrow screens). */
+  confirm?: React.ReactNode;
 }
 /** Uploaded-file row. Without kind/tag, both come from the name's extension (PDF · XLSX · DOCX · images); without icon, a file glyph. */
 export declare const FileRow: React.FC<FileRowProps>;

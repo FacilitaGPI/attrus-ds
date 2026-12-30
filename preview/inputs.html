@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../src/themes/index.css">
 <script src="../theme-toggle.js"></script>
 <script src="../version.js"></script>
-<link rel="stylesheet" href="components/inputs.css?v=37131">
+<link rel="stylesheet" href="components/inputs.css?v=37133">
 <link rel="stylesheet" href="components/buttons.css?v=20">
 <link rel="stylesheet" href="components/tabs.css?v=6">
 <link rel="stylesheet" href="components/number-input.css?v=6">
@@ -340,7 +340,7 @@
 </div>
 
 <main class="doc">
-  <script type="application/json" id="ds-api">{"component":"Inputs & forms","import":"const { Input, Textarea, Select, Switch, Checkbox, Radio, DateTrigger, ChipsInput, Otp, FileDrop, FileRow, FileListBox, Slider } = ATTRUS","cssAnatomy":".field > label + control + .help","status":"stable","intent":"A field is a labelled question; the control is the shape of the answer. Choose by the data, not the look.","components":{"Input":"free text, one line","Textarea":"free text, many lines","Select":"one of ~2–7 fixed options","Radio":"one of 2–5, all worth showing","Checkbox":"on/off applied on submit, or a set","Switch":"on/off applied immediately","Slider":"a number where the range matters more than the digits","Otp":"a short fixed-length code","DateTrigger":"a date","ChipsInput":"a set of zero or more values","FileDrop":"file intake","FileRow":"one file with progress","FileListBox":"a list of files","Input (combo)":"a value qualified by a selector, or consumed by one action — before/after addons"},"sharedProps":["label","help","status","size","onInverse"],"statuses":["default","error","success","warning"],"sizes":["sm","md","lg"],"useInstead":{"Select with 40+ options":"Combobox","Switch inside a form that submits":"Checkbox","Input type=number for money":"Input with currency prefix","placeholder as the label":"the label prop","disabled to mean not-applicable":"remove the field or explain in help"},"antiPatterns":["hand-rolling a <label> around the control — breaks the htmlFor binding","error text in a sibling div — not announced","a red border with no message","colour alone for state","height overrides instead of size","placeholder carrying the format"],"constraints":["all thirteen are controlled — pass value and onChange","label and help are props, never surrounding markup","status drives border, help tone and aria-invalid together","size maps to --control-h-* shared with Button","onInverse is required on dark surfaces","an addon is a control; static text belongs in prefix/suffix — on the same side the addon wins"],"shipped":["label↔control id binding","status→border/help/aria","size scale","onInverse variant","affix and group layout","focus-visible ring","combo addons (before/after) on all three field shapes"],"mustImplement":["value/onChange","validation timing","error copy","submission","upload transport","masking and formatting"],"addonTypes":["select","button"],"groupShapes":["default","pill","underline"],"addonVariants":["primary","secondary","tertiary","ghost","danger","danger-outline","success"]}</script>
+  <script type="application/json" id="ds-api">{"component":"Inputs & forms","import":"const { Input, Textarea, Select, Switch, Checkbox, Radio, DateTrigger, ChipsInput, Otp, FileDrop, FileRow, FileListBox, Slider } = ATTRUS","cssAnatomy":".field > label + control + .help","status":"stable","intent":"A field is a labelled question; the control is the shape of the answer. Choose by the data, not the look.","components":{"Input":"free text, one line","Textarea":"free text, many lines","Select":"one of ~2–7 fixed options","Radio":"one of 2–5, all worth showing","Checkbox":"on/off applied on submit, or a set","Switch":"on/off applied immediately","Slider":"a number where the range matters more than the digits","Otp":"a short fixed-length code","DateTrigger":"a date","ChipsInput":"a set of zero or more values","FileDrop":"file intake","FileRow":"one file with progress","FileListBox":"a list of files","Input (combo)":"a value qualified by a selector, or consumed by one action — before/after addons"},"sharedProps":["label","help","status","size","onInverse","required (L-441c: .req mark + aria-required on Input, Select, Textarea)"],"statuses":["default","error","success","warning"],"sizes":["sm","md","lg"],"useInstead":{"Select with 40+ options":"Combobox","Switch inside a form that submits":"Checkbox","Input type=number for money":"Input with currency prefix","placeholder as the label":"the label prop","disabled to mean not-applicable":"remove the field or explain in help"},"antiPatterns":["hand-rolling a <label> around the control — breaks the htmlFor binding","error text in a sibling div — not announced","a red border with no message","colour alone for state","height overrides instead of size","placeholder carrying the format"],"constraints":["all thirteen are controlled — pass value and onChange","label and help are props, never surrounding markup","status drives border, help tone and aria-invalid together","size maps to --control-h-* shared with Button","onInverse is required on dark surfaces","an addon is a control; static text belongs in prefix/suffix — on the same side the addon wins"],"shipped":["label↔control id binding","status→border/help/aria","size scale","onInverse variant","affix and group layout","focus-visible ring","combo addons (before/after) on all three field shapes"],"mustImplement":["value/onChange","validation timing","error copy","submission","upload transport","masking and formatting"],"addonTypes":["select","button"],"groupShapes":["default","pill","underline"],"addonVariants":["primary","secondary","tertiary","ghost","danger","danger-outline","success"]}</script>
 
   <a class="doc-back" href="index.html"><i data-lucide="arrow-left"></i>Design system</a>
 
@@ -1005,6 +1005,22 @@
           </div>
         </div>
       </div>
+      <!-- L-430 — size="lg" (.otp-lg): the code is the screen's action -->
+      <div class="demo-card-canvas" id="otp-lg" style="border-top: 1px solid var(--color-border-subtle);">
+        <div class="stack">
+          <span class="lbl" style="font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); color: var(--color-foreground-muted); text-transform: uppercase; letter-spacing: var(--ls-caps);">Large · empty</span>
+          <div class="otp otp-lg">
+            <input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" />
+          </div>
+        </div>
+        <div class="stack">
+          <span class="lbl" style="font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); color: var(--color-foreground-muted); text-transform: uppercase; letter-spacing: var(--ls-caps);">Large · in progress</span>
+          <div class="otp otp-lg">
+            <input maxlength="1" value="4" class="is-filled" /><input maxlength="1" value="7" class="is-filled" /><input maxlength="1" style="border-color: var(--color-border-focus); box-shadow: var(--shadow-focus);" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" />
+          </div>
+        </div>
+        <p class="body" style="font-size: var(--fs-sm); color: var(--color-foreground-muted); max-width: 320px;"><code>&lt;Otp size="lg" /&gt;</code> — 52×60 cells, 10px gap, strong border while empty. Under 480px: 44×56, 8px gap, six cells in 304px.</p>
+      </div>
     </article>
 
     <!-- ─────────── 12. File dropzone ─────────── -->
@@ -1030,6 +1046,23 @@
               <i data-lucide="upload-cloud" style="color: var(--color-foreground-accent);"></i>
               <span class="ttl" style="color: var(--color-foreground-accent);">Release to upload</span>
               <span class="sub">3 files queued</span>
+            </div>
+          </div>
+        </div>
+        <!-- L-157 — disabled: aria-disabled="true" (FileDrop disabled), also compact -->
+        <div class="grid-2" id="file-drop-disabled">
+          <div class="state-cell"><span class="lbl">Disabled</span>
+            <div class="file-drop" role="button" aria-disabled="true">
+              <i data-lucide="upload-cloud"></i>
+              <span class="ttl">Drop files here</span>
+              <span class="sub">or <span class="anchor">browse from computer</span> · PDF, JPG, PNG up to 10 MB</span>
+            </div>
+          </div>
+          <div class="state-cell"><span class="lbl">Compact · disabled</span>
+            <div class="file-drop is-compact" role="button" aria-disabled="true">
+              <i data-lucide="upload-cloud"></i>
+              <span class="ttl">Add more files</span>
+              <span class="sub">or <span class="anchor">browse files</span></span>
             </div>
           </div>
         </div>
@@ -1076,6 +1109,47 @@
                 </div>
                 <span class="file-status err"><i data-lucide="alert-circle" style="width:11px;height:11px;"></i>Retry</span>
                 <button type="button" class="file-remove" aria-label="Remove file"><i data-lucide="trash-2"></i></button>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- L-158 — FileRow actions (download, delete) and the in-row confirmation -->
+        <div class="state-cell" style="width:100%;" id="file-row-actions"><span class="lbl">Actions · confirm (FileRow actions / confirm)</span>
+          <div class="file-list">
+            <ul class="file-rows">
+              <li class="file-row">
+                <span class="file-icon" data-kind="pdf">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                  <span class="file-icon-tag">PDF</span>
+                </span>
+                <div class="file-meta">
+                  <span class="file-name">invoice-0042.pdf</span>
+                  <span class="file-sub">320 KB · sent Dec 2</span>
+                </div>
+                <span></span>
+                <span class="file-actions">
+                  <button type="button" class="btn btn-ghost btn-xs btn-icon" aria-label="Download invoice-0042.pdf"><i data-lucide="download"></i></button>
+                  <button type="button" class="btn btn-ghost btn-xs btn-icon" aria-label="Delete invoice-0042.pdf"><i data-lucide="trash-2"></i></button>
+                </span>
+              </li>
+              <li class="file-row">
+                <span class="file-icon" data-kind="img">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  <span class="file-icon-tag">PNG</span>
+                </span>
+                <div class="file-meta">
+                  <span class="file-name">photo.png</span>
+                  <span class="file-sub">1.1 MB · sent Dec 2</span>
+                </div>
+                <span></span>
+                <span class="file-actions">
+                  <button type="button" class="btn btn-ghost btn-xs btn-icon" aria-label="Download photo.png"><i data-lucide="download"></i></button>
+                  <button type="button" class="btn btn-ghost btn-xs btn-icon" aria-label="Delete photo.png"><i data-lucide="trash-2"></i></button>
+                </span>
+                <div class="file-confirm" role="group">
+                  <span>Delete photo.png?</span>
+                  <span><button type="button" class="btn btn-secondary btn-xs">Cancel</button><button type="button" class="btn btn-danger btn-xs">Delete</button></span>
+                </div>
               </li>
             </ul>
           </div>
@@ -1489,7 +1563,7 @@
           <div class="state-cell" style="max-width: 320px;">
             <span class="lbl">With helper</span>
             <div class="field">
-              <label for="f-1">Tax ID <span style="color: var(--color-feedback-danger-foreground);">*</span></label>
+              <label for="f-1">Tax ID <span class="req" aria-hidden="true">*</span></label>
               <input class="input" id="f-1" placeholder="00.000.000/0001-00" />
               <span class="help">Format: 14 digits, dots and slash optional.</span>
             </div>
@@ -1497,7 +1571,7 @@
           <div class="state-cell" style="max-width: 320px;">
             <span class="lbl">With error</span>
             <div class="field">
-              <label for="f-2">Tax ID <span style="color: var(--color-feedback-danger-foreground);">*</span></label>
+              <label for="f-2">Tax ID <span class="req" aria-hidden="true">*</span></label>
               <input class="input is-error" id="f-2" value="00.000" aria-describedby="f-2-err" />
               <span class="help err" id="f-2-err"><i data-lucide="alert-circle" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;"></i>Must be exactly 14 digits.</span>
             </div>
@@ -1505,10 +1579,31 @@
           <div class="state-cell" style="max-width: 320px;">
             <span class="lbl">With success</span>
             <div class="field">
-              <label for="f-3">Tax ID <span style="color: var(--color-feedback-danger-foreground);">*</span></label>
+              <label for="f-3">Tax ID <span class="req" aria-hidden="true">*</span></label>
               <input class="input is-success" id="f-3" value="12.345.678/0001-90" />
               <span class="help" style="color: var(--color-feedback-success-foreground);"><i data-lucide="check-circle-2" style="width:12px;height:12px;vertical-align:-2px;margin-right:4px;"></i>Valid CNPJ.</span>
             </div>
+          </div>
+        </div>
+        <!-- L-441c — required on Input and Select: the same .req as Combobox + aria-required -->
+        <div class="grid-3">
+          <div class="state-cell" style="max-width: 320px;">
+            <span class="lbl">Input required</span>
+            <div class="field">
+              <label for="f-req-1">CPF<span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-req-1" required aria-required="true" placeholder="000.000.000-00" />
+            </div>
+          </div>
+          <div class="state-cell" style="max-width: 320px;">
+            <span class="lbl">Select required</span>
+            <div class="field">
+              <label for="f-req-2">Country<span class="req" aria-hidden="true">*</span></label>
+              <div class="select"><select class="input" id="f-req-2" required aria-required="true"><option>Brazil</option><option>United States</option></select><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+            </div>
+          </div>
+          <div class="state-cell" style="max-width: 320px;">
+            <span class="lbl">React</span>
+            <p class="body" style="font-size: var(--fs-sm); color: var(--color-foreground-muted);"><code>&lt;Input label="CPF" required /&gt;</code> and <code>&lt;Select label="Country" required&gt;</code> render the <code>.req</code> mark after the label, keep the native <code>required</code> and add <code>aria-required</code> (L-441c). Do not type the asterisk into the label text.</p>
           </div>
         </div>
       </div>

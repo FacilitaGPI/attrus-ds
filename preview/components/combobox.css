@@ -401,5 +401,8 @@
 /* FIELD + VALUE ICON (L-130) — label / help come from .field (inputs.css). The leading slot
    takes a 16px Flag without shrinking it (Lucide icons stay at --icon-sm). */
 .combobox-field > .combobox { width: 100%; }
+/* L-440 — as a form field (label/help) the trigger reads at --fs-md, like Input and Select
+   beside it. The filter-bar size (.combobox-sm) keeps --fs-sm; chips stay --fs-sm. */
+.combobox-field > .combobox:not(.combobox-sm) .combobox-trigger { font-size: var(--fs-md); }
 .combobox-trigger-icon > img { display: block; width: 16px; height: 16px; }
 .combobox-trigger-icon:has(> img) { width: 16px; height: 16px; }

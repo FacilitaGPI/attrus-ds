@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../src/themes/index.css">
 <script src="../theme-toggle.js"></script>
 <script src="../version.js"></script>
-<link rel="stylesheet" href="components/combobox.css?v=17">
+<link rel="stylesheet" href="components/combobox.css?v=18">
 <link rel="stylesheet" href="components/smart-search.css?v=15">
 <link rel="stylesheet" href="components/demo-card.css?v=5">
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -135,7 +135,7 @@
     </div>
     <a class="api-ai-link" href="for-ai.html"><i data-lucide="bot"></i>Guia de precedência para IA</a>
   </section>
-  <script type="application/json" id="ds-api">{"component":"Combobox","import":"const { Combobox } = ATTRUS","class":".combobox","status":"ready","prefer":"Select/typeahead. O popover portala para o body (escapa de overflow); use static apenas em docs/galerias.","variants":["default","error","multiple","searchable","defaultOpen","disabled","static","iconOnly","required","valueIcon"],"props":[{"name":"options","type":"ComboOption[]","required":true},{"name":"value","type":"string | string[] | null","required":false},{"name":"multiple","type":"boolean","required":false},{"name":"maxChips","type":"number","required":false},{"name":"selectedLabel","type":"(n: number) => React.ReactNode","required":false},{"name":"clearLabel","type":"string","required":false},{"name":"removeLabel","type":"(optionText: string) => string","required":false},{"name":"placeholder","type":"string","required":false},{"name":"searchable","type":"boolean","required":false},{"name":"searchPlaceholder","type":"string","required":false},{"name":"icon","type":"React.ReactNode","required":false},{"name":"status","type":"ComboboxStatus","required":false},{"name":"filters","type":"React.ReactNode","required":false},{"name":"meta","type":"React.ReactNode","required":false},{"name":"footMeta","type":"React.ReactNode","required":false},{"name":"defaultOpen","type":"boolean","required":false},{"name":"footer","type":"React.ReactNode","required":false},{"name":"onFooterClick","type":"() => void","required":false},{"name":"emptyTitle","type":"React.ReactNode","required":false},{"name":"emptySub","type":"React.ReactNode","required":false},{"name":"disabled","type":"boolean","required":false},{"name":"static","type":"boolean","required":false},{"name":"align","type":"'start' | 'end'","required":false},{"name":"size","type":"'sm' | 'md'","required":false},{"name":"iconOnly","type":"boolean","required":false},{"name":"className","type":"string","required":false},{"name":"style","type":"React.CSSProperties","required":false},{"name":"label","type":"React.ReactNode","required":false},{"name":"help","type":"React.ReactNode","required":false},{"name":"required","type":"boolean","required":false},{"name":"valueIcon","type":"boolean","required":false},{"name":"aria-label","type":"string","required":false}]}</script>
+  <script type="application/json" id="ds-api">{"component":"Combobox","import":"const { Combobox } = ATTRUS","class":".combobox","status":"ready","prefer":"Select/typeahead. O popover portala para o body (escapa de overflow); use static apenas em docs/galerias.","variants":["default","error","multiple","searchable","defaultOpen","disabled","static","iconOnly","required","valueIcon"],"props":[{"name":"options","type":"ComboOption[]","required":true},{"name":"value","type":"string | null (single) · string[] | null (multiple)","required":false},{"name":"onChange","type":"(value: string) => void (single) · (value: string[]) => void (multiple)","required":false,"note":"L-201 — ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps, discriminated by multiple"},{"name":"multiple","type":"true (discriminant; omit or false for single)","required":false},{"name":"maxChips","type":"number","required":false},{"name":"selectedLabel","type":"(n: number) => React.ReactNode","required":false},{"name":"clearLabel","type":"string","required":false},{"name":"removeLabel","type":"(optionText: string) => string","required":false},{"name":"placeholder","type":"string","required":false},{"name":"searchable","type":"boolean","required":false},{"name":"searchPlaceholder","type":"string","required":false},{"name":"icon","type":"React.ReactNode","required":false},{"name":"status","type":"ComboboxStatus","required":false},{"name":"filters","type":"React.ReactNode","required":false},{"name":"meta","type":"React.ReactNode","required":false},{"name":"footMeta","type":"React.ReactNode","required":false},{"name":"defaultOpen","type":"boolean","required":false},{"name":"footer","type":"React.ReactNode","required":false},{"name":"onFooterClick","type":"() => void","required":false},{"name":"emptyTitle","type":"React.ReactNode","required":false},{"name":"emptySub","type":"React.ReactNode","required":false},{"name":"disabled","type":"boolean","required":false},{"name":"static","type":"boolean","required":false},{"name":"align","type":"'start' | 'end'","required":false},{"name":"size","type":"'sm' | 'md'","required":false},{"name":"iconOnly","type":"boolean","required":false},{"name":"className","type":"string","required":false,"note":"L-442c — on the .field when label/help is set, else on .combobox"},{"name":"style","type":"React.CSSProperties","required":false,"note":"same target as className"},{"name":"label","type":"React.ReactNode","required":false},{"name":"help","type":"React.ReactNode","required":false},{"name":"required","type":"boolean","required":false},{"name":"valueIcon","type":"boolean","required":false},{"name":"aria-label","type":"string","required":false}]}</script>
   <!-- @api-panel:END -->
 
   <section class="api" aria-label="API summary">
@@ -435,6 +435,36 @@
               <span class="combobox-value"><span class="combobox-placeholder">Required</span></span>
               <i data-lucide="chevron-down" class="combobox-chevron"></i>
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L-440 · L-442c · L-201 -->
+    <div class="listing-card" id="as-field">
+      <div class="listing-head">
+        <h3>As a form field — label, full row, typed onChange</h3>
+        <p>With <code>label</code> the trigger text is <code>--fs-md</code>, the same as the <code>Input</code> beside it (L-440); <code>size="sm"</code> keeps the filter-bar <code>--fs-sm</code>. <code>className</code> and <code>style</code> go on the <code>.field</code>, so <code>grid-column: 1 / -1</code> makes the whole field span the row (L-442c). Single-select <code>onChange</code> receives a <code>string</code>; with <code>multiple</code> it receives a <code>string[]</code> (L-201).</p>
+      </div>
+      <div class="listing-canvas">
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); max-width: 560px;">
+          <div class="field">
+            <label for="cb-street">Street</label>
+            <input id="cb-street" class="input" value="1 Market St">
+          </div>
+          <div class="field">
+            <label for="cb-zip">ZIP code</label>
+            <input id="cb-zip" class="input" value="94105">
+          </div>
+          <div class="field combobox-field" style="grid-column: 1 / -1;">
+            <label>City<span class="req" aria-hidden="true">*</span></label>
+            <div class="combobox">
+              <button class="combobox-trigger" type="button">
+                <span class="combobox-value">San Francisco</span>
+                <i data-lucide="chevron-down" class="combobox-chevron"></i>
+              </button>
+            </div>
+            <div class="help">&lt;Combobox label="City" required className="span-row" … /&gt; — the class lands on this .field</div>
           </div>
         </div>
       </div>

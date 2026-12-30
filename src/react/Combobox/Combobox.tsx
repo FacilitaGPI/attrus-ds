@@ -27,16 +27,8 @@ export interface ComboOption {
 
 export type ComboboxStatus = 'default' | 'error';
 
-export interface ComboboxProps {
+export interface ComboboxBaseProps {
   options: ComboOption[];
-  /** Selected value. With `multiple`, an array of values. */
-  value?: string | string[] | null;
-  /** Single: the chosen value. With `multiple`: the whole new array of values. */
-  onChange?(value: string | string[]): void;
-  /** Several values (L-120): checkbox per option, the list stays open after a pick, the
-      picks show as removable chips in the trigger. Backspace with an empty search removes
-      the last one. `value` and `onChange` work with string[]. */
-  multiple?: boolean;
   /** multiple: above this many picks the trigger shows selectedLabel(n) instead of chips. */
   maxChips?: number;
   /** multiple: "N selected" text (trigger summary and list footer). Default n + " selected". */
@@ -84,9 +76,13 @@ export interface ComboboxProps {
       the DOM as sr-only, so the trigger is still announced by value. The list
       keeps icon + text. Give every option an `icon`. */
   iconOnly?: boolean;
+  /** Without `label`/`help`: on the `.combobox` wrapper. With them (L-442c): on the
+      `.field` that wraps label + control + help, like Input, so a grid class such as
+      `grid-column: 1 / -1` sizes the whole field. The portaled popover keeps both. */
   className?: string;
   style?: React.CSSProperties;
-  /** Field label (L-130): wraps the control in .field; the trigger is named by label + value. */
+  /** Field label (L-130): wraps the control in .field; the trigger is named by label + value.
+      As a form field the trigger text is --fs-md, like Input and Select (L-440); size="sm" keeps --fs-sm. */
   label?: React.ReactNode;
   /** Helper line under the control; error tone with status="error", tied to the trigger (aria-describedby). */
   help?: React.ReactNode;
@@ -96,6 +92,36 @@ export interface ComboboxProps {
   valueIcon?: boolean;
   'aria-label'?: string;
 }
+
+/** Single value (default). `onChange` receives the chosen value as a string (L-201). */
+export interface ComboboxSingleProps extends ComboboxBaseProps {
+  multiple?: false;
+  /** Selected value. */
+  value?: string | null;
+  /** The chosen value. */
+  onChange?(value: string): void;
+}
+
+/** Several values (L-120): checkbox per option, the list stays open after a pick, the
+    picks show as removable chips in the trigger. Backspace with an empty search removes
+    the last one. `value` and `onChange` work with string[] (L-201). */
+export interface ComboboxMultipleProps extends ComboboxBaseProps {
+  multiple: true;
+  /** Selected values. */
+  value?: string[] | null;
+  /** The whole new array of values. */
+  onChange?(value: string[]): void;
+}
+
+/** Discriminated by `multiple` (L-201): single-select handlers get a string, multi-select a string[]. */
+export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
+
+/* Implementation view of the props — both modes at once. */
+type ComboboxImplProps = ComboboxBaseProps & {
+  multiple?: boolean;
+  value?: string | string[] | null;
+  onChange?(value: string | string[]): void;
+};
 
 const Chevron: React.FC = () => (
   <svg className="combobox-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -124,7 +150,8 @@ function normalizeSearchText(s: string): string {
     .replace(/[^a-z0-9]/g, '');
 }
 
-export const Combobox: React.FC<ComboboxProps> = ({
+export const Combobox: React.FC<ComboboxProps> = (props) => {
+  const {
   options,
   value = null,
   onChange,
@@ -159,7 +186,7 @@ export const Combobox: React.FC<ComboboxProps> = ({
   className,
   style,
   ...rest
-}) => {
+  } = props as ComboboxImplProps;
   const [open, setOpen] = React.useState(defaultOpen);
   const uid = React.useId();
   const labelId = uid + '-l', valueId = uid + '-v', helpId = uid + '-h';
@@ -345,11 +372,13 @@ export const Combobox: React.FC<ComboboxProps> = ({
     </React.Fragment>
   );
 
+  // L-442c: as a form field (label/help), className + style size the .field, like Input.
+  const asField = label != null || help != null;
   const tree = (
     <div
       ref={wrapRef}
-      className={['combobox', open ? 'is-open' : '', status === 'error' ? 'is-invalid' : '', disabled ? 'is-disabled' : '', size === 'sm' ? 'combobox-sm' : '', iconOnly ? 'is-icon-only' : '', className || ''].filter(Boolean).join(' ')}
-      style={style}
+      className={['combobox', open ? 'is-open' : '', status === 'error' ? 'is-invalid' : '', disabled ? 'is-disabled' : '', size === 'sm' ? 'combobox-sm' : '', iconOnly ? 'is-icon-only' : '', asField ? '' : className || ''].filter(Boolean).join(' ')}
+      style={asField ? undefined : style}
       onKeyDown={onWrapKeyDown}
     >
       {multiple ? (
@@ -420,8 +449,8 @@ export const Combobox: React.FC<ComboboxProps> = ({
 
   // Portal the popover to <body> (fixed coords) so it escapes any overflow /
   // stacking ancestor. Static (gallery/doc) keeps it inline under the trigger.
-  const field = label != null || help != null ? (
-    <div className="field combobox-field">
+  const field = asField ? (
+    <div className={['field', 'combobox-field', className || ''].filter(Boolean).join(' ')} style={style}>
       {label != null ? <label id={labelId} onClick={() => { const b = wrapRef.current && wrapRef.current.querySelector<HTMLButtonElement>('button'); b && b.focus(); }}>{label}{required ? <span className="req" aria-hidden="true">*</span> : null}</label> : null}
       {tree}
       {help != null ? <div id={helpId} className={['help', status === 'error' ? 'is-error' : ''].filter(Boolean).join(' ')}>{help}</div> : null}
