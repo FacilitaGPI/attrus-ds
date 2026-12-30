@@ -7,7 +7,6 @@
 <title>Account details · ATTRUS Design System</title>
 <link rel="stylesheet" href="../src/index.css">
 <link rel="stylesheet" href="../src/themes/index.css">
-<link rel="stylesheet" href="components/tokens-doc.css?v=3">
 <link rel="stylesheet" href="components/demo-card.css?v=5">
 <script src="../theme-toggle.js"></script>
 <script src="../version.js"></script>
@@ -120,7 +119,7 @@
   <!-- L-459 · cartão de conta = Card tone + CardBand (L-183, PR #70) + AccountDetails -->
   <section class="doc-section" id="l459-card">
     <h2><span class="num">02</span>Cartão de conta</h2>
-    <p class="lead">Composição, sem componente próprio: <code>&lt;Card tone="live"&gt;</code> com <code>&lt;CardBand lead title meta actions&gt;</code> (saldo como segunda linha) e o <code>AccountDetails</code> no <code>CardBody</code>. A faixa vem da L-183; até ela entrar, a faixa aparece sem cor nesta página.</p>
+    <p class="lead">Composição, sem componente próprio: <code>&lt;Card tone="live"&gt;</code> com <code>&lt;CardBand lead title meta actions&gt;</code> (saldo como segunda linha) e o <code>AccountDetails</code> no <code>CardBody</code>. A faixa vem da L-183 (PR #70); até ela entrar na main, a faixa aparece sem cor nesta página.</p>
   <div class="spec">
     <div class="spec-head"><div><h3>Conta ativa</h3><p>Faixa navy; botões secundários com <code>onInverse</code>.</p></div><span class="spec-tag">tone-live</span></div>
     <div class="spec-canvas"><div class="card tone-live">
@@ -183,6 +182,22 @@
     <a href="index.html">← Back to catalog</a>
   </footer>
 </main>
-<script>lucide.createIcons();</script>
+<script>lucide.createIcons();
+/* L-459 · copy feedback, as AccountDetails does it: ✓ for 1.6s and "Copied" announced. */
+document.querySelectorAll('.account-detail-copy, .account-details-all').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var root = btn.closest('.account-details'), status = root.querySelector('[role="status"]');
+    var icon = btn.querySelector('svg');
+    var done = document.createElement('i'); done.setAttribute('data-lucide', 'check');
+    btn.replaceChild(done, icon); lucide.createIcons();
+    if (btn.classList.contains('account-detail-copy')) btn.classList.add('is-copied');
+    status.textContent = 'Copied';
+    setTimeout(function () {
+      var cur = btn.querySelector('svg'), back = document.createElement('i'); back.setAttribute('data-lucide', 'copy');
+      btn.replaceChild(back, cur); lucide.createIcons(); btn.classList.remove('is-copied'); status.textContent = '';
+    }, 1600);
+  });
+});
+</script>
 </body>
 </html>
