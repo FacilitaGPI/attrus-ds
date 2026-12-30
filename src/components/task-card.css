@@ -1,0 +1,75 @@
+/* TASK CARD (L-186) — one task in progress as a single strip: a lead (ProgressRing), the title
+   with its status and meta, one line of text, a mini bar with a segment per step, the actions
+   at the top right and, optionally, a panel with the full steps that slides open.
+   Ported from the App V3 ApplicationProgressCard (US Checking, "For you").
+   Tone = a stripe on the left: (neutral) · is-info (with ATTRUS / someone else) ·
+   is-warning (waits on the client) · is-success · is-danger.
+   Step segments (.task-card-seg[data-state]): done · current · todo · client (waits on the
+   client) · waiting (waits on someone else, dashed). */
+.card.task-card { position: relative; padding: 0; overflow: hidden; }
+.task-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--task-card-tone, transparent);
+}
+.task-card.is-info    { --task-card-tone: var(--color-feedback-info-foreground-muted); }
+.task-card.is-warning { --task-card-tone: var(--color-feedback-warning-foreground-muted); border-color: var(--color-feedback-warning-border); }
+.task-card.is-success { --task-card-tone: var(--color-feedback-success-foreground-muted); }
+.task-card.is-danger  { --task-card-tone: var(--color-feedback-danger-foreground-muted); border-color: var(--color-feedback-danger-border); }
+
+.task-card-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4-5) var(--space-5) var(--space-4-5) var(--space-5);
+}
+.task-card-lead { display: inline-flex; flex: none; }
+.task-card-text { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.task-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2-5) var(--space-3-5); }
+.task-card-title { margin: 0; font-size: var(--fs-lg); font-weight: var(--w-bold); line-height: var(--lh-tight); color: var(--color-foreground-default); }
+.task-card-meta { font-size: var(--fs-sm); color: var(--color-foreground-muted); }
+.task-card-desc { margin: 0; font-size: var(--fs-sm); line-height: var(--lh-normal); color: var(--color-foreground-secondary); }
+
+/* Mini bar: a segment per step, the step you are on written under it. */
+.task-card-progress { display: flex; flex: none; flex-direction: column; gap: var(--space-2-5); width: 220px; }
+.task-card-segs { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: var(--space-2); }
+.task-card-seg { height: 6px; border-radius: var(--radius-pill); background: var(--color-border-default); }
+.task-card-seg[data-state="done"]    { background: var(--color-feedback-success-foreground); }
+.task-card-seg[data-state="current"] { background: var(--color-foreground-brand); }
+.task-card-seg[data-state="client"]  { background: var(--color-feedback-warning-foreground); }
+.task-card-seg[data-state="waiting"] { background: repeating-linear-gradient(90deg, var(--color-foreground-muted) 0 6px, transparent 6px 10px); }
+.task-card-progress-label { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); color: var(--color-foreground-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.task-card-actions { display: flex; flex: none; align-items: center; gap: var(--space-2-5); }
+.task-card-chevron { transition: transform var(--duration-slow) var(--ease-standard); }
+.task-card-toggle[aria-expanded="true"] .task-card-chevron { transform: rotate(180deg); }
+
+/* The steps panel slides open: grid rows 0fr → 1fr; `inert` keeps the closed panel out of the
+   tab order and the accessibility tree. */
+.task-card-reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--duration-slow) var(--ease-standard); }
+.task-card-reveal[data-open="true"] { grid-template-rows: 1fr; }
+.task-card-reveal-inner { min-height: 0; overflow: hidden; }
+.task-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6) var(--space-4-5);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  background: var(--color-background-subtle);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+}
+.task-card-reveal[data-open="true"] .task-card-body { opacity: 1; transform: none; transition-delay: var(--stagger-base); }
+
+@media (max-width: 760px) {
+  .task-card-row { flex-wrap: wrap; }
+  .task-card-text { flex-basis: calc(100% - 52px - var(--space-5)); }
+  .task-card-progress { order: 3; width: 100%; }
+  .task-card-actions { order: 4; width: 100%; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .task-card-reveal, .task-card-body, .task-card-chevron { transition: none; }
+}

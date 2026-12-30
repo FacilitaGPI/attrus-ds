@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Task card" subtitle="A task in progress — progress ring, status, steps bar and the one action" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task card and progress ring · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 960px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-7); padding: var(--space-6); }
+  .demo-row figure { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); margin: 0; }
+  .demo-row figcaption { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--color-foreground-muted); }
+  .stack { display: flex; flex-direction: column; gap: var(--space-5); }
+  .rings-navy { padding: var(--space-6); border-radius: var(--shape-container); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"TaskCard","import":"import { TaskCard, ProgressRing } from \"@attrus-ds/core/react\"","cssClass":".task-card","status":"beta","intent":"One task in progress as a strip: ring, title with status, one line, a bar per step, the action, and the full steps that slide open.","variants":["is-info","is-warning","is-success","is-danger"],"props":[{"name":"title","type":"ReactNode","required":true},{"name":"headingLevel","type":"2 | 3 | 4","default":"3"},{"name":"tone","type":"'neutral' | 'info' | 'warning' | 'success' | 'danger'","default":"'neutral'"},{"name":"lead","type":"ReactNode","note":"usually a ProgressRing"},{"name":"status","type":"ReactNode","note":"a Pill"},{"name":"meta","type":"ReactNode"},{"name":"description","type":"ReactNode"},{"name":"steps","type":"TaskCardStep[]","note":"state: done · current · todo · client · waiting"},{"name":"actions","type":"ReactNode"},{"name":"children","type":"ReactNode","note":"panel with the full steps"},{"name":"defaultOpen","type":"boolean","default":"false"},{"name":"open","type":"boolean"},{"name":"onOpenChange","type":"(open: boolean) => void"},{"name":"labels","type":"Partial<TaskCardLabels>"}],"related":[{"component":"ProgressRing","cssClass":".progress-ring","props":[{"name":"value","type":"number","default":"0"},{"name":"max","type":"number","default":"100"},{"name":"tone","type":"'brand' | 'warning' | 'success' | 'pending'","default":"'brand'"},{"name":"size","type":"'sm' | 'md'","default":"'md'"},{"name":"children","type":"ReactNode"},{"name":"label","type":"string","note":"with it the ring is a progressbar; without it, aria-hidden"},{"name":"valueText","type":"string"}]}],"useWhen":["A multi-step task the person follows over days: an account opening, an onboarding, a request for information"],"useInstead":[{"when":"A list of tasks","use":"TaskList"},{"when":"The steps of a form being filled now","use":"Stepper / Wizard"}],"antiPatterns":["Whose turn it is by colour only — say it in the status pill and the line","More than one primary action"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Task card and progress ring</h1>
+  <p>One task in progress as a single strip: a ring with how far it is, the title with whose move it is, one status line, a bar with a segment per step, the one action and, under the chevron, the full steps. The left stripe carries the tone: warning when the task waits on the client, info while ATTRUS or the bank works. From the US checking application card of the App V3.</p>
+
+  <!-- L-186 -->
+  <h2>Progress ring</h2>
+  <section class="card" id="ring-tones" style="padding: 0">
+    <div class="demo-row">
+      <figure>
+        <span class="progress-ring is-empty" style="--progress-ring-value: 0" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">0/4</span></span>
+        <figcaption>empty</figcaption>
+      </figure>
+      <figure>
+        <span class="progress-ring" style="--progress-ring-value: 50" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">2/4</span></span>
+        <figcaption>brand</figcaption>
+      </figure>
+      <figure>
+        <span class="progress-ring is-warning" style="--progress-ring-value: 33.3" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">1/3</span></span>
+        <figcaption>is-warning</figcaption>
+      </figure>
+      <figure>
+        <span class="progress-ring is-success" style="--progress-ring-value: 100" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">4/4</span></span>
+        <figcaption>is-success</figcaption>
+      </figure>
+      <figure>
+        <span class="progress-ring is-pending" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text"><i data-lucide="hourglass"></i></span></span>
+        <figcaption>is-pending</figcaption>
+      </figure>
+      <figure>
+        <span class="progress-ring is-sm" style="--progress-ring-value: 72" role="progressbar" aria-label="Profile complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text" aria-hidden="true">72%</span></span>
+        <figcaption>is-sm · progressbar</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- L-186 -->
+  <h2>Task card · states</h2>
+  <div class="stack" id="task-states">
+    <article class="card task-card is-info">
+      <div class="task-card-row">
+        <div class="task-card-lead"><span class="progress-ring" style="--progress-ring-value: 50" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">2/4</span></span></div>
+        <div class="task-card-text">
+          <div class="task-card-head"><h3 class="task-card-title">Finish your US checking application</h3><span class="pill info sm"><span class="dot"></span>Draft</span><span class="task-card-meta">APP-4F21</span></div>
+          <p class="task-card-desc">Next: Owners and control.</p>
+        </div>
+        <div class="task-card-progress" role="img" aria-label="Step 3 of 5: Owners and control">
+          <span class="task-card-segs"><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="current"></span><span class="task-card-seg"></span><span class="task-card-seg"></span></span>
+          <span class="task-card-progress-label" aria-hidden="true">Owners and control</span>
+        </div>
+        <div class="task-card-actions">
+          <button type="button" class="btn btn-primary btn-sm">Continue <i data-lucide="arrow-right"></i></button>
+          <button type="button" class="btn btn-ghost btn-sm btn-icon task-card-toggle" aria-expanded="false" aria-controls="tc1-steps" aria-label="Show steps"><svg class="task-card-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="task-card-reveal" id="tc1-steps" data-open="false" inert>
+        <div class="task-card-reveal-inner"><div class="task-card-body">
+          <ol class="task-list" aria-label="Application steps">
+            <li class="task-list-item"><div class="task-row no-trailing"><span class="task-row-mark is-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only">completed</span></span><span class="task-row-text"><span class="task-row-title">Company</span><span class="task-row-desc">Done</span></span></div></li>
+            <li class="task-list-item"><div class="task-row no-trailing"><span class="task-row-mark is-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="sr-only">completed</span></span><span class="task-row-text"><span class="task-row-title">Address</span><span class="task-row-desc">Done</span></span></div></li>
+            <li class="task-list-item" aria-current="step"><div class="task-row is-warn no-trailing"><span class="task-row-mark is-current" aria-hidden="true"></span><span class="task-row-text"><span class="task-row-title">Owners and control</span><span class="task-row-desc">You are here</span></span></div></li>
+            <li class="task-list-item"><div class="task-row no-trailing"><span class="task-row-mark is-todo" aria-hidden="true"></span><span class="task-row-text"><span class="task-row-title">Documents</span><span class="task-row-desc">Next</span></span></div></li>
+            <li class="task-list-item"><div class="task-row no-trailing"><span class="task-row-mark is-todo" aria-hidden="true"></span><span class="task-row-text"><span class="task-row-title">Bank review</span><span class="task-row-desc">1–5 business days</span></span></div></li>
+          </ol>
+          <div style="display:flex; justify-content:flex-end"><button type="button" class="btn btn-danger-outline btn-xs">Discard draft</button></div>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="card task-card is-warning">
+      <div class="task-card-row">
+        <div class="task-card-lead"><span class="progress-ring is-warning" style="--progress-ring-value: 33.3" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">1/3</span></span></div>
+        <div class="task-card-text">
+          <div class="task-card-head"><h3 class="task-card-title">The bank needs more information</h3><span class="pill warning sm"><span class="dot"></span>Your turn</span><span class="task-card-meta">APP-4F21</span></div>
+          <p class="task-card-desc">Answer the questions so the review can go on.</p>
+        </div>
+        <div class="task-card-progress" role="img" aria-label="Step 5 of 5: Bank review, waits on you">
+          <span class="task-card-segs"><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="client"></span></span>
+          <span class="task-card-progress-label" aria-hidden="true">Bank review</span>
+        </div>
+        <div class="task-card-actions"><button type="button" class="btn btn-primary btn-sm">Answer <i data-lucide="arrow-right"></i></button></div>
+      </div>
+    </article>
+
+    <article class="card task-card is-info">
+      <div class="task-card-row">
+        <div class="task-card-lead"><span class="progress-ring is-pending" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text"><i data-lucide="hourglass"></i></span></span></div>
+        <div class="task-card-text">
+          <div class="task-card-head"><h3 class="task-card-title">Your application is under review</h3><span class="pill neutral sm"><span class="dot"></span>With the bank</span><span class="task-card-meta">APP-4F21</span></div>
+          <p class="task-card-desc">The bank usually answers in 1–5 business days.</p>
+        </div>
+        <div class="task-card-progress" role="img" aria-label="Step 5 of 5: Bank review, waits on the bank">
+          <span class="task-card-segs"><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="done"></span><span class="task-card-seg" data-state="waiting"></span></span>
+          <span class="task-card-progress-label" aria-hidden="true">Bank review</span>
+        </div>
+        <div class="task-card-actions"><button type="button" class="btn btn-secondary btn-sm">View status</button></div>
+      </div>
+    </article>
+
+    <article class="card task-card is-success">
+      <div class="task-card-row">
+        <div class="task-card-lead"><span class="progress-ring is-success" style="--progress-ring-value: 100" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="progress-ring-track" cx="26" cy="26" r="21"/><circle class="progress-ring-fill" cx="26" cy="26" r="21" pathLength="100"/></svg><span class="progress-ring-text">5/5</span></span></div>
+        <div class="task-card-text">
+          <div class="task-card-head"><h3 class="task-card-title">Account approved</h3><span class="pill success sm"><span class="dot"></span>Done</span></div>
+          <p class="task-card-desc">Your US checking account is ready to use.</p>
+        </div>
+        <div class="task-card-actions"><button type="button" class="btn btn-secondary btn-sm">Open account</button></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- L-186 -->
+  <h2>Steps panel open</h2>
+  <div class="stack" id="task-open"></div>
+
+  <h2>React</h2>
+  <pre><code>&lt;TaskCard
+  tone="warning"
+  lead={&lt;ProgressRing value={1} max={3} tone="warning" /&gt;}
+  title="The bank needs more information"
+  status={&lt;Pill tone="warning" size="sm" dot&gt;Your turn&lt;/Pill&gt;}
+  meta="APP-4F21"
+  description="Answer the questions so the review can go on."
+  steps={[{ label: "Company", state: "done" }, …, { label: "Bank review", state: "client" }]}
+  actions={&lt;Button size="sm"&gt;Answer&lt;/Button&gt;}
+&gt;
+  {/* optional: the full steps, shown under the chevron */}
+  &lt;Stepper compact steps={…} /&gt;
+&lt;/TaskCard&gt;</code></pre>
+
+  <h2>Behaviour</h2>
+  <ul>
+    <li>Tone: <code>is-warning</code> when the task waits on the client (border too), <code>is-info</code> while ATTRUS or the bank works, <code>is-success</code> when it is done, <code>is-danger</code> when it stopped.</li>
+    <li>Step segments: <code>done</code> green, <code>current</code> brand, <code>client</code> amber (waits on the client), <code>waiting</code> dashed (waits on someone else), <code>todo</code> grey. The bar is one <code>role="img"</code> with the step written out; the label under it is the step you are on.</li>
+    <li>The chevron is a <code>button</code> with <code>aria-expanded</code> and <code>aria-controls</code>. The panel slides open (grid rows 0fr → 1fr) and is <code>inert</code> while closed. No motion under <code>prefers-reduced-motion</code>.</li>
+    <li>Ring: decorative next to text that says the count; with a <code>label</code> it is a <code>progressbar</code>. At 0 add <code>is-empty</code> so the round cap does not paint a dot. <code>is-pending</code> = nothing to count (someone else's turn), put an icon in the middle.</li>
+    <li>Under 760 px the bar and the actions drop to their own lines.</li>
+  </ul>
+</main>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  // Clone the first card into the "open" section, then wire every toggle.
+  const first = document.querySelector('#task-states .task-card');
+  const open = first.cloneNode(true);
+  open.querySelector('.task-card-reveal').id = 'tc1-open-steps';
+  open.querySelector('.task-card-toggle').setAttribute('aria-controls', 'tc1-open-steps');
+  document.getElementById('task-open').appendChild(open);
+  const setOpen = (card, v) => {
+    const t = card.querySelector('.task-card-toggle');
+    const p = card.querySelector('.task-card-reveal');
+    t.setAttribute('aria-expanded', String(v));
+    t.setAttribute('aria-label', v ? 'Hide steps' : 'Show steps');
+    p.dataset.open = String(v);
+    p.inert = !v;
+  };
+  document.querySelectorAll('.task-card').forEach((card) => {
+    const t = card.querySelector('.task-card-toggle');
+    if (t) t.addEventListener('click', () => setOpen(card, t.getAttribute('aria-expanded') !== 'true'));
+  });
+  setOpen(open, true);
+  if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
