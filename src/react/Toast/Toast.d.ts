@@ -5,11 +5,12 @@ export type ToastStackPosition = 'tr' | 'tl' | 'tc' | 'br' | 'bl' | 'bc';
 
 export interface ToastProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   tone?: ToastTone;
-  /** Leading icon slot (.toast-icon). */
+  /** Leading icon slot (.toast-icon). Omitted → the tone's own icon
+      (success, warning, danger, info); `null` → no icon column. */
   icon?: React.ReactNode;
-  /** Bold first line. */
+  /** Bold first line: what happened. */
   title?: React.ReactNode;
-  /** Inline action link (.toast-action). */
+  /** Next step — a secondary sm Button (.toast-action), below the text. */
   action?: React.ReactNode;
   onActionClick?: () => void;
   /** Renders the × and calls back. */
