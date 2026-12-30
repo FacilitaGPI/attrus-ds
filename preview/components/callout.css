@@ -97,7 +97,7 @@
 
 .callout-title {
   font-size: var(--fs-md);
-  font-weight: var(--w-regular);
+  font-weight: var(--w-bold);   /* L-83 · the title is Bold (Figma Bold; Lato has no 600) */
   letter-spacing: var(--ls-title);
   color: var(--color-foreground-default);
   line-height: var(--lh-tight);

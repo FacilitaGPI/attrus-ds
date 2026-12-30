@@ -35,7 +35,8 @@
 .card:has(> .card-body),
 .card:has(> .card-footer),
 .card:has(> .card-canvas),
-.card:has(> .card-divider) {
+.card:has(> .card-divider),
+.card:has(> .card-band) {
   padding: 0;
 }
 
@@ -409,3 +410,84 @@
 .card-stat .stat-value.tone-team-implementation { color: var(--color-team-implementation); }
 .card-stat .stat-value.tone-team-payment-desk { color: var(--color-team-payment-desk); }
 .card-stat .stat-value.tone-team-product { color: var(--color-team-product); }
+
+
+/* ----------------------------------------------------------------
+   L-183 · State band — .card.tone-live | tone-warn | tone-off
+   A band on top of the card whose colour IS the state: navy (live),
+   amber (restricted), grey (closed/off). Identity on the left, actions
+   on the right (.card-band-actions), an optional second row (figures)
+   under it. The band redefines the text tokens, so DescTerm, Money,
+   Eyebrow… read on it with no rule of their own. On the navy band pass
+   `onInverse` to secondary/ghost Buttons.
+   ---------------------------------------------------------------- */
+.card-band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  background: var(--color-background-subtle);
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+  color: var(--color-foreground-default);
+}
+.card-band:last-child { border-bottom: 0; border-radius: inherit; }
+.card-band-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.card-band-lead { display: inline-flex; flex-shrink: 0; }
+.card-band-text { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; min-width: 0; }
+.card-band-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-snug);
+  color: var(--color-foreground-default);
+}
+.card-band-meta { margin: 0; font-size: var(--fs-xs); line-height: var(--lh-snug); color: var(--color-foreground-muted); }
+.card-band-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+/* live — the brand navy, content in the inverse pair */
+.card.tone-live > .card-band {
+  --color-foreground-default: var(--color-foreground-inverse-default);
+  --color-foreground-secondary: var(--color-foreground-inverse-secondary);
+  --color-foreground-muted: var(--color-foreground-inverse-muted);
+  --color-border-default: var(--color-border-inverse);
+  --color-border-subtle: var(--color-border-inverse);
+  background: var(--grad-navy);
+  color: var(--color-foreground-inverse-default);
+  border-bottom-color: transparent;
+}
+/* warn — restricted: amber, the text in the warning foreground */
+.card.tone-warn > .card-band {
+  --color-foreground-default: var(--color-feedback-warning-foreground);
+  --color-foreground-secondary: var(--color-feedback-warning-foreground);
+  --color-foreground-muted: var(--color-feedback-warning-foreground);
+  background: var(--color-feedback-warning-background);
+  border-bottom-color: var(--color-feedback-warning-border);
+}
+/* off — closed / ended: neutral grey, secondary text */
+.card.tone-off > .card-band {
+  --color-foreground-default: var(--color-foreground-secondary);
+  background: var(--color-background-subtle);
+  border-bottom-color: var(--color-border-subtle);
+}
+
+@media (max-width: 560px) {
+  .card-band { padding-left: var(--space-5); padding-right: var(--space-5); }
+  .card-band-actions { margin-left: 0; width: 100%; }
+}

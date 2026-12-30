@@ -374,6 +374,22 @@
 /* An ID, UUID or key: long and unspaced, it spans both columns */
 .desc-term-wide { grid-column: 1 / -1; }
 
+/* L-172 · tone and a leading icon on the value — an answer that raised a
+   point of attention reads amber with a (!) before it. The icon is 14px,
+   inherits the value's colour and sits 4px before the text. */
+.desc-term-value.tone-success { color: var(--color-feedback-success-foreground); }
+.desc-term-value.tone-warning { color: var(--color-feedback-warning-foreground); }
+.desc-term-value.tone-danger  { color: var(--color-feedback-danger-foreground); }
+.desc-term-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -2px;
+  margin-right: var(--space-2);
+  color: inherit;
+}
+.desc-term-icon > svg,
+.desc-term-icon > i { width: 14px; height: 14px; stroke-width: var(--icon-stroke); flex-shrink: 0; }
+
 /* Two-column grid of pairs. One column on narrow screens. */
 .desc-grid {
   display: grid;

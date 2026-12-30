@@ -195,12 +195,12 @@
     <div class="api-prefer"><i data-lucide="sparkles"></i><span><strong>Prefira:</strong> Painel lateral. Portala para o body; um por vez (sem stacking). Não empilhe drawers.</span></div>
     <div class="api-grid">
       <div class="api-col"><div class="api-k">Import</div><code class="api-v">const { Drawer } = ATTRUS</code><code class="api-v">.drawer</code></div>
-      <div class="api-col"><div class="api-k">Variants</div><div class="api-tags"><code>right</code><code>left</code><code>bottom</code><code>sm</code><code>md</code><code>lg</code><code>xl</code><code>open</code><code>denseHeader</code><code>handle</code><code>static</code></div></div>
-      <div class="api-col"><div class="api-k">Props</div><div class="api-tags"><code>open</code><code>onClose?</code><code>side?</code><code>size?</code><code>title?</code><code>subtitle?</code><code>lead?</code><code>leadStyle?</code><code>footer?</code><code>footerAux?</code><code>headerExtra?</code><code>denseHeader?</code><code>handle?</code><code>static?</code><code>children?</code><code>className?</code></div></div>
+      <div class="api-col"><div class="api-k">Variants</div><div class="api-tags"><code>right</code><code>left</code><code>bottom</code><code>sm</code><code>md</code><code>lg</code><code>xl</code><code>open</code><code>denseHeader</code><code>handle</code><code>static</code><code>modal</code></div></div>
+      <div class="api-col"><div class="api-k">Props</div><div class="api-tags"><code>open</code><code>onClose?</code><code>side?</code><code>size?</code><code>title?</code><code>subtitle?</code><code>lead?</code><code>leadStyle?</code><code>footer?</code><code>footerAux?</code><code>headerExtra?</code><code>denseHeader?</code><code>handle?</code><code>static?</code><code>modal?</code><code>children?</code><code>className?</code></div></div>
     </div>
     <a class="api-ai-link" href="for-ai.html"><i data-lucide="bot"></i>Guia de precedência para IA</a>
   </section>
-  <script type="application/json" id="ds-api">{"component":"Drawer","import":"const { Drawer } = ATTRUS","class":".drawer","status":"ready","prefer":"Painel lateral. Portala para o body; um por vez (sem stacking). Não empilhe drawers.","variants":["right","left","bottom","sm","md","lg","xl","open","denseHeader","handle","static"],"props":[{"name":"open","type":"boolean","required":true},{"name":"onClose","type":"() => void","required":false},{"name":"side","type":"DrawerSide","required":false},{"name":"size","type":"DrawerSize","required":false},{"name":"title","type":"React.ReactNode","required":false},{"name":"subtitle","type":"React.ReactNode","required":false},{"name":"lead","type":"React.ReactNode","required":false},{"name":"leadStyle","type":"React.CSSProperties","required":false},{"name":"footer","type":"React.ReactNode","required":false},{"name":"footerAux","type":"React.ReactNode","required":false},{"name":"headerExtra","type":"React.ReactNode","required":false},{"name":"denseHeader","type":"boolean","required":false},{"name":"handle","type":"boolean","required":false},{"name":"static","type":"boolean","required":false},{"name":"children","type":"React.ReactNode","required":false},{"name":"className","type":"string","required":false}]}</script>
+  <script type="application/json" id="ds-api">{"component":"Drawer","import":"const { Drawer } = ATTRUS","class":".drawer","status":"ready","prefer":"Painel lateral. Portala para o body; um por vez (sem stacking). Não empilhe drawers.","variants":["right","left","bottom","sm","md","lg","xl","open","denseHeader","handle","static","modal"],"props":[{"name":"open","type":"boolean","required":true},{"name":"onClose","type":"() => void","required":false},{"name":"side","type":"DrawerSide","required":false},{"name":"size","type":"DrawerSize","required":false},{"name":"title","type":"React.ReactNode","required":false},{"name":"subtitle","type":"React.ReactNode","required":false},{"name":"lead","type":"React.ReactNode","required":false},{"name":"leadStyle","type":"React.CSSProperties","required":false},{"name":"footer","type":"React.ReactNode","required":false},{"name":"footerAux","type":"React.ReactNode","required":false},{"name":"headerExtra","type":"React.ReactNode","required":false},{"name":"denseHeader","type":"boolean","required":false},{"name":"handle","type":"boolean","required":false},{"name":"static","type":"boolean","required":false},{"name":"modal","type":"boolean","required":false},{"name":"children","type":"React.ReactNode","required":false},{"name":"className","type":"string","required":false}]}</script>
   <!-- @api-panel:END -->
 
   <nav class="doc-nav">
@@ -605,6 +605,15 @@
         <button class="btn btn-secondary" onclick="openDrawer('hub')"><i data-lucide="layout-grid"></i>Product hub</button>
         <button class="btn btn-secondary" onclick="openDrawer('left')"><i data-lucide="panel-left-open"></i>Left (mobile nav)</button>
         <button class="btn btn-secondary" onclick="openDrawer('bottom')"><i data-lucide="panel-bottom-open"></i>Bottom (mobile)</button>
+      </div>
+    </div>
+
+    <!-- L-173 · non-modal drawer -->
+    <div class="spec">
+      <div class="spec-head"><div><h3>Non-modal <code>modal={false}</code></h3><p>Same portal, position and slide as the modal drawer, but no scrim, no focus trap and no scroll-lock: the page behind stays clickable (a case with a request "cart" open beside it). Esc still closes; <code>role="dialog"</code> without <code>aria-modal</code>; on open the panel itself takes focus, not its first button. Under 768px it falls back to the modal, full-screen drawer.</p></div><span class="spec-tag">L-173</span></div>
+      <div class="spec-canvas" style="display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; background: var(--color-background-surface); background-image: none;">
+        <button class="btn btn-secondary" onclick="openNonModal()"><i data-lucide="inbox"></i>Open non-modal</button>
+        <button class="btn btn-ghost" id="nm-page-btn" onclick="this.textContent = 'Page still clickable ✓'">Click me while it is open</button>
       </div>
     </div>
   </section>
@@ -1097,8 +1106,26 @@
 
 
 
+<!-- L-173 · non-modal drawer: no scrim, no aria-modal -->
+<aside id="live-drawer-nonmodal" class="drawer drawer-right drawer-md is-non-modal" role="dialog" aria-labelledby="ld-nm-title" tabindex="-1">
+  <div class="drawer-header">
+    <div class="drawer-header-text"><h2 class="drawer-title" id="ld-nm-title">Request · 3 items</h2><p class="drawer-subtitle">Draft · the case stays clickable</p></div>
+    <button class="drawer-close" aria-label="Close" onclick="closeNonModal()"><i data-lucide="x"></i></button>
+  </div>
+  <div class="drawer-body"><p style="font-size:var(--fs-sm); color:var(--color-foreground-secondary); margin:0;">No scrim and no focus trap. Esc closes it; the page behind keeps working.</p></div>
+  <div class="drawer-footer"><button class="btn btn-ghost" onclick="closeNonModal()">Close</button><button class="btn btn-primary" onclick="closeNonModal()">Send request</button></div>
+</aside>
+
 <script>
   if (window.lucide) lucide.createIcons();
+
+  // L-173 · non-modal: open/close without scrim, scroll-lock or trap; under
+  // 768px the React Drawer falls back to modal — the static demo just opens.
+  const nm = document.getElementById('live-drawer-nonmodal');
+  function openNonModal() { nm.classList.add('is-open'); nm.focus({ preventScroll: true }); }
+  function closeNonModal() { nm.classList.remove('is-open'); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nm.classList.contains('is-open')) closeNonModal(); });
+  window.openNonModal = openNonModal; window.closeNonModal = closeNonModal;
 
   const scrim = document.getElementById('live-scrim');
   let openIds = [];

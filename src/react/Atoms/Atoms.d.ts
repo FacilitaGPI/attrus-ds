@@ -120,7 +120,12 @@ export interface DescTermProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
   /** Span both columns of a DescGrid — long unspaced values (ID, UUID, key). */
   wide?: boolean;
+  /** L-172 · colour of the value (e.g. an answer that raised a point of attention). Default: 'default'. */
+  tone?: DescTermTone;
+  /** L-172 · 14px icon before the value, in the value's colour (e.g. `<CircleAlert />`). */
+  icon?: React.ReactNode;
 }
+export type DescTermTone = 'default' | 'success' | 'warning' | 'danger';
 export declare const DescTerm: React.FC<DescTermProps>;
 /** Two-column grid of DescTerms (one column under 640px). */
 export declare const DescGrid: React.FC<React.HTMLAttributes<HTMLDivElement>>;

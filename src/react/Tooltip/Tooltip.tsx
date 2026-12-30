@@ -3,7 +3,7 @@ import * as React from 'react';
 /**
  * ATTRUS Tooltip — typed wrapper over the canonical `.tooltip` system
  * (preview/components/tooltip.css). Wraps the trigger in .tooltip-target;
- * visibility is pure CSS (:hover / :focus-within) — no JS listeners.
+ * visibility is pure CSS (:hover / keyboard :focus-visible, L-178) — no JS listeners.
  * `rich` enables the larger interactive panel (title/desc/rows blocks).
  */
 
