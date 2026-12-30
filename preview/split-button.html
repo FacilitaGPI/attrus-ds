@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Split button" subtitle="A main action and a menu of related actions in one control" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split button · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 760px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--shape-container); background: var(--color-background-surface); }
+  .demo-open { padding-bottom: 176px; justify-content: flex-end; }
+  .demo .menu-wrap .menu { left: auto; right: 0; top: calc(100% + 4px); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"SplitButton","import":"import { SplitButton, MenuItem } from \"@attrus-ds/core/react\"","cssClass":".split-button","status":"new","intent":"A main action and a menu of related actions, joined in one control.","variants":["primary","secondary","tertiary","danger","xs","sm","md","lg"],"props":[{"name":"children","type":"ReactNode","required":true,"note":"label of the main action"},{"name":"onClick","type":"MouseEventHandler<HTMLButtonElement>","note":"the main action"},{"name":"menu","type":"ReactNode","required":true,"note":"<MenuItem> and <MenuSeparator>"},{"name":"variant","type":"'primary' | 'secondary' | 'tertiary' | 'danger'","default":"primary"},{"name":"size","type":"'xs' | 'sm' | 'md' | 'lg'","default":"md"},{"name":"icon","type":"ReactNode"},{"name":"disabled","type":"boolean","default":"false","note":"both halves"},{"name":"loading","type":"boolean","default":"false","note":"main action only"},{"name":"toggleLabel","type":"string","default":"More options"},{"name":"menuLabel","type":"string","default":"toggleLabel"},{"name":"align","type":"'start' | 'end'","default":"end"},{"name":"aria-label","type":"string"},{"name":"className","type":"string"},{"name":"type","type":"'button' | 'submit'","default":"button"}],"useWhen":["One action is the usual choice and two to five close variants of it exist (New transaction ▾ Payout, Funds in, Payment request)"],"useInstead":[{"when":"The actions are unrelated","use":"separate Buttons, or a DropdownMenu on a ghost button"},{"when":"The choice holds a value","use":"Combobox or SegmentedControl"}],"antiPatterns":["A menu with one item","A main action that is not also in the menu's family","Two split buttons in one view"],"a11y":{"group":"role=group; the toggle is a button with aria-haspopup=menu, aria-expanded and its own name","keyboard":"↓/↑ on the toggle opens the menu; arrows move, Esc closes and focus returns to the toggle"}}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Split button</h1>
+  <p>A main action and a menu of related actions in one control. The left half runs the usual action; the chevron opens the others. The seam between the halves is the divider of the button group. <!-- L-451 --></p>
+
+  <!-- L-451 · variants -->
+  <h2>Variants</h2>
+  <div class="demo" id="variants">
+    <div class="btn-group split-button" role="group" aria-label="New transaction">
+      <button type="button" class="btn btn-primary split-button-main">New transaction</button>
+      <button type="button" class="btn btn-primary btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="Export">
+      <button type="button" class="btn btn-secondary split-button-main">Export CSV</button>
+      <button type="button" class="btn btn-secondary btn-icon split-button-toggle" aria-label="More formats" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="Save">
+      <button type="button" class="btn btn-tertiary split-button-main">Save draft</button>
+      <button type="button" class="btn btn-tertiary btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="Reject">
+      <button type="button" class="btn btn-danger split-button-main">Reject</button>
+      <button type="button" class="btn btn-danger btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+  </div>
+
+  <!-- L-451 · sizes -->
+  <h2>Sizes</h2>
+  <div class="demo" id="sizes">
+    <div class="btn-group split-button" role="group" aria-label="New transaction, xs">
+      <button type="button" class="btn btn-primary btn-xs split-button-main">New transaction</button>
+      <button type="button" class="btn btn-primary btn-xs btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="New transaction, sm">
+      <button type="button" class="btn btn-primary btn-sm split-button-main">New transaction</button>
+      <button type="button" class="btn btn-primary btn-sm btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="New transaction, md">
+      <button type="button" class="btn btn-primary split-button-main">New transaction</button>
+      <button type="button" class="btn btn-primary btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="New transaction, lg">
+      <button type="button" class="btn btn-primary btn-lg split-button-main">New transaction</button>
+      <button type="button" class="btn btn-primary btn-lg btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+  </div>
+
+  <!-- L-451 · open: the menu lines up with the end of the control -->
+  <h2>Open</h2>
+  <div class="demo demo-open" id="open">
+    <div class="menu-wrap">
+      <div class="btn-group split-button is-open" role="group" aria-label="New transaction">
+        <button type="button" class="btn btn-primary split-button-main">New transaction</button>
+        <button type="button" class="btn btn-primary btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="menu" role="menu" aria-label="More options">
+        <button type="button" class="menu-item" role="menuitem" tabindex="-1"><span></span><span><span class="menu-item-title">Payout</span></span><span></span></button>
+        <button type="button" class="menu-item" role="menuitem" tabindex="-1"><span></span><span><span class="menu-item-title">Funds in</span></span><span></span></button>
+        <button type="button" class="menu-item" role="menuitem" tabindex="-1"><span></span><span><span class="menu-item-title">Payment request</span></span><span></span></button>
+        <div class="menu-sep" role="separator"></div>
+        <button type="button" class="menu-item" role="menuitem" tabindex="-1"><span></span><span><span class="menu-item-title">Import a file</span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- L-451 · disabled -->
+  <h2>Disabled</h2>
+  <div class="demo" id="disabled">
+    <div class="btn-group split-button" role="group" aria-label="New transaction">
+      <button type="button" class="btn btn-primary split-button-main" disabled>New transaction</button>
+      <button type="button" class="btn btn-primary btn-icon split-button-toggle" aria-label="More options" aria-haspopup="menu" aria-expanded="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <div class="btn-group split-button" role="group" aria-label="Export">
+      <button type="button" class="btn btn-secondary split-button-main" disabled>Export CSV</button>
+      <button type="button" class="btn btn-secondary btn-icon split-button-toggle" aria-label="More formats" aria-haspopup="menu" aria-expanded="false" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+  </div>
+
+  <h2>React</h2>
+<pre><code>&lt;SplitButton
+  onClick={newPayout}
+  toggleLabel="More transaction types"
+  menu={&lt;&gt;
+    &lt;MenuItem title="Payout" onClick={newPayout} /&gt;
+    &lt;MenuItem title="Funds in" onClick={newFundsIn} /&gt;
+    &lt;MenuItem title="Payment request" onClick={newRequest} /&gt;
+  &lt;/&gt;}
+&gt;New transaction&lt;/SplitButton&gt;</code></pre>
+  <p>The menu is the <code>DropdownMenu</code>, anchored to the whole control and lined up with its end edge. It opens in a portal, flips up when it does not fit below, shifts back inside the window near an edge and follows scroll — the shared panel rule (<code>usePanelPosition</code>, L-426). Choosing an item closes it.</p>
+</main>
+</body>
+</html>

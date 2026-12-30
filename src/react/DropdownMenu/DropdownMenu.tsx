@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
+import { usePanelPosition } from '../PanelPosition/PanelPosition';
 
 /** ATTRUS DropdownMenu (L-34) — a generic menu (preview/components/menu.css).
     Positioned under its anchor; ↑/↓ move, Esc and an outside click close it and
@@ -23,25 +24,11 @@ export interface DropdownMenuProps {
 
 export const DropdownMenu: React.FC<DropdownMenuProps> = ({ open, onClose, children, className, style, anchor, align = 'start', ...rest }) => {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [pos, setPos] = React.useState<React.CSSProperties | null>(null);
-  React.useLayoutEffect(() => {
-    if (!open || !anchor) { setPos(null); return undefined; }
-    const place = () => {
-      const r = anchor.getBoundingClientRect();
-      const h = ref.current ? ref.current.offsetHeight : 0;
-      const below = window.innerHeight - r.bottom - 8;
-      const up = h > 0 && below < h && r.top - 8 > below;
-      const p: React.CSSProperties = { position: 'fixed', margin: 0, zIndex: 'var(--z-popover)' as any };
-      if (up) p.bottom = window.innerHeight - r.top + 4; else p.top = r.bottom + 4;
-      if (align === 'end') { p.right = window.innerWidth - r.right; p.left = 'auto'; } else { p.left = r.left; p.right = 'auto'; }
-      setPos(p);
-    };
-    place();
-    const raf = window.requestAnimationFrame(place);
-    window.addEventListener('scroll', place, true);
-    window.addEventListener('resize', place);
-    return () => { window.cancelAnimationFrame(raf); window.removeEventListener('scroll', place, true); window.removeEventListener('resize', place); };
-  }, [open, anchor, align]);
+  // L-426: the placement rule lives in usePanelPosition (its defaults are this menu's rule).
+  const placed = usePanelPosition(open, anchor, ref, { align });
+  const pos: React.CSSProperties | null = placed
+    ? { position: 'fixed', margin: 0, zIndex: 'var(--z-popover)' as any, top: placed.top, bottom: placed.bottom, left: placed.left, right: placed.right }
+    : null;
   const opener = React.useRef<HTMLElement | null>(null);
   React.useEffect(() => {
     if (!open) return undefined;

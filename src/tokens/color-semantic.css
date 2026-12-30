@@ -123,6 +123,14 @@
   --color-border-subtle:    color-mix(in srgb, var(--color-ink-base) 4%,  transparent);
   --color-border-default:   color-mix(in srgb, var(--color-ink-base) 7%,  transparent);
   --color-border-strong:    color-mix(in srgb, var(--color-ink-base) 12%, transparent);
+  /* L-417 · Solid twins of the three hairlines, for places that cannot blend:
+     email (mail clients read no color-mix/var — the build resolves these to hex)
+     and print. Each is the palette step closest to its translucent twin laid on
+     the white surface (4% ≈ neutral-50, 7% ≈ neutral-100, 12% ≈ neutral-150).
+     On screen keep the translucent ones: they take the hue of what is under them. */
+  --color-border-solid-subtle:  var(--color-neutral-50);
+  --color-border-solid-default: var(--color-neutral-100);
+  --color-border-solid-strong:  var(--color-neutral-150);
   --color-border-focus:     var(--color-accent-solid);   /* per-theme accent (Sky default) — follows the product's accent */
   /* Hairline width. Every 1px rule in the system was a literal; naming it makes
      the weight adjustable in one place — and a product theme that wants crisper

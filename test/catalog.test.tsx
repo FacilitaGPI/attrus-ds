@@ -6,7 +6,7 @@ const read = (file: string) => fs.readFileSync(path.join(__dirname, '..', file),
 
 const PAGES = [
   'admin-layout', 'conversation', 'email', 'error-summary', 'flow-graph', 'instructions-editor',
-  'numbered-sections', 'secret', 'spend-limit', 'version-compare', 'wizard',
+  'numbered-sections', 'secret', 'spend-limit', 'split-button', 'version-compare', 'wizard',
 ];
 
 it.each(['preview/index.html', 'preview/components.html'])('%s has one card per new component', (file) => {
@@ -20,7 +20,7 @@ it.each(['preview/index.html', 'preview/components.html'])('%s has one card per 
 it('names the file at the foot of each new component card in components.html', () => {
   const doc = new DOMParser().parseFromString(read('preview/components.html'), 'text/html');
   // the cards added with this catalog update
-  ['email', 'flow-graph', 'instructions-editor', 'numbered-sections', 'secret', 'spend-limit', 'version-compare'].forEach((page) => {
+  ['email', 'flow-graph', 'instructions-editor', 'numbered-sections', 'secret', 'spend-limit', 'split-button', 'version-compare'].forEach((page) => {
     expect(doc.querySelector(`a.ds-card[href="${page}.html"] .ds-card-foot`)?.textContent).toBe(`${page}.html`);
   });
 });
