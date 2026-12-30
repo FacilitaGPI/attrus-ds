@@ -119,6 +119,7 @@
     <a href="#layouts">Layouts</a>
     <a href="#interactive">Interactive</a>
     <a href="#semantic">Semantic</a>
+    <a href="#state-band">State band</a>
     <a href="#on-inverse">On inverse</a>
     <a href="#donts">Don'ts</a>
     <a href="#a11y">Accessibility</a>
@@ -498,6 +499,51 @@
         <article class="card accent-warning" style="display:flex; gap: var(--space-4); align-items:flex-start;"><i data-lucide="alert-triangle" style="width:20px; height:20px; color: var(--color-feedback-warning-foreground); flex-shrink:0; margin-top:2px;"></i><div><strong style="font-weight: var(--w-regular);">3 transactions awaiting your review.</strong><p style="margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--color-foreground-secondary);">All over R$ 100K · auto-released in 24h if not actioned.</p></div></article>
         <article class="card accent-danger" style="display:flex; gap: var(--space-4); align-items:flex-start;"><i data-lucide="x-circle" style="width:20px; height:20px; color: var(--color-feedback-danger-foreground); flex-shrink:0; margin-top:2px;"></i><div><strong style="font-weight: var(--w-regular);">Connection to BACEN failed.</strong><p style="margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--color-foreground-secondary);">Outbound transfers are queued. Retry attempted in 5 min.</p></div></article>
         <article class="card accent-info" style="display:flex; gap: var(--space-4); align-items:flex-start;"><i data-lucide="info" style="width:20px; height:20px; color: var(--color-feedback-info-foreground); flex-shrink:0; margin-top:2px;"></i><div><strong style="font-weight: var(--w-regular);">PIX cutoff at 22:00 BRT.</strong><p style="margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--color-foreground-secondary);">After cutoff, instant transfers process the next business day.</p></div></article>
+      </div>
+    </article>
+  </section>
+
+
+  <!-- L-183 · state band: .card.tone-live | tone-warn | tone-off -->
+  <section class="doc-section" id="state-band">
+    <h2><span class="num">07b</span>State band</h2>
+    <p class="lead">A band on top of the card whose colour <strong>is</strong> the state: navy for a live record, amber for a restricted one, grey for a closed one. Identity on the left, actions on the right, an optional second row (figures) under it. <code>&lt;Card tone="live|warn|off"&gt;&lt;CardBand lead title meta actions&gt;…&lt;/CardBand&gt;&lt;CardBody/&gt;&lt;/Card&gt;</code>. On the navy band pass <code>onInverse</code> to secondary buttons.</p>
+    <article class="spec">
+      <header class="spec-head"><div><h3>live · warn · off</h3><p>The band redefines the text tokens, so DescTerm and Money read on it with no rule of their own. On a phone the actions wrap to their own row.</p></div><span class="tag">L-183</span></header>
+      <div class="spec-canvas col">
+        <article class="card tone-live" style="max-width:640px;width:100%">
+          <div class="card-band">
+            <div class="card-band-top">
+              <span class="card-band-lead"><img src="../assets/flags/EUA-rounded.svg" alt="" width="20" height="20"></span>
+              <div class="card-band-text"><h3 class="card-band-title">Operating account <span class="pill success on-inverse"><span class="dot"></span>Active</span></h3><p class="card-band-meta">Last activity Dec 12</p></div>
+              <div class="card-band-actions"><button class="btn btn-secondary btn-sm on-inverse"><i data-lucide="file-text"></i>Statement</button><button class="btn btn-primary btn-sm"><i data-lucide="send"></i>Send</button></div>
+            </div>
+            <div class="desc-grid"><div class="desc-term"><span class="desc-term-label">Available</span><span class="desc-term-value"><span class="money"><span class="money-cur">USD</span>48,210.00</span></span></div><div class="desc-term"><span class="desc-term-label">Pending</span><span class="desc-term-value"><span class="money"><span class="money-cur">USD</span>1,200.00</span></span></div></div>
+          </div>
+          <div class="card-body"><div class="desc-grid"><div class="desc-term"><span class="desc-term-label">Account number</span><span class="desc-term-value">••••4821</span></div><div class="desc-term"><span class="desc-term-label">Routing</span><span class="desc-term-value">026073150</span></div></div></div>
+        </article>
+        <article class="card tone-warn" style="max-width:640px;width:100%">
+          <div class="card-band">
+            <div class="card-band-top">
+              <span class="card-band-lead"><img src="../assets/flags/EUA-rounded.svg" alt="" width="20" height="20"></span>
+              <div class="card-band-text"><h3 class="card-band-title">Operating account <span class="pill warning"><span class="dot"></span>Restricted</span></h3><p class="card-band-meta">Sending paused while we review the account</p></div>
+              <div class="card-band-actions"><button class="btn btn-secondary btn-sm"><i data-lucide="file-text"></i>Statement</button></div>
+            </div>
+            <div class="desc-grid"><div class="desc-term"><span class="desc-term-label">Available</span><span class="desc-term-value"><span class="money"><span class="money-cur">USD</span>48,210.00</span></span></div><div class="desc-term"><span class="desc-term-label">Pending</span><span class="desc-term-value"><span class="money"><span class="money-cur">USD</span>1,200.00</span></span></div></div>
+          </div>
+          <div class="card-body"><div class="desc-grid"><div class="desc-term"><span class="desc-term-label">Account number</span><span class="desc-term-value">••••4821</span></div><div class="desc-term"><span class="desc-term-label">Routing</span><span class="desc-term-value">026073150</span></div></div></div>
+        </article>
+        <article class="card tone-off" style="max-width:640px;width:100%">
+          <div class="card-band">
+            <div class="card-band-top">
+              <span class="card-band-lead"><img src="../assets/flags/EUA-rounded.svg" alt="" width="20" height="20"></span>
+              <div class="card-band-text"><h3 class="card-band-title">Operating account <span class="pill neutral"><span class="dot"></span>Closed</span></h3><p class="card-band-meta">Closed on Nov 3, 2026</p></div>
+              <div class="card-band-actions"><button class="btn btn-secondary btn-sm"><i data-lucide="file-text"></i>Statement</button></div>
+            </div>
+            <div class="desc-grid"><div class="desc-term"><span class="desc-term-label">Available</span><span class="desc-term-value"><span class="money"><span class="money-cur">USD</span>48,210.00</span></span></div><div class="desc-term"><span class="desc-term-label">Pending</span><span class="desc-term-value"><span class="money"><span class="money-cur">USD</span>1,200.00</span></span></div></div>
+          </div>
+          <div class="card-body"><div class="desc-grid"><div class="desc-term"><span class="desc-term-label">Account number</span><span class="desc-term-value">••••4821</span></div><div class="desc-term"><span class="desc-term-label">Routing</span><span class="desc-term-value">026073150</span></div></div></div>
+        </article>
       </div>
     </article>
   </section>

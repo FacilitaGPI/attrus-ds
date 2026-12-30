@@ -29,6 +29,12 @@ export interface DrawerProps {
   /** Gallery/doc rendering: panel only (no scrim), overlay behaviours off
       (focus trap, scroll-lock, Esc). Position it inside a relative frame. */
   static?: boolean;
+  /** L-173 · `false` = non-modal: no scrim, no focus trap, no scroll-lock — the
+      page behind stays clickable. Same portal, position and slide as the modal
+      drawer; Esc still closes; `role="dialog"` without `aria-modal`; focus goes
+      to the panel, not to its first button. Under 768px it falls back to the
+      modal, full-screen drawer. Default: true. */
+  modal?: boolean;
   children?: React.ReactNode;
   className?: string;
 }

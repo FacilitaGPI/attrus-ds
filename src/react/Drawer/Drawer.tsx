@@ -42,6 +42,12 @@ export interface DrawerProps {
   /** Gallery/doc rendering: panel only (no scrim), overlay behaviours off
       (focus trap, scroll-lock, Esc). Position it inside a relative frame. */
   static?: boolean;
+  /** L-173 · `false` = non-modal: no scrim, no focus trap, no scroll-lock — the
+      page behind stays clickable. Same portal, position and slide as the modal
+      drawer; Esc still closes; `role="dialog"` without `aria-modal`; focus goes
+      to the panel, not to its first button. Under 768px it falls back to the
+      modal, full-screen drawer. Default: true. */
+  modal?: boolean;
   children?: React.ReactNode;
   className?: string;
 }
@@ -68,12 +74,25 @@ export const Drawer: React.FC<DrawerProps> = ({
   denseHeader = false,
   handle = false,
   static: isStatic = false,
+  modal = true,
   children,
   className,
 }) => {
   const [shown, setShown] = React.useState(false);
   const [mounted, setMounted] = React.useState(open);
   const panelRef = React.useRef<HTMLDivElement>(null);
+
+  // L-173 · non-modal only from 768px up; on a phone it stays the modal sheet.
+  const [narrow, setNarrow] = React.useState(false);
+  React.useEffect(() => {
+    if (modal || typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, [modal]);
+  const isModal = modal || narrow;
 
   React.useEffect(() => {
     if (open) {
@@ -109,11 +128,11 @@ export const Drawer: React.FC<DrawerProps> = ({
 
   // Body scroll-lock while open (doc a11y contract).
   React.useEffect(() => {
-    if (!open || !mounted || isStatic) return undefined;
+    if (!open || !mounted || isStatic || !isModal) return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = prev; };
-  }, [open, mounted]);
+  }, [open, mounted, isStatic, isModal]);
 
   // Focus management: remember the opener, move focus into the panel on
   // open, restore it after close. Tab cycles inside (light focus trap).
@@ -122,10 +141,14 @@ export const Drawer: React.FC<DrawerProps> = ({
     if (isStatic) return;
     if (shown) {
       prevFocus.current = document.activeElement as HTMLElement | null;
-      const first = panelRef.current?.querySelector<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      );
-      (first || panelRef.current)?.focus?.();
+      // Non-modal (L-173): focus the panel itself, so nothing inside (a
+      // Tooltip target, a destructive button) is focused unasked.
+      const first = isModal
+        ? panelRef.current?.querySelector<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          )
+        : null;
+      (first || panelRef.current)?.focus?.({ preventScroll: true });
     } else if (prevFocus.current) {
       prevFocus.current.focus?.();
       prevFocus.current = null;
@@ -133,7 +156,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   }, [shown]);
 
   const onTrapKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key !== 'Tab' || !panelRef.current) return;
+    if (!isModal || e.key !== 'Tab' || !panelRef.current) return;
     const focusables = Array.from(
       panelRef.current.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -171,6 +194,7 @@ export const Drawer: React.FC<DrawerProps> = ({
     `drawer-${side}`,
     size && side !== 'bottom' ? `drawer-${size}` : '',
     shown ? 'is-open' : '',
+    isModal ? '' : 'is-non-modal',
     className || '',
   ]
     .filter(Boolean)
@@ -178,12 +202,12 @@ export const Drawer: React.FC<DrawerProps> = ({
 
   const overlay = (
     <React.Fragment>
-      {isStatic ? null : <div className={['scrim', shown ? 'is-open' : ''].filter(Boolean).join(' ')} onClick={onClose} />}
+      {isStatic || !isModal ? null : <div className={['scrim', shown ? 'is-open' : ''].filter(Boolean).join(' ')} onClick={onClose} />}
       <div
         ref={panelRef}
         className={cls}
         role="dialog"
-        aria-modal="true"
+        aria-modal={isModal ? true : undefined}
         tabIndex={-1}
         onKeyDown={onTrapKeyDown}
       >

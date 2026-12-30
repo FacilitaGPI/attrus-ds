@@ -547,7 +547,7 @@
     <table class="token-table">
       <thead><tr><th>Concern</th><th>Requirement</th><th>How it's met</th></tr></thead>
       <tbody>
-        <tr><td>Keyboard accessibility</td><td>Tooltip shows on focus, hides on blur and Escape</td><td>Target is focusable; tooltip uses <code>:focus-visible</code> and <code>:focus-within</code> selectors. Escape handler in JS.</td></tr>
+        <tr><td>Keyboard accessibility</td><td>Tooltip shows on focus, hides on blur and Escape</td><td>Target is focusable; tooltip opens on <code>:focus-visible</code> (on the target or inside it), never on focus set by code or by touch (L-178). Escape handler in JS.</td></tr>
         <tr><td>Role</td><td>WAI-ARIA <code>tooltip</code></td><td>Label has <code>role="tooltip"</code> and unique <code>id</code>; target references it via <code>aria-describedby</code>.</td></tr>
         <tr><td>Hover persistence</td><td>WCAG 1.4.13 — content is dismissable, hoverable, persistent</td><td>Cursor can move from target onto tooltip without it disappearing (target span hosts both). Esc dismisses without removing focus.</td></tr>
         <tr><td>Touch</td><td>No content reachable only by hover</td><td>All tooltip information has a text alternative (button label, inline help, or aria-label).</td></tr>

@@ -5,6 +5,8 @@ export type CardVariant = 'default' | 'flat' | 'subtle' | 'sunken' | 'raised' | 
 export type CardGlass = 'surface' | 'chrome' | 'overlay' | 'hero' | 'navy';
 export type CardAccent = 'success' | 'warning' | 'danger' | 'info';
 export type CardDensity = 'compact' | 'default' | 'spacious';
+/** L-183 · state of a card with a band on top: live (navy), warn (amber, restricted), off (grey, closed). */
+export type CardTone = 'live' | 'warn' | 'off';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Surface role. Default: surface + hairline + xs shadow. */
@@ -19,6 +21,20 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   glass?: CardGlass;
   /** Hover/press affordance (`.card.interactive`). */
   interactive?: boolean;
+  /** L-183 · state colour of the <CardBand/> on top: live = navy (inverse content), warn = amber, off = grey. */
+  tone?: CardTone;
+}
+
+/** L-183 · State band on top of a card (`.card-band`), coloured by the Card's `tone`. */
+export interface CardBandProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Leading mark (flag, avatar, icon). */
+  lead?: React.ReactNode;
+  /** Bold title — may hold a Pill beside the name. */
+  title?: React.ReactNode;
+  /** Small line under the title (e.g. "Last activity Dec 12"). */
+  meta?: React.ReactNode;
+  /** Actions on the right (Buttons, a menu). Wraps to its own row on phones. */
+  actions?: React.ReactNode;
 }
 
 export interface CardStatProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -52,6 +68,8 @@ export declare const CardBody: React.FC<CardSlotProps>;
 /** `note` + `actions`: split footer (.card-footer.is-split) — note left, at most two actions right. */
 export declare const CardFooter: React.FC<CardSlotProps & { plain?: boolean; note?: React.ReactNode; actions?: React.ReactNode }>;
 export declare const CardCanvas: React.FC<CardSlotProps>;
+/** L-183 · identity left, actions right, children as a second row; coloured by the Card's `tone`. */
+export declare const CardBand: React.FC<CardBandProps>;
 export declare const CardDivider: React.FC<CardSlotProps>;
 export declare const CardStat: React.FC<CardStatProps>;
 export default Card;

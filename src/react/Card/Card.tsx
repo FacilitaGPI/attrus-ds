@@ -14,6 +14,8 @@ export type CardVariant = 'default' | 'flat' | 'subtle' | 'sunken' | 'raised' | 
 export type CardGlass = 'surface' | 'chrome' | 'overlay' | 'hero' | 'navy';
 export type CardAccent = 'success' | 'warning' | 'danger' | 'info';
 export type CardDensity = 'compact' | 'default' | 'spacious';
+/** L-183 · state of a card with a band on top: live (navy), warn (amber, restricted), off (grey, closed). */
+export type CardTone = 'live' | 'warn' | 'off';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Surface role. Default: surface + hairline + xs shadow. */
@@ -28,6 +30,8 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   glass?: CardGlass;
   /** Hover/press affordance (`.card.interactive`) — wrap the card in an <a>/<button>, or pass onClick. */
   interactive?: boolean;
+  /** L-183 · state colour of the <CardBand/> on top: live = navy (inverse content), warn = amber, off = grey. */
+  tone?: CardTone;
 }
 
 export const Card: React.FC<CardProps> = ({
@@ -37,6 +41,7 @@ export const Card: React.FC<CardProps> = ({
   clip = false,
   interactive = false,
   glass,
+  tone,
   className,
   style,
   children,
@@ -49,6 +54,7 @@ export const Card: React.FC<CardProps> = ({
     density !== 'default' ? density : '',
     interactive ? 'interactive' : '',
     glass ? `glass-${glass}` : '',
+    tone ? `tone-${tone}` : '',
     className || '',
   ]
     .filter(Boolean)
@@ -101,6 +107,37 @@ export const CardFooter: React.FC<CardSlotProps & { plain?: boolean; note?: Reac
 };
 export const CardCanvas: React.FC<CardSlotProps> = ({ className, ...rest }) => (
   <div className={['card-canvas', className || ''].filter(Boolean).join(' ')} {...rest} />
+);
+/** L-183 · State band on top of a card (`.card-band`), coloured by the Card's
+    `tone`. Identity (`lead`, `title`, `meta`) on the left, `actions` on the
+    right; `children` form a second row under them (e.g. balances). On a
+    `tone="live"` card pass `onInverse` to secondary/ghost Buttons. */
+export interface CardBandProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Leading mark (flag, avatar, icon). */
+  lead?: React.ReactNode;
+  /** Bold title — may hold a Pill beside the name. */
+  title?: React.ReactNode;
+  /** Small line under the title (e.g. "Last activity Dec 12"). */
+  meta?: React.ReactNode;
+  /** Actions on the right (Buttons, a menu). Wraps to its own row on phones. */
+  actions?: React.ReactNode;
+}
+export const CardBand: React.FC<CardBandProps> = ({ lead, title, meta, actions, className, children, ...rest }) => (
+  <div className={['card-band', className || ''].filter(Boolean).join(' ')} {...rest}>
+    {lead != null || title != null || meta != null || actions != null ? (
+      <div className="card-band-top">
+        {lead != null ? <span className="card-band-lead">{lead}</span> : null}
+        {title != null || meta != null ? (
+          <div className="card-band-text">
+            {title != null ? <h3 className="card-band-title">{title}</h3> : null}
+            {meta != null ? <p className="card-band-meta">{meta}</p> : null}
+          </div>
+        ) : null}
+        {actions != null ? <div className="card-band-actions">{actions}</div> : null}
+      </div>
+    ) : null}
+    {children}
+  </div>
 );
 export const CardDivider: React.FC<CardSlotProps> = ({ className, ...rest }) => (
   <div className={['card-divider', className || ''].filter(Boolean).join(' ')} {...rest} />

@@ -33,9 +33,11 @@
               transform var(--duration-base) var(--ease-emphasis);
 }
 
+/* L-178 · opens on hover and on KEYBOARD focus only (:focus-visible on the
+   target or inside it). :focus-within also caught focus set by code (a Drawer
+   focusing its first button) and by touch, opening the balloon unasked. */
 .tooltip-target:hover > .tooltip,
-.tooltip-target:focus-visible > .tooltip,
-.tooltip-target:focus-within > .tooltip,
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > .tooltip,
 .tooltip-target:has(> .tooltip-rich:hover) > .tooltip-rich,
 .tooltip.is-open {
   opacity: 1;
@@ -58,7 +60,7 @@
   transform: translateX(-50%) translateY(4px);
 }
 .tooltip-target:hover > .tooltip-top,
-.tooltip-target:focus-within > .tooltip-top,
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > .tooltip-top,
 .tooltip-top.is-open { transform: translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0); }
 .tooltip-top::after { bottom: -3px; left: calc(50% - var(--tip-shift, 0px)); margin-left: -4px; }
 
@@ -68,7 +70,7 @@
   transform: translateX(-50%) translateY(-4px);
 }
 .tooltip-target:hover > .tooltip-bottom,
-.tooltip-target:focus-within > .tooltip-bottom,
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > .tooltip-bottom,
 .tooltip-bottom.is-open { transform: translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0); }
 .tooltip-bottom::after { top: -3px; left: calc(50% - var(--tip-shift, 0px)); margin-left: -4px; }
 
@@ -78,7 +80,7 @@
   transform: translateY(-50%) translateX(4px);
 }
 .tooltip-target:hover > .tooltip-left,
-.tooltip-target:focus-within > .tooltip-left { transform: translateY(-50%) translateX(0); }
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > .tooltip-left { transform: translateY(-50%) translateX(0); }
 .tooltip-left::after { right: -3px; top: 50%; margin-top: -4px; }
 
 .tooltip-right {
@@ -87,7 +89,7 @@
   transform: translateY(-50%) translateX(-4px);
 }
 .tooltip-target:hover > .tooltip-right,
-.tooltip-target:focus-within > .tooltip-right { transform: translateY(-50%) translateX(0); }
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > .tooltip-right { transform: translateY(-50%) translateX(0); }
 .tooltip-right::after { left: -3px; top: 50%; margin-top: -4px; }
 
 /* P-07 · edge-aligned placements — the balloon starts (or ends) at the
@@ -97,7 +99,7 @@
 .tooltip-top-start, .tooltip-bottom-start { left: 0; }
 .tooltip-top-end, .tooltip-bottom-end { right: 0; }
 .tooltip-target:hover > :is(.tooltip-top-start, .tooltip-top-end, .tooltip-bottom-start, .tooltip-bottom-end),
-.tooltip-target:focus-within > :is(.tooltip-top-start, .tooltip-top-end, .tooltip-bottom-start, .tooltip-bottom-end),
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > :is(.tooltip-top-start, .tooltip-top-end, .tooltip-bottom-start, .tooltip-bottom-end),
 :is(.tooltip-top-start, .tooltip-top-end, .tooltip-bottom-start, .tooltip-bottom-end).is-open { transform: translateX(var(--tip-shift, 0px)) translateY(0); }
 .tooltip-top-start::after, .tooltip-top-end::after { bottom: -3px; }
 .tooltip-bottom-start::after, .tooltip-bottom-end::after { top: -3px; }
@@ -116,7 +118,7 @@
    and bridge the gap to the target so the pointer can travel without the
    tooltip closing. Bridge is an invisible pad on the target-facing side. */
 .tooltip-target:hover > .tooltip-rich,
-.tooltip-target:focus-within > .tooltip-rich,
+.tooltip-target:is(:focus-visible, :has(:focus-visible)) > .tooltip-rich,
 .tooltip-target:has(> .tooltip-rich:hover) > .tooltip-rich,
 .tooltip-rich.is-open { pointer-events: auto; }
 .tooltip-rich::before {
