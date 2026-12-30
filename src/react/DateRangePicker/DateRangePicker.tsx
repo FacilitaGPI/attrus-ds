@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
+import { Calendar } from '../Calendar/Calendar';
 
 /**
  * ATTRUS DateRangePicker — a period control for a table toolbar.
@@ -23,6 +24,12 @@ export interface DateRangePickerProps {
   /** Defaults to last 7 / 30 days, this month, last month — relative to today. */
   presets?: DateRangePreset[];
   locale?: string;
+  /** L-425: a two-month Calendar grid instead of the two browser date inputs. Default false. */
+  calendar?: boolean;
+  /** With `calendar`: "YYYY-MM-DD" bounds and the day with a ring. */
+  min?: string;
+  max?: string;
+  today?: string;
   className?: string;
   'aria-label'?: string;
 }
@@ -59,7 +66,7 @@ const CalendarRange = () => (
 );
 
 export const DateRangePicker: React.FC<DateRangePickerProps> = ({
-  from, to, onChange, placeholder = 'Period', size = 'md', portal = true, presets, locale = 'en-US', className, ...rest
+  from, to, onChange, placeholder = 'Period', size = 'md', portal = true, presets, locale = 'en-US', calendar = false, min, max, today, className, ...rest
 }) => {
   const [open, setOpen] = React.useState(false);
   const [pos, setPos] = React.useState<{ left: number; top: number } | null>(null);
@@ -103,13 +110,17 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
             onClick={() => { onChange(p.from, p.to); setOpen(false); }}>{p.label}</button>
         ))}
       </div>
-      <div className="date-range-fields">
+      <div className={calendar ? 'date-range-fields is-calendar' : 'date-range-fields'}>
+        {calendar ? (
+          <Calendar months={2} range={{ from, to }} onRangeChange={onChange} min={min} max={max} today={today} locale={locale} />
+        ) : (<>
         <label className="date-range-field">From
           <input className="input input-sm" type="date" value={from} max={to || undefined} onChange={(e) => onChange(e.target.value, to)} />
         </label>
         <label className="date-range-field">To
           <input className="input input-sm" type="date" value={to} min={from || undefined} onChange={(e) => onChange(from, e.target.value)} />
         </label>
+        </>)}
         <div className="date-range-actions">
           {from || to ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange('', '')}>Clear</button> : null}
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setOpen(false)}>Done</button>

@@ -1,0 +1,138 @@
+/* ------------------------------------------------------------
+   CALENDAR (L-425) — a month grid of days.
+   .calendar > .calendar-month > .calendar-head + .calendar-grid
+   Day 36×36 on desktop, 44×40 on phones (touch target).
+   States on .calendar-day: .is-today (ring) · .is-selected (brand fill)
+   · :disabled (outside min/max) · .is-in-range (period, on the cell too).
+   ------------------------------------------------------------ */
+.calendar {
+  --calendar-day-w: calc(var(--control-h-sm) + var(--space-2));
+  --calendar-day-h: calc(var(--control-h-sm) + var(--space-2));
+  --calendar-gap: var(--space-1);
+  --calendar-col-gap: var(--calendar-gap);
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+  color: var(--color-foreground-default);
+  font-family: var(--font-sans);
+}
+
+.calendar-month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  width: calc(var(--calendar-day-w) * 7 + var(--calendar-col-gap) * 6);
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.calendar-title {
+  font-size: var(--fs-md);
+  font-weight: var(--w-bold);
+}
+
+.calendar-nav,
+.calendar-nav-spacer {
+  width: calc(var(--control-h-xs) + var(--space-2));
+  height: calc(var(--control-h-xs) + var(--space-2));
+  flex-shrink: 0;
+}
+
+.calendar-nav {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: var(--border-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-foreground-default);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.calendar-nav > svg { width: var(--icon-md); height: var(--icon-md); }
+.calendar-nav:hover:not(:disabled) { background: var(--color-background-hover); border-color: var(--color-border-strong); }
+.calendar-nav:disabled { color: var(--color-foreground-disabled); cursor: default; }
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calendar-gap);
+}
+
+.calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, var(--calendar-day-w));
+  gap: var(--calendar-gap) var(--calendar-col-gap);
+}
+
+.calendar-wd {
+  display: grid;
+  place-items: center;
+  height: var(--space-6);
+  font-size: var(--fs-xs);
+  color: var(--color-foreground-muted);
+}
+
+.calendar-empty { height: var(--calendar-day-h); }
+
+.calendar-cell { display: block; border-radius: var(--radius-sm); }
+
+.calendar-day {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: var(--calendar-day-w);
+  height: var(--calendar-day-h);
+  padding: 0;
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-foreground-default);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.calendar-day:hover:not(:disabled):not(.is-selected) { background: var(--color-background-hover); }
+.calendar-day:focus-visible,
+.calendar-nav:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.calendar-day:disabled { color: var(--color-foreground-disabled); cursor: default; }
+
+.calendar-day.is-today {
+  border-color: var(--color-foreground-accent);
+  color: var(--color-foreground-accent);
+  font-weight: var(--w-bold);
+}
+
+.calendar-day.is-selected {
+  border-color: transparent;
+  background: var(--color-brand-solid);
+  color: var(--color-brand-on-solid);
+  font-weight: var(--w-bold);
+}
+
+/* Period: the days between the ends share one band (no seams between columns). */
+.calendar.is-range { --calendar-col-gap: 0px; }
+.calendar-cell.is-in-range { background: var(--color-background-selected); border-radius: 0; }
+.calendar-cell.is-in-range:has(.is-range-start) { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.calendar-cell.is-in-range:has(.is-range-end) { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.calendar-cell.is-in-range:has(.is-range-start.is-range-end) { border-radius: var(--radius-sm); }
+.calendar-day.is-in-range:not(.is-selected) { color: var(--color-foreground-brand); }
+
+@media (max-width: 640px) {
+  .calendar {
+    --calendar-day-w: calc(var(--control-h-md) + var(--space-2));
+    --calendar-day-h: var(--control-h-md);
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day, .calendar-nav { transition: none; }
+}
