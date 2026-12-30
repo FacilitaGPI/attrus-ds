@@ -73,6 +73,11 @@
   --color-feedback-info-foreground:    var(--color-info-300);
   --color-feedback-info-background:    color-mix(in srgb, var(--color-info-500) 18%, var(--color-ink-base));
   --color-feedback-info-border:        color-mix(in srgb, var(--color-info-500) 34%, transparent);
+  --color-feedback-brand-foreground:   var(--color-neutral-0);
+  --color-feedback-brand-background:   transparent;
+  --color-feedback-brand-border:       color-mix(in srgb, var(--color-pure-white) 14%, transparent);
+  --color-feedback-brand-dot:          var(--color-brand-accent-400);
+  --color-feedback-brand-solid:        var(--color-brand-primary-400);
 
   /* Surface-top sheen reads wrong on dark → neutralize */
   --grad-surface-top: linear-gradient(180deg, color-mix(in srgb, var(--color-pure-white) 6%, transparent) 0%, transparent 100%);  /* @kind color */
