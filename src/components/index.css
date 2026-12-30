@@ -40,6 +40,8 @@
 @import "./back-nav.css";
 @import "./board.css";
 @import "./date-tiles.css";
+@import "./calendar.css";
+@import "./date-picker.css";
 @import "./panel.css";
 @import "./task-list.css";
 @import "./version-compare.css";

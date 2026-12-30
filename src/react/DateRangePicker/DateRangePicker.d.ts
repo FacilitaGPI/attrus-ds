@@ -14,6 +14,12 @@ export interface DateRangePickerProps {
   portal?: boolean;
   presets?: DateRangePreset[];
   locale?: string;
+  /** L-425: a two-month Calendar grid instead of the two browser date inputs. Default false. */
+  calendar?: boolean;
+  /** With `calendar`: "YYYY-MM-DD" bounds and the day with a ring. */
+  min?: string;
+  max?: string;
+  today?: string;
   className?: string;
   'aria-label'?: string;
 }

@@ -78,8 +78,8 @@ import "@attrus-ds/core/components/table.css";
 
 Available component stylesheets:
 
-`admin-layout` · `buttons` · `callout` · `cards` · `combobox` · `conversation` ·
-`empty-states` · `error-summary` · `flow-graph` · `inputs` ·
+`admin-layout` · `buttons` · `calendar` · `callout` · `cards` · `combobox` · `conversation` ·
+`date-picker` · `empty-states` · `error-summary` · `flow-graph` · `inputs` ·
 `instructions-editor` · `number-input` · `numbered-sections` · `overlays` ·
 `primitives` · `secret` · `sidebar` · `smart-search` · `spend-limit` ·
 `status-pills` · `stepper` · `table` · `tabs` · `toast` · `tooltip` · `topbar` ·
