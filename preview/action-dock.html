@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Action dock" subtitle="Floating decisions bar at the foot of a Panel, with ↑ ↓ and shortcuts" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action dock · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<link rel="stylesheet" href="components/kbd.css">
+<link rel="stylesheet" href="components/action-dock.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 960px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo-row { display: flex; flex-wrap: wrap; gap: var(--space-7); align-items: flex-start; }
+  /* A Panel frame held in the page (the real .panel is position:fixed) — same header / body pieces. */
+  .demo-panel { display: flex; flex-direction: column; width: 420px; max-width: 100%; height: 560px; background: var(--color-background-surface); border: var(--border-hairline) solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; box-sizing: border-box; }
+  .demo-panel.is-short { height: 380px; }
+  .demo-item { padding: var(--space-4); background: var(--color-background-surface); border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-md); font-size: var(--fs-sm); }
+  .demo-item b { display: block; margin-bottom: var(--space-1); font-weight: var(--w-bold); }
+  .demo-item span { color: var(--color-foreground-muted); }
+  @media (max-width: 720px) { .demo-panel { width: 100%; border-radius: 0; border-left: 0; border-right: 0; } .doc { padding-left: 0; padding-right: 0; } .doc > :not(.demo-row) { margin-left: var(--space-5); margin-right: var(--space-5); } }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"ActionDock","import":"import { ActionDock } from \"@attrus-ds/core/react\"","cssClass":".action-dock","status":"stable","intent":"The decisions on the open item and the ↑ ↓ pair between items, held at the foot of a Panel.","variants":["is-static"],"props":[{"name":"children","type":"ReactNode","note":"Buttons, size sm, with shortcut; main action last"},{"name":"nav","type":"{ onPrev?, onNext?, prevLabel?, nextLabel?, prevDisabled?, nextDisabled?, position? }","note":"↑ ↓ icon buttons; disabled at the ends"},{"name":"shortcuts","type":"boolean","default":"true"},{"name":"position","type":"'sticky' | 'static'","default":"sticky"},{"name":"aria-label","type":"string","default":"Actions"}],"useWhen":["A queue opened in a Panel, where each item is decided and the next one opened"],"useInstead":[{"when":"Wizard, drawer or editor footer that spans the surface","use":"ActionBar"},{"when":"One main action of a Panel, no queue","use":"Panel footer"}],"antiPatterns":["More than three actions — the dock wraps; move the rest to a menu","A fixed bar that covers the last item — put the dock last in the Panel body","Two bars in the same footer — the case dock wins while the Panel is open","Shortcuts that fire while typing"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Action dock</h1>
+  <p>The decisions on the open item (Approve, Request changes, Snooze) and the ↑ ↓ pair that moves between items, held at the foot of a <code>Panel</code>. It is the last child of the Panel body: sticky to its bottom, the width of the column, and in the flow, so it never covers the last item. Below 720px, where the Panel covers the screen, it becomes a full-width bar at the foot of the screen.</p>
+
+  <!-- L-474 -->
+  <h2>In a Panel — scrolled and short</h2>
+  <div class="demo-row" id="dock-panel">
+    <aside class="demo-panel" aria-label="Case CR-1042">
+      <div class="drawer-header panel-header">
+        <div class="panel-header-row"><span class="panel-eyebrow">Compliance · Case request</span></div>
+        <h4 class="drawer-title panel-title">Arara Comércio Ltda</h4>
+        <div class="panel-subtitle">Opened 2h ago · due in 1h50</div>
+      </div>
+      <div class="drawer-body panel-body">
+        <div class="demo-item"><b>Contrato social</b><span>Uploaded · 3 pages</span></div>
+        <div class="demo-item"><b>Comprovante de endereço</b><span>Uploaded · 1 page</span></div>
+        <div class="demo-item"><b>Documento do sócio</b><span>Missing the back side</span></div>
+        <div class="demo-item"><b>Beneficial owners</b><span>2 above 25%</span></div>
+        <div class="demo-item"><b>Sanctions screening</b><span>No match</span></div>
+        <div class="demo-item"><b>Last item of the body</b><span>Never under the dock</span></div>
+        <div class="action-dock" role="group" aria-label="Case actions">
+          <div class="action-dock-nav">
+            <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Previous case" aria-keyshortcuts="ArrowUp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+            <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Next case" aria-keyshortcuts="ArrowDown"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <span class="action-dock-position">2 of 3</span>
+          </div>
+          <div class="action-dock-actions">
+            <button type="button" class="btn btn-secondary btn-sm" aria-keyshortcuts="R">Request<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+            <button type="button" class="btn btn-primary btn-sm" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="demo-panel is-short" aria-label="Case CR-1043">
+      <div class="drawer-header panel-header">
+        <div class="panel-header-row"><span class="panel-eyebrow">Compliance · Case request</span></div>
+        <h4 class="drawer-title panel-title">Tucano Serviços</h4>
+        <div class="panel-subtitle">Last case of the queue</div>
+      </div>
+      <div class="drawer-body panel-body">
+        <div class="demo-item"><b>Contrato social</b><span>Uploaded · 3 pages</span></div>
+        <div class="action-dock" role="group" aria-label="Case actions">
+          <div class="action-dock-nav">
+            <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Previous case" aria-keyshortcuts="ArrowUp"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+            <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Next case" aria-keyshortcuts="ArrowDown" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <span class="action-dock-position">3 of 3</span>
+          </div>
+          <div class="action-dock-actions">
+            <button type="button" class="btn btn-ghost btn-sm" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+            <button type="button" class="btn btn-primary btn-sm" disabled aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+<pre>&lt;Panel open title="Arara Comércio Ltda" onClose={close}&gt;
+  {items}
+  &lt;ActionDock aria-label="Case actions" nav={{ onPrev, onNext, prevLabel: 'Previous case', nextLabel: 'Next case', position: '2 of 3', nextDisabled: isLast }}&gt;
+    &lt;Button variant="secondary" size="sm" shortcut="R" onClick={request}&gt;Request&lt;/Button&gt;
+    &lt;Button size="sm" shortcut="A" onClick={approve}&gt;Approve&lt;/Button&gt;
+  &lt;/ActionDock&gt;
+&lt;/Panel&gt;</pre>
+
+  <h2>Shortcut rules</h2>
+  <ul>
+    <li>A key runs the dock button whose <code>aria-keyshortcuts</code> matches it (set by <code>&lt;Button shortcut&gt;</code>); ↑ and ↓ run the nav. Turn it off with <code>shortcuts={false}</code>.</li>
+    <li>The key follows the button: a disabled button, or an arrow at the end of the list, does nothing.</li>
+    <li>Nothing fires while focus is in an editable field (input, textarea, select, contenteditable) or inside a menu, listbox or grid; while a modal dialog or an anchored menu is open; or with ⌘ / Ctrl / Alt held.</li>
+    <li>One bar per footer: while the dock is mounted, <code>body[data-action-dock="open"]</code> is set and other footer bars (the agent bar) hide on it. The case wins while the Panel is open.</li>
+    <li>Keep it to two or three actions; the rest goes to the Panel's ⋯ menu.</li>
+  </ul>
+</main>
+</body>
+</html>

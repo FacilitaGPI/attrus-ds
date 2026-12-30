@@ -1531,6 +1531,20 @@
     <a href="index.html">← Back to catalog</a>
   </footer>
 
+  <!-- N-07 · L-469 · shortcut -->
+  <section class="doc-section" id="shortcut">
+    <h2>Shortcut</h2>
+    <p class="lead"><code>&lt;Button shortcut="A"&gt;</code> draws the key as a <a href="kbd.html"><code>Kbd</code></a> after the label and sets <code>aria-keyshortcuts</code> (the chip is <code>aria-hidden</code>, so the name stays the label). The chip tone follows the variant: on-solid in primary, danger and success; inverse with <code>onInverse</code>; default otherwise. The Button only draws the key — the page, or an <a href="action-dock.html"><code>ActionDock</code></a>, listens for it.</p>
+    <div style="padding:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <button type="button" class="btn btn-ghost btn-sm" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-secondary btn-sm" aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+      <button type="button" class="btn btn-primary btn-sm" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <button type="button" class="btn btn-success" aria-keyshortcuts="Meta+Enter">Send<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>⌘</kbd><kbd>↵</kbd></kbd></button>
+    </div>
+<pre>&lt;Button size="sm" shortcut="A"&gt;Approve&lt;/Button&gt;
+&lt;Button variant="success" shortcut="⌘↵"&gt;Send&lt;/Button&gt;</pre>
+  </section>
+
   <section class="doc-section" id="disabled-reason">
     <h2>Disabled with a reason</h2>
     <p class="lead">A disabled button that blocks a flow says why. <code>&lt;Button disabledReason="…"&gt;</code> keeps the disabled look but stays focusable (<code>aria-disabled</code>), so hover and keyboard focus show the reason in a tooltip, and a screen reader reads it with the button. Click and Enter do nothing. A plain <code>disabled</code> stays for buttons that need no explanation.</p>

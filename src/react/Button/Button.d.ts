@@ -19,6 +19,10 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   iconRight?: React.ReactNode;
   /** On dark/brand panels: remaps ghost/secondary to the inverse foreground scale (`.on-inverse`). */
   onInverse?: boolean;
+  /** Keyboard shortcut drawn as a `Kbd` after the label (N-07 · L-469): "A", "⌘↵", "Ctrl+K".
+      Sets `aria-keyshortcuts`; the chip is aria-hidden. Tone follows the variant (on-solid in
+      primary / danger / success, inverse with onInverse). Drawing only — the page listens. */
+  shortcut?: string;
   /** Why the button is unavailable (L-146). It looks disabled but uses aria-disabled (not
       disabled): it stays in the Tab order, click and Enter do nothing, and hover / focus show
       this text in a Tooltip, tied to the button (aria-describedby). Use it when a disabled
