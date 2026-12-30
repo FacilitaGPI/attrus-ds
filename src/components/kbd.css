@@ -1,0 +1,76 @@
+/* ============================================================
+   KBD — components/kbd.css   (L-469 · L-432 · N-07)
+   The key chip itself (`.kbd`, 20px, mono, subtle fill) lives in
+   inputs.css next to the search pill that first used it. This file
+   adds what the React `Kbd`, `Button shortcut` and `ShortcutHint`
+   need on top of it:
+
+     .kbd.kbd-sm         16px chip (xs buttons, dense hint rows)
+     .kbd.kbd-inverse    on dark surfaces — the Tooltip key colours
+     .kbd.kbd-on-solid   inside solid buttons (primary, danger, success)
+     .btn > .btn-kbd     the shortcut chip after the label (Button `shortcut`)
+     .shortcut-hint      a row of key + label pairs that wraps by pair
+
+   Tokens only. Light/dark come from the semantic layer.
+   ============================================================ */
+
+/* ---------- sizes ---------- */
+.kbd.kbd-sm {
+  height: 16px;
+  min-width: 16px;
+  padding: 0 var(--space-1);
+}
+
+/* ---------- tones ---------- */
+/* inverse — same colours as the key inside a Tooltip (.tooltip-kbd kbd) */
+.kbd.kbd-inverse {
+  color: var(--color-foreground-inverse-default);
+  background: var(--color-background-inverse-subtle);
+  border-color: var(--color-border-inverse);
+}
+/* on-solid — translucent white over a solid fill (Figma `tone=on-solid`) */
+.kbd.kbd-on-solid {
+  color: var(--color-brand-on-solid);
+  background: var(--color-overlay-white-16);
+  border-color: var(--color-overlay-white-22);
+}
+
+/* ---------- inside a Button (N-07) ----------
+   The chip follows the label. The button's trailing padding becomes the
+   vertical inset, so the chip sits evenly against the round end — the same
+   rule as the search pill: (control height − chip height) / 2.            */
+.btn > .btn-kbd { margin-left: var(--space-1); }
+.btn:has(> .btn-kbd)        { padding-right: calc((var(--control-h-md) - 20px) / 2); }
+.btn-sm:has(> .btn-kbd)     { padding-right: calc((var(--control-h-sm) - 20px) / 2); }
+.btn-lg:has(> .btn-kbd)     { padding-right: calc((var(--control-h-lg) - 20px) / 2); }
+.btn-xs:has(> .btn-kbd)     { padding-right: calc((var(--control-h-xs) - 16px) / 2); }
+.btn-xs > .btn-kbd          { margin-left: 0; }
+
+/* ---------- ShortcutHint ----------
+   "↑ ↓ move · A approve · R request changes · S snooze"
+   Each pair (keys + label) never breaks; the row wraps between pairs. */
+.shortcut-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1;
+  color: var(--color-foreground-muted);
+}
+.shortcut-hint-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.shortcut-hint-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Kbd, splitShortcut, toKeyShortcuts } from '../Kbd/Kbd';
 
 /**
  * ATTRUS Button — typed wrapper over the canonical `.btn` system
@@ -38,6 +39,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   /** On dark/brand panels: remaps ghost/secondary to the inverse foreground
    *  scale (`.on-inverse`). Only meaningful with variant 'ghost' | 'secondary'. */
   onInverse?: boolean;
+  /** Keyboard shortcut drawn as a `Kbd` after the label (N-07 · L-469): "A", "⌘↵", "Ctrl+K".
+      Sets `aria-keyshortcuts` on the button (the chip itself is aria-hidden, so the name stays
+      the label). The chip tone follows the variant: on-solid in primary / danger / success,
+      inverse with `onInverse`, default otherwise. The Button only draws the key — the page (or
+      `ActionDock`) listens for it. */
+  shortcut?: string;
   /** Why the button is unavailable (L-146). It looks disabled but uses aria-disabled (not
       disabled): it stays in the Tab order, click and Enter do nothing, and hover / focus show
       this text in a Tooltip, tied to the button (aria-describedby). Use it when a disabled
@@ -54,6 +61,7 @@ export const Button: React.FC<ButtonProps> = ({
   loading = false,
   icon,
   iconRight,
+  shortcut,
   onInverse = false,
   disabledReason,
   reasonPlacement = 'top',
@@ -76,6 +84,11 @@ export const Button: React.FC<ButtonProps> = ({
   ]
     .filter(Boolean)
     .join(' ');
+  const kbdTone = variant === 'primary' || variant === 'danger' || variant === 'success' ? 'on-solid' : onInverse ? 'inverse' : 'default';
+  const kbd = shortcut && !iconOnly
+    ? <Kbd className="btn-kbd" tone={kbdTone} size={size === 'xs' ? 'sm' : 'md'} keys={splitShortcut(shortcut)} aria-hidden="true" />
+    : null;
+  const keyshortcuts = shortcut ? toKeyShortcuts(shortcut) : undefined;
 
   if (disabledReason != null) {
     const { onClick, ...other } = rest as any;
@@ -86,12 +99,14 @@ export const Button: React.FC<ButtonProps> = ({
           className={cls}
           aria-disabled="true"
           aria-describedby={reasonId}
+          aria-keyshortcuts={keyshortcuts}
           onClick={(e) => e.preventDefault()}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault(); }}
           {...other}
         >
           {icon}
           {children}
+          {kbd}
           {iconRight}
         </button>
         <span id={reasonId} role="tooltip" className={'tooltip tooltip-' + reasonPlacement}>{disabledReason}</span>
@@ -100,9 +115,10 @@ export const Button: React.FC<ButtonProps> = ({
   }
 
   return (
-    <button type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
+    <button type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} aria-keyshortcuts={keyshortcuts} {...rest}>
       {icon}
       {children}
+      {kbd}
       {iconRight}
     </button>
   );

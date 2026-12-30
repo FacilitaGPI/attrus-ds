@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Kbd" subtitle="Key chip, Button shortcut and the shortcut hint row" viewport="1280x900" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kbd · ATTRUS Design System</title>
+<link rel="stylesheet" href="../src/index.css">
+<link rel="stylesheet" href="../src/themes/index.css">
+<link rel="stylesheet" href="components/kbd.css">
+<script src="theme-toggle.js"></script>
+<style>
+  body { margin: 0; background: var(--color-background-canvas); color: var(--color-foreground-default); font-family: var(--font-sans); font-size: var(--fs-base); }
+  .doc { max-width: 960px; margin: 0 auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+  .doc h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--fs-lg); }
+  .doc pre { overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-xs); }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding: var(--space-6); background: var(--color-background-surface); border: var(--border-hairline) solid var(--color-border-subtle); border-radius: var(--radius-lg); }
+  .demo-grid { display: grid; grid-template-columns: max-content repeat(4, max-content); align-items: center; gap: var(--space-4) var(--space-5); }
+  .demo-grid > * { justify-self: start; }
+  .demo-grid .k { font-family: var(--font-mono); font-size: var(--fs-xxs); color: var(--color-foreground-muted); text-transform: uppercase; letter-spacing: var(--ls-caps); }
+  .demo.is-dark { background: var(--color-background-inverse); color: var(--color-foreground-inverse-default); border-color: transparent; }
+  @media (max-width: 720px) { .demo-grid { grid-template-columns: max-content repeat(2, max-content); } .demo-grid .wide { display: none; } }
+</style>
+</head>
+<body>
+<main class="doc">
+  <script type="application/json" id="ds-api">{"component":"Kbd","import":"import { Kbd, ShortcutHint } from \"@attrus-ds/core/react\"","cssClass":".kbd","status":"stable","intent":"A keyboard key: alone, inside a Button (shortcut prop) or in a row of key + label hints.","variants":["kbd-sm","kbd-inverse","kbd-on-solid"],"props":[{"name":"tone","type":"'default' | 'inverse' | 'on-solid'","default":"default"},{"name":"size","type":"'sm' | 'md'","default":"md"},{"name":"keys","type":"string[]","note":"one cell per key: ['⌘', '↵']"},{"name":"Button.shortcut","type":"string","note":"N-07 · draws the Kbd after the label, sets aria-keyshortcuts"},{"name":"ShortcutHint.items","type":"{ keys: string | string[]; label: ReactNode }[]"}],"useWhen":["A key the user can press, next to what it does","A button that has a keyboard shortcut"],"useInstead":[{"when":"Shortcut of an icon-only control","use":"Tooltip shortcut"}],"antiPatterns":["A shortcut that only exists as a chip — the page or ActionDock must listen for it","A shortcut that fires while typing in a field","Light chip on a primary button — use the on-solid tone (the Button picks it)"]}</script>
+  <button type="button" class="btn btn-secondary btn-sm" data-theme-toggle aria-label="Toggle theme"><span data-theme-icon aria-hidden="true">☾</span> <span data-theme-label>Dark</span></button>
+  <h1>Kbd</h1>
+  <p>A keyboard key. It stands alone next to the action it runs, sits inside a <code>Button</code> after the label (<code>shortcut</code>), or lines up with other keys in a hint row. The chip is the <code>.kbd</code> of the search pill; this page adds the sizes, the tones and the two compositions.</p>
+
+  <!-- L-469 · L-432 -->
+  <h2>Sizes and tones</h2>
+  <div class="demo" id="kbd-tones">
+    <kbd class="kbd">A</kbd>
+    <kbd class="kbd"><kbd>⌘</kbd><kbd>K</kbd></kbd>
+    <kbd class="kbd">Esc</kbd>
+    <kbd class="kbd kbd-sm">S</kbd>
+    <kbd class="kbd kbd-sm"><kbd>↑</kbd></kbd>
+    <span style="display:inline-flex;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-background-inverse)"><kbd class="kbd kbd-inverse">A</kbd><kbd class="kbd kbd-inverse kbd-sm">R</kbd></span>
+    <span style="display:inline-flex;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-brand-solid)"><kbd class="kbd kbd-on-solid">A</kbd><kbd class="kbd kbd-on-solid kbd-sm">R</kbd></span>
+  </div>
+<pre>&lt;Kbd&gt;A&lt;/Kbd&gt;  &lt;Kbd keys={['⌘', 'K']} /&gt;  &lt;Kbd size="sm"&gt;S&lt;/Kbd&gt;
+&lt;Kbd tone="inverse"&gt;A&lt;/Kbd&gt;   {/* dark surfaces — the Tooltip key colours */}
+&lt;Kbd tone="on-solid"&gt;A&lt;/Kbd&gt;  {/* inside a solid fill */}</pre>
+
+  <!-- N-07 · L-469 -->
+  <h2>Button with a shortcut</h2>
+  <p><code>&lt;Button shortcut="A"&gt;</code> draws the key after the label and sets <code>aria-keyshortcuts</code>. The chip tone follows the variant: <strong>on-solid</strong> in primary, danger and success, <strong>inverse</strong> with <code>onInverse</code>, <strong>default</strong> otherwise. The trailing padding becomes the vertical inset, so the chip sits evenly against the round end. In <code>xs</code> the chip is the 16px size. The Button only draws the key: the page, or the <code>ActionDock</code>, listens for it.</p>
+  <div class="demo" id="button-shortcut">
+    <div class="demo-grid">
+      <span></span><span class="k">xs</span><span class="k">sm</span><span class="k wide">md</span><span class="k wide">lg</span>
+      <span class="k">primary</span>
+      <button type="button" class="btn btn-primary btn-xs" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid kbd-sm" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <button type="button" class="btn btn-primary btn-sm" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <button type="button" class="btn btn-primary wide" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <button type="button" class="btn btn-primary btn-lg wide" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <span class="k">secondary</span>
+      <button type="button" class="btn btn-secondary btn-xs" aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd kbd-sm" aria-hidden="true"><kbd>R</kbd></kbd></button>
+      <button type="button" class="btn btn-secondary btn-sm" aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+      <button type="button" class="btn btn-secondary wide" aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+      <button type="button" class="btn btn-secondary btn-lg wide" aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+      <span class="k">tertiary</span>
+      <button type="button" class="btn btn-tertiary btn-xs" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd kbd-sm" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-tertiary btn-sm" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-tertiary wide" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-tertiary btn-lg wide" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <span class="k">ghost</span>
+      <button type="button" class="btn btn-ghost btn-xs" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd kbd-sm" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-ghost btn-sm" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-ghost wide" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <button type="button" class="btn btn-ghost btn-lg wide" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>S</kbd></kbd></button>
+      <span class="k">danger</span>
+      <button type="button" class="btn btn-danger btn-xs" aria-keyshortcuts="D">Decline<kbd class="kbd btn-kbd kbd-on-solid kbd-sm" aria-hidden="true"><kbd>D</kbd></kbd></button>
+      <button type="button" class="btn btn-danger btn-sm" aria-keyshortcuts="D">Decline<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>D</kbd></kbd></button>
+      <button type="button" class="btn btn-danger wide" aria-keyshortcuts="D">Decline<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>D</kbd></kbd></button>
+      <button type="button" class="btn btn-danger btn-lg wide" aria-keyshortcuts="D">Decline<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>D</kbd></kbd></button>
+      <span class="k">success</span>
+      <button type="button" class="btn btn-success btn-xs" aria-keyshortcuts="Meta+Enter">Send<kbd class="kbd btn-kbd kbd-on-solid kbd-sm" aria-hidden="true"><kbd>⌘</kbd><kbd>↵</kbd></kbd></button>
+      <button type="button" class="btn btn-success btn-sm" aria-keyshortcuts="Meta+Enter">Send<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>⌘</kbd><kbd>↵</kbd></kbd></button>
+      <button type="button" class="btn btn-success wide" aria-keyshortcuts="Meta+Enter">Send<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>⌘</kbd><kbd>↵</kbd></kbd></button>
+      <button type="button" class="btn btn-success btn-lg wide" aria-keyshortcuts="Meta+Enter">Send<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>⌘</kbd><kbd>↵</kbd></kbd></button>
+      <span class="k">disabled</span>
+      <button type="button" class="btn btn-primary btn-xs" disabled aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid kbd-sm" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <button type="button" class="btn btn-primary btn-sm" disabled aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+      <button type="button" class="btn btn-secondary wide" disabled aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+      <button type="button" class="btn btn-secondary btn-lg wide" disabled aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>R</kbd></kbd></button>
+    </div>
+  </div>
+<pre>&lt;Button size="sm" shortcut="A"&gt;Approve&lt;/Button&gt;
+&lt;Button size="sm" variant="secondary" shortcut="R"&gt;Request changes&lt;/Button&gt;
+&lt;Button variant="success" shortcut="⌘↵"&gt;Send&lt;/Button&gt;   {/* aria-keyshortcuts="Meta+Enter" */}</pre>
+
+  <h2>On a dark surface</h2>
+  <div class="demo is-dark" id="button-shortcut-inverse">
+    <button type="button" class="btn btn-ghost btn-sm on-inverse" aria-keyshortcuts="S">Snooze<kbd class="kbd btn-kbd kbd-inverse" aria-hidden="true"><kbd>S</kbd></kbd></button>
+    <button type="button" class="btn btn-secondary btn-sm on-inverse" aria-keyshortcuts="R">Request changes<kbd class="kbd btn-kbd kbd-inverse" aria-hidden="true"><kbd>R</kbd></kbd></button>
+    <button type="button" class="btn btn-inverse btn-sm" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd" aria-hidden="true"><kbd>A</kbd></kbd></button>
+    <button type="button" class="btn btn-primary btn-sm" aria-keyshortcuts="A">Approve<kbd class="kbd btn-kbd kbd-on-solid" aria-hidden="true"><kbd>A</kbd></kbd></button>
+  </div>
+
+  <!-- L-469 -->
+  <h2>Shortcut hint</h2>
+  <p>A line of key + label pairs at the foot of a list. It wraps between pairs, never inside one.</p>
+  <div class="demo" id="shortcut-hint">
+    <ul class="shortcut-hint" aria-label="Keyboard shortcuts">
+      <li class="shortcut-hint-item"><span class="shortcut-hint-keys"><kbd class="kbd kbd-sm">↑</kbd><kbd class="kbd kbd-sm">↓</kbd></span><span class="shortcut-hint-label">move</span></li>
+      <li class="shortcut-hint-item"><span class="shortcut-hint-keys"><kbd class="kbd kbd-sm"><kbd>A</kbd></kbd></span><span class="shortcut-hint-label">approve</span></li>
+      <li class="shortcut-hint-item"><span class="shortcut-hint-keys"><kbd class="kbd kbd-sm"><kbd>R</kbd></kbd></span><span class="shortcut-hint-label">request changes</span></li>
+      <li class="shortcut-hint-item"><span class="shortcut-hint-keys"><kbd class="kbd kbd-sm"><kbd>S</kbd></kbd></span><span class="shortcut-hint-label">snooze</span></li>
+      <li class="shortcut-hint-item"><span class="shortcut-hint-keys"><kbd class="kbd kbd-sm"><kbd>⌘</kbd><kbd>↵</kbd></kbd></span><span class="shortcut-hint-label">send justification</span></li>
+      <li class="shortcut-hint-item"><span class="shortcut-hint-keys"><kbd class="kbd kbd-sm"><kbd>?</kbd></kbd></span><span class="shortcut-hint-label">all shortcuts</span></li>
+    </ul>
+  </div>
+<pre>&lt;ShortcutHint items={[
+  { keys: ['↑', '↓'], label: 'move' },
+  { keys: 'A', label: 'approve' },
+  { keys: 'R', label: 'request changes' },
+  { keys: 'S', label: 'snooze' },
+  { keys: '⌘↵', label: 'send justification' },
+  { keys: '?', label: 'all shortcuts' },
+]} /&gt;</pre>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>The chip only draws the key. Whoever owns the screen listens for it; inside a Panel, <a href="action-dock.html"><code>ActionDock</code></a> does it with the rules below.</li>
+    <li>The key follows the button: a disabled button does not fire.</li>
+    <li>No shortcut fires while focus is in an editable field, while a dialog is open, or with ⌘ / Ctrl / Alt held.</li>
+    <li>The chip in a Button is <code>aria-hidden</code>; the key is announced through <code>aria-keyshortcuts</code>, so the name stays the label.</li>
+    <li>Icon-only controls keep the shortcut in the <code>Tooltip shortcut</code>, not in the button.</li>
+  </ul>
+</main>
+</body>
+</html>

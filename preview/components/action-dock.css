@@ -1,0 +1,83 @@
+/* ============================================================
+   ACTION DOCK — components/action-dock.css   (L-474)
+   Floating action bar held at the foot of a Panel: the decisions
+   (Approve, Request changes, Snooze…) on the right and the ↑ ↓ pair
+   that moves between items on the left.
+
+   Structure:
+     .action-dock                  role=group, last child of .panel-body
+       .action-dock-nav            ↑ ↓ ghost icon buttons + position text
+         .action-dock-position     "2 of 3" (mono)
+       .action-dock-actions        <Button size="sm" shortcut="A">…
+
+   Placement: sticky to the bottom of the scrolling parent, the column
+   width (panel width minus the body padding), in the flow — so it
+   reserves its own height and the last item is never covered.
+   Below 720px (the Panel covers the screen) it becomes a full-width
+   bar at the foot of the screen.
+   Variant: .is-static (in the flow, no float).
+   One bar per footer: while a dock is mounted the React layer sets
+   body[data-action-dock="open"]; other footer bars hide on it.
+   ============================================================ */
+
+.action-dock {
+  position: sticky;
+  bottom: var(--space-4);
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;               /* short body: sits at the foot anyway */
+  padding: var(--space-2);
+  box-sizing: border-box;
+  background: var(--color-background-surface);
+  color: var(--color-foreground-default);
+  border: var(--border-hairline) solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+}
+.action-dock.is-static { position: relative; bottom: auto; margin-top: 0; box-shadow: none; }
+
+.action-dock-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+.action-dock-position {
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-mono-adjust);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-foreground-muted);
+  white-space: nowrap;
+}
+.action-dock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-left: auto;              /* never a flex:1 spacer (see action-bar.css) */
+}
+
+/* Phone: the Panel covers the screen — the dock becomes the screen's foot bar. */
+@media (max-width: 720px) {
+  .action-dock:not(.is-static) {
+    bottom: 0;
+    border-width: var(--border-hairline) 0 0;
+    border-color: var(--color-border-default);
+    border-radius: 0;
+    box-shadow: none;
+    padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  }
+  /* bleed over the Panel body side padding so the bar spans the screen; the body drops its
+     bottom padding so the bar touches the foot (sticky measures from the padding edge) */
+  .panel-body:has(> .action-dock:not(.is-static)) { padding-bottom: 0; }
+  .panel-body > .action-dock:not(.is-static) {
+    margin: auto calc(-1 * var(--space-6)) 0;
+  }
+}

@@ -3,6 +3,7 @@
    Import order is alphabetical; components are independent. */
 
 @import "./action-bar.css";
+@import "./action-dock.css";
 @import "./ambient.css";
 @import "./animated-bg.css";
 @import "./buttons.css";
@@ -16,6 +17,7 @@
 @import "./flow-graph.css";
 @import "./inputs.css";
 @import "./instructions-editor.css";
+@import "./kbd.css";
 @import "./number-input.css";
 @import "./numbered-sections.css";
 @import "./overlays.css";
