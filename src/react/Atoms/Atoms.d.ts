@@ -25,8 +25,8 @@ export interface MetricProps extends React.HTMLAttributes<HTMLSpanElement> {
 export declare const Metric: React.FC<MetricProps>;
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-/** 'self' marks the current user; 'unassigned' is an empty owner slot. */
-export type AvatarTone = 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'self' | 'unassigned';
+/** 'self' marks the current user; 'unassigned' is an empty owner slot; 'brand-solid' is the solid navy of the app topbar (L-443t). */
+export type AvatarTone = 'brand' | 'brand-solid' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'self' | 'unassigned';
 export type AvatarDot = boolean | 'busy' | 'away' | 'off';
 export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
   name?: string;

@@ -40,11 +40,14 @@ h6, .h6 { font-weight: var(--w-bold); font-size: var(--fs-lg);  line-height: var
 .body-strong    { font-size: var(--fs-base); line-height: var(--lh-normal); font-weight: var(--w-bold); letter-spacing: var(--ls-body); }  /* L-141 · CardHeader compact title */
 .body-sm-strong { font-size: var(--fs-md); line-height: var(--lh-normal); font-weight: var(--w-bold); letter-spacing: var(--ls-body); }  /* CardHeader title */
 .caption-strong { font-size: var(--fs-sm); line-height: var(--lh-normal); font-weight: var(--w-bold); letter-spacing: var(--ls-body); }
+/* L-441t · 11px regular in normal case — fine print, footers, a tagline. .overline is the
+   caps one, .caption-strong the bold one; this is the plain small step under .caption. */
+.caption-xs { font-size: var(--fs-xs); line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: var(--ls-body); color: var(--color-foreground-muted); }
 /* Highlight numbers (L-138): KPI values, counters. Tabular figures so columns of numbers do not
    jump; not headings. CardStat's value uses .number. (Not .stat: that is the KPI tile in primitives.css.) */
 .number    { font-size: var(--fs-3xl); line-height: 1.1; font-weight: var(--w-bold); letter-spacing: var(--ls-display); font-variant-numeric: tabular-nums; }
 .number-lg { font-size: var(--fs-5xl); line-height: 1.1; font-weight: var(--w-bold); letter-spacing: var(--ls-display); font-variant-numeric: tabular-nums; }
-.mono-sm { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: 10px; line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; text-transform: none; }
+.mono-sm { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: 10px; line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
 .overline { font-size: var(--fs-xs);  line-height: var(--lh-normal); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); font-weight: var(--w-regular); }
 .overline-mono { font-family: var(--font-mono);
   font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xxs); line-height: var(--lh-normal); letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-foreground-muted); font-weight: var(--w-regular); }
@@ -53,8 +56,12 @@ h6, .h6 { font-weight: var(--w-bold); font-size: var(--fs-lg);  line-height: var
 /* code / pre / kbd stay relative: inline code reads at the size of the sentence around it. */
 code, pre, kbd { font-family: var(--font-mono);
   font-size-adjust: var(--font-mono-adjust); font-size: .92em; }
-/* .mono is a text style (L-144): 11px fixed, like the Figma style, whatever the container. */
-.mono { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; }
+/* .mono is a text style (L-144): 11px fixed, like the Figma style, whatever the container.
+   L-411 · every mono style also sets tabular figures, so IDs and amounts line up in columns. */
+.mono { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-xs); line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+/* L-410 · the readable mono step (12px): account numbers, request IDs, Pix keys, bank data,
+   a boleto line in documents. .mono (11) stays for dense metadata, .mono-sm (10) for the smallest. */
+.mono-md { font-family: var(--font-mono); font-size-adjust: var(--font-mono-adjust); font-size: var(--fs-sm); line-height: var(--lh-normal); font-weight: var(--w-regular); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 
 /* Numbers that must line up in tables */
 /* Visually hidden but announced — for text that a screen reader needs and the

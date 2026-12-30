@@ -152,7 +152,7 @@
     <div class="spec">
       <div class="spec-head">
         <div>
-          <h3>Tones <code>.av-{brand|success|warning|danger|info|neutral}</code></h3>
+          <h3>Tones <code>.av-{brand|brand-solid|success|warning|danger|info|neutral}</code></h3>
           <p>Tone signals what the avatar represents — brand for users, semantic tones for entities tied to a status (e.g. a counterparty pinned to "verified" reads green; a flagged one reads red). Do not pick tone for visual variety; let data drive it.</p>
         </div>
       </div>
@@ -163,6 +163,24 @@
         <div class="col"><span class="legend">danger</span><span class="av av-md av-danger">XP</span></div>
         <div class="col"><span class="legend">info</span><span class="av av-md av-info">NU</span></div>
         <div class="col"><span class="legend">neutral</span><span class="av av-md av-neutral">??</span></div>
+        <!-- L-443t · solid navy, the app topbar avatar -->
+        <div class="col"><span class="legend">brand-solid</span><span class="av av-md av-brand-solid">JD</span></div>
+      </div>
+    </div>
+
+    <!-- L-443t · L-408 -->
+    <div class="spec">
+      <div class="spec-head">
+        <div>
+          <h3>Solid brand and image <code>.av-brand-solid</code> · <code>tone="brand-solid"</code></h3>
+          <p><strong>brand-solid</strong> is the solid navy of the avatar in the app topbar (follows the product's brand colour). With an image (<code>src</code>), the image fills the whole circle: the left padding that optically centres initials is dropped (<code>.av:has(&gt; img)</code>), so a logo is no longer cut on one side with a sliver of background on the other.</p>
+        </div>
+      </div>
+      <div class="spec-canvas">
+        <div class="col"><span class="legend">brand-solid · sm</span><span class="av av-sm av-brand-solid">PD</span></div>
+        <div class="col"><span class="legend">brand-solid · md</span><span class="av av-md av-brand-solid">PD</span></div>
+        <div class="col"><span class="legend">image · md</span><span class="av av-md av-brand"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2B705'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23002142'/%3E%3C/svg%3E" alt="Company logo"></span></div>
+        <div class="col"><span class="legend">image · xl</span><span class="av av-xl av-brand"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2B705'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23002142'/%3E%3C/svg%3E" alt="Company logo"></span></div>
       </div>
     </div>
 

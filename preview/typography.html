@@ -245,18 +245,20 @@
 
 
   <section class="doc-section" id="strong-styles">
-    <h2>Strong and small-mono styles</h2>
+    <h2>Strong, small and mono styles</h2>
     <p class="lead">So a bold company name, a time or a volume is a style, not an override. <code>.mono-sm</code> is metadata in normal case; <code>.overline-mono</code> stays the caps one.</p>
     <div class="demo-card"><div class="demo-card-canvas" style="display:grid;grid-template-columns:180px 1fr;gap:var(--space-3) var(--space-6);align-items:baseline">
       <code>.body-strong</code><span class="body-strong">Global Supplies LLC · 2h ago · 18,425.00</span>
       <code>.body-sm-strong</code><span class="body-sm-strong">Global Supplies LLC · 2h ago · 18,425.00</span>
       <code>.caption-strong</code><span class="caption-strong">Due today · 14:00</span>
+      <!-- L-441t --><code>.caption-xs</code><span class="caption-xs">Fine print · ATTRUS Financial Services · 11px regular</span>
+      <!-- L-410 --><code>.mono-md</code><span class="mono-md">Account 4412 0093 1187 · REQ-847123 · 12px</span>
       <code>.mono</code><span class="mono">cli_8f2a91 · 11px fixed</span>
       <code>.mono-sm</code><span class="mono-sm" style="color:var(--color-foreground-muted)">cli_8f2a91 · updated 05/11 14:02</span>
       <code>.number</code><span class="number">1.204</span>
       <code>.number-lg</code><span class="number-lg">48.210</span>
     </div></div>
-    <p style="margin-top:var(--space-4)">Each text class sets its own weight and tracking, so an <code>h3</code> or a <code>&lt;strong&gt;</code> cannot turn a regular style bold. <code>.mono</code> is 11px whatever the container; <code>code</code>, <code>pre</code> and <code>kbd</code> stay relative to the sentence. <code>.number</code> / <code>.number-lg</code> are the highlight numbers (KPI values), with tabular figures.</p>
+    <p style="margin-top:var(--space-4)">Each text class sets its own weight and tracking, so an <code>h3</code> or a <code>&lt;strong&gt;</code> cannot turn a regular style bold. <code>.mono</code> is 11px whatever the container; <code>code</code>, <code>pre</code> and <code>kbd</code> stay relative to the sentence. <code>.number</code> / <code>.number-lg</code> are the highlight numbers (KPI values), with tabular figures. <code>.mono-md</code> (12px) is the readable mono for account numbers, request IDs, Pix keys and bank data; <code>.mono</code> (11) and <code>.mono-sm</code> (10) stay for dense metadata — all three set tabular figures (L-410, L-411). <code>.caption-xs</code> is 11px regular in normal case, the step under <code>.caption</code> (L-441t).</p>
   </section>
 </main>
 
