@@ -25,6 +25,10 @@
   gap: var(--space-1);
   border-bottom: 1px solid var(--color-border-default);
   position: relative;
+  /* L-184 · never wider than its container: a flex/grid child otherwise grows to its
+     min-content and spills off a phone screen; with this the ≤720px overflow-x scrolls. */
+  min-width: 0;
+  max-width: 100%;
 }
 .tab {
   display: inline-flex;
